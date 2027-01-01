@@ -4,282 +4,1965 @@
   "title": "Chapter 13: Probability exam",
   "time_limit_s": 2700,
   "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "bank-t085-1",
+      "stem_md": "A flower is picked at random from a vase of white, red and pink flowers. The probabilities are white $0.15$, red $0.05$ and pink $0.8$.\n\nWork out the probability that the flower is not red.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The probability that something does not happen is $1$ minus the probability that it does.\n\n$1 - 0.05 = 0.95$. Adding white and pink gives the same.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.95,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t085-2",
+      "stem_md": "A flower is picked at random from a vase of white, red and pink flowers. The probabilities are white $0.35$, red $0.2$ and pink $0.45$.\n\nWork out the probability that the flower is not red.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The probability that something does not happen is $1$ minus the probability that it does.\n\n$1 - 0.2 = 0.8$. Adding white and pink gives the same.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t085-3",
+      "stem_md": "A flower is picked at random from a vase of white, red and pink flowers. The probabilities are white $0.1$, red $0.6$ and pink $0.3$.\n\nWork out the probability that the flower is not red.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The probability that something does not happen is $1$ minus the probability that it does.\n\n$1 - 0.6 = 0.4$. Adding white and pink gives the same.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t085-4",
+      "stem_md": "A flower is picked at random from a vase of white, red and pink flowers. The probabilities are white $0.25$, red $0.4$ and pink $0.35$.\n\nWork out the probability that the flower is not red.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The probability that something does not happen is $1$ minus the probability that it does.\n\n$1 - 0.4 = 0.6$. Adding white and pink gives the same.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t086-1",
+      "stem_md": "A bag holds red balls and other balls. There are $4$ times as many other balls as red balls.\n\nOne ball is picked at random. Work out the probability that it is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For every red ball there are $4$ others, so $1$ in every $5$ balls is red.\n\nThe probability is $\\frac{1}{5}$. It is not $\\frac{1}{4}$, which compares red with the others only.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t086-2",
+      "stem_md": "A bag holds red balls and other balls. There are $9$ times as many other balls as red balls.\n\nOne ball is picked at random. Work out the probability that it is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For every red ball there are $9$ others, so $1$ in every $10$ balls is red.\n\nThe probability is $\\frac{1}{10}$. It is not $\\frac{1}{9}$, which compares red with the others only.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t086-3",
+      "stem_md": "A bag holds red balls and other balls. There are $7$ times as many other balls as red balls.\n\nOne ball is picked at random. Work out the probability that it is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For every red ball there are $7$ others, so $1$ in every $8$ balls is red.\n\nThe probability is $\\frac{1}{8}$. It is not $\\frac{1}{7}$, which compares red with the others only.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.125,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t086-4",
+      "stem_md": "A bag holds red balls and other balls. There are $3$ times as many other balls as red balls.\n\nOne ball is picked at random. Work out the probability that it is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For every red ball there are $3$ others, so $1$ in every $4$ balls is red.\n\nThe probability is $\\frac{1}{4}$. It is not $\\frac{1}{3}$, which compares red with the others only.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t353-1",
+      "stem_md": "The probability that it rains tomorrow is $0.7$.\n\nWork out the probability that it does not rain tomorrow. Give your answer as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two probabilities add up to $1$: $1 - 0.7 = 0.3$.\n\n$0.3 \\times 100 = 30$, so it is $30\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t353-2",
+      "stem_md": "The probability that it rains tomorrow is $0.35$.\n\nWork out the probability that it does not rain tomorrow. Give your answer as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two probabilities add up to $1$: $1 - 0.35 = 0.65$.\n\n$0.65 \\times 100 = 65$, so it is $65\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 65,
+        "units": ["%"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t353-3",
+      "stem_md": "The probability that it rains tomorrow is $0.08$.\n\nWork out the probability that it does not rain tomorrow. Give your answer as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two probabilities add up to $1$: $1 - 0.08 = 0.92$.\n\n$0.92 \\times 100 = 92$, so it is $92\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 92,
+        "units": ["%"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t353-4",
+      "stem_md": "The probability that it rains tomorrow is $0.62$.\n\nWork out the probability that it does not rain tomorrow. Give your answer as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two probabilities add up to $1$: $1 - 0.62 = 0.38$.\n\n$0.38 \\times 100 = 38$, so it is $38\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38,
+        "units": ["%"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t357-1",
+      "stem_md": "A spinner can show the digits $1$ and $2$. Omar spins it $3$ times and writes the digits in order to make a number with $3$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $2$ possible digits, and the same digit can come again.\n\n$2 \\times 2 \\times 2 = 8$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t357-2",
+      "stem_md": "A spinner can show the digits $1$, $2$ and $3$. Omar spins it $2$ times and writes the digits in order to make a number with $2$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $3$ possible digits, and the same digit can come again.\n\n$3 \\times 3 = 9$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t357-3",
+      "stem_md": "A spinner can show the digits $1$ and $2$. Omar spins it $4$ times and writes the digits in order to make a number with $4$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $2$ possible digits, and the same digit can come again.\n\n$2 \\times 2 \\times 2 \\times 2 = 16$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t357-4",
+      "stem_md": "A spinner can show the digits $1$, $2$ and $3$. Omar spins it $3$ times and writes the digits in order to make a number with $3$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $3$ possible digits, and the same digit can come again.\n\n$3 \\times 3 \\times 3 = 27$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t088-1",
+      "stem_md": "A fair spinner has equal sections, and one of them is red. It is spun $600$ times and lands on red $118$ times.\n\nHow many sections does the spinner most probably have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the experimental probability of red: $118 \\div 600 \\approx 0.20$.\n\nWith $5$ equal sections the probability would be $\\frac{1}{5} \\approx 0.20$, which is the closest.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t088-2",
+      "stem_md": "A fair spinner has equal sections, and one of them is red. It is spun $600$ times and lands on red $205$ times.\n\nHow many sections does the spinner most probably have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the experimental probability of red: $205 \\div 600 \\approx 0.34$.\n\nWith $3$ equal sections the probability would be $\\frac{1}{3} \\approx 0.33$, which is the closest.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t088-3",
+      "stem_md": "A fair spinner has equal sections, and one of them is red. It is spun $800$ times and lands on red $196$ times.\n\nHow many sections does the spinner most probably have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the experimental probability of red: $196 \\div 800 \\approx 0.24$.\n\nWith $4$ equal sections the probability would be $\\frac{1}{4} \\approx 0.25$, which is the closest.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t088-4",
+      "stem_md": "A fair spinner has equal sections, and one of them is red. It is spun $900$ times and lands on red $152$ times.\n\nHow many sections does the spinner most probably have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the experimental probability of red: $152 \\div 900 \\approx 0.17$.\n\nWith $6$ equal sections the probability would be $\\frac{1}{6} \\approx 0.17$, which is the closest.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t089-1",
+      "stem_md": "The probability that a train is on time is $0.85$. Omar looks at $80$ trains.\n\nHow many of them does he expect to be on time?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Expected number $=$ probability $\\times$ number of trials.\n\n$0.85 \\times 80 = 68$ trains. The real number may be a little different.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 68,
+        "units": ["trains"]
+      }
+    },
+    {
+      "ref": "bank-t089-2",
+      "stem_md": "The probability that a train is on time is $0.35$. Omar looks at $120$ trains.\n\nHow many of them does he expect to be on time?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Expected number $=$ probability $\\times$ number of trials.\n\n$0.35 \\times 120 = 42$ trains. The real number may be a little different.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["trains"]
+      }
+    },
+    {
+      "ref": "bank-t089-3",
+      "stem_md": "The probability that a train is on time is $0.15$. Omar looks at $60$ trains.\n\nHow many of them does he expect to be on time?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Expected number $=$ probability $\\times$ number of trials.\n\n$0.15 \\times 60 = 9$ trains. The real number may be a little different.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["trains"]
+      }
+    },
+    {
+      "ref": "bank-t089-4",
+      "stem_md": "The probability that a train is on time is $0.45$. Omar looks at $200$ trains.\n\nHow many of them does he expect to be on time?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Expected number $=$ probability $\\times$ number of trials.\n\n$0.45 \\times 200 = 90$ trains. The real number may be a little different.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["trains"]
+      }
+    },
+    {
+      "ref": "bank-t360-1",
+      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.22$, spinner B: $0.16$, spinner C: $0.3$, spinner D: $0.27$.\n\nWhich spinner is most likely to be unfair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner B is furthest from this: $0.16$ is $0.09$ away. A small difference is normal in an experiment.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Spinner A"
+        },
+        {
+          "id": "b",
+          "text_md": "Spinner D"
+        },
+        {
+          "id": "c",
+          "text_md": "Spinner C"
+        },
+        {
+          "id": "d",
+          "text_md": "Spinner B"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t360-2",
+      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.24$, spinner B: $0.28$, spinner C: $0.36$, spinner D: $0.21$.\n\nWhich spinner is most likely to be unfair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner C is furthest from this: $0.36$ is $0.11$ away. A small difference is normal in an experiment.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Spinner D"
+        },
+        {
+          "id": "b",
+          "text_md": "Spinner C"
+        },
+        {
+          "id": "c",
+          "text_md": "Spinner B"
+        },
+        {
+          "id": "d",
+          "text_md": "Spinner A"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t360-3",
+      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.31$, spinner B: $0.26$, spinner C: $0.22$, spinner D: $0.12$.\n\nWhich spinner is most likely to be unfair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner D is furthest from this: $0.12$ is $0.13$ away. A small difference is normal in an experiment.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Spinner D"
+        },
+        {
+          "id": "b",
+          "text_md": "Spinner B"
+        },
+        {
+          "id": "c",
+          "text_md": "Spinner A"
+        },
+        {
+          "id": "d",
+          "text_md": "Spinner C"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t360-4",
+      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.41$, spinner B: $0.2$, spinner C: $0.27$, spinner D: $0.23$.\n\nWhich spinner is most likely to be unfair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner A is furthest from this: $0.41$ is $0.16$ away. A small difference is normal in an experiment.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Spinner B"
+        },
+        {
+          "id": "b",
+          "text_md": "Spinner C"
+        },
+        {
+          "id": "c",
+          "text_md": "Spinner D"
+        },
+        {
+          "id": "d",
+          "text_md": "Spinner A"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t087-1",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $6$, the other $1$ to $4$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $4 \\times 6 = 24$ equally likely outcomes.\n\n$4$ of them have two equal numbers, so $20$ have different numbers.\n\nThe probability is $\\frac{20}{24} = \\frac{5}{6}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8333333333333334,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6"],
+        "up": ["1", "2", "3", "4"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [3, 3],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(4*6 - 4) / (4*6) = 20/24"
+      }
+    },
+    {
+      "ref": "bank-t087-2",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $8$, the other $1$ to $5$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $5 \\times 8 = 40$ equally likely outcomes.\n\n$5$ of them have two equal numbers, so $35$ have different numbers.\n\nThe probability is $\\frac{35}{40} = \\frac{7}{8}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.875,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6", "7", "8"],
+        "up": ["1", "2", "3", "4", "5"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [4, 4],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(5*8 - 5) / (5*8) = 35/40"
+      }
+    },
+    {
+      "ref": "bank-t087-3",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $8$, the other $1$ to $4$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $4 \\times 8 = 32$ equally likely outcomes.\n\n$4$ of them have two equal numbers, so $28$ have different numbers.\n\nThe probability is $\\frac{28}{32} = \\frac{7}{8}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.875,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6", "7", "8"],
+        "up": ["1", "2", "3", "4"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [3, 3],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(4*8 - 4) / (4*8) = 28/32"
+      }
+    },
+    {
+      "ref": "bank-t087-4",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $6$, the other $1$ to $5$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $5 \\times 6 = 30$ equally likely outcomes.\n\n$5$ of them have two equal numbers, so $25$ have different numbers.\n\nThe probability is $\\frac{25}{30} = \\frac{5}{6}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8333333333333334,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6"],
+        "up": ["1", "2", "3", "4", "5"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [4, 4],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(5*6 - 5) / (5*6) = 25/30"
+      }
+    },
+    {
+      "ref": "bank-t356-1",
+      "stem_md": "One bag holds $5$ counters, each with a different number. Another bag holds $10$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $5$ numbers can go with each of the $10$ letters: $5 \\times 10 = 50$. Adding $5 + 10$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "bank-t356-2",
+      "stem_md": "One bag holds $4$ counters, each with a different number. Another bag holds $7$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $4$ numbers can go with each of the $7$ letters: $4 \\times 7 = 28$. Adding $4 + 7$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "bank-t356-3",
+      "stem_md": "One bag holds $6$ counters, each with a different number. Another bag holds $9$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $6$ numbers can go with each of the $9$ letters: $6 \\times 9 = 54$. Adding $6 + 9$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "bank-t356-4",
+      "stem_md": "One bag holds $3$ counters, each with a different number. Another bag holds $12$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $3$ numbers can go with each of the $12$ letters: $3 \\times 12 = 36$. Adding $3 + 12$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "bank-t354-1",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $27$ and yellow tickets with the numbers $1$ to $20$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $13$. On yellow tickets: $10$. Together $23$.\n\nThere are $27 + 20 = 47$ tickets, so the probability is $\\frac{23}{47}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.48936170212765956,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t354-2",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $25$ and yellow tickets with the numbers $1$ to $15$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $12$. On yellow tickets: $7$. Together $19$.\n\nThere are $25 + 15 = 40$ tickets, so the probability is $\\frac{19}{40}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.475,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t354-3",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $30$ and yellow tickets with the numbers $1$ to $15$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $15$. On yellow tickets: $7$. Together $22$.\n\nThere are $30 + 15 = 45$ tickets, so the probability is $\\frac{22}{45}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4888888888888889,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t354-4",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $17$ and yellow tickets with the numbers $1$ to $12$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $8$. On yellow tickets: $6$. Together $14$.\n\nThere are $17 + 12 = 29$ tickets, so the probability is $\\frac{14}{29}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4827586206896552,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t358-1",
+      "stem_md": "Hana has these number cards: $2, 2, 5, 5$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order, starting with the smallest number: $2255, \\; 2525, \\; 2552, \\; 5225, \\; 5252, \\; 5522$.\n\nThat is $6$ numbers. Two cards with the same digit can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t358-2",
+      "stem_md": "Hana has these number cards: $3, 3, 3, 8$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order, starting with the smallest number: $3338, \\; 3383, \\; 3833, \\; 8333$.\n\nThat is $4$ numbers. Two cards with the same digit can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t358-3",
+      "stem_md": "Hana has these number cards: $5, 5, 7$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order, starting with the smallest number: $557, \\; 575, \\; 755$.\n\nThat is $3$ numbers. Two cards with the same digit can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t358-4",
+      "stem_md": "Hana has these number cards: $1, 4, 4, 6$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order. With $1$ first there are $3$: $1446, 1464, 1644$. With $6$ first there are also $3$.\n\nWith $4$ first the cards $1, 4, 6$ are left, and they make $6$ orders.\n\n$3 + 3 + 6 = 12$. The two cards with $4$ can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t359-1",
+      "stem_md": "A fair spinner has the numbers $1$ to $4$. It is spun twice and the two numbers are added. The table shows the possible totals.\n\nWork out the probability that the total is $5$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The table has $4 \\times 4 = 16$ equally likely totals.\n\nThe total $5$ is there $4$ times, so the probability is $\\frac{4}{16} = \\frac{1}{4}$. The totals themselves are not equally likely.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4"],
+          ["1", "2", "3", "4", "5"],
+          ["2", "3", "4", "5", "6"],
+          ["3", "4", "5", "6", "7"],
+          ["4", "5", "6", "7", "8"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "5"
+      }
+    },
+    {
+      "ref": "bank-t359-2",
+      "stem_md": "A fair spinner has the numbers $1$ to $5$. It is spun twice and the two numbers are added. The table shows the possible totals.\n\nWork out the probability that the total is $4$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The table has $5 \\times 5 = 25$ equally likely totals.\n\nThe total $4$ is there $3$ times, so the probability is $\\frac{3}{25}$. The totals themselves are not equally likely.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.12,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4", "5"],
+          ["1", "2", "3", "4", "5", "6"],
+          ["2", "3", "4", "5", "6", "7"],
+          ["3", "4", "5", "6", "7", "8"],
+          ["4", "5", "6", "7", "8", "9"],
+          ["5", "6", "7", "8", "9", "10"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "4"
+      }
+    },
+    {
+      "ref": "bank-t359-3",
+      "stem_md": "A fair spinner has the numbers $1$ to $6$. It is spun twice and the two numbers are added. The table shows the possible totals.\n\nWork out the probability that the total is $4$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The table has $6 \\times 6 = 36$ equally likely totals.\n\nThe total $4$ is there $3$ times, so the probability is $\\frac{3}{36} = \\frac{1}{12}$. The totals themselves are not equally likely.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.08333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4", "5", "6"],
+          ["1", "2", "3", "4", "5", "6", "7"],
+          ["2", "3", "4", "5", "6", "7", "8"],
+          ["3", "4", "5", "6", "7", "8", "9"],
+          ["4", "5", "6", "7", "8", "9", "10"],
+          ["5", "6", "7", "8", "9", "10", "11"],
+          ["6", "7", "8", "9", "10", "11", "12"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "4"
+      }
+    },
+    {
+      "ref": "bank-t359-4",
+      "stem_md": "A fair spinner has the numbers $1$ to $4$. It is spun twice and the two numbers are added. The table shows the possible totals.\n\nWork out the probability that the total is $3$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The table has $4 \\times 4 = 16$ equally likely totals.\n\nThe total $3$ is there $2$ times, so the probability is $\\frac{2}{16} = \\frac{1}{8}$. The totals themselves are not equally likely.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.125,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4"],
+          ["1", "2", "3", "4", "5"],
+          ["2", "3", "4", "5", "6"],
+          ["3", "4", "5", "6", "7"],
+          ["4", "5", "6", "7", "8"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "3"
+      }
+    },
+    {
+      "ref": "bank-t355-1",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{2}{5} \\approx 0.4$, $\\frac{3}{10} \\approx 0.3$, $\\frac{4}{16} \\approx 0.25$, $\\frac{5}{20} \\approx 0.25$. The first of these is the greatest: $2$ red pens out of $5$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$ red pens and $15$ blue pens"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ red pens and $7$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ red pens and $12$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t355-2",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{3}{4} \\approx 0.75$, $\\frac{7}{10} \\approx 0.7$, $\\frac{5}{8} \\approx 0.625$, $\\frac{9}{15} \\approx 0.6$. The first of these is the greatest: $3$ red pens out of $4$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ red pens and $1$ blue pen"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$ red pens and $6$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ red pens and $3$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t355-3",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{5}{8} \\approx 0.625$, $\\frac{6}{10} \\approx 0.6$, $\\frac{7}{14} \\approx 0.5$, $\\frac{11}{20} \\approx 0.55$. The first of these is the greatest: $5$ red pens out of $8$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11$ red pens and $9$ blue pens"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ red pens and $4$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ red pens and $7$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t355-4",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{4}{5} \\approx 0.8$, $\\frac{7}{9} \\approx 0.778$, $\\frac{9}{12} \\approx 0.75$, $\\frac{14}{20} \\approx 0.7$. The first of these is the greatest: $4$ red pens out of $5$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ red pens and $1$ blue pen"
+        },
+        {
+          "id": "b",
+          "text_md": "$14$ red pens and $6$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ red pens and $2$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0a-k1-1",
+      "stem_md": "A spinner shows red, blue, green or yellow. The probability of red is $0.35$ and of blue is $0.2$. Green is twice as likely as yellow.\n\nWork out the probability of green.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All four probabilities add up to $1$, so green and yellow together have $1 - 0.35 - 0.2 = 0.45$.\n\nGreen is two parts and yellow is one part. One part is $0.45 \\div 3 = 0.15$.\n\nGreen has two of these parts.\n\nThe answer is **$0.3$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.3
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0a-k1-2",
+      "stem_md": "A spinner shows red, blue, green or yellow. The probability of red is $0.1$ and of blue is $0.6$. Green is twice as likely as yellow.\n\nWork out the probability of green.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All four probabilities add up to $1$, so green and yellow together have $1 - 0.1 - 0.6 = 0.3$.\n\nGreen is two parts and yellow is one part. One part is $0.3 \\div 3 = 0.1$.\n\nGreen has two of these parts.\n\nThe answer is **$0.2$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0a-k1-3",
+      "stem_md": "A spinner shows red, blue, green or yellow. The probability of red is $0.25$ and of blue is $0.15$. Green is twice as likely as yellow.\n\nWork out the probability of green.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All four probabilities add up to $1$, so green and yellow together have $1 - 0.25 - 0.15 = 0.6$.\n\nGreen is two parts and yellow is one part. One part is $0.6 \\div 3 = 0.2$.\n\nGreen has two of these parts.\n\nThe answer is **$0.4$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0a-k1-4",
+      "stem_md": "A spinner shows red, blue, green or yellow. The probability of red is $0.5$ and of blue is $0.35$. Green is twice as likely as yellow.\n\nWork out the probability of green.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All four probabilities add up to $1$, so green and yellow together have $1 - 0.5 - 0.35 = 0.15$.\n\nGreen is two parts and yellow is one part. One part is $0.15 \\div 3 = 0.05$.\n\nGreen has two of these parts.\n\nThe answer is **$0.1$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0b-k1-1",
+      "stem_md": "A bag has $5$ red, $7$ blue and $8$ green balls. Dina puts $4$ more red balls into the bag. Then she takes one ball at random.\n\nWork out the probability that it is red. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Now there are $5 + 4 = 9$ red balls.\n\nThe number of all the balls goes up too: $5 + 7 + 8 + 4 = 24$.\n\nThe probability is $\\frac{9}{24}$. Simplify it.\n\nThe answer is **$\\frac{3}{8}$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.375,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0b-k1-2",
+      "stem_md": "A bag has $3$ red, $5$ blue and $7$ green balls. Dina puts $5$ more red balls into the bag. Then she takes one ball at random.\n\nWork out the probability that it is red. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Now there are $3 + 5 = 8$ red balls.\n\nThe number of all the balls goes up too: $3 + 5 + 7 + 5 = 20$.\n\nThe probability is $\\frac{8}{20}$. Simplify it.\n\nThe answer is **$\\frac{2}{5}$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0b-k1-3",
+      "stem_md": "A bag has $2$ red, $7$ blue and $6$ green balls. Dina puts $5$ more red balls into the bag. Then she takes one ball at random.\n\nWork out the probability that it is red. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Now there are $2 + 5 = 7$ red balls.\n\nThe number of all the balls goes up too: $2 + 7 + 6 + 5 = 20$.\n\nThe probability is $\\frac{7}{20}$. Simplify it.\n\nThe answer is **$\\frac{7}{20}$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.35,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0b-k1-4",
+      "stem_md": "A bag has $4$ red, $9$ blue and $5$ green balls. Dina puts $2$ more red balls into the bag. Then she takes one ball at random.\n\nWork out the probability that it is red. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Now there are $4 + 2 = 6$ red balls.\n\nThe number of all the balls goes up too: $4 + 9 + 5 + 2 = 20$.\n\nThe probability is $\\frac{6}{20}$. Simplify it.\n\nThe answer is **$\\frac{3}{10}$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.3,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0c-k1-1",
+      "stem_md": "Two fair dice with the numbers $1$ to $6$ are rolled, and the two numbers are added.\n\nWork out the probability that the total is $9$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "List the results in a table: there are $6 \\times 6 = 36$ equally likely pairs.\n\n$4$ of the pairs have the total $9$. Count a pair such as $(3, 6)$ and its opposite order as two.\n\nWrite $4$ over $36$, and simplify.\n\nThe answer is **$\\frac{1}{9}$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1111111111111111,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0c-k1-2",
+      "stem_md": "Two fair dice with the numbers $1$ to $6$ are rolled, and the two numbers are added.\n\nWork out the probability that the total is $7$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "List the results in a table: there are $6 \\times 6 = 36$ equally likely pairs.\n\n$6$ of the pairs have the total $7$. Count a pair such as $(1, 6)$ and its opposite order as two.\n\nWrite $6$ over $36$, and simplify.\n\nThe answer is **$\\frac{1}{6}$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.16666666666666666,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0c-k1-3",
+      "stem_md": "Two fair dice with the numbers $1$ to $6$ are rolled, and the two numbers are added.\n\nWork out the probability that the total is $10$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "List the results in a table: there are $6 \\times 6 = 36$ equally likely pairs.\n\n$3$ of the pairs have the total $10$. Count a pair such as $(4, 6)$ and its opposite order as two.\n\nWrite $3$ over $36$, and simplify.\n\nThe answer is **$\\frac{1}{12}$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.08333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "exam-13-13-1-0c-k1-4",
+      "stem_md": "Two fair dice with the numbers $1$ to $6$ are rolled, and the two numbers are added.\n\nWork out the probability that the total is $6$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "List the results in a table: there are $6 \\times 6 = 36$ equally likely pairs.\n\n$5$ of the pairs have the total $6$. Count a pair such as $(1, 5)$ and its opposite order as two.\n\nWrite $5$ over $36$.\n\nThe answer is **$\\frac{5}{36}$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1388888888888889,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "exam-13-13-2-0a-k1-1",
+      "stem_md": "A spinner is spun $50$ times and lands on red $18$ times. Then it is spun $150$ times more and lands on red $42$ times.\n\nWork out the relative frequency of red for all the spins. Give your answer as a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the two experiments together: $18 + 42 = 60$ times red.\n\nThere were $50 + 150 = 200$ spins.\n\nDivide $60$ by $200$. The mean of the two separate results is not right, because the experiments have different sizes.\n\nThe answer is **$0.3$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.3,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "exam-13-13-2-0a-k1-2",
+      "stem_md": "A spinner is spun $40$ times and lands on red $11$ times. Then it is spun $60$ times more and lands on red $24$ times.\n\nWork out the relative frequency of red for all the spins. Give your answer as a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the two experiments together: $11 + 24 = 35$ times red.\n\nThere were $40 + 60 = 100$ spins.\n\nDivide $35$ by $100$. The mean of the two separate results is not right, because the experiments have different sizes.\n\nThe answer is **$0.35$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.35,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "exam-13-13-2-0a-k1-3",
+      "stem_md": "A spinner is spun $80$ times and lands on red $30$ times. Then it is spun $120$ times more and lands on red $50$ times.\n\nWork out the relative frequency of red for all the spins. Give your answer as a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the two experiments together: $30 + 50 = 80$ times red.\n\nThere were $80 + 120 = 200$ spins.\n\nDivide $80$ by $200$. The mean of the two separate results is not right, because the experiments have different sizes.\n\nThe answer is **$0.4$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "exam-13-13-2-0a-k1-4",
+      "stem_md": "A spinner is spun $30$ times and lands on red $9$ times. Then it is spun $70$ times more and lands on red $36$ times.\n\nWork out the relative frequency of red for all the spins. Give your answer as a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the two experiments together: $9 + 36 = 45$ times red.\n\nThere were $30 + 70 = 100$ spins.\n\nDivide $45$ by $100$. The mean of the two separate results is not right, because the experiments have different sizes.\n\nThe answer is **$0.45$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.45,
+        "form": "decimal"
+      }
+    }
+  ],
   "items": [
     {
       "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-parcel",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-arrow",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-plane",
-      "slot": 2,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-battery",
-      "slot": 2,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
       "ref": "x13-ce-back-phone",
-      "slot": 3,
+      "slot": 1,
       "marks": 1
     },
     {
       "lesson": "13-1-0a-complementary-events",
       "ref": "x13-ce-back-library",
-      "slot": 3,
+      "slot": 1,
       "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-chess-third",
-      "slot": 4,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-plane-third",
-      "slot": 4,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-not-draw",
-      "slot": 5,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-not-same",
-      "slot": 5,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-mistake-spinner",
-      "slot": 6,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-mistake-race",
-      "slot": 6,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-all-four-school",
-      "slot": 7,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-complementary-events",
-      "ref": "x13-ce-all-four-volleyball",
-      "slot": 7,
-      "marks": 2
     },
     {
       "lesson": "13-1-0b-equally-likely-outcomes",
       "ref": "x13-eq-five-one",
-      "slot": 8,
+      "slot": 2,
       "marks": 1
     },
     {
       "lesson": "13-1-0b-equally-likely-outcomes",
       "ref": "x13-eq-two-blue",
-      "slot": 8,
+      "slot": 2,
       "marks": 1
     },
     {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-head-over-4",
+      "ref": "bank-t085-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t085-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t085-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t085-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t086-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t086-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t086-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t086-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t353-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t353-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t353-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t353-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "bank-t357-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t357-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t357-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t357-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t088-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "bank-t088-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "bank-t088-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "bank-t088-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "bank-t089-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "bank-t089-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "bank-t089-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "bank-t089-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "bank-t360-1",
       "slot": 9,
-      "marks": 2
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
     },
     {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-both-even",
+      "ref": "bank-t360-2",
       "slot": 9,
-      "marks": 2
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
     },
     {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-neither-six",
+      "ref": "bank-t360-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "bank-t360-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-parcel",
       "slot": 10,
-      "marks": 2
+      "marks": 1
     },
     {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-one-three",
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-arrow",
       "slot": 10,
-      "marks": 2
+      "marks": 1
     },
     {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-total-5",
-      "slot": 11,
-      "marks": 2
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-plane",
+      "slot": 10,
+      "marks": 1
     },
     {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-total-11",
-      "slot": 11,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-total-less-4",
-      "slot": 12,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-total-9-or-less",
-      "slot": 12,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-mistake-dice",
-      "slot": 13,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0b-equally-likely-outcomes",
-      "ref": "x13-eq-mistake-coin",
-      "slot": 13,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0c-lists-and-tree-diagrams",
-      "ref": "x13-lt-two-heads-one-tail",
-      "slot": 14,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0c-lists-and-tree-diagrams",
-      "ref": "x13-lt-two-reds-one-blue",
-      "slot": 14,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0c-lists-and-tree-diagrams",
-      "ref": "x13-lt-cards-over-600",
-      "slot": 15,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0c-lists-and-tree-diagrams",
-      "ref": "x13-lt-cards-odd",
-      "slot": 15,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0c-lists-and-tree-diagrams",
-      "ref": "x13-lt-four-cards-odd",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0c-lists-and-tree-diagrams",
-      "ref": "x13-lt-four-cards-over-60",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0c-lists-and-tree-diagrams",
-      "ref": "x13-lt-four-coins-three-tails",
-      "slot": 17,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0c-lists-and-tree-diagrams",
-      "ref": "x13-lt-four-counters",
-      "slot": 17,
-      "marks": 2
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-battery",
+      "slot": 10,
+      "marks": 1
     },
     {
       "lesson": "13-2-0a-experimental-probability",
       "ref": "x13-ep-cup",
-      "slot": 18,
+      "slot": 11,
       "marks": 1
     },
     {
       "lesson": "13-2-0a-experimental-probability",
       "ref": "x13-ep-shell",
-      "slot": 18,
+      "slot": 11,
       "marks": 1
     },
     {
       "lesson": "13-2-0a-experimental-probability",
-      "ref": "x13-ep-dice-under-3",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-experimental-probability",
-      "ref": "x13-ep-spinner-not-green",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-experimental-probability",
-      "ref": "x13-ep-coin-list",
-      "slot": 20,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-experimental-probability",
-      "ref": "x13-ep-spinner-list",
-      "slot": 20,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-experimental-probability",
-      "ref": "x13-ep-combine-top",
-      "slot": 21,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-experimental-probability",
-      "ref": "x13-ep-combine-red",
-      "slot": 21,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-experimental-probability",
-      "ref": "x13-ep-compare-coin",
-      "slot": 22,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-experimental-probability",
-      "ref": "x13-ep-compare-dice",
-      "slot": 22,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-experimental-probability",
       "ref": "x13-ep-reliable-dice",
-      "slot": 23,
+      "slot": 11,
       "marks": 1
     },
     {
       "lesson": "13-2-0a-experimental-probability",
       "ref": "x13-ep-reliable-spinner",
-      "slot": 23,
+      "slot": 11,
       "marks": 1
+    },
+    {
+      "ref": "bank-t087-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t087-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t087-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t087-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t356-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t356-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t356-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t356-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-total-5",
+      "slot": 13,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-total-11",
+      "slot": 13,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-total-less-4",
+      "slot": 13,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-total-9-or-less",
+      "slot": 13,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-mistake-dice",
+      "slot": 14,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-mistake-coin",
+      "slot": 14,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t354-1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "bank-t354-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "bank-t354-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "bank-t354-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "lesson": "13-2-0a-experimental-probability",
+      "ref": "x13-ep-dice-under-3",
+      "slot": 15,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-experimental-probability",
+      "ref": "x13-ep-spinner-not-green",
+      "slot": 15,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-experimental-probability",
+      "ref": "x13-ep-coin-list",
+      "slot": 15,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-experimental-probability",
+      "ref": "x13-ep-spinner-list",
+      "slot": 15,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t358-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t358-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t358-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t358-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t359-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t359-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t359-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "bank-t359-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "lesson": "13-2-0a-experimental-probability",
+      "ref": "x13-ep-combine-top",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-experimental-probability",
+      "ref": "x13-ep-combine-red",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-experimental-probability",
+      "ref": "x13-ep-compare-coin",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-experimental-probability",
+      "ref": "x13-ep-compare-dice",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t355-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "bank-t355-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "bank-t355-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "bank-t355-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-head-over-4",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-both-even",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-neither-six",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0b-equally-likely-outcomes",
+      "ref": "x13-eq-one-three",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-chess-third",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-plane-third",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-not-draw",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-not-same",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-mistake-spinner",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-mistake-race",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-all-four-school",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-complementary-events",
+      "ref": "x13-ce-all-four-volleyball",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-lists-and-tree-diagrams",
+      "ref": "x13-lt-two-heads-one-tail",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-lists-and-tree-diagrams",
+      "ref": "x13-lt-two-reds-one-blue",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-lists-and-tree-diagrams",
+      "ref": "x13-lt-cards-over-600",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-lists-and-tree-diagrams",
+      "ref": "x13-lt-cards-odd",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-lists-and-tree-diagrams",
+      "ref": "x13-lt-four-cards-odd",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-lists-and-tree-diagrams",
+      "ref": "x13-lt-four-cards-over-60",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-lists-and-tree-diagrams",
+      "ref": "x13-lt-four-coins-three-tails",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-lists-and-tree-diagrams",
+      "ref": "x13-lt-four-counters",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "ref": "exam-13-13-1-0a-k1-1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "exam-13-13-1-0a-k1-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "exam-13-13-1-0a-k1-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "exam-13-13-1-0a-k1-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "exam-13-13-1-0b-k1-1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "exam-13-13-1-0b-k1-2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "exam-13-13-1-0b-k1-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "exam-13-13-1-0b-k1-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "exam-13-13-1-0c-k1-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "exam-13-13-1-0c-k1-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "exam-13-13-1-0c-k1-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "exam-13-13-1-0c-k1-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "exam-13-13-2-0a-k1-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "exam-13-13-2-0a-k1-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "exam-13-13-2-0a-k1-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "exam-13-13-2-0a-k1-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
     }
   ]
 }

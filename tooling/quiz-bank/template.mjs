@@ -1,21 +1,25 @@
-// The templates written for the quizzes alone (docs/adr/0187): each belongs to one lesson and has
+// The templates written for the quizzes (docs/adr/0187) and for the chapter exams that the bank could
+// not fill (`lesson(key, 'exam')`, docs/adr/0188): each belongs to one lesson and has
 // several sets of values. `num` is a typed number, `ex` a typed expression, `mc` a choice whose
 // first option is right. A `¶` in a text starts a new paragraph. Our own words, numbers and pictures.
 import { withAnswer } from './answer-line.mjs';
 
 const bank = [];
 let current = '';
+let group = 'own';
 const seen = new Map();
 
 /** The lesson of the templates that follow: `unit:lesson folder prefix`. */
-export function lesson(key) {
+export function lesson(key, kind = 'own') {
   current = key;
+  group = kind;
 }
 const text = (s) => s.replaceAll('¶', '\n\n');
 function add(marks, values, make) {
-  const n = (seen.get(current) ?? 0) + 1;
-  seen.set(current, n);
-  bank.push({ id: `own-${current.replace(':', '-')}-k${n}`, lesson: current, marks, values, make });
+  const name = `${group}-${current.replace(':', '-')}`;
+  const n = (seen.get(name) ?? 0) + 1;
+  seen.set(name, n);
+  bank.push({ id: `${name}-k${n}`, lesson: current, marks, values, make });
 }
 const args = (v) => (Array.isArray(v) ? v : [v]);
 const picture = (p) => (p ? { f: p.f, c: p.c, reads: p.reads, calc: p.calc } : {});
@@ -60,5 +64,11 @@ const BANKS = [
 /** Every template written for the quizzes alone. */
 export async function quizTemplates() {
   for (const name of BANKS) await import(`./bank/${name}.mjs`);
-  return bank;
+  return bank.filter((t) => t.id.startsWith('own-'));
+}
+/** Every template written for the chapter exams alone. */
+export async function examTemplates() {
+  for (const name of ['small-chapters', 'level-8', 'level-9'])
+    await import(`../chapter-exams/bank-${name}.mjs`);
+  return bank.filter((t) => t.id.startsWith('exam-'));
 }

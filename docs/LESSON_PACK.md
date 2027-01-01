@@ -328,7 +328,7 @@ A unit can end with one test: `unit-test.json` in the unit folder, next to its l
 | `time_limit_s` | 60 to 14 400. Left out: the admin's exam default (30 minutes until changed). Set it for a longer test.   |
 | `max_attempts` | 1 to 10. Left out: the admin's default (2 until changed).                                                 |
 | `questions`    | Optional: the test's own questions, written exactly like a pack's (with `ref`, keys and solutions).      |
-| `items`        | 1 to 100, in the order kids see them. Each is a lesson question or an own question (below).              |
+| `items`        | 1 to 200, in the order kids see them. Each is a lesson question or an own question (below).              |
 
 An item is either
 
@@ -425,7 +425,6 @@ check once a quiz or exam uses slots; the chapter exam's marks, minutes and atte
 | --- | --- | --- |
 | Lesson quiz | 10 slots, or every question while it has fewer than 10 (docs/adr/0187) | at least 2, 3 preferred; 1 only while no other slot of the same marks has one to give |
 | Chapter exam (`unit-test.json`) | 40 marks, 45 minutes, 2 attempts | at least 2, so both attempts are fully different |
-| Chapter exam of a smaller chapter | 30 marks, 35 minutes (`2100`), 2 attempts; never below 30 marks (the owner's rule; the content check fails any other size) | at least 2 |
 
 The alternatives of a slot must carry the same marks (the pack schema, the content check and the
 database refuse otherwise). The quiz's size for the course rules is its number of slots.

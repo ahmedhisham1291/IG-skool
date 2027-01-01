@@ -4,137 +4,1803 @@
   "title": "Chapter 14: Position and transformation exam",
   "time_limit_s": 2700,
   "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "bank-t093-1",
+      "stem_md": "The bearing of $B$ from $A$ is $070^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$70 + 180 = 250$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 250,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 70,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "bank-t093-2",
+      "stem_md": "The bearing of $B$ from $A$ is $115^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$115 + 180 = 295$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 295,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 115,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "bank-t093-3",
+      "stem_md": "The bearing of $B$ from $A$ is $048^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$48 + 180 = 228$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 228,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 48,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "bank-t093-4",
+      "stem_md": "The bearing of $B$ from $A$ is $132^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$132 + 180 = 312$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 312,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 132,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "bank-t092-1",
+      "stem_md": "The point $P(-3, 9)$ is reflected in the line $x = 2$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line $x = 2$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(7, 9)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, 9)"]
+      }
+    },
+    {
+      "ref": "bank-t092-2",
+      "stem_md": "The point $P(4, 1)$ is reflected in the line $x = -1$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line $x = -1$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(-6, 1)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-6, 1)"]
+      }
+    },
+    {
+      "ref": "bank-t092-3",
+      "stem_md": "The point $P(7, 3)$ is reflected in the line $x = 3$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line $x = 3$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $4$ from the line. The image is $4$ on the other side: $(-1, 3)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t092-4",
+      "stem_md": "The point $P(-5, 2)$ is reflected in the line $x = -2$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line $x = -2$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $3$ from the line. The image is $3$ on the other side: $(1, 2)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 2)"]
+      }
+    },
+    {
+      "ref": "bank-t347-1",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $2$ units long, and that of $Q$ is $6$ units.\n\n$6 \\div 2 = 3$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 3],
+              [4, 3],
+              [2, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [4, 5],
+              [10, 5],
+              [4, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 6 and 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t347-2",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $2$ units long, and that of $Q$ is $4$ units.\n\n$4 \\div 2 = 2$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [4, 2],
+              [6, 2],
+              [4, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [6, 3],
+              [10, 3],
+              [6, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 4 and 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t347-3",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $2$ units long, and that of $Q$ is $6$ units.\n\n$6 \\div 2 = 3$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 4],
+              [3, 4],
+              [3, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [3, 6],
+              [9, 6],
+              [9, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 6 and 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t347-4",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $1$ unit long, and that of $Q$ is $4$ units.\n\n$4 \\div 1 = 4$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [3, 1],
+              [2, 2]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [5, 4],
+              [9, 4],
+              [5, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 4 and 1"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t091-1",
+      "stem_md": "The point $P(-3, 9)$ is translated by the vector $\\begin{pmatrix} 8 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$-3 + 8 = 5$ and $9 + 2 = 11$, so the image is $(5, 11)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, 11)"]
+      }
+    },
+    {
+      "ref": "bank-t091-2",
+      "stem_md": "The point $P(4, -1)$ is translated by the vector $\\begin{pmatrix} -6 \\\\ 5 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$4 - 6 = -2$ and $-1 + 5 = 4$, so the image is $(-2, 4)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, 4)"]
+      }
+    },
+    {
+      "ref": "bank-t091-3",
+      "stem_md": "The point $P(-2, -5)$ is translated by the vector $\\begin{pmatrix} 7 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$-2 + 7 = 5$ and $-5 - 3 = -8$, so the image is $(5, -8)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, -8)"]
+      }
+    },
+    {
+      "ref": "bank-t091-4",
+      "stem_md": "The point $P(6, 2)$ is translated by the vector $\\begin{pmatrix} -9 \\\\ -4 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$6 - 9 = -3$ and $2 - 4 = -2$, so the image is $(-3, -2)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, -2)"]
+      }
+    },
+    {
+      "ref": "bank-t342-1",
+      "stem_md": "The vector $\\begin{pmatrix} -25 \\\\ 40 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 25 \\\\ 40 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -25 \\\\ -40 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 40 \\\\ -25 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t342-2",
+      "stem_md": "The vector $\\begin{pmatrix} 18 \\\\ -7 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} -18 \\\\ 7 \\end{pmatrix}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -7 \\\\ 18 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -18 \\\\ 7 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -18 \\\\ -7 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 18 \\\\ 7 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t342-3",
+      "stem_md": "The vector $\\begin{pmatrix} -6 \\\\ -13 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} 6 \\\\ 13 \\end{pmatrix}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ -13 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ 13 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -6 \\\\ 13 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -13 \\\\ -6 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t342-4",
+      "stem_md": "The vector $\\begin{pmatrix} 32 \\\\ 9 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} -32 \\\\ -9 \\end{pmatrix}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 32 \\\\ -9 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ 32 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -32 \\\\ -9 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -32 \\\\ 9 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t338-1",
+      "stem_md": "A ship sails on a bearing of $285^\\circ$.\n\nBetween which two directions does it sail?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$285$ is between $270$ and $360$, so the ship sails between west and north.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "South and west"
+        },
+        {
+          "id": "b",
+          "text_md": "West and north"
+        },
+        {
+          "id": "c",
+          "text_md": "North and east"
+        },
+        {
+          "id": "d",
+          "text_md": "East and south"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t338-2",
+      "stem_md": "A ship sails on a bearing of $130^\\circ$.\n\nBetween which two directions does it sail?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$130$ is between $90$ and $180$, so the ship sails between east and south.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "East and south"
+        },
+        {
+          "id": "b",
+          "text_md": "South and west"
+        },
+        {
+          "id": "c",
+          "text_md": "North and east"
+        },
+        {
+          "id": "d",
+          "text_md": "West and north"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t338-3",
+      "stem_md": "A ship sails on a bearing of $215^\\circ$.\n\nBetween which two directions does it sail?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$215$ is between $180$ and $270$, so the ship sails between south and west.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "South and west"
+        },
+        {
+          "id": "b",
+          "text_md": "North and east"
+        },
+        {
+          "id": "c",
+          "text_md": "East and south"
+        },
+        {
+          "id": "d",
+          "text_md": "West and north"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t338-4",
+      "stem_md": "A ship sails on a bearing of $048^\\circ$.\n\nBetween which two directions does it sail?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$48$ is between $0$ and $90$, so the ship sails between north and east.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "West and north"
+        },
+        {
+          "id": "b",
+          "text_md": "East and south"
+        },
+        {
+          "id": "c",
+          "text_md": "South and west"
+        },
+        {
+          "id": "d",
+          "text_md": "North and east"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t339-1",
+      "stem_md": "$A$ is the point $(4, -6)$ and $B$ is the point $(-4, 5)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two $x$-coordinates and halve: $0 \\div 2 = 0$.\n\nDo the same with $y$: $-1 \\div 2 = -0.5$. The midpoint is $(0, -0.5)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, -0.5)"]
+      }
+    },
+    {
+      "ref": "bank-t339-2",
+      "stem_md": "$A$ is the point $(-3, 7)$ and $B$ is the point $(5, -2)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two $x$-coordinates and halve: $2 \\div 2 = 1$.\n\nDo the same with $y$: $5 \\div 2 = 2.5$. The midpoint is $(1, 2.5)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 2.5)"]
+      }
+    },
+    {
+      "ref": "bank-t339-3",
+      "stem_md": "$A$ is the point $(-8, -1)$ and $B$ is the point $(2, 6)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two $x$-coordinates and halve: $-6 \\div 2 = -3$.\n\nDo the same with $y$: $5 \\div 2 = 2.5$. The midpoint is $(-3, 2.5)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, 2.5)"]
+      }
+    },
+    {
+      "ref": "bank-t339-4",
+      "stem_md": "$A$ is the point $(9, -3)$ and $B$ is the point $(-5, 8)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two $x$-coordinates and halve: $4 \\div 2 = 2$.\n\nDo the same with $y$: $5 \\div 2 = 2.5$. The midpoint is $(2, 2.5)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 2.5)"]
+      }
+    },
+    {
+      "ref": "bank-t090-1",
+      "stem_md": "$M(1, 3)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, -1)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-2$ to $1$ is $3$. Up: from $-1$ to $3$ is $4$.\n\nTake the same step again from $M$: $B = (4, 7)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 7)"]
+      }
+    },
+    {
+      "ref": "bank-t090-2",
+      "stem_md": "$M(2, 5)$ is the midpoint of the line segment $AB$. $A$ is the point $(-3, 7)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-3$ to $2$ is $5$. Up: from $7$ to $5$ is $-2$.\n\nTake the same step again from $M$: $B = (7, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t090-3",
+      "stem_md": "$M(-1, 2)$ is the midpoint of the line segment $AB$. $A$ is the point $(3, -4)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $3$ to $-1$ is $-4$. Up: from $-4$ to $2$ is $6$.\n\nTake the same step again from $M$: $B = (-5, 8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-5, 8)"]
+      }
+    },
+    {
+      "ref": "bank-t090-4",
+      "stem_md": "$M(4, -1)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, 6)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-2$ to $4$ is $6$. Up: from $6$ to $-1$ is $-7$.\n\nTake the same step again from $M$: $B = (10, -8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(10, -8)"]
+      }
+    },
+    {
+      "ref": "bank-t340-1",
+      "stem_md": "$ABCD$ is a rectangle. $M(5, 4)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(6, 1)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-1$ across and $3$ up. Go the same way again from $M$: $A$ is $(4, 7)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 7)"]
+      }
+    },
+    {
+      "ref": "bank-t340-2",
+      "stem_md": "$ABCD$ is a rectangle. $M(3, 5)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(7, 2)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-4$ across and $3$ up. Go the same way again from $M$: $A$ is $(-1, 8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 8)"]
+      }
+    },
+    {
+      "ref": "bank-t340-3",
+      "stem_md": "$ABCD$ is a rectangle. $M(4, 6)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(9, 3)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-5$ across and $3$ up. Go the same way again from $M$: $A$ is $(-1, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 9)"]
+      }
+    },
+    {
+      "ref": "bank-t340-4",
+      "stem_md": "$ABCD$ is a rectangle. $M(2, 7)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(5, 4)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-3$ across and $3$ up. Go the same way again from $M$: $A$ is $(-1, 10)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 10)"]
+      }
+    },
+    {
+      "ref": "bank-t341-1",
+      "stem_md": "The point $A(1, 2)$ is translated by $\\begin{pmatrix} -3 \\\\ 1 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 0 \\\\ -5 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-2, 3)$. Then $C$ is $(-2, -2)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, -2)"]
+      }
+    },
+    {
+      "ref": "bank-t341-2",
+      "stem_md": "The point $A(4, -1)$ is translated by $\\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} -7 \\\\ 1 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(6, 5)$. Then $C$ is $(-1, 6)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 6)"]
+      }
+    },
+    {
+      "ref": "bank-t341-3",
+      "stem_md": "The point $A(-2, 5)$ is translated by $\\begin{pmatrix} 6 \\\\ -3 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 1 \\\\ 4 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(4, 2)$. Then $C$ is $(5, 6)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, 6)"]
+      }
+    },
+    {
+      "ref": "bank-t341-4",
+      "stem_md": "The point $A(3, 3)$ is translated by $\\begin{pmatrix} -4 \\\\ -6 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 9 \\\\ 2 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-1, -3)$. Then $C$ is $(8, -1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(8, -1)"]
+      }
+    },
+    {
+      "ref": "bank-t344-1",
+      "stem_md": "The point $P(5, 3)$ is rotated $90^\\circ$ anticlockwise about the point $(2, 1)$.\n\nWork out the coordinates of its image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the centre to $P$ is $3$ across and $2$ up.\n\nAfter a quarter turn anticlockwise, across becomes up, and up becomes left. So go $2$ to the left and $3$ up: $(0, 4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 4)"]
+      }
+    },
+    {
+      "ref": "bank-t344-2",
+      "stem_md": "The point $P(6, 4)$ is rotated $90^\\circ$ anticlockwise about the point $(1, 2)$.\n\nWork out the coordinates of its image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the centre to $P$ is $5$ across and $2$ up.\n\nAfter a quarter turn anticlockwise, across becomes up, and up becomes left. So go $2$ to the left and $5$ up: $(-1, 7)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 7)"]
+      }
+    },
+    {
+      "ref": "bank-t344-3",
+      "stem_md": "The point $P(4, 7)$ is rotated $90^\\circ$ anticlockwise about the point $(3, 3)$.\n\nWork out the coordinates of its image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the centre to $P$ is $1$ across and $4$ up.\n\nAfter a quarter turn anticlockwise, across becomes up, and up becomes left. So go $4$ to the left and $1$ up: $(-1, 4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 4)"]
+      }
+    },
+    {
+      "ref": "bank-t344-4",
+      "stem_md": "The point $P(7, 6)$ is rotated $90^\\circ$ anticlockwise about the point $(2, 4)$.\n\nWork out the coordinates of its image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the centre to $P$ is $5$ across and $2$ up.\n\nAfter a quarter turn anticlockwise, across becomes up, and up becomes left. So go $2$ to the left and $5$ up: $(0, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 9)"]
+      }
+    },
+    {
+      "ref": "bank-t343-1",
+      "stem_md": "The point $P(-3, 9)$ is reflected in the line $y = k$. The image is the point $(-3, 5)$.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(9 + 5) \\div 2 = 7$, so the line is $y = 7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t343-2",
+      "stem_md": "The point $P(4, 11)$ is reflected in the line $y = k$. The image is the point $(4, 1)$.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(11 + 1) \\div 2 = 6$, so the line is $y = 6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t343-3",
+      "stem_md": "The point $P(6, -2)$ is reflected in the line $y = k$. The image is the point $(6, 8)$.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(-2 + 8) \\div 2 = 3$, so the line is $y = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t343-4",
+      "stem_md": "The point $P(-5, 3)$ is reflected in the line $y = k$. The image is the point $(-5, -7)$.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(3 - 7) \\div 2 = -2$, so the line is $y = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t349-1",
+      "stem_md": "The rectangle is enlarged. The image is $12$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $12 \\div 4 = 3$.\n\nMultiply the length by it too: $7 \\times 3 = 21$ cm. Adding $8$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 7,
+            "height": 4,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "7*12/4 = 21"
+      }
+    },
+    {
+      "ref": "bank-t349-2",
+      "stem_md": "The rectangle is enlarged. The image is $15$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $15 \\div 6 = 2.5$.\n\nMultiply the length by it too: $9 \\times 2.5 = 22.5$ cm. Adding $9$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22.5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 6,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9*15/6 = 22.5"
+      }
+    },
+    {
+      "ref": "bank-t349-3",
+      "stem_md": "The rectangle is enlarged. The image is $20$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $20 \\div 5 = 4$.\n\nMultiply the length by it too: $8 \\times 4 = 32$ cm. Adding $15$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 8,
+            "height": 5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8*20/5 = 32"
+      }
+    },
+    {
+      "ref": "bank-t349-4",
+      "stem_md": "The rectangle is enlarged. The image is $12$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $12 \\div 3 = 4$.\n\nMultiply the length by it too: $11 \\times 4 = 44$ cm. Adding $9$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 11,
+            "height": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "11*12/3 = 44"
+      }
+    },
+    {
+      "ref": "exam-14-14-1-0b-k1-1",
+      "stem_md": "A ship sails on a bearing of $065^\\circ$. Then it turns $90^\\circ$ clockwise and sails to an island. Later it sails straight back from the island.\n\nWork out the bearing of the way back from the island, in degrees.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "After the turn the bearing is $65 + 90 = 155$ degrees.\n\nThe way back points in the opposite direction, which is a half turn more.\n\nAdd $180$ to $155$.\n\nThe answer is **$335$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 335,
+        "kind": "bearing"
+      }
+    },
+    {
+      "ref": "exam-14-14-1-0b-k1-2",
+      "stem_md": "A ship sails on a bearing of $040^\\circ$. Then it turns $90^\\circ$ clockwise and sails to an island. Later it sails straight back from the island.\n\nWork out the bearing of the way back from the island, in degrees.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "After the turn the bearing is $40 + 90 = 130$ degrees.\n\nThe way back points in the opposite direction, which is a half turn more.\n\nAdd $180$ to $130$.\n\nThe answer is **$310$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 310,
+        "kind": "bearing"
+      }
+    },
+    {
+      "ref": "exam-14-14-1-0b-k1-3",
+      "stem_md": "A ship sails on a bearing of $020^\\circ$. Then it turns $90^\\circ$ clockwise and sails to an island. Later it sails straight back from the island.\n\nWork out the bearing of the way back from the island, in degrees.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "After the turn the bearing is $20 + 90 = 110$ degrees.\n\nThe way back points in the opposite direction, which is a half turn more.\n\nAdd $180$ to $110$.\n\nThe answer is **$290$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 290,
+        "kind": "bearing"
+      }
+    },
+    {
+      "ref": "exam-14-14-1-0b-k1-4",
+      "stem_md": "A ship sails on a bearing of $080^\\circ$. Then it turns $90^\\circ$ clockwise and sails to an island. Later it sails straight back from the island.\n\nWork out the bearing of the way back from the island, in degrees.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "After the turn the bearing is $80 + 90 = 170$ degrees.\n\nThe way back points in the opposite direction, which is a half turn more.\n\nAdd $180$ to $170$.\n\nThe answer is **$350$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 350,
+        "kind": "bearing"
+      }
+    },
+    {
+      "ref": "exam-14-14-2-0a-k1-1",
+      "stem_md": "$M(4, 1)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, 5)$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nFrom $A$ to $M$, $x$ changes by $4 - (-2) = 6$ and $y$ changes by $1 - 5 = -4$.\n\nMake the same changes once more, from $M$.\n\nThe answer is **$(10,\\; -3)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(10, -3)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-2-0a-k1-3",
+      "stem_md": "$M(1, 4)$ is the midpoint of the line segment $AB$. $A$ is the point $(-5, -3)$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nFrom $A$ to $M$, $x$ changes by $1 - (-5) = 6$ and $y$ changes by $4 - (-3) = 7$.\n\nMake the same changes once more, from $M$.\n\nThe answer is **$(7,\\; 11)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, 11)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-2-0a-k1-4",
+      "stem_md": "$M(2, -3)$ is the midpoint of the line segment $AB$. $A$ is the point $(7, 2)$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nFrom $A$ to $M$, $x$ changes by $2 - 7 = -5$ and $y$ changes by $-3 - 2 = -5$.\n\nMake the same changes once more, from $M$.\n\nThe answer is **$(-3,\\; -8)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, -8)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-3-0a-k1-1",
+      "stem_md": "The point $P(3, -2)$ moves $5$ left and $4$ up. Then it moves $2$ right and $7$ down.\n\nWork out the coordinates of its last position.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Left and right change the first coordinate, up and down the second.\n\nAfter the first move the point is at $(-2, 2)$.\n\nMake the second move from there.\n\nThe answer is **$(0,\\; -5)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, -5)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-3-0a-k1-2",
+      "stem_md": "The point $P(-4, 1)$ moves $7$ right and $3$ down. Then it moves $2$ left and $6$ up.\n\nWork out the coordinates of its last position.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Left and right change the first coordinate, up and down the second.\n\nAfter the first move the point is at $(3, -2)$.\n\nMake the second move from there.\n\nThe answer is **$(1,\\; 4)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 4)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-3-0a-k1-3",
+      "stem_md": "The point $P(0, 5)$ moves $3$ left and $8$ down. Then it moves $6$ right and $2$ up.\n\nWork out the coordinates of its last position.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Left and right change the first coordinate, up and down the second.\n\nAfter the first move the point is at $(-3, -3)$.\n\nMake the second move from there.\n\nThe answer is **$(3,\\; -1)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, -1)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-3-0a-k1-4",
+      "stem_md": "The point $P(2, -6)$ moves $4$ right and $9$ up. Then it moves $9$ left and $1$ down.\n\nWork out the coordinates of its last position.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Left and right change the first coordinate, up and down the second.\n\nAfter the first move the point is at $(6, 3)$.\n\nMake the second move from there.\n\nThe answer is **$(-3,\\; 2)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, 2)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-4-0a-k1-1",
+      "stem_md": "The point $P(2, 5)$ is reflected in the line $x = 6$. Its image is reflected in the line $y = 1$.\n\nWork out the coordinates of the last image.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$x = 6$ is a vertical line, so only the first coordinate changes. $P$ is $4$ from the line, and the image is $4$ on the other side: $(10, 5)$.\n\n$y = 1$ is a horizontal line, so only the second coordinate changes. The distance to this line is $4$.\n\nGo the same distance to the other side.\n\nThe answer is **$(10,\\; -3)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(10, -3)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-4-0a-k1-2",
+      "stem_md": "The point $P(-1, 4)$ is reflected in the line $x = 3$. Its image is reflected in the line $y = 7$.\n\nWork out the coordinates of the last image.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$x = 3$ is a vertical line, so only the first coordinate changes. $P$ is $4$ from the line, and the image is $4$ on the other side: $(7, 4)$.\n\n$y = 7$ is a horizontal line, so only the second coordinate changes. The distance to this line is $3$.\n\nGo the same distance to the other side.\n\nThe answer is **$(7,\\; 10)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, 10)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-4-0a-k1-3",
+      "stem_md": "The point $P(8, -2)$ is reflected in the line $x = 5$. Its image is reflected in the line $y = 1$.\n\nWork out the coordinates of the last image.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$x = 5$ is a vertical line, so only the first coordinate changes. $P$ is $3$ from the line, and the image is $3$ on the other side: $(2, -2)$.\n\n$y = 1$ is a horizontal line, so only the second coordinate changes. The distance to this line is $3$.\n\nGo the same distance to the other side.\n\nThe answer is **$(2,\\; 4)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 4)"]
+      }
+    },
+    {
+      "ref": "exam-14-14-4-0a-k1-4",
+      "stem_md": "The point $P(3, 6)$ is reflected in the line $x = -1$. Its image is reflected in the line $y = 2$.\n\nWork out the coordinates of the last image.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$x = -1$ is a vertical line, so only the first coordinate changes. $P$ is $4$ from the line, and the image is $4$ on the other side: $(-5, 6)$.\n\n$y = 2$ is a horizontal line, so only the second coordinate changes. The distance to this line is $4$.\n\nGo the same distance to the other side.\n\nThe answer is **$(-5,\\; -2)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-5, -2)"]
+      }
+    }
+  ],
   "items": [
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "e04-anticlockwise-72",
+      "lesson": "14-4-0b-reflecting-in-y-equals-x",
+      "ref": "x14-rf-y-equals-x-b",
       "slot": 1,
       "marks": 1
     },
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "k-x-anticlockwise-b",
+      "lesson": "14-4-0b-reflecting-in-y-equals-x",
+      "ref": "k-x-yx-b",
       "slot": 1,
       "marks": 1
     },
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "e03-clockwise-84",
+      "lesson": "14-4-0b-reflecting-in-y-equals-x",
+      "ref": "x14-rf-y-minus-x-b",
       "slot": 2,
       "marks": 1
     },
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "k-clockwise-x",
+      "lesson": "14-4-0b-reflecting-in-y-equals-x",
+      "ref": "k-x-ymx-b",
       "slot": 2,
       "marks": 1
     },
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "k-x-route-a",
+      "lesson": "14-4-0b-reflecting-in-y-equals-x",
+      "ref": "k-x-diagonal-a",
       "slot": 3,
       "marks": 1
     },
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "k-x-route-b",
+      "lesson": "14-4-0b-reflecting-in-y-equals-x",
+      "ref": "k-x-diagonal-b",
       "slot": 3,
       "marks": 1
     },
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "k-first-walk-xa",
+      "lesson": "14-5-0a-rotating-shapes",
+      "ref": "x14-ro-half-origin-a",
       "slot": 4,
       "marks": 1
     },
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "k-first-walk-xb",
+      "lesson": "14-5-0a-rotating-shapes",
+      "ref": "x14-ro-half-origin-b",
       "slot": 4,
       "marks": 1
     },
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "k-measure-where-xa",
-      "slot": 5,
+      "lesson": "14-5-0a-rotating-shapes",
+      "ref": "x14-ro-quarter-origin-a",
+      "slot": 4,
       "marks": 1
     },
     {
-      "lesson": "14-1-0a-three-figure-bearings",
-      "ref": "k-measure-where-xb",
-      "slot": 5,
-      "marks": 1
-    },
-    {
-      "lesson": "14-1-0b-back-bearings",
-      "ref": "e06-back-115",
-      "slot": 6,
-      "marks": 1
-    },
-    {
-      "lesson": "14-1-0b-back-bearings",
-      "ref": "k-x-under-b",
-      "slot": 6,
-      "marks": 1
-    },
-    {
-      "lesson": "14-1-0b-back-bearings",
-      "ref": "e07-back-312",
-      "slot": 7,
-      "marks": 1
-    },
-    {
-      "lesson": "14-1-0b-back-bearings",
-      "ref": "k-x-over-b",
-      "slot": 7,
+      "lesson": "14-5-0a-rotating-shapes",
+      "ref": "x14-ro-quarter-origin-b",
+      "slot": 4,
       "marks": 1
     },
     {
       "lesson": "14-1-0b-back-bearings",
       "ref": "k-x-small-a",
-      "slot": 8,
+      "slot": 5,
       "marks": 1
     },
     {
       "lesson": "14-1-0b-back-bearings",
       "ref": "k-x-small-b",
-      "slot": 8,
+      "slot": 5,
       "marks": 1
     },
     {
       "lesson": "14-1-0b-back-bearings",
       "ref": "k-x-pair-a",
-      "slot": 9,
+      "slot": 5,
       "marks": 1
     },
     {
       "lesson": "14-1-0b-back-bearings",
       "ref": "k-x-pair-b",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t093-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "ref": "bank-t093-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "ref": "bank-t093-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "ref": "bank-t093-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "lesson": "14-1-0b-back-bearings",
+      "ref": "e06-back-115",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0b-back-bearings",
+      "ref": "k-x-under-b",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0b-back-bearings",
+      "ref": "e07-back-312",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0b-back-bearings",
+      "ref": "k-x-over-b",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "14-4-0a-reflecting-shapes",
+      "ref": "x14-rf-line-a",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "lesson": "14-4-0a-reflecting-shapes",
+      "ref": "x14-rf-line-b",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "lesson": "14-4-0a-reflecting-shapes",
+      "ref": "x14-rf-which-line-a",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "lesson": "14-4-0a-reflecting-shapes",
+      "ref": "x14-rf-which-line-b",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "lesson": "14-4-0a-reflecting-shapes",
+      "ref": "k-x-is-it-a",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "lesson": "14-4-0a-reflecting-shapes",
+      "ref": "k-x-is-it-b",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t092-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
+    },
+    {
+      "ref": "bank-t092-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
+    },
+    {
+      "ref": "bank-t092-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
+    },
+    {
+      "ref": "bank-t092-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
+    },
+    {
+      "lesson": "14-5-0b-describing-rotations",
+      "ref": "k-x-half-a",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "14-5-0b-describing-rotations",
+      "ref": "k-x-half-b",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "14-5-0b-describing-rotations",
+      "ref": "x14-ro-describe-a",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "14-5-0b-describing-rotations",
+      "ref": "x14-ro-describe-b",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "14-5-0b-describing-rotations",
+      "ref": "x14-ro-find-centre-a",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "14-5-0b-describing-rotations",
+      "ref": "x14-ro-find-centre-b",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "14-6-0a-enlarging-from-a-centre",
+      "ref": "e01-origin-k2",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "14-6-0a-enlarging-from-a-centre",
+      "ref": "x14-en-origin-a",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "14-6-0a-enlarging-from-a-centre",
+      "ref": "k-x-centre-a",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "14-6-0a-enlarging-from-a-centre",
+      "ref": "k-x-centre-b",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "14-6-0a-enlarging-from-a-centre",
+      "ref": "k-x-counter-a",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "14-6-0a-enlarging-from-a-centre",
+      "ref": "k-x-counter-b",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t347-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "bank-t347-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "bank-t347-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "bank-t347-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "bank-t091-1",
       "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "bank-t091-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "bank-t091-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "bank-t091-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "bank-t342-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "bank-t342-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "bank-t342-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "bank-t342-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "k-measure-where-xa",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "k-measure-where-xb",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t338-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0a-three-figure-bearings"
+    },
+    {
+      "ref": "bank-t338-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0a-three-figure-bearings"
+    },
+    {
+      "ref": "bank-t338-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0a-three-figure-bearings"
+    },
+    {
+      "ref": "bank-t338-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0a-three-figure-bearings"
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "e04-anticlockwise-72",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "k-x-anticlockwise-b",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "e03-clockwise-84",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "k-clockwise-x",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "k-x-route-a",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "k-x-route-b",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "k-first-walk-xa",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "14-1-0a-three-figure-bearings",
+      "ref": "k-first-walk-xb",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-translating-shapes",
+      "ref": "x14-tr-words-a",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-translating-shapes",
+      "ref": "x14-tr-words-b",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-translating-shapes",
+      "ref": "x14-tr-image-a",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-translating-shapes",
+      "ref": "x14-tr-image-b",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-translating-shapes",
+      "ref": "x14-tr-vector-a",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-translating-shapes",
+      "ref": "x14-tr-vector-b",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-translating-shapes",
+      "ref": "x14-tr-back-a",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-translating-shapes",
+      "ref": "x14-tr-back-b",
+      "slot": 11,
       "marks": 1
     },
     {
       "lesson": "14-2-0a-the-midpoint-of-a-line-segment",
       "ref": "x14-mp-means-a",
-      "slot": 10,
+      "slot": 12,
       "marks": 1
     },
     {
       "lesson": "14-2-0a-the-midpoint-of-a-line-segment",
       "ref": "x14-mp-means-b",
-      "slot": 10,
+      "slot": 12,
       "marks": 1
     },
     {
       "lesson": "14-2-0a-the-midpoint-of-a-line-segment",
       "ref": "x14-mp-negative-a",
-      "slot": 11,
+      "slot": 12,
       "marks": 1
     },
     {
       "lesson": "14-2-0a-the-midpoint-of-a-line-segment",
       "ref": "x14-mp-negative-b",
-      "slot": 11,
+      "slot": 12,
       "marks": 1
     },
     {
@@ -150,6 +1816,30 @@
       "marks": 1
     },
     {
+      "ref": "bank-t339-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
+      "ref": "bank-t339-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
+      "ref": "bank-t339-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
+      "ref": "bank-t339-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
       "lesson": "14-2-0a-the-midpoint-of-a-line-segment",
       "ref": "x14-mp-other-end-a",
       "slot": 13,
@@ -163,267 +1853,285 @@
     },
     {
       "lesson": "14-3-0a-translating-shapes",
-      "ref": "x14-tr-words-a",
-      "slot": 14,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-translating-shapes",
-      "ref": "x14-tr-words-b",
-      "slot": 14,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-translating-shapes",
-      "ref": "x14-tr-image-a",
-      "slot": 15,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-translating-shapes",
-      "ref": "x14-tr-image-b",
-      "slot": 15,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-translating-shapes",
-      "ref": "x14-tr-vector-a",
-      "slot": 16,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-translating-shapes",
-      "ref": "x14-tr-vector-b",
-      "slot": 16,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-translating-shapes",
-      "ref": "x14-tr-back-a",
-      "slot": 17,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-translating-shapes",
-      "ref": "x14-tr-back-b",
-      "slot": 17,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-translating-shapes",
       "ref": "x14-tr-rectangle-a",
-      "slot": 18,
+      "slot": 14,
       "marks": 2
     },
     {
       "lesson": "14-3-0a-translating-shapes",
       "ref": "x14-tr-rectangle-b",
-      "slot": 18,
+      "slot": 14,
       "marks": 2
     },
     {
-      "lesson": "14-4-0a-reflecting-shapes",
-      "ref": "x14-rf-line-a",
-      "slot": 19,
-      "marks": 1
+      "ref": "bank-t090-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
     },
     {
-      "lesson": "14-4-0a-reflecting-shapes",
-      "ref": "x14-rf-line-b",
-      "slot": 19,
-      "marks": 1
+      "ref": "bank-t090-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
     },
     {
-      "lesson": "14-4-0a-reflecting-shapes",
-      "ref": "x14-rf-which-line-a",
-      "slot": 20,
-      "marks": 1
+      "ref": "bank-t090-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
     },
     {
-      "lesson": "14-4-0a-reflecting-shapes",
-      "ref": "x14-rf-which-line-b",
-      "slot": 20,
-      "marks": 1
+      "ref": "bank-t090-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
     },
     {
-      "lesson": "14-4-0a-reflecting-shapes",
-      "ref": "k-x-is-it-a",
-      "slot": 21,
-      "marks": 1
+      "ref": "bank-t340-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
     },
     {
-      "lesson": "14-4-0a-reflecting-shapes",
-      "ref": "k-x-is-it-b",
-      "slot": 21,
-      "marks": 1
+      "ref": "bank-t340-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
     },
     {
-      "lesson": "14-4-0a-reflecting-shapes",
-      "ref": "x14-rf-half-a",
-      "slot": 22,
-      "marks": 2
+      "ref": "bank-t340-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
     },
     {
-      "lesson": "14-4-0a-reflecting-shapes",
-      "ref": "x14-rf-half-b",
-      "slot": 22,
-      "marks": 2
+      "ref": "bank-t340-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
     },
     {
-      "lesson": "14-4-0b-reflecting-in-y-equals-x",
-      "ref": "x14-rf-y-equals-x-b",
-      "slot": 23,
-      "marks": 1
+      "ref": "bank-t341-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
     },
     {
-      "lesson": "14-4-0b-reflecting-in-y-equals-x",
-      "ref": "k-x-yx-b",
-      "slot": 23,
-      "marks": 1
+      "ref": "bank-t341-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
     },
     {
-      "lesson": "14-4-0b-reflecting-in-y-equals-x",
-      "ref": "x14-rf-y-minus-x-b",
-      "slot": 24,
-      "marks": 1
+      "ref": "bank-t341-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
     },
     {
-      "lesson": "14-4-0b-reflecting-in-y-equals-x",
-      "ref": "k-x-ymx-b",
-      "slot": 24,
-      "marks": 1
-    },
-    {
-      "lesson": "14-4-0b-reflecting-in-y-equals-x",
-      "ref": "k-x-diagonal-a",
-      "slot": 25,
-      "marks": 1
-    },
-    {
-      "lesson": "14-4-0b-reflecting-in-y-equals-x",
-      "ref": "k-x-diagonal-b",
-      "slot": 25,
-      "marks": 1
-    },
-    {
-      "lesson": "14-5-0a-rotating-shapes",
-      "ref": "x14-ro-half-origin-a",
-      "slot": 26,
-      "marks": 1
-    },
-    {
-      "lesson": "14-5-0a-rotating-shapes",
-      "ref": "x14-ro-half-origin-b",
-      "slot": 26,
-      "marks": 1
-    },
-    {
-      "lesson": "14-5-0a-rotating-shapes",
-      "ref": "x14-ro-quarter-origin-a",
-      "slot": 27,
-      "marks": 1
-    },
-    {
-      "lesson": "14-5-0a-rotating-shapes",
-      "ref": "x14-ro-quarter-origin-b",
-      "slot": 27,
-      "marks": 1
+      "ref": "bank-t341-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
     },
     {
       "lesson": "14-5-0a-rotating-shapes",
       "ref": "x14-ro-quarter-centre-a",
-      "slot": 28,
+      "slot": 18,
       "marks": 2
     },
     {
       "lesson": "14-5-0a-rotating-shapes",
       "ref": "x14-ro-quarter-centre-b",
-      "slot": 28,
+      "slot": 18,
       "marks": 2
     },
     {
-      "lesson": "14-5-0b-describing-rotations",
-      "ref": "x14-ro-describe-a",
-      "slot": 29,
-      "marks": 1
+      "ref": "bank-t344-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-5-0a-rotating-shapes"
     },
     {
-      "lesson": "14-5-0b-describing-rotations",
-      "ref": "x14-ro-describe-b",
-      "slot": 29,
-      "marks": 1
+      "ref": "bank-t344-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-5-0a-rotating-shapes"
     },
     {
-      "lesson": "14-5-0b-describing-rotations",
-      "ref": "x14-ro-find-centre-a",
-      "slot": 30,
-      "marks": 1
+      "ref": "bank-t344-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-5-0a-rotating-shapes"
     },
     {
-      "lesson": "14-5-0b-describing-rotations",
-      "ref": "x14-ro-find-centre-b",
-      "slot": 30,
-      "marks": 1
+      "ref": "bank-t344-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-5-0a-rotating-shapes"
     },
     {
-      "lesson": "14-5-0b-describing-rotations",
-      "ref": "k-x-half-a",
-      "slot": 31,
-      "marks": 1
+      "lesson": "14-4-0a-reflecting-shapes",
+      "ref": "x14-rf-half-a",
+      "slot": 19,
+      "marks": 2
     },
     {
-      "lesson": "14-5-0b-describing-rotations",
-      "ref": "k-x-half-b",
-      "slot": 31,
-      "marks": 1
+      "lesson": "14-4-0a-reflecting-shapes",
+      "ref": "x14-rf-half-b",
+      "slot": 19,
+      "marks": 2
     },
     {
-      "lesson": "14-6-0a-enlarging-from-a-centre",
-      "ref": "e01-origin-k2",
-      "slot": 32,
-      "marks": 1
+      "ref": "bank-t343-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
     },
     {
-      "lesson": "14-6-0a-enlarging-from-a-centre",
-      "ref": "x14-en-origin-a",
-      "slot": 32,
-      "marks": 1
+      "ref": "bank-t343-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
     },
     {
-      "lesson": "14-6-0a-enlarging-from-a-centre",
-      "ref": "k-x-centre-a",
-      "slot": 33,
-      "marks": 1
+      "ref": "bank-t343-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
     },
     {
-      "lesson": "14-6-0a-enlarging-from-a-centre",
-      "ref": "k-x-centre-b",
-      "slot": 33,
-      "marks": 1
-    },
-    {
-      "lesson": "14-6-0a-enlarging-from-a-centre",
-      "ref": "k-x-counter-a",
-      "slot": 34,
-      "marks": 1
-    },
-    {
-      "lesson": "14-6-0a-enlarging-from-a-centre",
-      "ref": "k-x-counter-b",
-      "slot": 34,
-      "marks": 1
+      "ref": "bank-t343-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
     },
     {
       "lesson": "14-6-0a-enlarging-from-a-centre",
       "ref": "e08-centre-3-2",
-      "slot": 35,
+      "slot": 20,
       "marks": 2
     },
     {
       "lesson": "14-6-0a-enlarging-from-a-centre",
       "ref": "e09-vertex-c",
-      "slot": 35,
+      "slot": 20,
       "marks": 2
+    },
+    {
+      "ref": "bank-t349-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "bank-t349-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "bank-t349-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "bank-t349-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "exam-14-14-1-0b-k1-1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "ref": "exam-14-14-1-0b-k1-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "ref": "exam-14-14-1-0b-k1-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "ref": "exam-14-14-1-0b-k1-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "ref": "exam-14-14-2-0a-k1-1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
+      "ref": "exam-14-14-2-0a-k1-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
+      "ref": "exam-14-14-2-0a-k1-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
+      "ref": "exam-14-14-3-0a-k1-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "exam-14-14-3-0a-k1-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "exam-14-14-3-0a-k1-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "exam-14-14-3-0a-k1-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "exam-14-14-4-0a-k1-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
+    },
+    {
+      "ref": "exam-14-14-4-0a-k1-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
+    },
+    {
+      "ref": "exam-14-14-4-0a-k1-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
+    },
+    {
+      "ref": "exam-14-14-4-0a-k1-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
     }
   ]
 }

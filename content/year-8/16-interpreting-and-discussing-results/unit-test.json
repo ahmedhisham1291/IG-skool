@@ -4,138 +4,2182 @@
   "title": "Chapter 16: Interpreting and discussing results exam",
   "time_limit_s": 2700,
   "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "bank-t371-1",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from July to August, from $220$ to $310$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [140, 180, 190, 220, 310, 180]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "Jul"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "July and August"
+        },
+        {
+          "id": "b",
+          "text_md": "May and June"
+        },
+        {
+          "id": "c",
+          "text_md": "April and May"
+        },
+        {
+          "id": "d",
+          "text_md": "June and July"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t371-2",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from May to June, from $230$ to $300$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [250, 230, 300, 290, 260, 270]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "May"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "May and June"
+        },
+        {
+          "id": "b",
+          "text_md": "June and July"
+        },
+        {
+          "id": "c",
+          "text_md": "July and August"
+        },
+        {
+          "id": "d",
+          "text_md": "April and May"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t371-3",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from April to May, from $90$ to $170$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [90, 170, 200, 210, 160, 150]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "Apr"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "June and July"
+        },
+        {
+          "id": "b",
+          "text_md": "April and May"
+        },
+        {
+          "id": "c",
+          "text_md": "July and August"
+        },
+        {
+          "id": "d",
+          "text_md": "May and June"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t371-4",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from June to July, from $180$ to $270$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [200, 190, 180, 270, 300, 280]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "Jun"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "June and July"
+        },
+        {
+          "id": "b",
+          "text_md": "April and May"
+        },
+        {
+          "id": "c",
+          "text_md": "July and August"
+        },
+        {
+          "id": "d",
+          "text_md": "May and June"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t098-1",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $7$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [2, 4, 6],
+          [0, 2, 2, 7, 9],
+          [1, 1, 1, 7],
+          [3, 4, 8]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 2,
+          "means": "62 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 7"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t098-2",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $7$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [1, 5],
+          [0, 3, 6, 8],
+          [2, 2, 4, 9],
+          [1, 5, 7]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 1,
+          "means": "61 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 7"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t098-3",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $5$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [3, 7, 8],
+          [1, 1, 5],
+          [0, 4, 4, 6],
+          [2, 9]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 3,
+          "means": "63 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 5"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t098-4",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $6$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [0, 2, 9],
+          [4, 5, 5, 8],
+          [3, 6, 7],
+          [0, 1, 8]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 0,
+          "means": "60 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 6"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t099-1",
+      "stem_md": "Two groups run the same race. The range of the times is $32$ seconds for group A and $38$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "b",
+          "text_md": "Group A is faster, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Group A has the more consistent times, because its range is smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B has the more consistent times, because its range is larger"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t099-2",
+      "stem_md": "Two groups run the same race. The range of the times is $14$ seconds for group A and $9$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group B has the more consistent times, because its range is smaller"
+        },
+        {
+          "id": "b",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "c",
+          "text_md": "Group B is faster, because its range is smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Group A has the more consistent times, because its range is larger"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t099-3",
+      "stem_md": "Two groups run the same race. The range of the times is $21$ seconds for group A and $27$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "b",
+          "text_md": "Group A is faster, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Group A has the more consistent times, because its range is smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B has the more consistent times, because its range is larger"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t099-4",
+      "stem_md": "Two groups run the same race. The range of the times is $45$ seconds for group A and $36$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "b",
+          "text_md": "Group B has the more consistent times, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Group A has the more consistent times, because its range is larger"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B is faster, because its range is smaller"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t376-1",
+      "stem_md": "Two groups do a long jump. Group A has a median of $3.6$ m and a range of $2.7$ m. Group B has a median of $4.1$ m and a range of $1.9$ m.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The larger median is the better average jump: $4.1 > 3.6$, so group B. The smaller range means more consistent results: $1.9 < 2.7$, so group B again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group B jumps further on average and is more consistent"
+        },
+        {
+          "id": "b",
+          "text_md": "Group A jumps further on average and is less consistent"
+        },
+        {
+          "id": "c",
+          "text_md": "Group B jumps further on average and is less consistent"
+        },
+        {
+          "id": "d",
+          "text_md": "Group A jumps further on average and is more consistent"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t376-2",
+      "stem_md": "Two groups run a race. Group A has a median of $77$ seconds and a range of $32$ seconds. Group B has a median of $82$ seconds and a range of $38$ seconds.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In a race a smaller time is faster: $77 < 82$, so group A. The smaller range, $32$, means more consistent times, so group A again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group A is faster on average and less consistent"
+        },
+        {
+          "id": "b",
+          "text_md": "Group B is faster on average and less consistent"
+        },
+        {
+          "id": "c",
+          "text_md": "Group A is faster on average and more consistent"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B is faster on average and more consistent"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t376-3",
+      "stem_md": "Fish from a river have a median length of $7$ cm and a range of $2.7$ cm. Fish from the sea have a median length of $8.4$ cm and a range of $5.8$ cm.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median compares the average length: $8.4 > 7$. The range compares the spread: $5.8 > 2.7$. Both are larger for the sea fish.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "River fish are longer on average and their lengths are less spread out"
+        },
+        {
+          "id": "b",
+          "text_md": "Sea fish are longer on average and their lengths are less spread out"
+        },
+        {
+          "id": "c",
+          "text_md": "River fish are longer on average and their lengths are more spread out"
+        },
+        {
+          "id": "d",
+          "text_md": "Sea fish are longer on average and their lengths are more spread out"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t376-4",
+      "stem_md": "Class A has a mean height of $1.40$ m and a range of $0.12$ m. Class B has a mean height of $1.36$ m and a range of $0.18$ m.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The mean compares the average height: $1.40 > 1.36$, so class A. A smaller range means that the heights vary less: $0.12 < 0.18$, so class A again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Class B is taller on average and its heights vary more"
+        },
+        {
+          "id": "b",
+          "text_md": "Class A is taller on average and its heights vary more"
+        },
+        {
+          "id": "c",
+          "text_md": "Class B is taller on average and its heights vary less"
+        },
+        {
+          "id": "d",
+          "text_md": "Class A is taller on average and its heights vary less"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t375-1",
+      "stem_md": "The marks of a student are $58, 62, 64, 67, 75, 77$. Which average does not exist for these marks?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The mode is the value that comes most often, and here every mark comes once. The mean and the median can always be worked out for a list of numbers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The median"
+        },
+        {
+          "id": "b",
+          "text_md": "The mode"
+        },
+        {
+          "id": "c",
+          "text_md": "The mean"
+        },
+        {
+          "id": "d",
+          "text_md": "All three exist"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t375-2",
+      "stem_md": "The pay of five workers is $300, 310, 320, 330$ and $2400$ pounds a day. Which average shows the usual pay best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The one very large number pulls the mean up to more than $700$, which is not usual. The median is $320$. There is no mode, and the range is not an average.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean"
+        },
+        {
+          "id": "b",
+          "text_md": "The range"
+        },
+        {
+          "id": "c",
+          "text_md": "The mode"
+        },
+        {
+          "id": "d",
+          "text_md": "The median"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t375-3",
+      "stem_md": "The favourite colours of a class are red, blue, blue, green, blue and red. Which average can be used?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The data are words, so they cannot be added or put in order of size. The mode is the colour that comes most often: blue.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range"
+        },
+        {
+          "id": "b",
+          "text_md": "The median"
+        },
+        {
+          "id": "c",
+          "text_md": "The mean"
+        },
+        {
+          "id": "d",
+          "text_md": "The mode"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t375-4",
+      "stem_md": "The masses of five eggs are $58, 60, 61, 63$ and $68$ grams. Which average uses the size of every value?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For the mean you add all five values and divide by $5$, so each value counts. The median uses only the middle one. There is no mode here, and the range is not an average.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The median"
+        },
+        {
+          "id": "b",
+          "text_md": "The mean"
+        },
+        {
+          "id": "c",
+          "text_md": "The mode"
+        },
+        {
+          "id": "d",
+          "text_md": "The range"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t367-1",
+      "stem_md": "A table groups the lengths of leaves, $l$ cm, in the classes $l < 10$, $10 < l < 20$, $20 < l < 30$ and $l > 30$.\n\nWhat is wrong with the classes?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The classes leave out $10$, $20$ and $30$ exactly. With $10 \\le l < 20$ and $20 \\le l < 30$ every length has one class.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There are too many classes"
+        },
+        {
+          "id": "b",
+          "text_md": "A leaf of $35$ cm has no class"
+        },
+        {
+          "id": "c",
+          "text_md": "A leaf of $15$ cm is in two classes"
+        },
+        {
+          "id": "d",
+          "text_md": "A leaf of exactly $20$ cm has no class"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t367-2",
+      "stem_md": "A table groups masses, $m$ kg, in the classes $0 \\le m \\le 5$, $5 \\le m \\le 10$ and $10 \\le m \\le 15$.\n\nWhat is wrong with the classes?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$5$ belongs to the first and to the second class. With $0 \\le m < 5$ and $5 \\le m < 10$ every mass has one class.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A mass of $12$ kg is in two classes"
+        },
+        {
+          "id": "b",
+          "text_md": "The classes are not equally wide"
+        },
+        {
+          "id": "c",
+          "text_md": "A mass of $7$ kg has no class"
+        },
+        {
+          "id": "d",
+          "text_md": "A mass of exactly $5$ kg is in two classes"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t367-3",
+      "stem_md": "Test marks go from $45$ to $74$. A table groups them in the classes $20$ to $39$, $40$ to $59$, $60$ to $79$ and $80$ to $99$.\n\nWhy are the classes not a good choice?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "All the marks are in only two classes. Smaller classes, such as $45$ to $49$ and $50$ to $54$, show how the marks are spread.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A mark of $59$ is in two classes"
+        },
+        {
+          "id": "b",
+          "text_md": "A mark of $50$ has no class"
+        },
+        {
+          "id": "c",
+          "text_md": "Two classes are empty, so the table shows little"
+        },
+        {
+          "id": "d",
+          "text_md": "The classes are not equally wide"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t367-4",
+      "stem_md": "A table groups times, $t$ minutes, in the classes $0 \\le t < 10$, $10 \\le t < 20$ and $25 \\le t < 35$.\n\nWhat is wrong with the classes?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There is a gap between $20$ and $25$. Every possible time must have exactly one class.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A time of $30$ minutes has no class"
+        },
+        {
+          "id": "b",
+          "text_md": "A time of $10$ minutes is in two classes"
+        },
+        {
+          "id": "c",
+          "text_md": "The first class is too wide"
+        },
+        {
+          "id": "d",
+          "text_md": "A time of $22$ minutes has no class"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t370-1",
+      "stem_md": "The graph shows how many students took two courses.\n\nHow many thousand more students took Art than Coding in $2021$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read both lines above $2021$: Art $40$ thousand and Coding $25$ thousand.\n\n$40 - 25 = 15$ thousand.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["thousand", "thousand students"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "line",
+        "title": "Students of two courses",
+        "times": ["2019", "2020", "2021", "2022", "2023", "2024"],
+        "time_label": "Year",
+        "y": {
+          "min": 0,
+          "max": 55,
+          "step": 5,
+          "label": "Students (thousands)"
+        },
+        "series": [
+          {
+            "name": "Art",
+            "values": [45, 40, 40, 35, 30, 25]
+          },
+          {
+            "name": "Coding",
+            "values": [10, 15, 25, 30, 40, 45]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "difference",
+        "at": "2021"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t370-2",
+      "stem_md": "The graph shows how many students took two courses.\n\nHow many thousand more students took Art than Coding in $2023$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read both lines above $2023$: Art $40$ thousand and Coding $15$ thousand.\n\n$40 - 15 = 25$ thousand.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["thousand", "thousand students"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "line",
+        "title": "Students of two courses",
+        "times": ["2019", "2020", "2021", "2022", "2023", "2024"],
+        "time_label": "Year",
+        "y": {
+          "min": 0,
+          "max": 55,
+          "step": 5,
+          "label": "Students (thousands)"
+        },
+        "series": [
+          {
+            "name": "Art",
+            "values": [20, 25, 35, 30, 40, 50]
+          },
+          {
+            "name": "Coding",
+            "values": [15, 15, 10, 20, 15, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "difference",
+        "at": "2023"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t370-3",
+      "stem_md": "The graph shows how many students took two courses.\n\nHow many thousand more students took Art than Coding in $2020$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read both lines above $2020$: Art $45$ thousand and Coding $10$ thousand.\n\n$45 - 10 = 35$ thousand.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "units": ["thousand", "thousand students"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "line",
+        "title": "Students of two courses",
+        "times": ["2019", "2020", "2021", "2022", "2023", "2024"],
+        "time_label": "Year",
+        "y": {
+          "min": 0,
+          "max": 55,
+          "step": 5,
+          "label": "Students (thousands)"
+        },
+        "series": [
+          {
+            "name": "Art",
+            "values": [50, 45, 35, 25, 30, 20]
+          },
+          {
+            "name": "Coding",
+            "values": [5, 10, 15, 20, 20, 35]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "difference",
+        "at": "2020"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t370-4",
+      "stem_md": "The graph shows how many students took two courses.\n\nHow many thousand more students took Coding than Art in $2021$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read both lines above $2021$: Art $20$ thousand and Coding $45$ thousand.\n\n$45 - 20 = 25$ thousand.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["thousand", "thousand students"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "line",
+        "title": "Students of two courses",
+        "times": ["2019", "2020", "2021", "2022", "2023", "2024"],
+        "time_label": "Year",
+        "y": {
+          "min": 0,
+          "max": 55,
+          "step": 5,
+          "label": "Students (thousands)"
+        },
+        "series": [
+          {
+            "name": "Art",
+            "values": [15, 20, 20, 30, 35, 45]
+          },
+          {
+            "name": "Coding",
+            "values": [40, 35, 45, 40, 50, 50]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "difference",
+        "at": "2021"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t383-1",
+      "stem_md": "Yara has the number of visitors to a beach in each month of one year. She wants to show how the number changes.\n\nWhich chart is best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A time series graph joins the points in order of time, so it shows a change. A pie chart shows shares of a whole, and a scatter graph needs two quantities for each person or thing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A time series graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t383-2",
+      "stem_md": "Karim has the height and the shoe size of $40$ people. He wants to see if the two go together.\n\nWhich chart is best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A scatter graph shows two quantities for each person, one point for each person. A time series graph needs data from different times.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t383-3",
+      "stem_md": "Mona has the test marks of $25$ students. She wants to see every mark and find the median.\n\nWhich chart is best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A stem-and-leaf diagram keeps every value and puts them in order, so the median is easy to find. A pie chart shows only shares.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t383-4",
+      "stem_md": "Omar knows how much of his money he spends on food, books, sport and travel. He wants to show each part of the whole.\n\nWhich chart is best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A pie chart shows how a whole is shared. The other charts do not show parts of a whole.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A time series graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t372-1",
+      "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $26$. Read the stem and the leaf together, not only the leaf.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[4, 8, 9], [0, 3, 6, 7], [2, 2, 5], [1]],
+        "key": {
+          "stem": 1,
+          "leaf": 4,
+          "means": "14 marks"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t372-2",
+      "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $28$. Read the stem and the leaf together, not only the leaf.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [
+          [2, 5],
+          [1, 4, 4, 8],
+          [0, 3, 7],
+          [2, 6]
+        ],
+        "key": {
+          "stem": 1,
+          "leaf": 2,
+          "means": "12 marks"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t372-3",
+      "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $25$. Read the stem and the leaf together, not only the leaf.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[6, 7, 9], [2, 5, 5], [1, 4, 8, 8], [3]],
+        "key": {
+          "stem": 1,
+          "leaf": 6,
+          "means": "16 marks"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t372-4",
+      "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $29$. Read the stem and the leaf together, not only the leaf.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 29,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[1, 3], [0, 6, 7, 9], [2, 3, 5, 8], [4]],
+        "key": {
+          "stem": 1,
+          "leaf": 1,
+          "means": "11 marks"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t100-1",
+      "stem_md": "The pie chart shows the $324$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between the two angles: $110 - 90 = 20^\\circ$.\n\nThen $\\frac{20}{360} \\times 324 = 18$ pizzas. You can also work out each number and subtract.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "comparatives": ["more"],
+        "units": ["pizzas"]
+      },
+      "figure": {
+        "kind": "pie",
+        "title": "Pizzas sold",
+        "sectors": [
+          {
+            "name": "Cheese",
+            "value": 110,
+            "show": "angle"
+          },
+          {
+            "name": "Meat",
+            "value": 90,
+            "show": "angle"
+          },
+          {
+            "name": "Tomato",
+            "value": 160,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "324*(110-90)/360 = 18"
+      }
+    },
+    {
+      "ref": "bank-t100-2",
+      "stem_md": "The pie chart shows the $240$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between the two angles: $120 - 75 = 45^\\circ$.\n\nThen $\\frac{45}{360} \\times 240 = 30$ pizzas. You can also work out each number and subtract.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "comparatives": ["more"],
+        "units": ["pizzas"]
+      },
+      "figure": {
+        "kind": "pie",
+        "title": "Pizzas sold",
+        "sectors": [
+          {
+            "name": "Cheese",
+            "value": 120,
+            "show": "angle"
+          },
+          {
+            "name": "Meat",
+            "value": 75,
+            "show": "angle"
+          },
+          {
+            "name": "Tomato",
+            "value": 165,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "240*(120-75)/360 = 30"
+      }
+    },
+    {
+      "ref": "bank-t100-3",
+      "stem_md": "The pie chart shows the $288$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between the two angles: $100 - 60 = 40^\\circ$.\n\nThen $\\frac{40}{360} \\times 288 = 32$ pizzas. You can also work out each number and subtract.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "comparatives": ["more"],
+        "units": ["pizzas"]
+      },
+      "figure": {
+        "kind": "pie",
+        "title": "Pizzas sold",
+        "sectors": [
+          {
+            "name": "Cheese",
+            "value": 100,
+            "show": "angle"
+          },
+          {
+            "name": "Meat",
+            "value": 60,
+            "show": "angle"
+          },
+          {
+            "name": "Tomato",
+            "value": 200,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "288*(100-60)/360 = 32"
+      }
+    },
+    {
+      "ref": "bank-t100-4",
+      "stem_md": "The pie chart shows the $360$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between the two angles: $95 - 68 = 27^\\circ$.\n\nThen $\\frac{27}{360} \\times 360 = 27$ pizzas. You can also work out each number and subtract.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27,
+        "comparatives": ["more"],
+        "units": ["pizzas"]
+      },
+      "figure": {
+        "kind": "pie",
+        "title": "Pizzas sold",
+        "sectors": [
+          {
+            "name": "Cheese",
+            "value": 95,
+            "show": "angle"
+          },
+          {
+            "name": "Meat",
+            "value": 68,
+            "show": "angle"
+          },
+          {
+            "name": "Tomato",
+            "value": 197,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "360*(95-68)/360 = 27"
+      }
+    },
+    {
+      "ref": "bank-t374-1",
+      "stem_md": "The bar chart shows the sizes of the potatoes in a sack. Mazen draws a pie chart of the same data.\n\nWork out the angle of the sector for medium potatoes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $6 + 9 + 15 = 30$ potatoes, so one potato is $360 \\div 30 = 12$ degrees.\n\nMedium: $9 \\times 12 = 108$ degrees.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Potatoes in a sack",
+        "categories": ["Small", "Medium", "Large"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [6, 9, 15]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9/30*360 = 108"
+      }
+    },
+    {
+      "ref": "bank-t374-2",
+      "stem_md": "The bar chart shows the sizes of the potatoes in a sack. Mazen draws a pie chart of the same data.\n\nWork out the angle of the sector for medium potatoes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $5 + 10 + 9 = 24$ potatoes, so one potato is $360 \\div 24 = 15$ degrees.\n\nMedium: $10 \\times 15 = 150$ degrees.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Potatoes in a sack",
+        "categories": ["Small", "Medium", "Large"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [5, 10, 9]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "10/24*360 = 150"
+      }
+    },
+    {
+      "ref": "bank-t374-3",
+      "stem_md": "The bar chart shows the sizes of the potatoes in a sack. Mazen draws a pie chart of the same data.\n\nWork out the angle of the sector for medium potatoes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $10 + 14 + 12 = 36$ potatoes, so one potato is $360 \\div 36 = 10$ degrees.\n\nMedium: $14 \\times 10 = 140$ degrees.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 140,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Potatoes in a sack",
+        "categories": ["Small", "Medium", "Large"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [10, 14, 12]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "14/36*360 = 140"
+      }
+    },
+    {
+      "ref": "bank-t374-4",
+      "stem_md": "The bar chart shows the sizes of the potatoes in a sack. Mazen draws a pie chart of the same data.\n\nWork out the angle of the sector for medium potatoes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $7 + 5 + 8 = 20$ potatoes, so one potato is $360 \\div 20 = 18$ degrees.\n\nMedium: $5 \\times 18 = 90$ degrees.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Potatoes in a sack",
+        "categories": ["Small", "Medium", "Large"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [7, 5, 8]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5/20*360 = 90"
+      }
+    },
+    {
+      "ref": "bank-t369-1",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $4 + 12 + 8 = 24$. Boys: $6 + 15 + 14 = 35$. Together: $59$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 59,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [4, 12, 8]
+          },
+          {
+            "name": "Boys",
+            "values": [6, 15, 14]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "bank-t369-2",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $9 + 6 + 12 = 27$. Boys: $5 + 14 + 10 = 29$. Together: $56$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [9, 6, 12]
+          },
+          {
+            "name": "Boys",
+            "values": [5, 14, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "bank-t369-3",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $7 + 11 + 5 = 23$. Boys: $13 + 8 + 10 = 31$. Together: $54$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [7, 11, 5]
+          },
+          {
+            "name": "Boys",
+            "values": [13, 8, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "bank-t369-4",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $10 + 4 + 15 = 29$. Boys: $8 + 12 + 6 = 26$. Together: $55$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [10, 4, 15]
+          },
+          {
+            "name": "Boys",
+            "values": [8, 12, 6]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "bank-t368-1",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $28 + 20 = 48$. All the people: $62 + 28 + 50 + 20 = 160$.\n\n$\\frac{48}{160} = 30\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "62", "28"],
+          ["Children", "50", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(28 + 20) / 160 = 30%"
+      }
+    },
+    {
+      "ref": "bank-t368-2",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $25 + 55 = 80$. All the people: $70 + 25 + 50 + 55 = 200$.\n\n$\\frac{80}{200} = 40\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "70", "25"],
+          ["Children", "50", "55"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(25 + 55) / 200 = 40%"
+      }
+    },
+    {
+      "ref": "bank-t368-3",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $24 + 12 = 36$. All the people: $36 + 24 + 48 + 12 = 120$.\n\n$\\frac{36}{120} = 30\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "36", "24"],
+          ["Children", "48", "12"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(24 + 12) / 120 = 30%"
+      }
+    },
+    {
+      "ref": "bank-t368-4",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $40 + 25 = 65$. All the people: $90 + 40 + 45 + 25 = 200$.\n\n$\\frac{65}{200} = 32.5\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32.5,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "90", "40"],
+          ["Children", "45", "25"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(40 + 25) / 200 = 32.5%"
+      }
+    },
+    {
+      "ref": "bank-t373-1",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $9$.\n\nWork out the highest mark in class B.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The range of class A is $41 - 14 = 27$.\n\nIn class B the highest mark is $27$ more than the lowest: $9 + 27 = 36$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[4, 8, 9], [0, 3, 6, 7], [2, 2, 5], [1]],
+        "key": {
+          "stem": 1,
+          "leaf": 4,
+          "means": "14 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "range 41 - 14 = 27, 9 + 27 = 36"
+      }
+    },
+    {
+      "ref": "bank-t373-2",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $14$.\n\nWork out the highest mark in class B.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The range of class A is $46 - 12 = 34$.\n\nIn class B the highest mark is $34$ more than the lowest: $14 + 34 = 48$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [
+          [2, 5],
+          [1, 4, 4, 8],
+          [0, 3, 7],
+          [2, 6]
+        ],
+        "key": {
+          "stem": 1,
+          "leaf": 2,
+          "means": "12 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "range 46 - 12 = 34, 14 + 34 = 48"
+      }
+    },
+    {
+      "ref": "bank-t373-3",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $11$.\n\nWork out the highest mark in class B.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The range of class A is $43 - 16 = 27$.\n\nIn class B the highest mark is $27$ more than the lowest: $11 + 27 = 38$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[6, 7, 9], [2, 5, 5], [1, 4, 8, 8], [3]],
+        "key": {
+          "stem": 1,
+          "leaf": 6,
+          "means": "16 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "range 43 - 16 = 27, 11 + 27 = 38"
+      }
+    },
+    {
+      "ref": "bank-t373-4",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $17$.\n\nWork out the highest mark in class B.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The range of class A is $44 - 11 = 33$.\n\nIn class B the highest mark is $33$ more than the lowest: $17 + 33 = 50$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[1, 3], [0, 6, 7, 9], [2, 3, 5, 8], [4]],
+        "key": {
+          "stem": 1,
+          "leaf": 1,
+          "means": "11 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "range 44 - 11 = 33, 17 + 33 = 50"
+      }
+    }
+  ],
   "items": [
+    {
+      "lesson": "16-6-0a-comparing-with-averages-and-range",
+      "ref": "x16-av-consistent-runs",
+      "slot": 1,
+      "marks": 1
+    },
+    {
+      "lesson": "16-6-0a-comparing-with-averages-and-range",
+      "ref": "x16-av-varied-prices",
+      "slot": 1,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t371-1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
+    },
+    {
+      "ref": "bank-t371-2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
+    },
+    {
+      "ref": "bank-t371-3",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
+    },
+    {
+      "ref": "bank-t371-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
+    },
+    {
+      "ref": "bank-t098-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t098-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t098-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t098-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t099-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "bank-t099-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "bank-t099-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "bank-t099-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "bank-t376-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "bank-t376-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "bank-t376-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "bank-t376-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "bank-t375-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0b-using-statistics-choose-the-average"
+    },
+    {
+      "ref": "bank-t375-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0b-using-statistics-choose-the-average"
+    },
+    {
+      "ref": "bank-t375-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0b-using-statistics-choose-the-average"
+    },
+    {
+      "ref": "bank-t375-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0b-using-statistics-choose-the-average"
+    },
+    {
+      "lesson": "16-5-0a-choosing-a-chart",
+      "ref": "x16-ch-dual-trips",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "16-5-0a-choosing-a-chart",
+      "ref": "x16-ch-compound-books",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "16-5-0a-choosing-a-chart",
+      "ref": "x16-ch-pie-houses",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
+      "ref": "rd27-choose-stem-leaf",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
+      "ref": "x16-sl-choose",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
+      "ref": "rd22-chart-museum",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
+      "ref": "x16-ch-time-tomatoes",
+      "slot": 8,
+      "marks": 1
+    },
     {
       "lesson": "16-1-0b-frequency-diagrams-measured-data",
       "ref": "x16-fd-class-cycle",
-      "slot": 1,
+      "slot": 9,
       "marks": 1
     },
     {
       "lesson": "16-1-0b-frequency-diagrams-measured-data",
       "ref": "x16-fd-class-parcel",
-      "slot": 1,
+      "slot": 9,
       "marks": 1
     },
     {
-      "lesson": "16-1-0a-frequency-diagrams",
-      "ref": "x16-fc-ropes",
-      "slot": 2,
-      "marks": 2
+      "ref": "bank-t367-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0b-frequency-diagrams-measured-data"
     },
     {
-      "lesson": "16-1-0a-frequency-diagrams",
-      "ref": "x16-fc-letters",
-      "slot": 2,
-      "marks": 2
+      "ref": "bank-t367-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0b-frequency-diagrams-measured-data"
     },
     {
-      "lesson": "16-1-0b-frequency-diagrams-measured-data",
-      "ref": "x16-fd-riders",
-      "slot": 3,
-      "marks": 3
+      "ref": "bank-t367-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0b-frequency-diagrams-measured-data"
     },
     {
-      "lesson": "16-1-0b-frequency-diagrams-measured-data",
-      "ref": "x16-fd-puzzle",
-      "slot": 3,
-      "marks": 3
+      "ref": "bank-t367-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0b-frequency-diagrams-measured-data"
     },
     {
       "lesson": "16-2-0a-time-series-graphs",
       "ref": "x16-ts-trend-ticket",
-      "slot": 4,
+      "slot": 10,
       "marks": 1
     },
     {
       "lesson": "16-2-0a-time-series-graphs",
       "ref": "x16-ts-trend-pool",
-      "slot": 4,
+      "slot": 10,
       "marks": 1
     },
     {
-      "lesson": "16-2-0a-time-series-graphs",
-      "ref": "x16-ts-rise-members",
-      "slot": 5,
-      "marks": 2
+      "ref": "bank-t370-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
     },
     {
-      "lesson": "16-2-0a-time-series-graphs",
-      "ref": "x16-ts-rise-downloads",
-      "slot": 5,
-      "marks": 2
+      "ref": "bank-t370-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
     },
     {
-      "lesson": "16-2-0b-time-series-graphs-compare-and-estimate",
-      "ref": "x16-ts-quarter-battery",
-      "slot": 6,
-      "marks": 2
+      "ref": "bank-t370-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
     },
     {
-      "lesson": "16-2-0b-time-series-graphs-compare-and-estimate",
-      "ref": "x16-ts-quarter-tank",
-      "slot": 6,
-      "marks": 2
+      "ref": "bank-t370-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
     },
     {
-      "lesson": "16-3-0a-stem-and-leaf-diagrams",
-      "ref": "rd46-stem-leaf-median",
-      "slot": 7,
-      "marks": 2
+      "ref": "bank-t383-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-5-0c-choosing-a-chart-change-links-and-groups"
     },
     {
-      "lesson": "16-3-0a-stem-and-leaf-diagrams",
-      "ref": "x16-sl-median-padel",
-      "slot": 7,
-      "marks": 2
+      "ref": "bank-t383-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-5-0c-choosing-a-chart-change-links-and-groups"
     },
     {
-      "lesson": "16-3-0b-stem-and-leaf-diagrams-the-best-average",
-      "ref": "x16-sl-mean-pushups",
-      "slot": 8,
-      "marks": 3
+      "ref": "bank-t383-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-5-0c-choosing-a-chart-change-links-and-groups"
     },
     {
-      "lesson": "16-3-0b-stem-and-leaf-diagrams-the-best-average",
-      "ref": "x16-sl-mean-game",
-      "slot": 8,
-      "marks": 3
+      "ref": "bank-t383-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-5-0c-choosing-a-chart-change-links-and-groups"
+    },
+    {
+      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
+      "ref": "rd20-type-goals",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
+      "ref": "rd21-only-continuous",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
+      "ref": "x16-ch-scatter-cars",
+      "slot": 11,
+      "marks": 1
     },
     {
       "lesson": "16-4-0a-comparing-pie-charts",
       "ref": "rd23-pie-angle-drama",
-      "slot": 9,
+      "slot": 12,
       "marks": 1
     },
     {
       "lesson": "16-4-0a-comparing-pie-charts",
       "ref": "x16-pc-angle-club",
-      "slot": 9,
+      "slot": 12,
       "marks": 1
     },
     {
       "lesson": "16-4-0a-comparing-pie-charts",
       "ref": "rd26-sector-to-number",
-      "slot": 10,
+      "slot": 12,
       "marks": 1
     },
     {
       "lesson": "16-4-0a-comparing-pie-charts",
       "ref": "x16-pc-count-fans",
-      "slot": 10,
+      "slot": 12,
       "marks": 1
-    },
-    {
-      "lesson": "16-4-0a-comparing-pie-charts",
-      "ref": "rd32-two-pies-difference",
-      "slot": 11,
-      "marks": 2
-    },
-    {
-      "lesson": "16-4-0a-comparing-pie-charts",
-      "ref": "x16-pc-two-pies-cafe",
-      "slot": 11,
-      "marks": 2
     },
     {
       "lesson": "16-4-0a-comparing-pie-charts",
@@ -152,134 +2196,290 @@
     {
       "lesson": "16-4-0a-comparing-pie-charts",
       "ref": "rd44-sector-difference",
-      "slot": 13,
+      "slot": 12,
       "marks": 1
     },
     {
       "lesson": "16-4-0a-comparing-pie-charts",
       "ref": "x16-pc-sector-diff",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "16-2-0b-time-series-graphs-compare-and-estimate",
+      "ref": "x16-ts-quarter-battery",
       "slot": 13,
-      "marks": 1
+      "marks": 2
     },
     {
-      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
-      "ref": "rd20-type-goals",
+      "lesson": "16-2-0b-time-series-graphs-compare-and-estimate",
+      "ref": "x16-ts-quarter-tank",
+      "slot": 13,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t372-1",
       "slot": 14,
-      "marks": 1
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0b-stem-and-leaf-diagrams-the-best-average"
     },
     {
-      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
-      "ref": "rd21-only-continuous",
+      "ref": "bank-t372-2",
       "slot": 14,
-      "marks": 1
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0b-stem-and-leaf-diagrams-the-best-average"
     },
     {
-      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
-      "ref": "rd27-choose-stem-leaf",
+      "ref": "bank-t372-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0b-stem-and-leaf-diagrams-the-best-average"
+    },
+    {
+      "ref": "bank-t372-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0b-stem-and-leaf-diagrams-the-best-average"
+    },
+    {
+      "ref": "bank-t100-1",
       "slot": 15,
-      "marks": 1
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0b-pie-charts-find-the-total"
     },
     {
-      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
-      "ref": "x16-sl-choose",
+      "ref": "bank-t100-2",
       "slot": 15,
-      "marks": 1
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0b-pie-charts-find-the-total"
     },
     {
-      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
-      "ref": "rd22-chart-museum",
+      "ref": "bank-t100-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0b-pie-charts-find-the-total"
+    },
+    {
+      "ref": "bank-t100-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0b-pie-charts-find-the-total"
+    },
+    {
+      "lesson": "16-4-0a-comparing-pie-charts",
+      "ref": "rd32-two-pies-difference",
       "slot": 16,
-      "marks": 1
+      "marks": 2
     },
     {
-      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
-      "ref": "x16-ch-time-tomatoes",
+      "lesson": "16-4-0a-comparing-pie-charts",
+      "ref": "x16-pc-two-pies-cafe",
       "slot": 16,
-      "marks": 1
+      "marks": 2
     },
     {
-      "lesson": "16-5-0a-choosing-a-chart",
-      "ref": "x16-ch-dual-trips",
-      "slot": 17,
-      "marks": 1
+      "ref": "bank-t374-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0a-comparing-pie-charts"
     },
     {
-      "lesson": "16-5-0a-choosing-a-chart",
-      "ref": "x16-ch-compound-books",
-      "slot": 17,
-      "marks": 1
+      "ref": "bank-t374-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0a-comparing-pie-charts"
     },
     {
-      "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
-      "ref": "x16-ch-scatter-cars",
-      "slot": 18,
-      "marks": 1
+      "ref": "bank-t374-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0a-comparing-pie-charts"
     },
     {
-      "lesson": "16-5-0a-choosing-a-chart",
-      "ref": "x16-ch-pie-houses",
-      "slot": 18,
-      "marks": 1
+      "ref": "bank-t374-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0a-comparing-pie-charts"
     },
     {
       "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
       "ref": "x16-rp-freq-runners",
-      "slot": 19,
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
       "ref": "x16-rp-freq-parcels",
-      "slot": 19,
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
       "ref": "x16-rp-time-puppy",
-      "slot": 20,
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "16-5-0c-choosing-a-chart-change-links-and-groups",
       "ref": "x16-rp-time-plant",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t369-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "bank-t369-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "bank-t369-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "bank-t369-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "lesson": "16-1-0a-frequency-diagrams",
+      "ref": "x16-fc-ropes",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "16-1-0a-frequency-diagrams",
+      "ref": "x16-fc-letters",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t368-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "bank-t368-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "bank-t368-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "bank-t368-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "lesson": "16-3-0a-stem-and-leaf-diagrams",
+      "ref": "rd46-stem-leaf-median",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "16-3-0a-stem-and-leaf-diagrams",
+      "ref": "x16-sl-median-padel",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t373-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t373-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t373-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t373-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "lesson": "16-2-0a-time-series-graphs",
+      "ref": "x16-ts-rise-members",
       "slot": 20,
       "marks": 2
     },
     {
-      "lesson": "16-5-0a-choosing-a-chart",
-      "ref": "x16-rp-compound-trips",
-      "slot": 21,
-      "marks": 3
-    },
-    {
-      "lesson": "16-5-0a-choosing-a-chart",
-      "ref": "x16-rp-compound-clubs",
-      "slot": 21,
-      "marks": 3
+      "lesson": "16-2-0a-time-series-graphs",
+      "ref": "x16-ts-rise-downloads",
+      "slot": 20,
+      "marks": 2
     },
     {
       "lesson": "16-6-0b-using-statistics-choose-the-average",
       "ref": "x16-av-median-heights",
-      "slot": 22,
+      "slot": 20,
       "marks": 2
     },
     {
       "lesson": "16-6-0b-using-statistics-choose-the-average",
       "ref": "x16-av-median-times",
-      "slot": 22,
+      "slot": 20,
       "marks": 2
     },
     {
-      "lesson": "16-6-0a-comparing-with-averages-and-range",
-      "ref": "x16-av-consistent-runs",
-      "slot": 23,
-      "marks": 1
+      "lesson": "16-1-0b-frequency-diagrams-measured-data",
+      "ref": "x16-fd-riders",
+      "slot": 21,
+      "marks": 3
     },
     {
-      "lesson": "16-6-0a-comparing-with-averages-and-range",
-      "ref": "x16-av-varied-prices",
+      "lesson": "16-1-0b-frequency-diagrams-measured-data",
+      "ref": "x16-fd-puzzle",
+      "slot": 21,
+      "marks": 3
+    },
+    {
+      "lesson": "16-3-0b-stem-and-leaf-diagrams-the-best-average",
+      "ref": "x16-sl-mean-pushups",
+      "slot": 22,
+      "marks": 3
+    },
+    {
+      "lesson": "16-3-0b-stem-and-leaf-diagrams-the-best-average",
+      "ref": "x16-sl-mean-game",
+      "slot": 22,
+      "marks": 3
+    },
+    {
+      "lesson": "16-5-0a-choosing-a-chart",
+      "ref": "x16-rp-compound-trips",
       "slot": 23,
-      "marks": 1
+      "marks": 3
+    },
+    {
+      "lesson": "16-5-0a-choosing-a-chart",
+      "ref": "x16-rp-compound-clubs",
+      "slot": 23,
+      "marks": 3
     },
     {
       "lesson": "16-6-0b-using-statistics-choose-the-average",

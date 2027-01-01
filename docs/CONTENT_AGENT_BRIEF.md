@@ -164,8 +164,8 @@ everywhere. Whole file at most 1 000 000 bytes. Enforced by: the schema in CI
 | `lesson.withdrawn` | `{ "reason", "date" }` | optional: takes the item out of what kids see; the reason names the book page (docs/CONTENT_PIPELINE.md, "Withdraw a lesson") |
 | `lesson.coming_soon` | `true` | optional: a lesson of the map with nothing yet; no quiz or exam (section 3, "Quiz and exam"; docs/adr/0117) |
 | `questions` | list | 1 to 200 |
-| `quiz` | `{ title, questions: [{ ref, marks?, slot? }] }` | 1 to 100 items |
-| `exam` | `{ title, time_limit_s?, max_attempts?, questions: [{ ref, marks?, slot? }] }` | the schema still reads a lesson exam (`time_limit_s` 60 to 14 400; `max_attempts` 1 to 10; 1 to 100 items); a one-topic lesson has none: do not write one |
+| `quiz` | `{ title, questions: [{ ref, marks?, slot? }] }` | 1 to 200 items |
+| `exam` | `{ title, time_limit_s?, max_attempts?, questions: [{ ref, marks?, slot? }] }` | the schema still reads a lesson exam (`time_limit_s` 60 to 14 400; `max_attempts` 1 to 10; 1 to 200 items); a one-topic lesson has none: do not write one |
 
 A question:
 
@@ -280,9 +280,9 @@ section "End-of-unit tests"; docs/adr/0112). Do not write an `exam` in a lesson 
 | --- | --- | --- |
 | Purpose | practice; the lesson's grade (best quiz percentage) | the chapter's grade (best exam percentage) |
 | Tries | unlimited | `max_attempts`: `2` |
-| Time | none | `time_limit_s`: `2700` (45 minutes), or `2100` (35 minutes) for a smaller chapter |
+| Time | none | `time_limit_s`: `2700` (45 minutes) |
 | Feedback | right or wrong and the worked solution after each answer | score and which answers were wrong; solutions only after the last attempt or a full-marks attempt |
-| Questions | at least 3 (`LESSON_MIN_QUIZ`); 10 slots of 2 to 3 alternatives (section 3, `slot`) | **40 marks** a try, or **30 marks** for a smaller chapter; never below 30 |
+| Questions | at least 3 (`LESSON_MIN_QUIZ`); 10 slots of 2 to 3 alternatives (section 3, `slot`) | **24 questions and 40 marks** a try, in every chapter |
 | Level mix | mostly `level-1`, some `level-2`, at most 3 `level-3` | by eye, across the chapter's lessons |
 
 - A lesson is complete when its video, if it has a ready one, is watched to 90% and its quiz, if it
@@ -292,12 +292,12 @@ section "End-of-unit tests"; docs/adr/0112). Do not write an `exam` in a lesson 
   true }` with the map's title and idea, and no quiz or exam (docs/adr/0117; the schema refuses
   one). It is published and shown as coming soon. Remove the flag in the same change that adds a
   quiz of at least 3 questions; until then keep any questions you have as spares.
-- The chapter exam sizes (40 marks, 45 minutes, 2 attempts; or 30, 35 and 2) are the owner's rule.
+- The chapter exam size (24 questions, 40 marks, 45 minutes, 2 attempts) is the owner's rule.
   Write `"time_limit_s"` and `"max_attempts"` in every `unit-test.json`; never rely on the default.
 - Enforced: the content check (`node tooling/content-check/check.mjs`, CI) fails a one-topic pack
   that is not coming soon and whose quiz has fewer than 3 questions (`LESSON_MIN_QUIZ` in
   `packages/shared/src/lesson-pack/course-rules.ts`; slots count once each), and one with an exam.
-  It fails a `unit-test.json` that is not one of the two chapter exam sizes in marks a try,
+  It fails a `unit-test.json` that is not of the chapter exam size in marks and questions a try,
   `time_limit_s` and `max_attempts` (`CHAPTER_EXAM_SIZES`, same file). With slots it fails a slot
   with fewer than 2 alternatives and a quiz that does not show 10 questions (or all it has), and
   warns on fewer than preferred (`packages/shared/src/pools/rules.ts`). The level mix is by eye.
@@ -800,7 +800,7 @@ check) and the publish run.
 | `time_limit_s` | whole number | 60 to 14 400. Left out: the admin's exam default (30 minutes until changed). Always set it: `2700`, or `2100` for a smaller chapter (below) |
 | `max_attempts` | whole number | 1 to 10. Left out: the admin's default (2 until changed). Always set it: `2` |
 | `questions` | list | optional: the test's own questions, written exactly like a pack's questions (section 3), refs unique in the file |
-| `items` | list | 1 to 100, in the order kids see them |
+| `items` | list | 1 to 200, in the order kids see them |
 
 An item has one of two forms:
 
@@ -859,11 +859,11 @@ in the same pull request.
 | Rule | Enforced by |
 | --- | --- |
 | Built from the lessons' spare questions | check (spares only without `reuse`) |
-| 40 marks a try, or 30 for a smaller chapter; never below 30 | the content check (`CHAPTER_EXAM_SIZES`; a slot counts once) |
+| 24 questions and 40 marks a try | the content check (`CHAPTER_EXAM_SIZES`; a slot counts once) |
 | Every lesson of the unit represented, in balance | by eye |
 | Ordered easier to harder (`level-1` first, `level-3` last) | by eye |
 | `"max_attempts": 2` | the content check |
-| `time_limit_s`: `2700` (45 minutes) for 40 marks, `2100` (35 minutes) for 30 | the content check |
+| `time_limit_s`: `2700` (45 minutes) | the content check |
 | No "always, sometimes or never true" questions | by eye |
 
 ### Example (shortened)
@@ -917,7 +917,7 @@ Unit: content/year-__/__-__________/unit-test.json
 [ ] format, version, title "Chapter <n>: <Unit title> exam"
 [ ] 40 marks a try (30 for a smaller chapter), every lesson in balance, easier to harder
 [ ] Spare questions only; no "reuse" without the owner's word
-[ ] max_attempts 2; time_limit_s 2700 for 40 marks, 2100 for 30
+[ ] max_attempts 2; time_limit_s 2700; 24 questions and 40 marks a try
 [ ] No "always, sometimes or never true" question
 [ ] Own questions (if any): worked solution, level tag, unit-test-checks.json
 [ ] Key check, content check and dry run pass; the unit folder was not renamed

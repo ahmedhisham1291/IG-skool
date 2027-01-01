@@ -4,151 +4,5488 @@
   "title": "Chapter 11: Graphs exam",
   "time_limit_s": 2700,
   "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "own-11-11-2-0c-k1-1",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $20$ tokens are worth $160$ pounds.\n\nSo $1$ token is worth $160 \\div 20 = 8$ pounds. Multiply by $3$.\n\nThe answer is **$24$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 4,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 160,
+          "step": 40,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 160]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "160/20*3 = 24"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-2",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $15$ tokens are worth $90$ pounds.\n\nSo $1$ token is worth $90 \\div 15 = 6$ pounds. Multiply by $3$.\n\nThe answer is **$18$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 15,
+          "step": 3,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 90,
+          "step": 10,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [15, 90]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "90/15*3 = 18"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-3",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $25$ tokens are worth $200$ pounds.\n\nSo $1$ token is worth $200 \\div 25 = 8$ pounds. Multiply by $3$.\n\nThe answer is **$24$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 50,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [25, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "200/25*3 = 24"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-4",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $10$ tokens are worth $45$ pounds.\n\nSo $1$ token is worth $45 \\div 10 = 4.5$ pounds. Multiply by $3$.\n\nThe answer is **$13.5$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13.5,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 2,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 45,
+          "step": 5,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 45]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "45/10*3 = 13.5"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-1",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $180$ km after $3$ hours.\n\n$180 \\div 3 = 60$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [3, 180]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180/3 = 60"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-2",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $150$ km after $2$ hours.\n\n$150 \\div 2 = 75$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [2, 150]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "150/2 = 75"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-3",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $200$ km after $4$ hours.\n\n$200 \\div 4 = 50$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [4, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "200/4 = 50"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-4",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $200$ km after $2.5$ hours.\n\n$200 \\div 2.5 = 80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [2.5, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "200/2.5 = 80"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-1",
+      "stem_md": "Two runners start together. On the distance-time graph, the line of Adel is above the line of Bassem. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Pick one time and compare the two heights.\n\nThe higher line shows a longer distance at the same time.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Adel is faster"
+        },
+        {
+          "id": "b",
+          "text_md": "Adel started later"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same speed"
+        },
+        {
+          "id": "d",
+          "text_md": "Bassem is faster"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-2",
+      "stem_md": "What is the speed while a distance-time graph is flat?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a flat part the time goes on, but the distance stays the same.\n\nNo distance is covered, so the speed is zero.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ km/h"
+        },
+        {
+          "id": "b",
+          "text_md": "You cannot know"
+        },
+        {
+          "id": "c",
+          "text_md": "It is steady but not zero"
+        },
+        {
+          "id": "d",
+          "text_md": "$0$ km/h"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-3",
+      "stem_md": "A line on a distance-time graph goes from $(0, 0)$ to $(5, 40)$, with seconds across and metres up. What is the speed?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide the distance by the time: metres by seconds.\n\n$40 \\div 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.125$ m/s"
+        },
+        {
+          "id": "b",
+          "text_md": "$45$ m/s"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$ m/s"
+        },
+        {
+          "id": "d",
+          "text_md": "$200$ m/s"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-4",
+      "stem_md": "Two lines on a distance-time graph cross. What happens at that moment?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "At the crossing, both lines have the same time and the same height.\n\nThe height is the distance. The speeds are different, because one line is steeper.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both people are at home"
+        },
+        {
+          "id": "b",
+          "text_md": "The two people are at the same distance"
+        },
+        {
+          "id": "c",
+          "text_md": "The two people have the same speed"
+        },
+        {
+          "id": "d",
+          "text_md": "Both people stop"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t077-1",
+      "stem_md": "Write down the gradient of the line $y = 5 + 3x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = 3x + 5$.\n\nThe gradient is the number that multiplies $x$, so it is $3$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "bank-t077-2",
+      "stem_md": "Write down the gradient of the line $y = -7 + 4x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = 4x - 7$.\n\nThe gradient is the number that multiplies $x$, so it is $4$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "bank-t077-3",
+      "stem_md": "Write down the gradient of the line $y = 9 - 2x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = -2x + 9$.\n\nThe gradient is the number that multiplies $x$, so it is $-2$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2
+      }
+    },
+    {
+      "ref": "bank-t077-4",
+      "stem_md": "Write down the gradient of the line $y = -1 - 6x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = -6x - 1$.\n\nThe gradient is the number that multiplies $x$, so it is $-6$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6
+      }
+    },
+    {
+      "ref": "bank-t078-1",
+      "stem_md": "Which line is parallel to $y = 3x - 7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 3x - 7$ is $3$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 7 - 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 7x - 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 7 + 3x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3 + 7x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t078-2",
+      "stem_md": "Which line is parallel to $y = 7x - 3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 7x - 3$ is $7$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x - 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 7 + 3x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3 + 7x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3 - 7x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t078-3",
+      "stem_md": "Which line is parallel to $y = 5x - 2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 5x - 2$ is $5$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x - 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 2 + 5x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5 + 2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 2 - 5x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t078-4",
+      "stem_md": "Which line is parallel to $y = 2x - 5$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 2x - 5$ is $2$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2 + 5x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5 + 2x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5x - 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 5 - 2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t382-1",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For $x = 0$, $y = 8 \\times 0 + 7 = 7$, so $(0, 7)$ is on the line. $y = 5x - 2$ crosses the $y$-axis at $(0, -2)$, and $y = 2x + 6$ crosses the $x$-axis at $(-3, 0)$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The line $y = 5x - 2$ crosses the $y$-axis at $(0, 5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "The point $(0, 7)$ is on the line $y = 8x + 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "The point $(0, 0)$ is on the line $y = 2x + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "The line $y = 2x + 6$ crosses the $x$-axis at $(3, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t382-2",
+      "stem_md": "Which line goes through $(0, 0)$ and has a negative gradient?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A line through $(0, 0)$ has no number added at the end. The gradient is the number in front of $x$, and $-2$ is negative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -2x + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3 - x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t382-3",
+      "stem_md": "Which two lines both have a positive gradient?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The gradient is the number in front of $x$: $1$ and $2$ are positive. In $4 - x$ and $7 - 2x$ the gradients are $-1$ and $-2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 4 - x$ and $y = 2x - 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x + 8$ and $y = 7 - 2x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x + 8$ and $y = 2x - 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4 - x$ and $y = 7 - 2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t382-4",
+      "stem_md": "Which two lines both cross the $y$-axis above $0$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number without $x$ tells where the line crosses the $y$-axis: $3$ and $2$ are above $0$. $y = 5x$ crosses at $0$ itself.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x - 3$ and $y = 2 - x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = -x + 3$ and $y = 2 - x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5x$ and $y = x + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -x + 3$ and $y = 2x - 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-1",
+      "stem_md": "The cost of a repair is $y = 15x + 40$, where $x$ is the number of hours and $y$ is in pounds. What does $40$ tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 0$: then $y = 40$.\n\nSo this amount is paid even for no hours at all. The cost of each hour is the number in front of $x$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The charge before any work begins"
+        },
+        {
+          "id": "b",
+          "text_md": "The cost of the first hour"
+        },
+        {
+          "id": "c",
+          "text_md": "The greatest cost"
+        },
+        {
+          "id": "d",
+          "text_md": "The cost of each hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-2",
+      "stem_md": "The cost of a repair is $y = 30x + 25$, where $x$ is the number of hours and $y$ is in pounds. What does $25$ tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 0$: then $y = 25$.\n\nSo this amount is paid even for no hours at all. The cost of each hour is the number in front of $x$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The greatest cost"
+        },
+        {
+          "id": "b",
+          "text_md": "The cost of each hour"
+        },
+        {
+          "id": "c",
+          "text_md": "The charge before any work begins"
+        },
+        {
+          "id": "d",
+          "text_md": "The cost of the first hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-3",
+      "stem_md": "The cost of a repair is $y = 20x + 60$, where $x$ is the number of hours and $y$ is in pounds. What does $60$ tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 0$: then $y = 60$.\n\nSo this amount is paid even for no hours at all. The cost of each hour is the number in front of $x$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The greatest cost"
+        },
+        {
+          "id": "b",
+          "text_md": "The charge before any work begins"
+        },
+        {
+          "id": "c",
+          "text_md": "The cost of the first hour"
+        },
+        {
+          "id": "d",
+          "text_md": "The cost of each hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-4",
+      "stem_md": "The cost of a repair is $y = 45x + 10$, where $x$ is the number of hours and $y$ is in pounds. What does $10$ tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 0$: then $y = 10$.\n\nSo this amount is paid even for no hours at all. The cost of each hour is the number in front of $x$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The charge before any work begins"
+        },
+        {
+          "id": "b",
+          "text_md": "The greatest cost"
+        },
+        {
+          "id": "c",
+          "text_md": "The cost of the first hour"
+        },
+        {
+          "id": "d",
+          "text_md": "The cost of each hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-1",
+      "stem_md": "The graph shows the cost of hiring a drill.\n\nWhat is the cost for each day, without the fixed charge?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The graph begins at $20$ pounds: that is the fixed charge. The cost for each day is the steepness of the line.\n\nSee how much it rises from one day to the next: from $20$ to $30$.\n\nThe answer is **$10$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Days"
+        },
+        "y": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Cost (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 20],
+              [6, 80]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "30 - 20 = 10"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-2",
+      "stem_md": "The graph shows the cost of hiring a drill.\n\nWhat is the cost for each day, without the fixed charge?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The graph begins at $50$ pounds: that is the fixed charge. The cost for each day is the steepness of the line.\n\nSee how much it rises from one day to the next: from $50$ to $75$.\n\nThe answer is **$25$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Days"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 25,
+          "label": "Cost (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 50],
+              [6, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "75 - 50 = 25"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-3",
+      "stem_md": "The graph shows the cost of hiring a drill.\n\nWhat is the cost for each day, without the fixed charge?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The graph begins at $30$ pounds: that is the fixed charge. The cost for each day is the steepness of the line.\n\nSee how much it rises from one day to the next: from $30$ to $45$.\n\nThe answer is **$15$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Days"
+        },
+        "y": {
+          "min": 0,
+          "max": 120,
+          "step": 15,
+          "label": "Cost (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 30],
+              [6, 120]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "45 - 30 = 15"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-4",
+      "stem_md": "The graph shows the cost of hiring a drill.\n\nWhat is the cost for each day, without the fixed charge?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The graph begins at $100$ pounds: that is the fixed charge. The cost for each day is the steepness of the line.\n\nSee how much it rises from one day to the next: from $100$ to $150$.\n\nThe answer is **$50$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Days"
+        },
+        "y": {
+          "min": 0,
+          "max": 300,
+          "step": 50,
+          "label": "Cost (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 100],
+              [4, 300]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "150 - 100 = 50"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-1",
+      "stem_md": "The graph shows a walk from home to a shop and back.\n\nFor how many minutes is the distance from home not changing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance does not change where the graph is flat.\n\nThe flat part begins at $10$ minutes and ends at $25$ minutes. Subtract.\n\nThe answer is **$15$** minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 2],
+              [25, 2],
+              [40, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-2",
+      "stem_md": "The graph shows a walk from home to a shop and back.\n\nFor how many minutes is the distance from home not changing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance does not change where the graph is flat.\n\nThe flat part begins at $20$ minutes and ends at $30$ minutes. Subtract.\n\nThe answer is **$10$** minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 3],
+              [30, 3],
+              [45, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-3",
+      "stem_md": "The graph shows a walk from home to a shop and back.\n\nFor how many minutes is the distance from home not changing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance does not change where the graph is flat.\n\nThe flat part begins at $15$ minutes and ends at $35$ minutes. Subtract.\n\nThe answer is **$20$** minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [15, 4],
+              [35, 4],
+              [50, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-4",
+      "stem_md": "The graph shows a walk from home to a shop and back.\n\nFor how many minutes is the distance from home not changing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance does not change where the graph is flat.\n\nThe flat part begins at $5$ minutes and ends at $20$ minutes. Subtract.\n\nThe answer is **$15$** minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 1],
+              [20, 1],
+              [35, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-1",
+      "stem_md": "On a graph of distance from home against time, one part goes down to zero. What does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height of the graph is the distance from home, not the height of the road.\n\nWhen the distance becomes smaller, the person comes nearer to home.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Going back home"
+        },
+        {
+          "id": "b",
+          "text_md": "Going down a hill"
+        },
+        {
+          "id": "c",
+          "text_md": "Standing still"
+        },
+        {
+          "id": "d",
+          "text_md": "Going faster and faster"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-2",
+      "stem_md": "A graph shows the water in a bath. First it goes up, then it is flat, then it goes down. What is the flat part?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height of the graph is the amount of water.\n\nFlat means that the amount does not change. At the flat part it is not zero.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The bath is empty"
+        },
+        {
+          "id": "b",
+          "text_md": "The tap is off and no water leaves"
+        },
+        {
+          "id": "c",
+          "text_md": "Water runs in"
+        },
+        {
+          "id": "d",
+          "text_md": "Water runs out"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-3",
+      "stem_md": "On a distance-time graph, the second part is steeper than the first. What does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Steep means that the distance changes a lot in a short time.\n\nThat is a greater speed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The second part was slower"
+        },
+        {
+          "id": "b",
+          "text_md": "The road went up"
+        },
+        {
+          "id": "c",
+          "text_md": "The second part was faster"
+        },
+        {
+          "id": "d",
+          "text_md": "The second part was longer"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-4",
+      "stem_md": "A graph shows a phone battery. It falls slowly for $3$ hours, then quickly for $1$ hour, then it rises. When was the phone charged?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the charge in the battery.\n\nIt gets more charge only where the graph goes up.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "In the last part"
+        },
+        {
+          "id": "b",
+          "text_md": "In the first part"
+        },
+        {
+          "id": "c",
+          "text_md": "Never"
+        },
+        {
+          "id": "d",
+          "text_md": "In the second part"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-1",
+      "stem_md": "A graph of height against time has three parts: up, flat, down. Which story fits?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the graph from left to right, one part at a time.\n\nUp means that the height grows, flat means that nothing changes, and down means that it gets smaller.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A lift waits, goes up, and waits again"
+        },
+        {
+          "id": "b",
+          "text_md": "A lift goes up, waits, and comes down"
+        },
+        {
+          "id": "c",
+          "text_md": "A lift goes down, waits, and goes up"
+        },
+        {
+          "id": "d",
+          "text_md": "A lift goes up twice without a stop"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-2",
+      "stem_md": "A tank is filled quickly, then slowly, and then it stays full. What does its graph look like?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height of the graph is the amount of water.\n\nQuick filling is a steep part, slow filling a less steep part. When nothing changes, the graph is flat.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Less steep up, steep up, flat"
+        },
+        {
+          "id": "b",
+          "text_md": "Steep up, flat, steep down"
+        },
+        {
+          "id": "c",
+          "text_md": "Steep up, less steep up, flat"
+        },
+        {
+          "id": "d",
+          "text_md": "Flat, steep up, less steep up"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-3",
+      "stem_md": "How many parts does the distance-time graph of this trip have? Drive for an hour, stop for lunch, drive on faster, stop at the sea.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A new part begins each time the speed changes.\n\nCount them: driving, lunch, faster driving, the stop at the end.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-4",
+      "stem_md": "Two straight parts of a distance-time graph have the same steepness. What is the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The steepness says how much the distance changes in each unit of time.\n\nThat is the speed. One part can still be longer than the other.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The speed"
+        },
+        {
+          "id": "b",
+          "text_md": "The time"
+        },
+        {
+          "id": "c",
+          "text_md": "The distance"
+        },
+        {
+          "id": "d",
+          "text_md": "The place"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t281-1",
+      "stem_md": "$x$ is positive. In which function does $y$ go down when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $50 - x$ gives $49$ and then $48$: it goes down, because more is taken away. The other three go up.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 5x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x + 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = \\frac{x}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 50 - x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t281-2",
+      "stem_md": "$x$ is positive. In which function does $y$ go up when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $4x - 9$ gives $-5$ and then $-1$: it goes up. The other three go down.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = \\frac{12}{x}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 9 - 4x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4x - 9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t281-3",
+      "stem_md": "$x$ is positive. In which function does $y$ go down when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $\\frac{20}{x}$ gives $20$ and then $10$: dividing by a larger number gives less. The other three go up.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = \\frac{x}{20}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 20x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x - 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = \\frac{20}{x}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t281-4",
+      "stem_md": "$x$ is positive. In which function does $y$ go up when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $x^2 - 6$ gives $-5$ and then $-2$: it goes up. The other three go down.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 1 - 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = \\frac{6}{x}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 6 - x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x^2 - 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k3-1",
+      "stem_md": "Which line is the steepest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The gradient is the number in front of $x$.\n\nThe number that is added moves the line up or down, and does not make it steeper.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x - 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x + 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 2x + 9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k3-2",
+      "stem_md": "Which line goes down from left to right?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A line goes down when its gradient is negative.\n\nLook at the sign in front of the $x$ part, not at the number that is added.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 4 - 2x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 4x + 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x - 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 2x - 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k3-3",
+      "stem_md": "A line goes through $(0, 0)$ and $(1, -6)$. What is its gradient?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "From the first point to the second you go $1$ to the right.\n\nThe height changes from $0$ to $-6$, so the line goes down.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-\\frac{1}{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k3-4",
+      "stem_md": "What is the gradient of a horizontal line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go $1$ to the right on a horizontal line, and see how the height changes.\n\nIt does not change at all.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$"
+        },
+        {
+          "id": "b",
+          "text_md": "It has none"
+        },
+        {
+          "id": "c",
+          "text_md": "$-1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k1-1",
+      "stem_md": "Work out the gradient of the line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The gradient says how far the line goes up when you go $1$ to the right. Going down counts as negative.\n\nTake two clear points and divide: the change up, by the change to the right. The line goes up $2$ for every $1$ to the right.\n\nThe answer is **$2$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 2,
+            "c": -1
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "gradient",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k1-2",
+      "stem_md": "Work out the gradient of the line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The gradient says how far the line goes up when you go $1$ to the right. Going down counts as negative.\n\nTake two clear points and divide: the change up, by the change to the right. The line goes down $3$ for every $1$ to the right.\n\nThe answer is **$-3$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -3
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": -3,
+            "c": 2
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "gradient",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k1-3",
+      "stem_md": "Work out the gradient of the line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The gradient says how far the line goes up when you go $1$ to the right. Going down counts as negative.\n\nTake two clear points and divide: the change up, by the change to the right. The line goes up $1$ for every $2$ to the right.\n\nThe answer is **$0.5$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 0.5,
+            "c": 1
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "gradient",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k1-4",
+      "stem_md": "Work out the gradient of the line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The gradient says how far the line goes up when you go $1$ to the right. Going down counts as negative.\n\nTake two clear points and divide: the change up, by the change to the right. The line goes down $1$ for every $1$ to the right.\n\nThe answer is **$-1$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -1
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": -1,
+            "c": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "gradient",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-1",
+      "stem_md": "A tank begins with $90$ litres of water. It loses $6$ each hour. After $h$ hours it has $y$ left.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In $h$ hours it loses $6$ times $h$.\n\nTake that away from the start, $90$.\n\nThe answer is **$90 - 6h$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["90-6h"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-2",
+      "stem_md": "A phone begins with $100$ percent of its battery. It loses $8$ each hour. After $t$ hours it has $y$ left.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In $t$ hours it loses $8$ times $t$.\n\nTake that away from the start, $100$.\n\nThe answer is **$100 - 8t$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["100-8t"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-3",
+      "stem_md": "A candle begins with $24$ cm of wax. It loses $3$ each hour. After $h$ hours it has $y$ left.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In $h$ hours it loses $3$ times $h$.\n\nTake that away from the start, $24$.\n\nThe answer is **$24 - 3h$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["24-3h"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-4",
+      "stem_md": "A car begins with $52$ litres of fuel. It loses $4$ each hour. After $t$ hours it has $y$ left.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In $t$ hours it loses $4$ times $t$.\n\nTake that away from the start, $52$.\n\nThe answer is **$52 - 4t$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["52-4t"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-1",
+      "stem_md": "Which story fits the function $y = 25x + 40$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the number that stands alone and at the number in front of $x$.\n\n$40$ does not depend on $x$, so it is paid once. $25$ is multiplied by $x$, so it is paid for each hour.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A plumber asks for $25$ pounds to come and $40$ pounds for each hour"
+        },
+        {
+          "id": "b",
+          "text_md": "A plumber asks for $40$ pounds to come and $25$ pounds for each hour"
+        },
+        {
+          "id": "c",
+          "text_md": "A plumber asks for $65$ pounds for each hour"
+        },
+        {
+          "id": "d",
+          "text_md": "A plumber has $40$ pounds and spends $25$ pounds each hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-2",
+      "stem_md": "Which story fits the function $y = 60 - 5x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the number that stands alone and at the number in front of $x$.\n\n$60$ is the value at the start. The minus sign means that $y$ goes down, by $5$ for each minute.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A bath holds $55$ litres and loses $1$ litre each minute"
+        },
+        {
+          "id": "b",
+          "text_md": "A bath holds $60$ litres and loses $5$ litres each minute"
+        },
+        {
+          "id": "c",
+          "text_md": "A bath holds $60$ litres and gains $5$ litres each minute"
+        },
+        {
+          "id": "d",
+          "text_md": "A bath holds $5$ litres and gains $60$ litres each minute"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-3",
+      "stem_md": "Which story fits the function $y = 12x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the number that stands alone and at the number in front of $x$.\n\nNo number is added, so there is no fixed part. $12$ is paid for each one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Each ticket costs $12$ pounds and nothing else is paid"
+        },
+        {
+          "id": "b",
+          "text_md": "Each ticket costs $x$ pounds and there is a fee of $12$ pounds"
+        },
+        {
+          "id": "c",
+          "text_md": "A ticket costs $1$ pound and there is a fee of $12$ pounds"
+        },
+        {
+          "id": "d",
+          "text_md": "There are $12$ tickets and each costs $1$ pound"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-4",
+      "stem_md": "Which story fits the function $y = 3x + 8$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the number that stands alone and at the number in front of $x$.\n\nFor $x = 0$ the value is $8$, so that is the height at the start. It goes up by $3$ each time.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A plant is $11$ cm high and does not grow"
+        },
+        {
+          "id": "b",
+          "text_md": "A plant is $3$ cm high and grows $8$ cm each week"
+        },
+        {
+          "id": "c",
+          "text_md": "A plant is $8$ cm high and shrinks by $3$ cm each week"
+        },
+        {
+          "id": "d",
+          "text_md": "A plant is $8$ cm high and grows $3$ cm each week"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-1",
+      "stem_md": "Each cinema ticket costs $80$ pounds, and there is one booking fee of $4$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 5 tickets: $80 \\times 5 + 4 = 404$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 80(t + 4)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 80t + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 84t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 4t + 80$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-2",
+      "stem_md": "Each cinema ticket costs $150$ pounds, and there is one booking fee of $10$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 3 tickets: $150 \\times 3 + 10 = 460$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 150(t + 10)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 150t + 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 160t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 10t + 150$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-3",
+      "stem_md": "Each cinema ticket costs $60$ pounds, and there is one booking fee of $20$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 4 tickets: $60 \\times 4 + 20 = 260$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 20t + 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 60t + 20$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 80t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 60(t + 20)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-4",
+      "stem_md": "Each cinema ticket costs $300$ pounds, and there is one booking fee of $25$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 2 tickets: $300 \\times 2 + 25 = 625$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 25t + 300$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 300(t + 25)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 325t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 300t + 25$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-1",
+      "stem_md": "Hiring a ladder costs a fixed $30$ pounds and $15$ pounds for each day. The cost for $n$ days is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that grows is $15$ pounds for each day, so it is $15$ times $n$.\n\nThe fixed part is paid once, so add $30$.\n\nThe answer is **$15n + 30$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["15n+30"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-2",
+      "stem_md": "Hiring a boat costs a fixed $120$ pounds and $75$ pounds for each hour. The cost for $h$ hours is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that grows is $75$ pounds for each hour, so it is $75$ times $h$.\n\nThe fixed part is paid once, so add $120$.\n\nThe answer is **$75h + 120$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["75h+120"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-3",
+      "stem_md": "Hiring a tent costs a fixed $90$ pounds and $60$ pounds for each night. The cost for $n$ nights is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that grows is $60$ pounds for each night, so it is $60$ times $n$.\n\nThe fixed part is paid once, so add $90$.\n\nThe answer is **$60n + 90$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["60n+90"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-4",
+      "stem_md": "Hiring a hall costs a fixed $200$ pounds and $50$ pounds for each hour. The cost for $t$ hours is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that grows is $50$ pounds for each hour, so it is $50$ times $t$.\n\nThe fixed part is paid once, so add $200$.\n\nThe answer is **$50t + 200$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["50t+200"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0d-k2-1",
+      "stem_md": "A graph of speed against time is a flat line above zero. What is the car doing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the axis first: the height is the speed, not the distance.\n\nThe speed stays the same, and it is not zero.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It goes back"
+        },
+        {
+          "id": "b",
+          "text_md": "It stands still"
+        },
+        {
+          "id": "c",
+          "text_md": "It drives at a steady speed"
+        },
+        {
+          "id": "d",
+          "text_md": "It gets faster"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0d-k2-2",
+      "stem_md": "A graph of distance against time is a curve that gets steeper. What is the runner doing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The steepness of a distance-time graph is the speed.\n\nIt grows all the time, so the speed grows.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Running at a steady speed"
+        },
+        {
+          "id": "b",
+          "text_md": "Getting faster"
+        },
+        {
+          "id": "c",
+          "text_md": "Getting slower"
+        },
+        {
+          "id": "d",
+          "text_md": "Standing still"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0d-k2-3",
+      "stem_md": "The graph of the number of people in a shop goes up, then down to zero. When does the shop close?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the number of people in the shop.\n\nWhen nobody is left, the graph touches zero.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It never closes"
+        },
+        {
+          "id": "b",
+          "text_md": "At the end"
+        },
+        {
+          "id": "c",
+          "text_md": "At the highest point"
+        },
+        {
+          "id": "d",
+          "text_md": "At the start"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0d-k2-4",
+      "stem_md": "A child goes up a slide slowly and comes down fast. Which graph of height against time fits?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Slow means less steep, fast means steep.\n\nUp comes first, and it takes more time than the way down.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A less steep line up, then a steep line down"
+        },
+        {
+          "id": "b",
+          "text_md": "Two lines with the same steepness"
+        },
+        {
+          "id": "c",
+          "text_md": "A steep line up, then a less steep line down"
+        },
+        {
+          "id": "d",
+          "text_md": "A line up, then a flat line"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0d-k1-1",
+      "stem_md": "Water runs at a steady rate into a glass with straight sides. What does the graph of its depth against time look like?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The glass is equally wide everywhere, so each second adds the same height.\n\nEqual steps up for equal steps across make a straight line.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A flat line"
+        },
+        {
+          "id": "b",
+          "text_md": "A curve that gets steeper"
+        },
+        {
+          "id": "c",
+          "text_md": "A straight line that goes up"
+        },
+        {
+          "id": "d",
+          "text_md": "A curve that gets less steep"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0d-k1-2",
+      "stem_md": "Water runs at a steady rate into a vase that is narrow at the bottom and wide at the top. What does the graph of its depth look like?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "At the bottom the vase is narrow, so the water rises quickly. Higher up it is wide, and the same water makes less height.\n\nSo the graph is steep first, and then less steep.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A straight line that goes up"
+        },
+        {
+          "id": "b",
+          "text_md": "A flat line"
+        },
+        {
+          "id": "c",
+          "text_md": "A curve that gets steeper"
+        },
+        {
+          "id": "d",
+          "text_md": "A curve that gets less steep"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0d-k1-3",
+      "stem_md": "Water runs at a steady rate into a bottle that is wide at the bottom and narrow at the top. What does the graph of its depth look like?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "At the bottom the bottle is wide, so the water rises slowly. In the narrow part the same water makes more height.\n\nSo the graph becomes steeper.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A flat line"
+        },
+        {
+          "id": "b",
+          "text_md": "A curve that gets less steep"
+        },
+        {
+          "id": "c",
+          "text_md": "A straight line that goes up"
+        },
+        {
+          "id": "d",
+          "text_md": "A curve that gets steeper"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0d-k1-4",
+      "stem_md": "Hot tea cools down in a room: quickly at first, then more and more slowly. What does the graph of its temperature look like?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Cooling means that the graph goes down.\n\nQuickly means steep. Later the change is slow, so the graph is nearly flat.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It goes down and becomes less steep"
+        },
+        {
+          "id": "b",
+          "text_md": "It is a straight line that goes down"
+        },
+        {
+          "id": "c",
+          "text_md": "It goes down and becomes steeper"
+        },
+        {
+          "id": "d",
+          "text_md": "It goes up and becomes less steep"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t282-1",
+      "stem_md": "The point $P$ is on the line $y = 5 - 2x$. Its $y$-coordinate is $11$.\n\nWork out its $x$-coordinate.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $y = 11$ into the equation: $11 = 5 - 2x$.\n\n$2x = 5 - 11 = -6$, so $x = -3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t282-2",
+      "stem_md": "The point $P$ is on the line $y = 7 - 3x$. Its $y$-coordinate is $19$.\n\nWork out its $x$-coordinate.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $y = 19$ into the equation: $19 = 7 - 3x$.\n\n$3x = 7 - 19 = -12$, so $x = -4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t282-3",
+      "stem_md": "The point $P$ is on the line $y = 4 - 5x$. Its $y$-coordinate is $29$.\n\nWork out its $x$-coordinate.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $y = 29$ into the equation: $29 = 4 - 5x$.\n\n$5x = 4 - 29 = -25$, so $x = -5$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t282-4",
+      "stem_md": "The point $P$ is on the line $y = 9 - 4x$. Its $y$-coordinate is $17$.\n\nWork out its $x$-coordinate.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $y = 17$ into the equation: $17 = 9 - 4x$.\n\n$4x = 9 - 17 = -8$, so $x = -2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t351-1",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $x$-coordinate, $5$, so the equation is $x = 5$. A vertical line crosses the $x$-axis, not the $y$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "x": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has x = 5"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x + y = 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t351-2",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $y$-coordinate, $3$, so the equation is $y = 3$. A horizontal line crosses the $y$-axis, not the $x$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 0,
+            "c": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has y = 3"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x + y = 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t351-3",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $x$-coordinate, $-2$, so the equation is $x = -2$. A vertical line crosses the $x$-axis, not the $y$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "x": -2
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has x = -2"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x + y = -2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t351-4",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $y$-coordinate, $-3$, so the equation is $y = -3$. A horizontal line crosses the $y$-axis, not the $x$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 0,
+            "c": -3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has y = -3"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x + y = -3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -3x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-1",
+      "stem_md": "Two points are $(4, -2)$ and $(4, 1)$. What is the equation of the line through them?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at what the two points have in common: the first coordinate is $4$ for both.\n\nSo every point of the line has $x = 4$, and the line is vertical.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = -2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-2",
+      "stem_md": "Two points are $(-3, 5)$ and $(-3, 8)$. What is the equation of the line through them?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at what the two points have in common: the first coordinate is $-3$ for both.\n\nSo every point of the line has $x = -3$, and the line is vertical.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-3",
+      "stem_md": "Two points are $(1, 6)$ and $(1, 9)$. What is the equation of the line through them?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at what the two points have in common: the first coordinate is $1$ for both.\n\nSo every point of the line has $x = 1$, and the line is vertical.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-4",
+      "stem_md": "Two points are $(-5, -1)$ and $(-5, 2)$. What is the equation of the line through them?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at what the two points have in common: the first coordinate is $-5$ for both.\n\nSo every point of the line has $x = -5$, and the line is vertical.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = -5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-1",
+      "stem_md": "A horizontal line and a vertical line cross at the point $(3, -4)$.\n\nWrite the equation of the horizontal line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a horizontal line the height never changes, so the equation begins with $y$.\n\nThe height of the point is its second coordinate.\n\nThe answer is **$y = -4$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=-4"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-2",
+      "stem_md": "A horizontal line and a vertical line cross at the point $(-2, 5)$.\n\nWrite the equation of the horizontal line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a horizontal line the height never changes, so the equation begins with $y$.\n\nThe height of the point is its second coordinate.\n\nThe answer is **$y = 5$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-3",
+      "stem_md": "A horizontal line and a vertical line cross at the point $(6, 1)$.\n\nWrite the equation of the horizontal line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a horizontal line the height never changes, so the equation begins with $y$.\n\nThe height of the point is its second coordinate.\n\nThe answer is **$y = 1$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=1"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-4",
+      "stem_md": "A horizontal line and a vertical line cross at the point $(-1, -6)$.\n\nWrite the equation of the horizontal line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a horizontal line the height never changes, so the equation begins with $y$.\n\nThe height of the point is its second coordinate.\n\nThe answer is **$y = -6$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=-6"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t080-1",
+      "stem_md": "Hiring a tent costs a fixed charge of $80$ pounds, and $50$ pounds for each day. The total cost for $n$ days is $380$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $50n + 80 = 380$.\n\nTake off the fixed charge, then divide: $300 \\div 50 = 6$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "bank-t080-2",
+      "stem_md": "Hiring a tent costs a fixed charge of $25$ pounds, and $40$ pounds for each day. The total cost for $n$ days is $385$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $40n + 25 = 385$.\n\nTake off the fixed charge, then divide: $360 \\div 40 = 9$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t080-3",
+      "stem_md": "Hiring a tent costs a fixed charge of $30$ pounds, and $65$ pounds for each day. The total cost for $n$ days is $290$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $65n + 30 = 290$.\n\nTake off the fixed charge, then divide: $260 \\div 65 = 4$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "bank-t080-4",
+      "stem_md": "Hiring a tent costs a fixed charge of $60$ pounds, and $35$ pounds for each day. The total cost for $n$ days is $340$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $35n + 60 = 340$.\n\nTake off the fixed charge, then divide: $280 \\div 35 = 8$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k2-1",
+      "stem_md": "A straight line goes through $(1, 3)$ and $(4, 15)$.\n\nWork out its gradient.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the change in $y$ by the change in $x$, and go from the first point to the second in both.\n\n$y$ changes by $15 - 3 = 12$, and $x$ by $4 - 1 = 3$.\n\n$12 \\div 3 = 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k2-2",
+      "stem_md": "A straight line goes through $(2, 9)$ and $(5, 3)$.\n\nWork out its gradient.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the change in $y$ by the change in $x$, and go from the first point to the second in both.\n\n$y$ changes by $3 - 9 = -6$, and $x$ by $5 - 2 = 3$.\n\n$-6 \\div 3 = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k2-3",
+      "stem_md": "A straight line goes through $(-1, 2)$ and $(3, 14)$.\n\nWork out its gradient.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the change in $y$ by the change in $x$, and go from the first point to the second in both.\n\n$y$ changes by $14 - 2 = 12$, and $x$ by $3 - (-1) = 4$.\n\n$12 \\div 4 = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "own-11-11-3-0a-k2-4",
+      "stem_md": "A straight line goes through $(0, 8)$ and $(4, -4)$.\n\nWork out its gradient.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the change in $y$ by the change in $x$, and go from the first point to the second in both.\n\n$y$ changes by $-4 - 8 = -12$, and $x$ by $4 - 0 = 4$.\n\n$-12 \\div 4 = -3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -3
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-1",
+      "stem_md": "The graph shows a bike ride from home. There is one stop on the way.\n\nHow far is the ride after the stop, in km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The stop is the flat part, from $10$ to $20$ minutes, at $2$ km from home.\n\nThe ride ends at $5$ km. The part after the stop is the difference.\n\nThe answer is **$3$** km.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["km"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 2],
+              [20, 2],
+              [30, 5]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 - 2 = 3"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-2",
+      "stem_md": "The graph shows a bike ride from home. There is one stop on the way.\n\nHow far is the ride after the stop, in km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The stop is the flat part, from $15$ to $25$ minutes, at $3$ km from home.\n\nThe ride ends at $4$ km. The part after the stop is the difference.\n\nThe answer is **$1$** km.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
+        "units": ["km"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [15, 3],
+              [25, 3],
+              [40, 4]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4 - 3 = 1"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-3",
+      "stem_md": "The graph shows a bike ride from home. There is one stop on the way.\n\nHow far is the ride after the stop, in km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The stop is the flat part, from $10$ to $30$ minutes, at $1$ km from home.\n\nThe ride ends at $5$ km. The part after the stop is the difference.\n\nThe answer is **$4$** km.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["km"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 1],
+              [30, 1],
+              [45, 5]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 - 1 = 4"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-4",
+      "stem_md": "The graph shows a bike ride from home. There is one stop on the way.\n\nHow far is the ride after the stop, in km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The stop is the flat part, from $20$ to $30$ minutes, at $2$ km from home.\n\nThe ride ends at $6$ km. The part after the stop is the difference.\n\nThe answer is **$4$** km.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["km"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 2],
+              [30, 2],
+              [50, 6]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 - 2 = 4"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-1",
+      "stem_md": "Ziad walks to school. He takes $20$ minutes to go to a shop, stays there for $10$ minutes, and then walks for $30$ minutes more. He leaves home at $07{:}00$.\n\nHow many minutes after $07{:}00$ does the last part of his distance-time graph begin?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "His graph has three parts: a rising one, a flat one and a rising one.\n\nThe last one begins when the first two are over: $20 + 10 = 30$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-2",
+      "stem_md": "Ziad walks to school. He takes $30$ minutes to go to a shop, stays there for $15$ minutes, and then walks for $50$ minutes more. He leaves home at $07{:}00$.\n\nHow many minutes after $07{:}00$ does the last part of his distance-time graph begin?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "His graph has three parts: a rising one, a flat one and a rising one.\n\nThe last one begins when the first two are over: $30 + 15 = 45$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-3",
+      "stem_md": "Ziad walks to school. He takes $15$ minutes to go to a shop, stays there for $20$ minutes, and then walks for $25$ minutes more. He leaves home at $07{:}00$.\n\nHow many minutes after $07{:}00$ does the last part of his distance-time graph begin?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "His graph has three parts: a rising one, a flat one and a rising one.\n\nThe last one begins when the first two are over: $15 + 20 = 35$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-4",
+      "stem_md": "Ziad walks to school. He takes $10$ minutes to go to a shop, stays there for $5$ minutes, and then walks for $40$ minutes more. He leaves home at $07{:}00$.\n\nHow many minutes after $07{:}00$ does the last part of his distance-time graph begin?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "His graph has three parts: a rising one, a flat one and a rising one.\n\nThe last one begins when the first two are over: $10 + 5 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-1",
+      "stem_md": "On a distance-time graph, a cyclist goes $4$ km in $20$ minutes at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The speed is asked for one hour, so find how far the cyclist goes in $60$ minutes.\n\n$60 \\div 20 = 3$, so the distance is $4 \\times 3 = 12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["km/h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-2",
+      "stem_md": "On a distance-time graph, a cyclist goes $9$ km in $30$ minutes at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The speed is asked for one hour, so find how far the cyclist goes in $60$ minutes.\n\n$60 \\div 30 = 2$, so the distance is $9 \\times 2 = 18$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["km/h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-3",
+      "stem_md": "On a distance-time graph, a cyclist goes $3$ km in $15$ minutes at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The speed is asked for one hour, so find how far the cyclist goes in $60$ minutes.\n\n$60 \\div 15 = 4$, so the distance is $3 \\times 4 = 12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["km/h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-4",
+      "stem_md": "On a distance-time graph, a cyclist goes $2.5$ km in $10$ minutes at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The speed is asked for one hour, so find how far the cyclist goes in $60$ minutes.\n\n$60 \\div 10 = 6$, so the distance is $2.5 \\times 6 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["km/h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t172-1",
+      "stem_md": "The graph shows a journey. It is a straight line.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a point where both are easy: $180$ km after $3$ hours.\n\n$180 \\div 3 = 60$ km/h.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A journey",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [3, 180]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 / 3 = 60"
+      }
+    },
+    {
+      "ref": "bank-t172-2",
+      "stem_md": "The graph shows a journey. It is a straight line.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a point where both are easy: $125$ km after $2.5$ hours.\n\n$125 \\div 2.5 = 50$ km/h.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A journey",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [2.5, 125]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "125 / 2.5 = 50"
+      }
+    },
+    {
+      "ref": "bank-t172-3",
+      "stem_md": "The graph shows a journey. It is a straight line.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a point where both are easy: $120$ km after $1.5$ hours.\n\n$120 \\div 1.5 = 80$ km/h.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A journey",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [1.5, 120]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "120 / 1.5 = 80"
+      }
+    },
+    {
+      "ref": "bank-t172-4",
+      "stem_md": "The graph shows a journey. It is a straight line.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a point where both are easy: $180$ km after $4$ hours.\n\n$180 \\div 4 = 45$ km/h.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A journey",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [4, 180]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 / 4 = 45"
+      }
+    },
+    {
+      "ref": "bank-t169-1",
+      "stem_md": "The point $(-3, y)$ is on the line $y = 5 - 2x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -3$ into the equation.\n\n$-2 \\times (-3) = 6$, so $y = 5 + 6 = 11$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t169-2",
+      "stem_md": "The point $(-2, y)$ is on the line $y = 7 - 3x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -2$ into the equation.\n\n$-3 \\times (-2) = 6$, so $y = 7 + 6 = 13$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "bank-t169-3",
+      "stem_md": "The point $(-5, y)$ is on the line $y = 4 - x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -5$ into the equation.\n\n$-1 \\times (-5) = 5$, so $y = 4 + 5 = 9$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t169-4",
+      "stem_md": "The point $(-1, y)$ is on the line $y = 9 - 4x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -1$ into the equation.\n\n$-4 \\times (-1) = 4$, so $y = 9 + 4 = 13$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "bank-t079-1",
+      "stem_md": "A graph is drawn of $y = 1 - 2x$. The point $(-2, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -2$ into the equation.\n\n$-2 \\times (-2) = 4$, so $k = 1 + 4 = 5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t079-2",
+      "stem_md": "A graph is drawn of $y = 2 - x$. The point $(-3, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -3$ into the equation.\n\n$-1 \\times (-3) = 3$, so $k = 2 + 3 = 5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t079-3",
+      "stem_md": "A graph is drawn of $y = 3 - 2x$. The point $(4, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = 4$ into the equation.\n\n$-2 \\times 4 = -8$, so $k = 3 - 8 = -5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5
+      }
+    },
+    {
+      "ref": "bank-t079-4",
+      "stem_md": "A graph is drawn of $y = -1 + 2x$. The point $(3, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = 3$ into the equation.\n\n$2 \\times 3 = 6$, so $k = -1 + 6 = 5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t174-1",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(25, 3300)$, with dollars across and pounds up.\n\nHow many pounds do you get for $40$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $3300 \\div 25 = 132$ pounds for each dollar.\n\n$40 \\times 132 = 5280$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5280,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "bank-t174-2",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(100, 720)$, with dollars across and pounds up.\n\nHow many pounds do you get for $35$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $720 \\div 100 = 7.2$ pounds for each dollar.\n\n$35 \\times 7.2 = 252$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 252,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "bank-t174-3",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(50, 1900)$, with dollars across and pounds up.\n\nHow many pounds do you get for $30$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $1900 \\div 50 = 38$ pounds for each dollar.\n\n$30 \\times 38 = 1140$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1140,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "bank-t174-4",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(20, 1540)$, with dollars across and pounds up.\n\nHow many pounds do you get for $45$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $1540 \\div 20 = 77$ pounds for each dollar.\n\n$45 \\times 77 = 3465$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3465,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "bank-t380-1",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $30$ dollars and apples $10$ dollars.\n\nFor $1$ kg: $30 \\div 5 = 6$ and $10 \\div 5 = 2$. The difference is $4$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 30,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 10]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 30]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "30/5 - 10/5 = 4"
+      }
+    },
+    {
+      "ref": "bank-t380-2",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $20$ dollars and apples $5$ dollars.\n\nFor $1$ kg: $20 \\div 5 = 4$ and $5 \\div 5 = 1$. The difference is $3$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 5]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 20]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20/5 - 5/5 = 3"
+      }
+    },
+    {
+      "ref": "bank-t380-3",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $25$ dollars and apples $5$ dollars.\n\nFor $1$ kg: $25 \\div 5 = 5$ and $5 \\div 5 = 1$. The difference is $4$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 5]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 25]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "25/5 - 5/5 = 4"
+      }
+    },
+    {
+      "ref": "bank-t380-4",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $25$ dollars and apples $10$ dollars.\n\nFor $1$ kg: $25 \\div 5 = 5$ and $10 \\div 5 = 2$. The difference is $3$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 10]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 25]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "25/5 - 10/5 = 3"
+      }
+    },
+    {
+      "ref": "bank-t381-1",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $120$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $20$ to $25$, so in $10$ minutes it goes up by $1$.\n\n$120$ minutes is $12$ times as long: $20 + 12 \\times 1 = 32$ °C. Do not forget the $20$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 20,
+          "max": 30,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 20],
+              [50, 25]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20 + 5/50*120 = 32"
+      }
+    },
+    {
+      "ref": "bank-t381-2",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $90$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $18$ to $28$, so in $10$ minutes it goes up by $2$.\n\n$90$ minutes is $9$ times as long: $18 + 9 \\times 2 = 36$ °C. Do not forget the $18$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 18,
+          "max": 28,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 18],
+              [50, 28]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "18 + 10/50*90 = 36"
+      }
+    },
+    {
+      "ref": "bank-t381-3",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $80$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $22$ to $27$, so in $10$ minutes it goes up by $1$.\n\n$80$ minutes is $8$ times as long: $22 + 8 \\times 1 = 30$ °C. Do not forget the $22$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 22,
+          "max": 32,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 22],
+              [50, 27]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "22 + 5/50*80 = 30"
+      }
+    },
+    {
+      "ref": "bank-t381-4",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $110$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $16$ to $26$, so in $10$ minutes it goes up by $2$.\n\n$110$ minutes is $11$ times as long: $16 + 11 \\times 2 = 38$ °C. Do not forget the $16$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 16,
+          "max": 26,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 16],
+              [50, 26]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "16 + 10/50*110 = 38"
+      }
+    },
+    {
+      "ref": "bank-t280-1",
+      "stem_md": "The points in the table are all on one straight line.\n\nWork out the missing value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $5$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $57 + 3 \\times 5 = 72$. Do not add $5$ only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "y"],
+          ["5", "27"],
+          ["6", "32"],
+          ["7", "37"],
+          ["11", "57"],
+          ["14", null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "57 + 3*5 = 72"
+      }
+    },
+    {
+      "ref": "bank-t280-2",
+      "stem_md": "The points in the table are all on one straight line.\n\nWork out the missing value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $4$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $41 + 3 \\times 4 = 53$. Do not add $4$ only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 53,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "y"],
+          ["5", "17"],
+          ["6", "21"],
+          ["7", "25"],
+          ["11", "41"],
+          ["14", null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "41 + 3*4 = 53"
+      }
+    },
+    {
+      "ref": "bank-t280-3",
+      "stem_md": "The points in the table are all on one straight line.\n\nWork out the missing value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $3$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $41 + 3 \\times 3 = 50$. Do not add $3$ only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "y"],
+          ["5", "23"],
+          ["6", "26"],
+          ["7", "29"],
+          ["11", "41"],
+          ["14", null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "41 + 3*3 = 50"
+      }
+    },
+    {
+      "ref": "bank-t280-4",
+      "stem_md": "The points in the table are all on one straight line.\n\nWork out the missing value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $6$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $61 + 3 \\times 6 = 79$. Do not add $6$ only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 79,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "y"],
+          ["5", "25"],
+          ["6", "31"],
+          ["7", "37"],
+          ["11", "61"],
+          ["14", null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "61 + 3*6 = 79"
+      }
+    },
+    {
+      "ref": "bank-t171-1",
+      "stem_md": "$y = 2x + 1$ and $y = 7x - 1$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $1$ and $-1$. The distance between these is $2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "bank-t171-2",
+      "stem_md": "$y = 3x + 2$ and $y = x + 4$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $2$ and $4$. The distance between these is $2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "bank-t171-3",
+      "stem_md": "$y = 5x - 2$ and $y = 2x + 7$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $-2$ and $7$. The distance between these is $9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t171-4",
+      "stem_md": "$y = 4x + 3$ and $y = 6x - 3$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $3$ and $-3$. The distance between these is $6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-1",
+      "stem_md": "Hoda's grandmother is 4 times as old as Hoda, plus $6$ years. Write a function for the grandmother's age, and use it.\n\nHow old is her grandmother when Hoda is $12$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "With Hoda's age $w$, the function is $g = 4w + 6$.\n\nPut $w = 12$: $4 \\times 12 + 6 = 54$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["years", "years old"]
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-2",
+      "stem_md": "Hoda's grandmother is 5 times as old as Hoda, plus $5$ years. Write a function for the grandmother's age, and use it.\n\nHow old is her grandmother when Hoda is $12$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "With Hoda's age $w$, the function is $g = 5w + 5$.\n\nPut $w = 12$: $5 \\times 12 + 5 = 65$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 65,
+        "units": ["years", "years old"]
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-3",
+      "stem_md": "Hoda's grandmother is 6 times as old as Hoda, minus $4$ years. Write a function for the grandmother's age, and use it.\n\nHow old is her grandmother when Hoda is $10$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "With Hoda's age $w$, the function is $g = 6w - 4$.\n\nPut $w = 10$: $6 \\times 10 - 4 = 56$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["years", "years old"]
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-4",
+      "stem_md": "Hoda's grandmother is 3 times as old as Hoda, plus $12$ years. Write a function for the grandmother's age, and use it.\n\nHow old is her grandmother when Hoda is $17$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "With Hoda's age $w$, the function is $g = 3w + 12$.\n\nPut $w = 17$: $3 \\times 17 + 12 = 63$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "units": ["years", "years old"]
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0a-k1-1",
+      "stem_md": "The line $y = 3x - 2$ goes through the points $(4, p)$ and $(q, 19)$.\n\nWork out the value of $p + q$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "For the first point put $x = 4$ into the equation: $p = 3 \\times 4 - 2 = 10$.\n\nFor the second point $y = 19$, so $3q - 2 = 19$. Solve it: $q = 7$.\n\nAdd $p$ and $q$.\n\nThe answer is **$17$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 17
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0a-k1-2",
+      "stem_md": "The line $y = 2x + 5$ goes through the points $(6, p)$ and $(q, 11)$.\n\nWork out the value of $p + q$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "For the first point put $x = 6$ into the equation: $p = 2 \\times 6 + 5 = 17$.\n\nFor the second point $y = 11$, so $2q + 5 = 11$. Solve it: $q = 3$.\n\nAdd $p$ and $q$.\n\nThe answer is **$20$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0a-k1-3",
+      "stem_md": "The line $y = 4x - 3$ goes through the points $(5, p)$ and $(q, 5)$.\n\nWork out the value of $p + q$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "For the first point put $x = 5$ into the equation: $p = 4 \\times 5 - 3 = 17$.\n\nFor the second point $y = 5$, so $4q - 3 = 5$. Solve it: $q = 2$.\n\nAdd $p$ and $q$.\n\nThe answer is **$19$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0a-k1-4",
+      "stem_md": "The line $y = -2x + 12$ goes through the points $(3, p)$ and $(q, 2)$.\n\nWork out the value of $p + q$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "For the first point put $x = 3$ into the equation: $p = -2 \\times 3 + 12 = 6$.\n\nFor the second point $y = 2$, so $-2q + 12 = 2$. Solve it: $q = 5$.\n\nAdd $p$ and $q$.\n\nThe answer is **$11$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0b-k1-1",
+      "stem_md": "The lines $x = 2$, $x = 7$, $y = -1$ and $y = 3$ are the sides of a rectangle on a grid of centimetre squares.\n\nWork out its area, in cm$^2$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$x = 2$ and $x = 7$ are vertical lines. The distance between them is $7 - 2 = 5$ cm.\n\n$y = -1$ and $y = 3$ are horizontal lines. The distance between them is $3 - (-1) = 4$ cm.\n\nMultiply the two lengths.\n\nThe answer is **$20$** cm^2.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0b-k1-2",
+      "stem_md": "The lines $x = -3$, $x = 5$, $y = 1$ and $y = 4$ are the sides of a rectangle on a grid of centimetre squares.\n\nWork out its area, in cm$^2$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$x = -3$ and $x = 5$ are vertical lines. The distance between them is $5 - (-3) = 8$ cm.\n\n$y = 1$ and $y = 4$ are horizontal lines. The distance between them is $4 - 1 = 3$ cm.\n\nMultiply the two lengths.\n\nThe answer is **$24$** cm^2.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0b-k1-3",
+      "stem_md": "The lines $x = -2$, $x = 4$, $y = -3$ and $y = 2$ are the sides of a rectangle on a grid of centimetre squares.\n\nWork out its area, in cm$^2$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$x = -2$ and $x = 4$ are vertical lines. The distance between them is $4 - (-2) = 6$ cm.\n\n$y = -3$ and $y = 2$ are horizontal lines. The distance between them is $2 - (-3) = 5$ cm.\n\nMultiply the two lengths.\n\nThe answer is **$30$** cm^2.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0b-k1-4",
+      "stem_md": "The lines $x = 1$, $x = 10$, $y = -2$ and $y = 2$ are the sides of a rectangle on a grid of centimetre squares.\n\nWork out its area, in cm$^2$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$x = 1$ and $x = 10$ are vertical lines. The distance between them is $10 - 1 = 9$ cm.\n\n$y = -2$ and $y = 2$ are horizontal lines. The distance between them is $2 - (-2) = 4$ cm.\n\nMultiply the two lengths.\n\nThe answer is **$36$** cm^2.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-11-11-3-0b-k1-1",
+      "stem_md": "A line has the gradient $4$ and crosses the $y$-axis at $(0, -3)$. The point $(k, 25)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The equation of the line is $y = 4x - 3$.\n\nPut in the point: $4k - 3 = 25$, so $4k = 28$.\n\nDivide by $4$.\n\nThe answer is **$7$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "exam-11-11-3-0b-k1-2",
+      "stem_md": "A line has the gradient $3$ and crosses the $y$-axis at $(0, 5)$. The point $(k, 23)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The equation of the line is $y = 3x + 5$.\n\nPut in the point: $3k + 5 = 23$, so $3k = 18$.\n\nDivide by $3$.\n\nThe answer is **$6$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "exam-11-11-3-0b-k1-3",
+      "stem_md": "A line has the gradient $5$ and crosses the $y$-axis at $(0, -8)$. The point $(k, 12)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The equation of the line is $y = 5x - 8$.\n\nPut in the point: $5k - 8 = 12$, so $5k = 20$.\n\nDivide by $5$.\n\nThe answer is **$4$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "exam-11-11-3-0b-k1-4",
+      "stem_md": "A line has the gradient $2$ and crosses the $y$-axis at $(0, 9)$. The point $(k, 31)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The equation of the line is $y = 2x + 9$.\n\nPut in the point: $2k + 9 = 31$, so $2k = 22$.\n\nDivide by $2$.\n\nThe answer is **$11$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0c-k1-1",
+      "stem_md": "A taxi costs $y = 4x + 15$ pounds for a trip of $x$ km. Karim pays $63$ pounds.\n\nHow many pounds does a trip cost that is twice as long?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out the length of his trip: $4x + 15 = 63$, so $4x = 48$ and $x = 12$ km.\n\nA trip twice as long is $24$ km.\n\nPut $x = 24$ into the equation. The $15$ pounds are paid only once, so the cost is not doubled.\n\nThe answer is **$111$** pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 111,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0c-k1-2",
+      "stem_md": "A taxi costs $y = 6x + 20$ pounds for a trip of $x$ km. Karim pays $68$ pounds.\n\nHow many pounds does a trip cost that is twice as long?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out the length of his trip: $6x + 20 = 68$, so $6x = 48$ and $x = 8$ km.\n\nA trip twice as long is $16$ km.\n\nPut $x = 16$ into the equation. The $20$ pounds are paid only once, so the cost is not doubled.\n\nThe answer is **$116$** pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 116,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0c-k1-3",
+      "stem_md": "A taxi costs $y = 3x + 10$ pounds for a trip of $x$ km. Karim pays $46$ pounds.\n\nHow many pounds does a trip cost that is twice as long?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out the length of his trip: $3x + 10 = 46$, so $3x = 36$ and $x = 12$ km.\n\nA trip twice as long is $24$ km.\n\nPut $x = 24$ into the equation. The $10$ pounds are paid only once, so the cost is not doubled.\n\nThe answer is **$82$** pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 82,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "exam-11-11-2-0c-k1-4",
+      "stem_md": "A taxi costs $y = 5x + 25$ pounds for a trip of $x$ km. Karim pays $70$ pounds.\n\nHow many pounds does a trip cost that is twice as long?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out the length of his trip: $5x + 25 = 70$, so $5x = 45$ and $x = 9$ km.\n\nA trip twice as long is $18$ km.\n\nPut $x = 18$ into the equation. The $25$ pounds are paid only once, so the cost is not doubled.\n\nThe answer is **$115$** pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 115,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    }
+  ],
   "items": [
-    {
-      "lesson": "11-1-0a-writing-a-function",
-      "ref": "fn47-gym-function",
-      "marks": 1
-    },
-    {
-      "lesson": "11-1-0b-using-a-function",
-      "ref": "fn20-negative-output",
-      "marks": 1
-    },
-    {
-      "lesson": "11-2-0a-plotting-a-straight-line-graph",
-      "ref": "ex01-quarter",
-      "marks": 1
-    },
-    {
-      "lesson": "11-2-0b-horizontal-and-vertical-lines",
-      "ref": "ex03-which-vertical",
-      "marks": 1
-    },
-    {
-      "lesson": "11-2-0c-graphs-from-real-life",
-      "ref": "ex12-cost-backwards",
-      "marks": 2
-    },
-    {
-      "lesson": "11-3-0a-gradient",
-      "ref": "gi20-gradient-points",
-      "marks": 1
-    },
-    {
-      "lesson": "11-3-0b-y-mx-c",
-      "ref": "gi21-read-m-c",
-      "marks": 1
-    },
-    {
-      "lesson": "11-4-0a-graphs-with-several-parts",
-      "ref": "ig20-read-distance",
-      "marks": 1
-    },
-    {
-      "lesson": "11-4-0b-speed-from-a-distance-time-graph",
-      "ref": "ig22-train-speed",
-      "marks": 2
-    },
-    {
-      "lesson": "11-4-0c-a-fixed-charge-and-a-rate",
-      "ref": "ig23-f-to-c",
-      "marks": 1
-    },
-    {
-      "lesson": "11-4-0d-the-shape-of-a-graph",
-      "ref": "ig31-story-home",
-      "marks": 2
-    },
-    {
-      "lesson": "11-1-0a-writing-a-function",
-      "ref": "fn52-age-function",
-      "marks": 2
-    },
-    {
-      "lesson": "11-1-0b-using-a-function",
-      "ref": "fn23-which-function",
-      "marks": 1
-    },
-    {
-      "lesson": "11-2-0a-plotting-a-straight-line-graph",
-      "ref": "ex02-negative-input",
-      "marks": 1
-    },
-    {
-      "lesson": "11-2-0b-horizontal-and-vertical-lines",
-      "ref": "ex04-horizontal-equation",
-      "marks": 1
-    },
-    {
-      "lesson": "11-2-0c-graphs-from-real-life",
-      "ref": "ex16-two-plans",
-      "marks": 3
-    },
-    {
-      "lesson": "11-3-0a-gradient",
-      "ref": "gi25-fraction-simplest",
-      "marks": 2
-    },
-    {
-      "lesson": "11-3-0b-y-mx-c",
-      "ref": "gi22-intercept-coords",
-      "marks": 1
-    },
-    {
-      "lesson": "11-4-0a-graphs-with-several-parts",
-      "ref": "ig21-falling-line",
-      "marks": 1
-    },
-    {
-      "lesson": "11-4-0b-speed-from-a-distance-time-graph",
-      "ref": "ig30-copies-rate",
-      "marks": 2
-    },
-    {
-      "lesson": "11-4-0c-a-fixed-charge-and-a-rate",
-      "ref": "ig28-not-double",
-      "marks": 2
-    },
-    {
-      "lesson": "11-4-0d-the-shape-of-a-graph",
-      "ref": "ig33-fixed-charge",
-      "marks": 1
-    },
-    {
-      "lesson": "11-1-0b-using-a-function",
-      "ref": "fn25-rearrange",
-      "marks": 1
-    },
-    {
-      "lesson": "11-2-0a-plotting-a-straight-line-graph",
-      "ref": "ex05-fraction-table",
-      "marks": 2
-    },
-    {
-      "lesson": "11-2-0b-horizontal-and-vertical-lines",
-      "ref": "ex10-point-on-line",
-      "marks": 2
-    },
     {
       "lesson": "11-2-0c-graphs-from-real-life",
       "ref": "ex22-fixed-charge-axis",
-      "marks": 1
+      "marks": 1,
+      "slot": 1
     },
     {
-      "lesson": "11-3-0a-gradient",
-      "ref": "gi26-zero-gradient",
-      "marks": 1
+      "ref": "own-11-11-2-0c-k1-1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-3",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-4",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-3",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-3",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "bank-t077-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t077-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t077-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t077-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
     },
     {
       "lesson": "11-3-0b-y-mx-c",
       "ref": "gi23-parallel-equation",
-      "marks": 1
+      "marks": 1,
+      "slot": 3
+    },
+    {
+      "lesson": "11-3-0b-y-mx-c",
+      "ref": "gi21-read-m-c",
+      "marks": 1,
+      "slot": 3
+    },
+    {
+      "lesson": "11-3-0b-y-mx-c",
+      "ref": "gi22-intercept-coords",
+      "marks": 1,
+      "slot": 3
+    },
+    {
+      "ref": "bank-t078-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t078-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t078-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t078-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t382-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t382-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t382-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t382-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "lesson": "11-4-0c-a-fixed-charge-and-a-rate",
+      "ref": "ig23-f-to-c",
+      "marks": 1,
+      "slot": 4
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
     },
     {
       "lesson": "11-4-0a-graphs-with-several-parts",
       "ref": "ig55-clock-time",
-      "marks": 1
+      "marks": 1,
+      "slot": 5
+    },
+    {
+      "lesson": "11-4-0a-graphs-with-several-parts",
+      "ref": "ig20-read-distance",
+      "marks": 1,
+      "slot": 5
+    },
+    {
+      "lesson": "11-4-0a-graphs-with-several-parts",
+      "ref": "ig21-falling-line",
+      "marks": 1,
+      "slot": 5
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "bank-t281-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "ref": "bank-t281-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "ref": "bank-t281-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "ref": "bank-t281-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "lesson": "11-1-0b-using-a-function",
+      "ref": "fn25-rearrange",
+      "marks": 1,
+      "slot": 6
+    },
+    {
+      "lesson": "11-1-0b-using-a-function",
+      "ref": "fn20-negative-output",
+      "marks": 1,
+      "slot": 6
+    },
+    {
+      "lesson": "11-1-0b-using-a-function",
+      "ref": "fn23-which-function",
+      "marks": 1,
+      "slot": 6
+    },
+    {
+      "ref": "own-11-11-3-0a-k3-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k3-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k3-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k3-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k1-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k1-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k1-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k1-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "lesson": "11-3-0a-gradient",
+      "ref": "gi20-gradient-points",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "11-3-0a-gradient",
+      "ref": "gi26-zero-gradient",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "lesson": "11-1-0a-writing-a-function",
+      "ref": "fn47-gym-function",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-4-0d-k2-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0d-the-shape-of-a-graph"
+    },
+    {
+      "ref": "own-11-11-4-0d-k2-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0d-the-shape-of-a-graph"
+    },
+    {
+      "ref": "own-11-11-4-0d-k2-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0d-the-shape-of-a-graph"
+    },
+    {
+      "ref": "own-11-11-4-0d-k2-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0d-the-shape-of-a-graph"
+    },
+    {
+      "lesson": "11-4-0d-the-shape-of-a-graph",
+      "ref": "ig33-fixed-charge",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "ref": "own-11-11-4-0d-k1-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0d-the-shape-of-a-graph"
+    },
+    {
+      "ref": "own-11-11-4-0d-k1-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0d-the-shape-of-a-graph"
+    },
+    {
+      "ref": "own-11-11-4-0d-k1-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0d-the-shape-of-a-graph"
+    },
+    {
+      "ref": "own-11-11-4-0d-k1-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0d-the-shape-of-a-graph"
+    },
+    {
+      "ref": "bank-t282-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t282-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t282-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t282-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "lesson": "11-2-0a-plotting-a-straight-line-graph",
+      "ref": "ex01-quarter",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "lesson": "11-2-0a-plotting-a-straight-line-graph",
+      "ref": "ex02-negative-input",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "ref": "bank-t351-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "bank-t351-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "bank-t351-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "bank-t351-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "lesson": "11-2-0b-horizontal-and-vertical-lines",
+      "ref": "ex03-which-vertical",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "11-2-0b-horizontal-and-vertical-lines",
+      "ref": "ex04-horizontal-equation",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "lesson": "11-4-0c-a-fixed-charge-and-a-rate",
+      "ref": "ig28-not-double",
+      "marks": 2,
+      "slot": 13
+    },
+    {
+      "ref": "bank-t080-1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "bank-t080-2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "bank-t080-3",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "bank-t080-4",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "lesson": "11-3-0a-gradient",
+      "ref": "gi25-fraction-simplest",
+      "marks": 2,
+      "slot": 14
+    },
+    {
+      "ref": "own-11-11-3-0a-k2-1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k2-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k2-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-3-0a-k2-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-3-0a-gradient"
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0a-graphs-with-several-parts"
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "bank-t172-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "bank-t172-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "bank-t172-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "bank-t172-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "lesson": "11-4-0b-speed-from-a-distance-time-graph",
+      "ref": "ig22-train-speed",
+      "marks": 2,
+      "slot": 16
+    },
+    {
+      "lesson": "11-4-0b-speed-from-a-distance-time-graph",
+      "ref": "ig30-copies-rate",
+      "marks": 2,
+      "slot": 16
+    },
+    {
+      "ref": "bank-t169-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t169-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t169-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t169-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "lesson": "11-2-0a-plotting-a-straight-line-graph",
+      "ref": "ex05-fraction-table",
+      "marks": 2,
+      "slot": 17
+    },
+    {
+      "ref": "bank-t079-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t079-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t079-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t079-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "lesson": "11-2-0c-graphs-from-real-life",
+      "ref": "ex12-cost-backwards",
+      "marks": 2,
+      "slot": 18
+    },
+    {
+      "ref": "bank-t174-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t174-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t174-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t174-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t380-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t380-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t380-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t380-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t381-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t381-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t381-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t381-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "bank-t280-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "ref": "bank-t280-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "ref": "bank-t280-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "ref": "bank-t280-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "lesson": "11-4-0d-the-shape-of-a-graph",
+      "ref": "ig31-story-home",
+      "marks": 2,
+      "slot": 19
+    },
+    {
+      "lesson": "11-2-0b-horizontal-and-vertical-lines",
+      "ref": "ex10-point-on-line",
+      "marks": 2,
+      "slot": 19
+    },
+    {
+      "ref": "bank-t171-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t171-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t171-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t171-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "lesson": "11-1-0a-writing-a-function",
+      "ref": "fn52-age-function",
+      "marks": 2,
+      "slot": 20
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
+    },
+    {
+      "ref": "exam-11-11-2-0a-k1-1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "exam-11-11-2-0a-k1-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "exam-11-11-2-0a-k1-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "exam-11-11-2-0a-k1-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "exam-11-11-2-0b-k1-1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "exam-11-11-2-0b-k1-2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "exam-11-11-2-0b-k1-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "exam-11-11-2-0b-k1-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "exam-11-11-3-0b-k1-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "exam-11-11-3-0b-k1-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "exam-11-11-3-0b-k1-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "exam-11-11-3-0b-k1-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "lesson": "11-2-0c-graphs-from-real-life",
+      "ref": "ex16-two-plans",
+      "marks": 3,
+      "slot": 24
+    },
+    {
+      "ref": "exam-11-11-2-0c-k1-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "exam-11-11-2-0c-k1-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "exam-11-11-2-0c-k1-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "exam-11-11-2-0c-k1-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
     }
   ]
 }

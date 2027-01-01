@@ -4,151 +4,3686 @@
   "title": "Chapter 9: Sequences and functions exam",
   "time_limit_s": 2700,
   "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "bank-t059-1",
+      "stem_md": "The rule from term to term is \"subtract $1.5$\". The 3rd term is $7$.\n\nWork out the 1st term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go backwards, so do the opposite: add $1.5$ for each step.\n\nFrom term 3 to term 1 there are $2$ steps: $7 + 2 \\times 1.5 = 10$. Counting $3$ steps is one too many.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t059-2",
+      "stem_md": "The rule from term to term is \"subtract $2.5$\". The 3rd term is $4$.\n\nWork out the 1st term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go backwards, so do the opposite: add $2.5$ for each step.\n\nFrom term 3 to term 1 there are $2$ steps: $4 + 2 \\times 2.5 = 9$. Counting $3$ steps is one too many.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t059-3",
+      "stem_md": "The rule from term to term is \"subtract $0.5$\". The 4th term is $9$.\n\nWork out the 1st term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go backwards, so do the opposite: add $0.5$ for each step.\n\nFrom term 4 to term 1 there are $3$ steps: $9 + 3 \\times 0.5 = 10.5$. Counting $4$ steps is one too many.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10.5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t059-4",
+      "stem_md": "The rule from term to term is \"subtract $1.5$\". The 3rd term is $2$.\n\nWork out the 1st term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go backwards, so do the opposite: add $1.5$ for each step.\n\nFrom term 3 to term 1 there are $2$ steps: $2 + 2 \\times 1.5 = 5$. Counting $3$ steps is one too many.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-1",
+      "stem_md": "The first term of a sequence is $11$, and each term is $9$ more than the one before. What is its $n$th term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number that is added each time stands in front of $n$.\n\nThen find what is missing at $n = 1$: $9 \\times 1 = 9$, and the first term is $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2n + 9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9n + 11$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9n + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11n + 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-2",
+      "stem_md": "The first term of a sequence is $11$, and each term is $6$ more than the one before. What is its $n$th term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number that is added each time stands in front of $n$.\n\nThen find what is missing at $n = 1$: $6 \\times 1 = 6$, and the first term is $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5n + 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6n + 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6n + 11$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11n + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-3",
+      "stem_md": "The first term of a sequence is $13$, and each term is $4$ more than the one before. What is its $n$th term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number that is added each time stands in front of $n$.\n\nThen find what is missing at $n = 1$: $4 \\times 1 = 4$, and the first term is $13$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4n + 13$"
+        },
+        {
+          "id": "b",
+          "text_md": "$13n + 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4n + 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9n + 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-4",
+      "stem_md": "The first term of a sequence is $11$, and each term is $8$ more than the one before. What is its $n$th term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number that is added each time stands in front of $n$.\n\nThen find what is missing at $n = 1$: $8 \\times 1 = 8$, and the first term is $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8n + 11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3n + 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8n + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11n + 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k2-1",
+      "stem_md": "A function gives $y = 7$ when $x = 2$, and $y = 16$ when $x = 5$. Which function is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each function with both pairs of values. A wrong one can fit the first pair by chance.\n\nFor $x = 5$: $3 \\times 5 + 1 = 16$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 5x - 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3x + 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x + 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k2-2",
+      "stem_md": "A function gives $y = 10$ when $x = 3$, and $y = 22$ when $x = 6$. Which function is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each function with both pairs of values. A wrong one can fit the first pair by chance.\n\nFor $x = 6$: $4 \\times 6 - 2 = 22$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 5x - 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 2x + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3x + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4x - 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k2-3",
+      "stem_md": "A function gives $y = 8$ when $x = 1$, and $y = 23$ when $x = 4$. Which function is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each function with both pairs of values. A wrong one can fit the first pair by chance.\n\nFor $x = 4$: $5 \\times 4 + 3 = 23$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 8x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x + 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 6x + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3x + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k2-4",
+      "stem_md": "A function gives $y = 6$ when $x = 4$, and $y = 16$ when $x = 9$. Which function is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each function with both pairs of values. A wrong one can fit the first pair by chance.\n\nFor $x = 9$: $2 \\times 9 - 2 = 16$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x - 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 4x - 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x - 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x + 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-1",
+      "stem_md": "A sequence begins $5, \\; 8, \\; 11, \\; 14$\n\nWhich position-to-term rule does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms go up in steps of $3$, so the rule has $3 \\times$ position number.\n\nCheck with position $1$: $3 \\times 1 = 3$, but the first term is $5$. So add $2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add $3$ to the position number"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply the position number by $5$, then add $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the position number by $3$, then add $5$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply the position number by $3$, then add $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-2",
+      "stem_md": "A sequence begins $7, \\; 11, \\; 15, \\; 19$\n\nWhich position-to-term rule does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms go up in steps of $4$, so the rule has $4 \\times$ position number.\n\nCheck with position $1$: $4 \\times 1 = 4$, but the first term is $7$. So add $3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply the position number by $7$, then add $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply the position number by $4$, then add $7$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the position number by $4$, then add $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "Add $4$ to the position number"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-3",
+      "stem_md": "A sequence begins $6, \\; 8, \\; 10, \\; 12$\n\nWhich position-to-term rule does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms go up in steps of $2$, so the rule has $2 \\times$ position number.\n\nCheck with position $1$: $2 \\times 1 = 2$, but the first term is $6$. So add $4$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add $2$ to the position number"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply the position number by $2$, then add $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the position number by $2$, then add $6$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply the position number by $6$, then add $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-4",
+      "stem_md": "A sequence begins $6, \\; 11, \\; 16, \\; 21$\n\nWhich position-to-term rule does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms go up in steps of $5$, so the rule has $5 \\times$ position number.\n\nCheck with position $1$: $5 \\times 1 = 5$, but the first term is $6$. So add $1$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply the position number by $5$, then add $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "Add $5$ to the position number"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the position number by $5$, then add $1$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply the position number by $6$, then add $5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-1",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"multiply by $2$, then add $1$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule on the first term to get the second. Then use it again on the second term.\n\nSecond term: $3 \\times 2 + 1 = 7$.\n\nThird term: $7 \\times 2 + 1 = 15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-2",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"multiply by $3$, then subtract $1$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule on the first term to get the second. Then use it again on the second term.\n\nSecond term: $2 \\times 3 - 1 = 5$.\n\nThird term: $5 \\times 3 - 1 = 14$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-3",
+      "stem_md": "The first term of a sequence is $5$. The rule from term to term is \"multiply by $2$, then subtract $3$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule on the first term to get the second. Then use it again on the second term.\n\nSecond term: $5 \\times 2 - 3 = 7$.\n\nThird term: $7 \\times 2 - 3 = 11$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-4",
+      "stem_md": "The first term of a sequence is $1$. The rule from term to term is \"multiply by $4$, then add $2$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule on the first term to get the second. Then use it again on the second term.\n\nSecond term: $1 \\times 4 + 2 = 6$.\n\nThird term: $6 \\times 4 + 2 = 26$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-1",
+      "stem_md": "A sequence begins $2, \\; 5, \\; 11, \\; 23$\n\nWhich rule from term to term does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rule must work for every step, not only for the first one. Test each rule on the second and the third term too.\n\n$2 \\times 2 + 1 = 5$, $5 \\times 2 + 1 = 11$ and $11 \\times 2 + 1 = 23$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply by $2$, then add $1$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply by $1$, then add $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply by $2$, then add $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply by $3$, then subtract $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-2",
+      "stem_md": "A sequence begins $4, \\; 7, \\; 13, \\; 25$\n\nWhich rule from term to term does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rule must work for every step, not only for the first one. Test each rule on the second and the third term too.\n\n$4 \\times 2 - 1 = 7$, $7 \\times 2 - 1 = 13$ and $13 \\times 2 - 1 = 25$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply by $3$, then subtract $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply by $1$, then add $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply by $2$, then subtract $1$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply by $2$, then add $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-3",
+      "stem_md": "A sequence begins $1, \\; 5, \\; 17, \\; 53$\n\nWhich rule from term to term does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rule must work for every step, not only for the first one. Test each rule on the second and the third term too.\n\n$1 \\times 3 + 2 = 5$, $5 \\times 3 + 2 = 17$ and $17 \\times 3 + 2 = 53$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply by $5$, then add $0$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply by $2$, then add $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply by $3$, then add $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply by $4$, then add $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-4",
+      "stem_md": "A sequence begins $6, \\; 10, \\; 18, \\; 34$\n\nWhich rule from term to term does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rule must work for every step, not only for the first one. Test each rule on the second and the third term too.\n\n$6 \\times 2 - 2 = 10$, $10 \\times 2 - 2 = 18$ and $18 \\times 2 - 2 = 34$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply by $2$, then subtract $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply by $3$, then subtract $8$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply by $1$, then add $4$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply by $2$, then add $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t275-1",
+      "stem_md": "A sequence begins $22, \\; 17, \\; 12, \\; 7$ and goes on in the same way.\n\nWhich of these numbers is in the sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sequence goes down by $5$ from $22$, so the distance from $22$ must be a multiple of $5$.\n\n$22 - (-23) = 45 = 9 \\times 5$, so $-23$ is in it. The other distances are not multiples of $5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-24$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-23$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t275-2",
+      "stem_md": "A sequence begins $19, \\; 15, \\; 11, \\; 7$ and goes on in the same way.\n\nWhich of these numbers is in the sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sequence goes down by $4$ from $19$, so the distance from $19$ must be a multiple of $4$.\n\n$19 - (-21) = 40 = 10 \\times 4$, so $-21$ is in it. The other distances are not multiples of $4$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-23$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-21$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-18$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t275-3",
+      "stem_md": "A sequence begins $25, \\; 19, \\; 13, \\; 7$ and goes on in the same way.\n\nWhich of these numbers is in the sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sequence goes down by $6$ from $25$, so the distance from $25$ must be a multiple of $6$.\n\n$25 - (-17) = 42 = 7 \\times 6$, so $-17$ is in it. The other distances are not multiples of $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-17$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-15$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-25$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t275-4",
+      "stem_md": "A sequence begins $16, \\; 9, \\; 2, \\; -5$ and goes on in the same way.\n\nWhich of these numbers is in the sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sequence goes down by $7$ from $16$, so the distance from $16$ must be a multiple of $7$.\n\n$16 - (-26) = 42 = 6 \\times 7$, so $-26$ is in it. The other distances are not multiples of $7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-28$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-26$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k1-1",
+      "stem_md": "The $n$th term of a sequence is $4n + 3$. One of its terms is $59$.\n\nWhat is the position of this term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Make an equation: $4n + 3 = 59$.\n\nSubtract $3$: $4n = 56$. Then divide by $4$. The position must be a whole number.\n\nThe answer is **$14$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k1-2",
+      "stem_md": "The $n$th term of a sequence is $6n - 1$. One of its terms is $77$.\n\nWhat is the position of this term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Make an equation: $6n - 1 = 77$.\n\nAdd $1$: $6n = 78$. Then divide by $6$. The position must be a whole number.\n\nThe answer is **$13$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k1-3",
+      "stem_md": "The $n$th term of a sequence is $3n + 8$. One of its terms is $68$.\n\nWhat is the position of this term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Make an equation: $3n + 8 = 68$.\n\nSubtract $8$: $3n = 60$. Then divide by $3$. The position must be a whole number.\n\nThe answer is **$20$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k1-4",
+      "stem_md": "The $n$th term of a sequence is $7n + 2$. One of its terms is $86$.\n\nWhat is the position of this term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Make an equation: $7n + 2 = 86$.\n\nSubtract $2$: $7n = 84$. Then divide by $7$. The position must be a whole number.\n\nThe answer is **$12$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k2-1",
+      "stem_md": "The $n$th term of a sequence is $5n + 2$. Is $70$ a term of this sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Suppose that it is a term: $5n + 2 = 70$, so $5n = 68$.\n\n$n$ is a position, so it must be a whole number. But $68 \\div 5 = 13.6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because $68$ does not divide exactly by $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because $70$ is too large"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because $70$ is greater than $7$"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because $68$ divides exactly by $5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k2-2",
+      "stem_md": "The $n$th term of a sequence is $4n + 1$. Is $50$ a term of this sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Suppose that it is a term: $4n + 1 = 50$, so $4n = 49$.\n\n$n$ is a position, so it must be a whole number. But $49 \\div 4 = 12.25$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because $50$ is greater than $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because $49$ does not divide exactly by $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "No, because $50$ is too large"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because $49$ divides exactly by $4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k2-3",
+      "stem_md": "The $n$th term of a sequence is $6n + 5$. Is $90$ a term of this sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Suppose that it is a term: $6n + 5 = 90$, so $6n = 85$.\n\n$n$ is a position, so it must be a whole number. But $85 \\div 6 = 14.17\\ldots$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because $85$ does not divide exactly by $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because $90$ is too large"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because $90$ is greater than $11$"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because $85$ divides exactly by $6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k2-4",
+      "stem_md": "The $n$th term of a sequence is $3n + 2$. Is $100$ a term of this sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Suppose that it is a term: $3n + 2 = 100$, so $3n = 98$.\n\n$n$ is a position, so it must be a whole number. But $98 \\div 3 = 32.67\\ldots$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because $98$ divides exactly by $3$"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because $100$ is greater than $5$"
+        },
+        {
+          "id": "c",
+          "text_md": "No, because $98$ does not divide exactly by $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because $100$ is too large"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k4-1",
+      "stem_md": "All the terms of the sequence with $n$th term $2n + 1$ are odd. Which number can be one of them?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms are $3$, $5$, $7$ and so on, because $n$ begins at $1$.\n\nSo a term is odd and at least $3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$75$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$74$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k4-2",
+      "stem_md": "The $n$th term of a sequence is $10n$. Which number is not a term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms are $10$, $20$, $30$ and so on: the multiples of $10$.\n\nLook for the number that does not end in $0$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$205$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$200$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k4-3",
+      "stem_md": "The $n$th term of a sequence is $5n - 3$. What is the last digit of every term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$5n$ always ends in $5$ or $0$.\n\nSubtract $3$ from each: $5 - 3 = 2$ and $10 - 3 = 7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It can be any digit"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ or $8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0$ or $5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$ or $7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k4-4",
+      "stem_md": "The $n$th term of a sequence is $4n + 2$. Why is $41$ not a term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$4n$ is always even, and adding $2$ keeps it even.\n\n$41$ is odd. The sequence has no last term.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$41$ is greater than the last term"
+        },
+        {
+          "id": "b",
+          "text_md": "All the terms are even"
+        },
+        {
+          "id": "c",
+          "text_md": "All the terms are odd"
+        },
+        {
+          "id": "d",
+          "text_md": "$41$ is a prime number"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t276-1",
+      "stem_md": "A function machine subtracts $3$ and then adds $7$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtracting $3$ and adding $7$ together is $-3 + 7 = 4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t276-2",
+      "stem_md": "A function machine subtracts $5$ and then adds $14$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtracting $5$ and adding $14$ together is $-5 + 14 = 9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t276-3",
+      "stem_md": "A function machine subtracts $8$ and then adds $2$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtracting $8$ and adding $2$ together is $-8 + 2 = -6$. Adding $-6$ is the same as subtracting $6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t276-4",
+      "stem_md": "A function machine subtracts $9$ and then adds $4$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtracting $9$ and adding $4$ together is $-9 + 4 = -5$. Adding $-5$ is the same as subtracting $5$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-1",
+      "stem_md": "A function is $y = x + 9$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The inverse function goes back from the output to the input, so it does the opposite step.\n\nThe opposite of adding $9$ is subtracting it.\n\nThe answer is **$y - 9$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y-9"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-2",
+      "stem_md": "A function is $y = x - 14$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The inverse function goes back from the output to the input, so it does the opposite step.\n\nThe opposite of subtracting $14$ is adding it.\n\nThe answer is **$y + 14$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y+14"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-3",
+      "stem_md": "A function is $y = x + 23$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The inverse function goes back from the output to the input, so it does the opposite step.\n\nThe opposite of adding $23$ is subtracting it.\n\nThe answer is **$y - 23$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y-23"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-4",
+      "stem_md": "A function is $y = x - 6$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The inverse function goes back from the output to the input, so it does the opposite step.\n\nThe opposite of subtracting $6$ is adding it.\n\nThe answer is **$y + 6$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y+6"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-1",
+      "stem_md": "Work out the input $x$ when the output $y$ is $39$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go back through the machine from right to left, and do the opposite of each step.\n\n$39 - 7 = 32$, then $32 \\div 4 = 8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 4", "+ 7"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "4*8 + 7 = 39"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-2",
+      "stem_md": "Work out the input $x$ when the output $y$ is $49$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go back through the machine from right to left, and do the opposite of each step.\n\n$49 + 5 = 54$, then $54 \\div 6 = 9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 6", "− 5"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "6*9 + -5 = 49"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-3",
+      "stem_md": "Work out the input $x$ when the output $y$ is $38$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go back through the machine from right to left, and do the opposite of each step.\n\n$38 - 5 = 33$, then $33 \\div 3 = 11$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 3", "+ 5"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "3*11 + 5 = 38"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-4",
+      "stem_md": "Work out the input $x$ when the output $y$ is $33$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go back through the machine from right to left, and do the opposite of each step.\n\n$33 + 9 = 42$, then $42 \\div 7 = 6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 7", "− 9"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "7*6 + -9 = 33"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-1",
+      "stem_md": "What is the inverse of the function $y = 6x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Say what the function does to $x$, step by step: it multiplies by $6$.\n\nThe inverse undoes this from the end to the start: it divides by $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 6y$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = \\dfrac{6}{y}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = \\dfrac{y}{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = y - 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-2",
+      "stem_md": "What is the inverse of the function $y = \\dfrac{x}{5}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Say what the function does to $x$, step by step: it divides by $5$.\n\nThe inverse undoes this from the end to the start: it multiplies by $5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 5y$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = y + 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = y - 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = \\dfrac{y}{5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-3",
+      "stem_md": "What is the inverse of the function $y = 4(x - 3)$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Say what the function does to $x$, step by step: it subtracts $3$, then multiplies by $4$.\n\nThe inverse undoes this from the end to the start: it divides by $4$, then adds $3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = \\dfrac{y}{4} - 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = \\dfrac{y + 3}{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = \\dfrac{y}{4} + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 4(y + 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-4",
+      "stem_md": "What is the inverse of the function $y = \\dfrac{x}{2} + 7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Say what the function does to $x$, step by step: it divides by $2$, then adds $7$.\n\nThe inverse undoes this from the end to the start: it subtracts $7$, then multiplies by $2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = \\dfrac{y}{2} - 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 2y - 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 2(y + 7)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 2(y - 7)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t058-1",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{2} + 5$.\n\nWork out the $6$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 6$ into the rule.\n\n$6 \\div 2 + 5 = 3 + 5 = 8$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "bank-t058-2",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{3} + 4$.\n\nWork out the $12$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 12$ into the rule.\n\n$12 \\div 3 + 4 = 4 + 4 = 8$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "bank-t058-3",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{4} + 7$.\n\nWork out the $20$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 20$ into the rule.\n\n$20 \\div 4 + 7 = 5 + 7 = 12$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "bank-t058-4",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{5} + 2$.\n\nWork out the $15$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 15$ into the rule.\n\n$15 \\div 5 + 2 = 3 + 2 = 5$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t274-1",
+      "stem_md": "Look at the pattern in these calculations.\n\n$3^2 - 1^2 = 8$\n\n$4^2 - 2^2 = 12$\n\n$5^2 - 3^2 = 16$\n\nWork out the answer of the $10$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $4$ each time, from $8$.\n\nThe $10$th answer is $8 + 9 \\times 4 = 44$. Check: $12^2 - 10^2 = 44$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t274-2",
+      "stem_md": "Look at the pattern in these calculations.\n\n$4^2 - 1^2 = 15$\n\n$5^2 - 2^2 = 21$\n\n$6^2 - 3^2 = 27$\n\nWork out the answer of the $9$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $6$ each time, from $15$.\n\nThe $9$th answer is $15 + 8 \\times 6 = 63$. Check: $12^2 - 9^2 = 63$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t274-3",
+      "stem_md": "Look at the pattern in these calculations.\n\n$5^2 - 1^2 = 24$\n\n$6^2 - 2^2 = 32$\n\n$7^2 - 3^2 = 40$\n\nWork out the answer of the $8$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $8$ each time, from $24$.\n\nThe $8$th answer is $24 + 7 \\times 8 = 80$. Check: $12^2 - 8^2 = 80$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t274-4",
+      "stem_md": "Look at the pattern in these calculations.\n\n$6^2 - 1^2 = 35$\n\n$7^2 - 2^2 = 45$\n\n$8^2 - 3^2 = 55$\n\nWork out the answer of the $12$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $10$ each time, from $35$.\n\nThe $12$th answer is $35 + 11 \\times 10 = 145$. Check: $17^2 - 12^2 = 145$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 145,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-1",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWrite the equation of the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "See how much $y$ changes when $x$ changes: from $x = 1$ to $x = 4$ is $3$, and $y$ changes by $9$. So $y$ changes by $3$ for each $1$.\n\nThat gives $3x$. Then find what is missing: $3 \\times 1 = 3$, and $y$ is $5$.\n\nThe answer is **$3x + 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3x+2"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "1", "4", "6"],
+          ["y", "5", "14", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*6 + 2 = 20"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-2",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWrite the equation of the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "See how much $y$ changes when $x$ changes: from $x = 2$ to $x = 3$ is $1$, and $y$ changes by $5$. So $y$ changes by $5$ for each $1$.\n\nThat gives $5x$. Then find what is missing: $5 \\times 2 = 10$, and $y$ is $7$.\n\nThe answer is **$5x - 3$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5x-3"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "2", "3", "7"],
+          ["y", "7", "12", "32"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5*7 + -3 = 32"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-3",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWrite the equation of the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "See how much $y$ changes when $x$ changes: from $x = 0$ to $x = 5$ is $5$, and $y$ changes by $10$. So $y$ changes by $2$ for each $1$.\n\nThat gives $2x$. Then find what is missing: $2 \\times 0 = 0$, and $y$ is $9$.\n\nThe answer is **$2x + 9$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x+9"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "0", "5", "8"],
+          ["y", "9", "19", "25"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*8 + 9 = 25"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-4",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWrite the equation of the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "See how much $y$ changes when $x$ changes: from $x = 1$ to $x = 3$ is $2$, and $y$ changes by $8$. So $y$ changes by $4$ for each $1$.\n\nThat gives $4x$. Then find what is missing: $4 \\times 1 = 4$, and $y$ is $3$.\n\nThe answer is **$4x - 1$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4x-1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "1", "3", "10"],
+          ["y", "3", "11", "39"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4*10 + -1 = 39"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-1",
+      "stem_md": "In a linear function, $y$ goes up by $16$ when $x$ goes up by $2$. When $x = 0$, $y = 3$.\n\nWork out the value of $y$ when $x = 10$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the change of $y$ for each $1$: $16 \\div 2 = 8$.\n\nThe function starts at $3$, so $y = 8x + 3$.\n\nPut $x = 10$.\n\nThe answer is **$83$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 83
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-2",
+      "stem_md": "In a linear function, $y$ goes up by $12$ when $x$ goes up by $3$. When $x = 0$, $y = 5$.\n\nWork out the value of $y$ when $x = 10$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the change of $y$ for each $1$: $12 \\div 3 = 4$.\n\nThe function starts at $5$, so $y = 4x + 5$.\n\nPut $x = 10$.\n\nThe answer is **$45$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-3",
+      "stem_md": "In a linear function, $y$ goes up by $20$ when $x$ goes up by $4$. When $x = 0$, $y = 1$.\n\nWork out the value of $y$ when $x = 10$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the change of $y$ for each $1$: $20 \\div 4 = 5$.\n\nThe function starts at $1$, so $y = 5x + 1$.\n\nPut $x = 10$.\n\nThe answer is **$51$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 51
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-4",
+      "stem_md": "In a linear function, $y$ goes up by $35$ when $x$ goes up by $5$. When $x = 0$, $y = 2$.\n\nWork out the value of $y$ when $x = 10$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the change of $y$ for each $1$: $35 \\div 5 = 7$.\n\nThe function starts at $2$, so $y = 7x + 2$.\n\nPut $x = 10$.\n\nThe answer is **$72$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-1",
+      "stem_md": "A function is $y = 5x + 2$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The function multiplies by $5$, then adds $2$. The inverse does the opposite steps in the opposite order.\n\nFirst subtract $2$, then divide the whole result by $5$.\n\nThe answer is **$\\dfrac{y - 2}{5}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(y-2)/5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-2",
+      "stem_md": "A function is $y = 3x - 8$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The function multiplies by $3$, then subtracts $8$. The inverse does the opposite steps in the opposite order.\n\nFirst add $8$, then divide the whole result by $3$.\n\nThe answer is **$\\dfrac{y + 8}{3}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(y+8)/3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-3",
+      "stem_md": "A function is $y = 7x + 4$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The function multiplies by $7$, then adds $4$. The inverse does the opposite steps in the opposite order.\n\nFirst subtract $4$, then divide the whole result by $7$.\n\nThe answer is **$\\dfrac{y - 4}{7}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(y-4)/7"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-4",
+      "stem_md": "A function is $y = 2x - 9$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The function multiplies by $2$, then subtracts $9$. The inverse does the opposite steps in the opposite order.\n\nFirst add $9$, then divide the whole result by $2$.\n\nThe answer is **$\\dfrac{y + 9}{2}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(y+9)/2"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t057-1",
+      "stem_md": "The first four terms of a linear sequence are\n\n$3.4, \\; 2.8, \\; 2.2, \\; 1.6$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms change by $-0.6$ each time, so the $n$th term begins with $-0.6n$.\n\nThe term before the first would be $3.4 + 0.6 = 4$.\n\nSo the $n$th term is $4 - 0.6n$. Check with $n = 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4-0.6n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t057-2",
+      "stem_md": "The first four terms of a linear sequence are\n\n$3.1, \\; 2.3, \\; 1.5, \\; 0.7$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms change by $-0.8$ each time, so the $n$th term begins with $-0.8n$.\n\nThe term before the first would be $3.1 + 0.8 = 3.9$.\n\nSo the $n$th term is $3.9 - 0.8n$. Check with $n = 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3.9-0.8n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t057-3",
+      "stem_md": "The first four terms of a linear sequence are\n\n$5.2, \\; 4.8, \\; 4.4, \\; 4$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms change by $-0.4$ each time, so the $n$th term begins with $-0.4n$.\n\nThe term before the first would be $5.2 + 0.4 = 5.6$.\n\nSo the $n$th term is $5.6 - 0.4n$. Check with $n = 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5.6-0.4n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t057-4",
+      "stem_md": "The first four terms of a linear sequence are\n\n$7.5, \\; 6, \\; 4.5, \\; 3$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms change by $-1.5$ each time, so the $n$th term begins with $-1.5n$.\n\nThe term before the first would be $7.5 + 1.5 = 9$.\n\nSo the $n$th term is $9 - 1.5n$. Check with $n = 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9-1.5n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t273-1",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nWrite an expression for the number of matchsticks in Pattern $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $4$ matchsticks and Pattern $2$ has $7$. Each step adds $3$, so the rule starts with $3n$.\n\nFor $n = 1$ that gives $3$, which is $1$ too few. The expression is $3n + 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n+1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 4,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "pattern_rule": {
+          "times": 3,
+          "plus": 1
+        }
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t273-2",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nWrite an expression for the number of matchsticks in Pattern $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $5$ matchsticks and Pattern $2$ has $9$. Each step adds $4$, so the rule starts with $4n$.\n\nFor $n = 1$ that gives $4$, which is $1$ too few. The expression is $4n + 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4n+1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [2, 4, 6]
+        }
+      },
+      "figure_check": {
+        "pattern_rule": {
+          "times": 4,
+          "plus": 1
+        }
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t273-3",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nWrite an expression for the number of matchsticks in Pattern $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $6$ matchsticks and Pattern $2$ has $11$. Each step adds $5$, so the rule starts with $5n$.\n\nFor $n = 1$ that gives $5$, which is $1$ too few. The expression is $5n + 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5n+1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 6,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "pattern_rule": {
+          "times": 5,
+          "plus": 1
+        }
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t273-4",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nWrite an expression for the number of matchsticks in Pattern $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $3$ matchsticks and Pattern $2$ has $5$. Each step adds $2$, so the rule starts with $2n$.\n\nFor $n = 1$ that gives $2$, which is $1$ too few. The expression is $2n + 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2n+1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "pattern_rule": {
+          "times": 2,
+          "plus": 1
+        }
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-1",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$7, \\; 11, \\; 15, \\; 19$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go up by $4$ each time, so begin with $4n$.\n\nFor $n = 1$, $4n$ is $4$, but the first term is $7$. So add $3$.\n\nThe answer is **$4n + 3$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4n+3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-2",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$1, \\; 7, \\; 13, \\; 19$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go up by $6$ each time, so begin with $6n$.\n\nFor $n = 1$, $6n$ is $6$, but the first term is $1$. So subtract $5$.\n\nThe answer is **$6n - 5$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6n-5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-3",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$11, \\; 14, \\; 17, \\; 20$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go up by $3$ each time, so begin with $3n$.\n\nFor $n = 1$, $3n$ is $3$, but the first term is $11$. So add $8$.\n\nThe answer is **$3n + 8$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n+8"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-4",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$5, \\; 12, \\; 19, \\; 26$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go up by $7$ each time, so begin with $7n$.\n\nFor $n = 1$, $7n$ is $7$, but the first term is $5$. So subtract $2$.\n\nThe answer is **$7n - 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7n-2"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-1",
+      "stem_md": "A sequence begins $-15, \\; -10, \\; -5, \\; 0$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between two terms next to each other. Take care with the negative ones: from $-15$ to $-10$ is $+5$.\n\nSo begin with $5n$. For $n = 1$ that is $5$, and the first term is $-15$, so subtract $20$.\n\nThe answer is **$5n - 20$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5n-20"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-2",
+      "stem_md": "A sequence begins $-11, \\; -7, \\; -3, \\; 1$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between two terms next to each other. Take care with the negative ones: from $-11$ to $-7$ is $+4$.\n\nSo begin with $4n$. For $n = 1$ that is $4$, and the first term is $-11$, so subtract $15$.\n\nThe answer is **$4n - 15$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4n-15"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-3",
+      "stem_md": "A sequence begins $-22, \\; -14, \\; -6, \\; 2$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between two terms next to each other. Take care with the negative ones: from $-22$ to $-14$ is $+8$.\n\nSo begin with $8n$. For $n = 1$ that is $8$, and the first term is $-22$, so subtract $30$.\n\nThe answer is **$8n - 30$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8n-30"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-4",
+      "stem_md": "A sequence begins $-8, \\; -5, \\; -2, \\; 1$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between two terms next to each other. Take care with the negative ones: from $-8$ to $-5$ is $+3$.\n\nSo begin with $3n$. For $n = 1$ that is $3$, and the first term is $-8$, so subtract $11$.\n\nThe answer is **$3n - 11$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n-11"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t060-1",
+      "stem_md": "Work out the output when the input is $-4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go through the machine from left to right.\n\n$-4 \\times 3 = -12$, then $-12 - 5 = -17$. Subtracting from a negative number makes it smaller.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -17
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 3", "− 5"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": -4
+      }
+    },
+    {
+      "ref": "bank-t060-2",
+      "stem_md": "Work out the output when the input is $-2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go through the machine from left to right.\n\n$-2 \\times 4 = -8$, then $-8 - 3 = -11$. Subtracting from a negative number makes it smaller.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -11
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 4", "− 3"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": -2
+      }
+    },
+    {
+      "ref": "bank-t060-3",
+      "stem_md": "Work out the output when the input is $-3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go through the machine from left to right.\n\n$-3 \\times 5 = -15$, then $-15 - 8 = -23$. Subtracting from a negative number makes it smaller.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -23
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 5", "− 8"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": -3
+      }
+    },
+    {
+      "ref": "bank-t060-4",
+      "stem_md": "Work out the output when the input is $-1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go through the machine from left to right.\n\n$-1 \\times 6 = -6$, then $-6 - 7 = -13$. Subtracting from a negative number makes it smaller.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -13
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 6", "− 7"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": -1
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-1",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $3$, then add $5$\". The second term is $41$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the steps in the opposite order.\n\nThe last step was to add $5$, so subtract it: $41 - 5 = 36$.\n\nThen divide by $3$.\n\nThe answer is **$12$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-2",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $2$, then subtract $7$\". The second term is $23$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the steps in the opposite order.\n\nThe last step was to subtract $7$, so add it: $23 + 7 = 30$.\n\nThen divide by $2$.\n\nThe answer is **$15$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-3",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $4$, then add $1$\". The second term is $45$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the steps in the opposite order.\n\nThe last step was to add $1$, so subtract it: $45 - 1 = 44$.\n\nThen divide by $4$.\n\nThe answer is **$11$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-4",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $5$, then subtract $2$\". The second term is $48$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the steps in the opposite order.\n\nThe last step was to subtract $2$, so add it: $48 + 2 = 50$.\n\nThen divide by $5$.\n\nThe answer is **$10$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "bank-t271-1",
+      "stem_md": "A sequence begins $2, \\; 5, \\; 8, \\; 11$\n\nEach term is multiplied by $2$, then $2$ is added, and then the result is divided by $3$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $3$.\n\nMultiplying by $2$ makes the steps $2$ times as big: $6$. Adding $2$ moves every term by the same amount, so the steps do not change. Dividing by $3$ gives $6 \\div 3 = 2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t271-2",
+      "stem_md": "A sequence begins $4, \\; 10, \\; 16, \\; 22$\n\nEach term is multiplied by $3$, then $1$ is added, and then the result is divided by $2$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $6$.\n\nMultiplying by $3$ makes the steps $3$ times as big: $18$. Adding $1$ moves every term by the same amount, so the steps do not change. Dividing by $2$ gives $18 \\div 2 = 9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t271-3",
+      "stem_md": "A sequence begins $5, \\; 9, \\; 13, \\; 17$\n\nEach term is multiplied by $3$, then $2$ is added, and then the result is divided by $4$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $4$.\n\nMultiplying by $3$ makes the steps $3$ times as big: $12$. Adding $2$ moves every term by the same amount, so the steps do not change. Dividing by $4$ gives $12 \\div 4 = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t271-4",
+      "stem_md": "A sequence begins $1, \\; 6, \\; 11, \\; 16$\n\nEach term is multiplied by $4$, then $3$ is added, and then the result is divided by $2$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $5$.\n\nMultiplying by $4$ makes the steps $4$ times as big: $20$. Adding $3$ moves every term by the same amount, so the steps do not change. Dividing by $2$ gives $20 \\div 2 = 10$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-1",
+      "stem_md": "The first term of a sequence is $40$. The rule from term to term is \"divide by $2$, then add $4$\".\n\nWork out the third term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Follow the two steps in order each time: first divide, then add.\n\nSecond term: $40 \\div 2 + 4 = 24$.\n\nThird term: $24 \\div 2 + 4 = 16$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-2",
+      "stem_md": "The first term of a sequence is $60$. The rule from term to term is \"divide by $2$, then add $6$\".\n\nWork out the third term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Follow the two steps in order each time: first divide, then add.\n\nSecond term: $60 \\div 2 + 6 = 36$.\n\nThird term: $36 \\div 2 + 6 = 24$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-3",
+      "stem_md": "The first term of a sequence is $100$. The rule from term to term is \"divide by $5$, then add $10$\".\n\nWork out the third term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Follow the two steps in order each time: first divide, then add.\n\nSecond term: $100 \\div 5 + 10 = 30$.\n\nThird term: $30 \\div 5 + 10 = 16$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-4",
+      "stem_md": "The first term of a sequence is $54$. The rule from term to term is \"divide by $3$, then add $3$\".\n\nWork out the third term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Follow the two steps in order each time: first divide, then add.\n\nSecond term: $54 \\div 3 + 3 = 21$.\n\nThird term: $21 \\div 3 + 3 = 10$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-1",
+      "stem_md": "Pattern $1$ has $7$ tiles, Pattern $2$ has $11$ tiles and Pattern $3$ has $15$ tiles. The patterns go on in the same way.\n\nWhich pattern has $43$ tiles? Give its number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each pattern has $4$ tiles more than the one before, and the rule is $4 \\times$ pattern number $+ 3$.\n\nSo $4 \\times n + 3 = 43$. Subtract $3$, then divide by $4$.\n\nThe answer is **$10$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-2",
+      "stem_md": "Pattern $1$ has $7$ tiles, Pattern $2$ has $12$ tiles and Pattern $3$ has $17$ tiles. The patterns go on in the same way.\n\nWhich pattern has $62$ tiles? Give its number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each pattern has $5$ tiles more than the one before, and the rule is $5 \\times$ pattern number $+ 2$.\n\nSo $5 \\times n + 2 = 62$. Subtract $2$, then divide by $5$.\n\nThe answer is **$12$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-3",
+      "stem_md": "Pattern $1$ has $10$ tiles, Pattern $2$ has $13$ tiles and Pattern $3$ has $16$ tiles. The patterns go on in the same way.\n\nWhich pattern has $40$ tiles? Give its number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each pattern has $3$ tiles more than the one before, and the rule is $3 \\times$ pattern number $+ 7$.\n\nSo $3 \\times n + 7 = 40$. Subtract $7$, then divide by $3$.\n\nThe answer is **$11$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-4",
+      "stem_md": "Pattern $1$ has $7$ tiles, Pattern $2$ has $13$ tiles and Pattern $3$ has $19$ tiles. The patterns go on in the same way.\n\nWhich pattern has $55$ tiles? Give its number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each pattern has $6$ tiles more than the one before, and the rule is $6 \\times$ pattern number $+ 1$.\n\nSo $6 \\times n + 1 = 55$. Subtract $1$, then divide by $6$.\n\nThe answer is **$9$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t272-1",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $20$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $3$ matchsticks and Pattern $2$ has $5$, so each step adds $2$.\n\nPattern $n$ has $2n + 1$ matchsticks, so Pattern $20$ has $2 \\times 20 + 1 = 41$. Shapes that touch share a side, so do not count that side twice.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41,
+        "units": ["matchsticks", "sticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 20
+      }
+    },
+    {
+      "ref": "bank-t272-2",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $15$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $4$ matchsticks and Pattern $2$ has $7$, so each step adds $3$.\n\nPattern $n$ has $3n + 1$ matchsticks, so Pattern $15$ has $3 \\times 15 + 1 = 46$. Shapes that touch share a side, so do not count that side twice.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["matchsticks", "sticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 4,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 15
+      }
+    },
+    {
+      "ref": "bank-t272-3",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $12$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $6$ matchsticks and Pattern $2$ has $11$, so each step adds $5$.\n\nPattern $n$ has $5n + 1$ matchsticks, so Pattern $12$ has $5 \\times 12 + 1 = 61$. Shapes that touch share a side, so do not count that side twice.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 61,
+        "units": ["matchsticks", "sticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 6,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 12
+      }
+    },
+    {
+      "ref": "bank-t272-4",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $25$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $5$ matchsticks and Pattern $2$ has $9$, so each step adds $4$.\n\nPattern $n$ has $4n + 1$ matchsticks, so Pattern $25$ has $4 \\times 25 + 1 = 101$. Shapes that touch share a side, so do not count that side twice.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 101,
+        "units": ["matchsticks", "sticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [2, 4, 6]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 25
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-1",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $12$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first shape needs $3$ matchsticks. Each new shape shares one side, so it adds only $2$.\n\nSo Pattern $n$ has $2 \\times n + 1$ matchsticks: $2 \\times 12 + 1 = 25$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["matchsticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 12
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-2",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $18$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first shape needs $4$ matchsticks. Each new shape shares one side, so it adds only $3$.\n\nSo Pattern $n$ has $3 \\times n + 1$ matchsticks: $3 \\times 18 + 1 = 55$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55,
+        "units": ["matchsticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 4,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 18
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-3",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $9$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first shape needs $6$ matchsticks. Each new shape shares one side, so it adds only $5$.\n\nSo Pattern $n$ has $5 \\times n + 1$ matchsticks: $5 \\times 9 + 1 = 46$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["matchsticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 6,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 9
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-4",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $25$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first shape needs $4$ matchsticks. Each new shape shares one side, so it adds only $3$.\n\nSo Pattern $n$ has $3 \\times n + 1$ matchsticks: $3 \\times 25 + 1 = 76$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 76,
+        "units": ["matchsticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 4,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 25
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k3-1",
+      "stem_md": "The $n$th term of a sequence is $7n + 5$.\n\nWhat is the first term that is greater than $100$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find where the sequence reaches $100$: $7n + 5 = 100$ gives $n = 95 \\div 7$, which is a little more than $13$.\n\nSo take $n = 14$: $7 \\times 14 + 5 = 103$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 103
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k3-2",
+      "stem_md": "The $n$th term of a sequence is $6n + 1$.\n\nWhat is the first term that is greater than $80$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find where the sequence reaches $80$: $6n + 1 = 80$ gives $n = 79 \\div 6$, which is a little more than $13$.\n\nSo take $n = 14$: $6 \\times 14 + 1 = 85$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 85
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k3-3",
+      "stem_md": "The $n$th term of a sequence is $9n + 4$.\n\nWhat is the first term that is greater than $150$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find where the sequence reaches $150$: $9n + 4 = 150$ gives $n = 146 \\div 9$, which is a little more than $16$.\n\nSo take $n = 17$: $9 \\times 17 + 4 = 157$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 157
+      }
+    },
+    {
+      "ref": "own-9-9-3-0c-k3-4",
+      "stem_md": "The $n$th term of a sequence is $8n + 3$.\n\nWhat is the first term that is greater than $200$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find where the sequence reaches $200$: $8n + 3 = 200$ gives $n = 197 \\div 8$, which is a little more than $24$.\n\nSo take $n = 25$: $8 \\times 25 + 3 = 203$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 203
+      }
+    },
+    {
+      "ref": "exam-9-9-1-0b-k1-1",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"multiply by $2$, then add $1$\".\n\nWork out the sum of the first four terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nThe first four terms are $3, \\; 7, \\; 15, \\; 31$.\n\nAdd all four, and the first term too.\n\nThe answer is **$56$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56
+      }
+    },
+    {
+      "ref": "exam-9-9-1-0b-k1-2",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"multiply by $3$, then subtract $1$\".\n\nWork out the sum of the first four terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nThe first four terms are $2, \\; 5, \\; 14, \\; 41$.\n\nAdd all four, and the first term too.\n\nThe answer is **$62$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 62
+      }
+    },
+    {
+      "ref": "exam-9-9-1-0b-k1-3",
+      "stem_md": "The first term of a sequence is $4$. The rule from term to term is \"multiply by $2$, then subtract $3$\".\n\nWork out the sum of the first four terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nThe first four terms are $4, \\; 5, \\; 7, \\; 11$.\n\nAdd all four, and the first term too.\n\nThe answer is **$27$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27
+      }
+    },
+    {
+      "ref": "exam-9-9-1-0b-k1-4",
+      "stem_md": "The first term of a sequence is $1$. The rule from term to term is \"multiply by $3$, then add $2$\".\n\nWork out the sum of the first four terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nThe first four terms are $1, \\; 5, \\; 17, \\; 53$.\n\nAdd all four, and the first term too.\n\nThe answer is **$76$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 76
+      }
+    },
+    {
+      "ref": "exam-9-9-3-0b-k1-1",
+      "stem_md": "In a linear sequence the $3$rd term is $17$ and the $7$th term is $37$.\n\nWork out the $20$th term.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "From the $3$rd term to the $7$th there are $4$ equal steps: $37 - 17 = 20$, so each step is $5$.\n\nFrom the $7$th term to the $20$th there are $13$ steps: $13 \\times 5 = 65$.\n\nAdd $65$ to the $7$th term.\n\nThe answer is **$102$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 102
+      }
+    },
+    {
+      "ref": "exam-9-9-3-0b-k1-2",
+      "stem_md": "In a linear sequence the $3$rd term is $15$ and the $7$th term is $31$.\n\nWork out the $20$th term.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "From the $3$rd term to the $7$th there are $4$ equal steps: $31 - 15 = 16$, so each step is $4$.\n\nFrom the $7$th term to the $20$th there are $13$ steps: $13 \\times 4 = 52$.\n\nAdd $52$ to the $7$th term.\n\nThe answer is **$83$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 83
+      }
+    },
+    {
+      "ref": "exam-9-9-3-0b-k1-3",
+      "stem_md": "In a linear sequence the $3$rd term is $17$ and the $7$th term is $41$.\n\nWork out the $20$th term.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "From the $3$rd term to the $7$th there are $4$ equal steps: $41 - 17 = 24$, so each step is $6$.\n\nFrom the $7$th term to the $20$th there are $13$ steps: $13 \\times 6 = 78$.\n\nAdd $78$ to the $7$th term.\n\nThe answer is **$119$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 119
+      }
+    },
+    {
+      "ref": "exam-9-9-3-0b-k1-4",
+      "stem_md": "In a linear sequence the $3$rd term is $17$ and the $7$th term is $29$.\n\nWork out the $20$th term.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "From the $3$rd term to the $7$th there are $4$ equal steps: $29 - 17 = 12$, so each step is $3$.\n\nFrom the $7$th term to the $20$th there are $13$ steps: $13 \\times 3 = 39$.\n\nAdd $39$ to the $7$th term.\n\nThe answer is **$68$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 68
+      }
+    },
+    {
+      "ref": "bank-t277-1",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "When the input goes up by $1$ the output goes up by $2$, so the function multiplies by $2$. From $1$ you get $5$, so it then adds $3$.\n\nGo back from $203$: $203 - 3 = 200$ and $200 \\div 2 = 100$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 100,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Input", "Output"],
+          ["1", "5"],
+          ["2", "7"],
+          ["7", "17"],
+          [null, "203"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(203 - (3)) / 2 = 100"
+      }
+    },
+    {
+      "ref": "bank-t277-2",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "When the input goes up by $1$ the output goes up by $3$, so the function multiplies by $3$. From $1$ you get $7$, so it then adds $4$.\n\nGo back from $154$: $154 - 4 = 150$ and $150 \\div 3 = 50$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Input", "Output"],
+          ["1", "7"],
+          ["2", "10"],
+          ["7", "25"],
+          [null, "154"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(154 - (4)) / 3 = 50"
+      }
+    },
+    {
+      "ref": "bank-t277-3",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "When the input goes up by $1$ the output goes up by $4$, so the function multiplies by $4$. From $1$ you get $3$, so it then subtracts $1$.\n\nGo back from $239$: $239 + 1 = 240$ and $240 \\div 4 = 60$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Input", "Output"],
+          ["1", "3"],
+          ["2", "7"],
+          ["7", "27"],
+          [null, "239"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(239 - (-1)) / 4 = 60"
+      }
+    },
+    {
+      "ref": "bank-t277-4",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "When the input goes up by $1$ the output goes up by $5$, so the function multiplies by $5$. From $1$ you get $7$, so it then adds $2$.\n\nGo back from $202$: $202 - 2 = 200$ and $200 \\div 5 = 40$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Input", "Output"],
+          ["1", "7"],
+          ["2", "12"],
+          ["7", "37"],
+          [null, "202"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(202 - (2)) / 5 = 40"
+      }
+    },
+    {
+      "ref": "bank-t270-1",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 2\". The sum of the first term and the third term is $35$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $2a$ and $4a$.\n\n$a + 4a = 35$, so $5a = 35$ and $a = 7$.\n\nThe first two terms are $7$ and $14$, and their sum is $21$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t270-2",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 3\". The sum of the first term and the third term is $60$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $3a$ and $9a$.\n\n$a + 9a = 60$, so $10a = 60$ and $a = 6$.\n\nThe first two terms are $6$ and $18$, and their sum is $24$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t270-3",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 2\". The sum of the first term and the third term is $45$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $2a$ and $4a$.\n\n$a + 4a = 45$, so $5a = 45$ and $a = 9$.\n\nThe first two terms are $9$ and $18$, and their sum is $27$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t270-4",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 4\". The sum of the first term and the third term is $51$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $4a$ and $16a$.\n\n$a + 16a = 51$, so $17a = 51$ and $a = 3$.\n\nThe first two terms are $3$ and $12$, and their sum is $15$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    }
+  ],
   "items": [
     {
-      "lesson": "9-1-0a-term-to-term-rules",
-      "ref": "gs-14-sixth-term",
-      "marks": 1
+      "ref": "bank-t059-1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
     },
     {
-      "lesson": "9-2-0a-sequences-from-patterns",
-      "ref": "gs-20-squares-pattern-six",
-      "marks": 1
+      "ref": "bank-t059-2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
     },
     {
-      "lesson": "9-3-0a-using-the-nth-term",
-      "ref": "e01-first-term",
-      "marks": 1
+      "ref": "bank-t059-3",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
     },
     {
-      "lesson": "9-4-0a-function-machines",
-      "ref": "fn20-output-machine",
-      "marks": 1
+      "ref": "bank-t059-4",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
     },
     {
-      "lesson": "9-4-0b-inverse-functions",
-      "ref": "fn21-input-one-step",
-      "marks": 1
+      "ref": "own-9-9-3-0b-k3-1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-3",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
     },
     {
       "lesson": "9-4-0c-finding-the-function",
       "ref": "fn23-which-function",
-      "marks": 1
+      "marks": 1,
+      "slot": 3
     },
     {
-      "lesson": "9-1-0a-term-to-term-rules",
-      "ref": "gs-15-rule-multiply",
-      "marks": 1
+      "ref": "own-9-9-4-0c-k2-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
     },
     {
-      "lesson": "9-3-0a-using-the-nth-term",
-      "ref": "e02-twentieth",
-      "marks": 1
+      "ref": "own-9-9-4-0c-k2-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
     },
     {
-      "lesson": "9-4-0a-function-machines",
-      "ref": "fn22-negative-input",
-      "marks": 1
+      "ref": "own-9-9-4-0c-k2-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
     },
     {
-      "lesson": "9-4-0b-inverse-functions",
-      "ref": "fn27-input-two-step",
-      "marks": 2
+      "ref": "own-9-9-4-0c-k2-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
     },
     {
       "lesson": "9-1-0a-term-to-term-rules",
       "ref": "gs-16-generate-subtract",
-      "marks": 1
-    },
-    {
-      "lesson": "9-3-0a-using-the-nth-term",
-      "ref": "e04-which-nth-term",
-      "marks": 1
-    },
-    {
-      "lesson": "9-4-0a-function-machines",
-      "ref": "fn25-bracket-subtract",
-      "marks": 1
-    },
-    {
-      "lesson": "9-4-0b-inverse-functions",
-      "ref": "fn33-bracket-backwards",
-      "marks": 2
+      "marks": 1,
+      "slot": 4
     },
     {
       "lesson": "9-1-0a-term-to-term-rules",
       "ref": "gs-18-position-third",
-      "marks": 1
+      "marks": 1,
+      "slot": 4
     },
     {
-      "lesson": "9-3-0a-using-the-nth-term",
-      "ref": "e06-position-to-term",
-      "marks": 1
+      "lesson": "9-2-0a-sequences-from-patterns",
+      "ref": "gs-20-squares-pattern-six",
+      "marks": 1,
+      "slot": 5
     },
     {
-      "lesson": "9-4-0a-function-machines",
-      "ref": "fn28-mapping-diagram",
-      "marks": 1
+      "ref": "own-9-9-2-0a-k2-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
     },
     {
-      "lesson": "9-4-0b-inverse-functions",
-      "ref": "fn34-write-inverse",
-      "marks": 2
+      "ref": "own-9-9-2-0a-k2-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
     },
     {
       "lesson": "9-1-0a-term-to-term-rules",
       "ref": "gs-19-missing-down",
-      "marks": 1
+      "marks": 1,
+      "slot": 6
     },
     {
-      "lesson": "9-3-0a-using-the-nth-term",
-      "ref": "e08-pattern-ten",
-      "marks": 1
+      "lesson": "9-1-0a-term-to-term-rules",
+      "ref": "gs-14-sixth-term",
+      "marks": 1,
+      "slot": 6
+    },
+    {
+      "lesson": "9-1-0a-term-to-term-rules",
+      "ref": "gs-15-rule-multiply",
+      "marks": 1,
+      "slot": 6
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "bank-t275-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "bank-t275-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "bank-t275-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "bank-t275-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k1-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k1-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k1-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k1-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k2-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k2-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k2-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k2-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k4-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k4-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k4-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k4-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "bank-t276-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
+    },
+    {
+      "ref": "bank-t276-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
+    },
+    {
+      "ref": "bank-t276-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
+    },
+    {
+      "ref": "bank-t276-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
     },
     {
       "lesson": "9-4-0a-function-machines",
-      "ref": "fn30-table-function",
-      "marks": 2
+      "ref": "fn20-output-machine",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "lesson": "9-4-0a-function-machines",
+      "ref": "fn22-negative-input",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "lesson": "9-4-0a-function-machines",
+      "ref": "fn25-bracket-subtract",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "lesson": "9-4-0a-function-machines",
+      "ref": "fn28-mapping-diagram",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "lesson": "9-4-0b-inverse-functions",
+      "ref": "fn21-input-one-step",
+      "marks": 1,
+      "slot": 11
     },
     {
       "lesson": "9-4-0b-inverse-functions",
       "ref": "fn40-find-the-mistake",
-      "marks": 1
+      "marks": 1,
+      "slot": 11
     },
     {
-      "lesson": "9-1-0a-term-to-term-rules",
-      "ref": "gs-22-two-gaps",
-      "marks": 2
+      "ref": "own-9-9-4-0b-k2-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "lesson": "9-3-0a-using-the-nth-term",
+      "ref": "e01-first-term",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "9-3-0a-using-the-nth-term",
+      "ref": "e02-twentieth",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "9-3-0a-using-the-nth-term",
+      "ref": "e04-which-nth-term",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "9-3-0a-using-the-nth-term",
+      "ref": "e06-position-to-term",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "ref": "bank-t058-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "bank-t058-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "bank-t058-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "bank-t058-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "lesson": "9-3-0a-using-the-nth-term",
+      "ref": "e08-pattern-ten",
+      "marks": 1,
+      "slot": 12
     },
     {
       "lesson": "9-3-0a-using-the-nth-term",
       "ref": "e09-which-term",
-      "marks": 1
-    },
-    {
-      "lesson": "9-4-0a-function-machines",
-      "ref": "fn31-inputs-jump",
-      "marks": 2
-    },
-    {
-      "lesson": "9-4-0b-inverse-functions",
-      "ref": "fn42-twice-through",
-      "marks": 3
-    },
-    {
-      "lesson": "9-1-0a-term-to-term-rules",
-      "ref": "gs-23-two-step-rule",
-      "marks": 2
+      "marks": 1,
+      "slot": 12
     },
     {
       "lesson": "9-3-0a-using-the-nth-term",
       "ref": "e10-nth-term-eight",
-      "marks": 2
+      "marks": 2,
+      "slot": 13
+    },
+    {
+      "ref": "bank-t274-1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "bank-t274-2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "bank-t274-3",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "bank-t274-4",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0b-inverse-functions"
+    },
+    {
+      "lesson": "9-4-0b-inverse-functions",
+      "ref": "fn34-write-inverse",
+      "marks": 2,
+      "slot": 15
+    },
+    {
+      "lesson": "9-4-0b-inverse-functions",
+      "ref": "fn27-input-two-step",
+      "marks": 2,
+      "slot": 15
+    },
+    {
+      "lesson": "9-4-0b-inverse-functions",
+      "ref": "fn33-bracket-backwards",
+      "marks": 2,
+      "slot": 15
+    },
+    {
+      "ref": "bank-t057-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "bank-t057-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "bank-t057-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "bank-t057-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "bank-t273-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "bank-t273-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "bank-t273-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "bank-t273-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "bank-t060-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
+    },
+    {
+      "ref": "bank-t060-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
+    },
+    {
+      "ref": "bank-t060-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
+    },
+    {
+      "ref": "bank-t060-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
     },
     {
       "lesson": "9-4-0a-function-machines",
       "ref": "fn64-rises-and-a-pair",
-      "marks": 2
+      "marks": 2,
+      "slot": 17
+    },
+    {
+      "lesson": "9-4-0a-function-machines",
+      "ref": "fn30-table-function",
+      "marks": 2,
+      "slot": 17
+    },
+    {
+      "lesson": "9-4-0a-function-machines",
+      "ref": "fn31-inputs-jump",
+      "marks": 2,
+      "slot": 17
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "bank-t271-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "bank-t271-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "bank-t271-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "bank-t271-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "bank-t272-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "bank-t272-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "bank-t272-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "bank-t272-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-2-0a-sequences-from-patterns"
+    },
+    {
+      "ref": "own-9-9-3-0c-k3-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k3-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k3-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "ref": "own-9-9-3-0c-k3-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0c-is-it-a-term"
+    },
+    {
+      "lesson": "9-1-0a-term-to-term-rules",
+      "ref": "gs-22-two-gaps",
+      "marks": 2,
+      "slot": 20
+    },
+    {
+      "lesson": "9-1-0a-term-to-term-rules",
+      "ref": "gs-23-two-step-rule",
+      "marks": 2,
+      "slot": 20
+    },
+    {
+      "ref": "exam-9-9-1-0b-k1-1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "exam-9-9-1-0b-k1-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "exam-9-9-1-0b-k1-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "exam-9-9-1-0b-k1-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0b-two-step-rules"
+    },
+    {
+      "ref": "exam-9-9-3-0b-k1-1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "exam-9-9-3-0b-k1-2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "exam-9-9-3-0b-k1-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "exam-9-9-3-0b-k1-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "bank-t277-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "bank-t277-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "bank-t277-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "bank-t277-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "lesson": "9-4-0b-inverse-functions",
+      "ref": "fn42-twice-through",
+      "marks": 3,
+      "slot": 24
+    },
+    {
+      "ref": "bank-t270-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
+    },
+    {
+      "ref": "bank-t270-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
+    },
+    {
+      "ref": "bank-t270-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
+    },
+    {
+      "ref": "bank-t270-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
     }
   ]
 }

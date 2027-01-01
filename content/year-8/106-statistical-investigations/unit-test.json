@@ -1,0 +1,3909 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Chapter 6: Statistical investigations exam",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "bank-t366-1",
+      "stem_md": "Yara predicts: \"Older students sleep less than younger students.\"\n\nWhich data should she collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The prediction joins two things, age and sleep, so she needs both for each student. With sleep alone she cannot see who is older.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The age and the height of each student"
+        },
+        {
+          "id": "b",
+          "text_md": "The age and the hours of sleep of each student"
+        },
+        {
+          "id": "c",
+          "text_md": "Only the ages of the students"
+        },
+        {
+          "id": "d",
+          "text_md": "Only the hours of sleep of each student"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t366-2",
+      "stem_md": "Karim predicts: \"Taller people have longer feet.\"\n\nWhich data should he collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The prediction joins height and foot length, so he needs both for each person. A mean of the group does not show how the two go together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The height and the foot length of each person"
+        },
+        {
+          "id": "b",
+          "text_md": "The mean height of the group"
+        },
+        {
+          "id": "c",
+          "text_md": "Only the foot length of each person"
+        },
+        {
+          "id": "d",
+          "text_md": "The foot length and the age of each person"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t366-3",
+      "stem_md": "Mariam predicts: \"More people visit the park on warm days.\"\n\nWhich data should she collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She needs both quantities for many days, warm and cool. One warm day alone gives nothing to compare with.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only the number of visitors on each day"
+        },
+        {
+          "id": "b",
+          "text_md": "The temperature and the number of visitors on each day"
+        },
+        {
+          "id": "c",
+          "text_md": "The number of visitors on the warmest day"
+        },
+        {
+          "id": "d",
+          "text_md": "The temperature on each day"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t366-4",
+      "stem_md": "Omar predicts: \"Boys and girls spend the same time on homework.\"\n\nWhich data should he collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "He compares two groups, so he needs the homework time of both. The number of students does not tell how long they work.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of boys and girls in the school"
+        },
+        {
+          "id": "b",
+          "text_md": "The homework time of a sample of boys only"
+        },
+        {
+          "id": "c",
+          "text_md": "The favourite subject of each student"
+        },
+        {
+          "id": "d",
+          "text_md": "The homework time of a sample of boys and a sample of girls"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k1-1",
+      "stem_md": "A prediction says: \"Students in a big city travel longer to school than students in a village.\" Which data do you need to test it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A prediction like this names two things that may belong together.\n\nYou need both of them for every person in the sample. One alone shows no link.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The travel time and the home area of each student"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of schools in each place"
+        },
+        {
+          "id": "c",
+          "text_md": "The height and the home area of each student"
+        },
+        {
+          "id": "d",
+          "text_md": "The travel time of one student in each place"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k1-2",
+      "stem_md": "A prediction says: \"People who drink more water have fewer headaches.\" Which data do you need to test it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A prediction like this names two things that may belong together.\n\nYou need both of them for every person in the sample. One alone shows no link.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The kind of water each person drinks"
+        },
+        {
+          "id": "b",
+          "text_md": "The price of water in each month"
+        },
+        {
+          "id": "c",
+          "text_md": "The water each person drinks and the number of headaches"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of headaches of doctors"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k1-3",
+      "stem_md": "A prediction says: \"Taller players score more in basketball.\" Which data do you need to test it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A prediction like this names two things that may belong together.\n\nYou need both of them for every person in the sample. One alone shows no link.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The age of each player and the points each one scores"
+        },
+        {
+          "id": "b",
+          "text_md": "The height of each player and the points each one scores"
+        },
+        {
+          "id": "c",
+          "text_md": "The points of each team"
+        },
+        {
+          "id": "d",
+          "text_md": "The height of each player only"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k1-4",
+      "stem_md": "A prediction says: \"Younger drivers brake later than older drivers.\" Which data do you need to test it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A prediction like this names two things that may belong together.\n\nYou need both of them for every person in the sample. One alone shows no link.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The colour and the speed of each car"
+        },
+        {
+          "id": "b",
+          "text_md": "The age of each driver and the distance each needs to stop"
+        },
+        {
+          "id": "c",
+          "text_md": "The age of each car"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of drivers of each age"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k2-1",
+      "stem_md": "The prediction is: \"Adults sleep less than children.\" The results of a large and fair sample are: Adults sleep $6.9$ hours and children $9.1$ hours on average.\n\nWhat can you say?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the two numbers, and see whether they go the way that the prediction says.\n\nA sample can support a prediction or not. It never proves it for everybody.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The results have nothing to do with it"
+        },
+        {
+          "id": "b",
+          "text_md": "The results support it"
+        },
+        {
+          "id": "c",
+          "text_md": "The prediction is proved for everybody"
+        },
+        {
+          "id": "d",
+          "text_md": "The results do not support it"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k2-2",
+      "stem_md": "The prediction is: \"Cats live longer than dogs.\" The results of a large and fair sample are: Cats live $11.8$ years and dogs $12.4$ years on average.\n\nWhat can you say?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the two numbers, and see whether they go the way that the prediction says.\n\nA sample can support a prediction or not. It never proves it for everybody.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The prediction is proved for everybody"
+        },
+        {
+          "id": "b",
+          "text_md": "The results have nothing to do with it"
+        },
+        {
+          "id": "c",
+          "text_md": "The results support it"
+        },
+        {
+          "id": "d",
+          "text_md": "The results do not support it"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k2-3",
+      "stem_md": "The prediction is: \"More umbrellas are sold in winter.\" The results of a large and fair sample are: $410$ were sold in winter and $95$ in summer.\n\nWhat can you say?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the two numbers, and see whether they go the way that the prediction says.\n\nA sample can support a prediction or not. It never proves it for everybody.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The results do not support it"
+        },
+        {
+          "id": "b",
+          "text_md": "The results have nothing to do with it"
+        },
+        {
+          "id": "c",
+          "text_md": "The prediction is proved for everybody"
+        },
+        {
+          "id": "d",
+          "text_md": "The results support it"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k2-4",
+      "stem_md": "The prediction is: \"Girls read more books than boys.\" The results of a large and fair sample are: Girls read $3.1$ and boys $3.1$ books on average.\n\nWhat can you say?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the two numbers, and see whether they go the way that the prediction says.\n\nA sample can support a prediction or not. It never proves it for everybody.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The results support it"
+        },
+        {
+          "id": "b",
+          "text_md": "The prediction is proved for everybody"
+        },
+        {
+          "id": "c",
+          "text_md": "The results have nothing to do with it"
+        },
+        {
+          "id": "d",
+          "text_md": "The results do not support it"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k3-1",
+      "stem_md": "Hesham tests a prediction with $5$ people. His friend tests it with $200$. Whose result can you trust more, if both choose at random?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In a small sample one unusual person changes the result a lot.\n\nWith more people such chances even out.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Hesham, because a small sample is easier"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither, because they did not ask everybody"
+        },
+        {
+          "id": "c",
+          "text_md": "Both the same"
+        },
+        {
+          "id": "d",
+          "text_md": "The friend, because the sample is larger"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k3-2",
+      "stem_md": "Which question can you test with data?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "You need something that can be counted or measured.\n\nMarks and breakfasts can be. An opinion about what is nice or better has no measurement.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Should people be kinder?"
+        },
+        {
+          "id": "b",
+          "text_md": "Is breakfast nice?"
+        },
+        {
+          "id": "c",
+          "text_md": "Do students who eat breakfast get better marks?"
+        },
+        {
+          "id": "d",
+          "text_md": "Is blue a better colour than red?"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k3-3",
+      "stem_md": "You want to know how the time of day changes the traffic on a road. What should you keep the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Change only the thing that you want to test.\n\nIf you also counted on another road, you could not say what made the difference.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The time of day"
+        },
+        {
+          "id": "b",
+          "text_md": "The road where you count"
+        },
+        {
+          "id": "c",
+          "text_md": "The number of cars"
+        },
+        {
+          "id": "d",
+          "text_md": "The colour of the cars"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k3-4",
+      "stem_md": "What is the first step of a statistical investigation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Everything else depends on it: which data, from whom, and which chart.\n\nThe mean, the chart and the conclusion come after the data.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Work out the mean"
+        },
+        {
+          "id": "b",
+          "text_md": "Write the conclusion"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw a chart"
+        },
+        {
+          "id": "d",
+          "text_md": "Decide what question to answer"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k4-1",
+      "stem_md": "You investigate how long people wait for a bus. Which factor is most likely to change the result?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A factor is something that can make the numbers greater or smaller.\n\nAsk for each one: if it changed, would the result change too?",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of wheels"
+        },
+        {
+          "id": "b",
+          "text_md": "The name of the driver"
+        },
+        {
+          "id": "c",
+          "text_md": "The colour of the bus"
+        },
+        {
+          "id": "d",
+          "text_md": "The time of day"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k4-2",
+      "stem_md": "You investigate how fast people type. Which factor is most likely to change the result?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A factor is something that can make the numbers greater or smaller.\n\nAsk for each one: if it changed, would the result change too?",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Their favourite food"
+        },
+        {
+          "id": "b",
+          "text_md": "The colour of the keys"
+        },
+        {
+          "id": "c",
+          "text_md": "The price of the table"
+        },
+        {
+          "id": "d",
+          "text_md": "How often they use a computer"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k4-3",
+      "stem_md": "You investigate how many ice creams a shop sells. Which factor is most likely to change the result?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A factor is something that can make the numbers greater or smaller.\n\nAsk for each one: if it changed, would the result change too?",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of pages in its menu"
+        },
+        {
+          "id": "b",
+          "text_md": "The colour of the door"
+        },
+        {
+          "id": "c",
+          "text_md": "The name of the shop owner"
+        },
+        {
+          "id": "d",
+          "text_md": "The weather"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-1-0a-k4-4",
+      "stem_md": "You investigate how much water a family uses. Which factor is most likely to change the result?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A factor is something that can make the numbers greater or smaller.\n\nAsk for each one: if it changed, would the result change too?",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The colour of the house"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of books at home"
+        },
+        {
+          "id": "c",
+          "text_md": "The number of people in the family"
+        },
+        {
+          "id": "d",
+          "text_md": "The name of the street"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k2-1",
+      "stem_md": "$40\\%$ of the people in a village are under $18$. A sample of $60$ people must have the same proportion.\n\nHow many people under $18$ should be in it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sample is a small copy of the village, so the percentage is the same.\n\nWork out $40\\%$ of $60$: $40 \\div 100 \\times 60$.\n\nThe answer is **$24$** people.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k2-2",
+      "stem_md": "$35\\%$ of the people in a village are under $18$. A sample of $80$ people must have the same proportion.\n\nHow many people under $18$ should be in it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sample is a small copy of the village, so the percentage is the same.\n\nWork out $35\\%$ of $80$: $35 \\div 100 \\times 80$.\n\nThe answer is **$28$** people.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k2-3",
+      "stem_md": "$15\\%$ of the people in a village are under $18$. A sample of $200$ people must have the same proportion.\n\nHow many people under $18$ should be in it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sample is a small copy of the village, so the percentage is the same.\n\nWork out $15\\%$ of $200$: $15 \\div 100 \\times 200$.\n\nThe answer is **$30$** people.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k2-4",
+      "stem_md": "$64\\%$ of the people in a village are under $18$. A sample of $50$ people must have the same proportion.\n\nHow many people under $18$ should be in it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sample is a small copy of the village, so the percentage is the same.\n\nWork out $64\\%$ of $50$: $64 \\div 100 \\times 50$.\n\nThe answer is **$32$** people.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k4-1",
+      "stem_md": "A maker of soap asks: \"Is our soap better than the others?\" and only its own workers answer. What is biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check the two things apart. Who answers, and how is it asked?\n\nWorkers of the company are a special group. The question names only one good thing: its own soap.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only the question"
+        },
+        {
+          "id": "b",
+          "text_md": "The sample and the question"
+        },
+        {
+          "id": "c",
+          "text_md": "Neither of them"
+        },
+        {
+          "id": "d",
+          "text_md": "Only the sample"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k4-2",
+      "stem_md": "Why does a fair question often have the answer \"no opinion\"?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Some people do not know or do not mind.\n\nWithout such an answer they pick a side by chance, and the result is wrong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The survey becomes shorter"
+        },
+        {
+          "id": "b",
+          "text_md": "The results are easier to draw"
+        },
+        {
+          "id": "c",
+          "text_md": "More people say yes"
+        },
+        {
+          "id": "d",
+          "text_md": "Nobody is forced to choose a side"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k4-3",
+      "stem_md": "A question is asked face to face by a teacher: \"Do you do your homework?\" Why may the answers be biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "People like to give the answer that looks good to the person who asks.\n\nA paper without names gives more honest answers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The question is too long"
+        },
+        {
+          "id": "b",
+          "text_md": "Teachers ask too quickly"
+        },
+        {
+          "id": "c",
+          "text_md": "Homework cannot be counted"
+        },
+        {
+          "id": "d",
+          "text_md": "Students may not tell the teacher the truth"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k4-4",
+      "stem_md": "Which change makes the question \"Do you eat too much sugar?\" fairer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "\"Too much\" blames, and everybody understands it differently.\n\nAsk for something that can be counted, and judge later.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask how many spoons of sugar people eat each day"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask why people eat too much sugar"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask it twice"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask only people who eat sugar"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k5-1",
+      "stem_md": "In a survey, $90\\%$ say yes to \"Should we save our beautiful trees?\" What can you conclude?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The word \"beautiful\" and the word \"save\" praise one side.\n\nSo some people said yes because of the words, and the number is not fair.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Little, because the question pushes people to say yes"
+        },
+        {
+          "id": "b",
+          "text_md": "That the trees will be saved"
+        },
+        {
+          "id": "c",
+          "text_md": "That $90\\%$ of all people love trees"
+        },
+        {
+          "id": "d",
+          "text_md": "That $10\\%$ of people hate trees"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k5-2",
+      "stem_md": "The same question is asked in two ways. In one $40\\%$ say yes, in the other $75\\%$. What does this show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Both groups were asked about the same thing.\n\nOnly the words were different, so the words made the difference.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The second question is always the fair one"
+        },
+        {
+          "id": "b",
+          "text_md": "One group did not tell the truth"
+        },
+        {
+          "id": "c",
+          "text_md": "The samples were too large"
+        },
+        {
+          "id": "d",
+          "text_md": "The words of a question can change the result"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k5-3",
+      "stem_md": "Which word makes this question biased: \"Should the dangerous road be closed?\"",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Take out one word at a time, and read the question again.\n\nOne of them tells you already what to think.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Should"
+        },
+        {
+          "id": "b",
+          "text_md": "Road"
+        },
+        {
+          "id": "c",
+          "text_md": "Dangerous"
+        },
+        {
+          "id": "d",
+          "text_md": "Closed"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k5-4",
+      "stem_md": "Which pair of questions asks the same thing, the first biased and the second fair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first must push people to one side, and the second must leave the answer open.\n\nThe word \"sad\" tells you what to feel.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "\"How far is the shop?\" and \"How big is the shop?\""
+        },
+        {
+          "id": "b",
+          "text_md": "\"Is it not sad that the shop closes?\" and \"What do you think about the shop closing?\""
+        },
+        {
+          "id": "c",
+          "text_md": "\"Do you like the shop?\" and \"Do you dislike the shop?\""
+        },
+        {
+          "id": "d",
+          "text_md": "\"When does the shop close?\" and \"Why does the shop close?\""
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-1",
+      "stem_md": "An advert says: \"$8$ out of $10$ people like our juice.\" Only $10$ people were asked. What is the problem?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With $10$ people, one person more or less changes the result by $10\\%$.\n\nAsk more people, chosen by chance, before you trust it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They must ask exactly $100$ people"
+        },
+        {
+          "id": "b",
+          "text_md": "The sample is too small"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$ out of $10$ is less than half"
+        },
+        {
+          "id": "d",
+          "text_md": "Juice cannot be counted"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-2",
+      "stem_md": "Ice cream sales and the number of sunburns go up in the same months. Does ice cream cause sunburn?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two things can go up together without one causing the other.\n\nLook for a third thing that changes both of them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, they go up together"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, but only in summer"
+        },
+        {
+          "id": "c",
+          "text_md": "No, hot sunny weather can explain both"
+        },
+        {
+          "id": "d",
+          "text_md": "No, the numbers must be wrong"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-3",
+      "stem_md": "A shop says: \"Sales have doubled!\" Last week it sold $2$ chairs, this week $4$. Why can this mislead?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sentence is true, but it sounds like a great success.\n\nAlways ask how many it was before.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ is not double $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "The numbers are very small"
+        },
+        {
+          "id": "c",
+          "text_md": "Chairs are not sold in pairs"
+        },
+        {
+          "id": "d",
+          "text_md": "A week is too long"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-4",
+      "stem_md": "A newspaper says: \"Crime is up by $50\\%$.\" What must you know before you worry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A percentage alone does not show a size.\n\nFrom $2$ to $3$ and from $2000$ to $3000$ are both up by $50\\%$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many crimes there were before"
+        },
+        {
+          "id": "b",
+          "text_md": "The name of the town"
+        },
+        {
+          "id": "c",
+          "text_md": "How many pages the newspaper has"
+        },
+        {
+          "id": "d",
+          "text_md": "How many people read it"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-1",
+      "stem_md": "The mean pay in a firm is $20\\,000$ pounds. The owner gets $150\\,000$, and the ten workers get much less. Which average is fairer for a worker?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One very large number pulls the mean up, and nobody else earns that much.\n\nThe middle value is not changed by it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range"
+        },
+        {
+          "id": "b",
+          "text_md": "The median"
+        },
+        {
+          "id": "c",
+          "text_md": "The greatest value"
+        },
+        {
+          "id": "d",
+          "text_md": "The mean"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-2",
+      "stem_md": "\"Our team won more games than last year, so we are better.\" They played $40$ games this year and $20$ last year. What should they compare?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With twice as many games it is easier to win more of them.\n\nA fair comparison uses a part of the whole.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of games played"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of games lost"
+        },
+        {
+          "id": "c",
+          "text_md": "The percentage of games won"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of players"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-3",
+      "stem_md": "A pie chart shows that $70\\%$ said yes. What important fact is missing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A pie chart shows only shares.\n\n$70\\%$ of $10$ people and $70\\%$ of $10\\,000$ people look the same.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many people were asked"
+        },
+        {
+          "id": "b",
+          "text_md": "How many degrees the circle has"
+        },
+        {
+          "id": "c",
+          "text_md": "The percentage that said yes"
+        },
+        {
+          "id": "d",
+          "text_md": "The colour of the sectors"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-4",
+      "stem_md": "\"Sales in June were higher than in May, so the new advert works.\" Why is this weak?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The numbers went up after the advert, but that does not show why.\n\nThe weather, a holiday or a lower price could be the reason.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "June is shorter than May"
+        },
+        {
+          "id": "b",
+          "text_md": "Adverts never work"
+        },
+        {
+          "id": "c",
+          "text_md": "Sales cannot be compared"
+        },
+        {
+          "id": "d",
+          "text_md": "Something else could have changed too"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-1",
+      "stem_md": "A chart uses a picture of a bag for each year. In 2026 the bag is twice as high and twice as wide as in 2025. Sales doubled. Why does it mislead?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When a picture is twice as high and also twice as wide, its area grows by $2 \\times 2$.\n\nThe eye sees the area, not the height.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Bags are not sold by year"
+        },
+        {
+          "id": "b",
+          "text_md": "The picture is four times as large"
+        },
+        {
+          "id": "c",
+          "text_md": "The picture should be smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "The two years are too close"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-2",
+      "stem_md": "The numbers on an axis are $0$, $10$, $20$, $50$, $100$, equally far apart. What is wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The step from $0$ to $10$ is as long as the step from $50$ to $100$.\n\nSo the growth at the top looks smaller than it is.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There are too many numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "The axis must end at $50$"
+        },
+        {
+          "id": "c",
+          "text_md": "Equal steps on the axis do not show equal amounts"
+        },
+        {
+          "id": "d",
+          "text_md": "The axis must not start at $0$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-3",
+      "stem_md": "A line graph shows only the two best months of a year. Why can it mislead?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Somebody chose what you can see.\n\nThe ten months that are left out may tell another story.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The other months are hidden"
+        },
+        {
+          "id": "b",
+          "text_md": "Months cannot be compared"
+        },
+        {
+          "id": "c",
+          "text_md": "Two months are too many"
+        },
+        {
+          "id": "d",
+          "text_md": "A line graph needs bars"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-4",
+      "stem_md": "Which conclusion is fair, when $30$ of $60$ people in a random sample have a bike?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample gives an estimate for the whole group, not an exact number.\n\n$30$ of $60$ is a half, so \"most\" is wrong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Exactly half of all people have a bike"
+        },
+        {
+          "id": "b",
+          "text_md": "Everybody should have a bike"
+        },
+        {
+          "id": "c",
+          "text_md": "About half of the people in the town may have a bike"
+        },
+        {
+          "id": "d",
+          "text_md": "Most people have a bike"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t213-1",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $90$, not at $0$.\n\nSo a small change, from $92$ to $96$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 90,
+          "max": 98,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [92, 96]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "b",
+          "text_md": "The vertical axis does not start at zero"
+        },
+        {
+          "id": "c",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "d",
+          "text_md": "It shows only whole numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t213-2",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $50$, not at $0$.\n\nSo a small change, from $51$ to $54$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 50,
+          "max": 56,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [51, 54]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "b",
+          "text_md": "It shows only whole numbers"
+        },
+        {
+          "id": "c",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "d",
+          "text_md": "The vertical axis does not start at zero"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t213-3",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $200$, not at $0$.\n\nSo a small change, from $204$ to $210$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 200,
+          "max": 214,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [204, 210]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "b",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "c",
+          "text_md": "It shows only whole numbers"
+        },
+        {
+          "id": "d",
+          "text_md": "The vertical axis does not start at zero"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t213-4",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $70$, not at $0$.\n\nSo a small change, from $73$ to $76$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 70,
+          "max": 78,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [73, 76]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "b",
+          "text_md": "The vertical axis does not start at zero"
+        },
+        {
+          "id": "c",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "d",
+          "text_md": "It shows only whole numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-1",
+      "stem_md": "The chart makes you think that twice as many people visit museum B. Why is it misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the two values on the axis: $520$ and $540$. They are nearly equal.\n\nLook at the lowest number on the axis. Only the tops of the bars are drawn, so a small difference looks big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors",
+        "categories": ["Museum A", "Museum B"],
+        "y": {
+          "min": 500,
+          "max": 550,
+          "step": 10,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [520, 540]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There are too few bars"
+        },
+        {
+          "id": "b",
+          "text_md": "The numbers on the axis are not equally spaced"
+        },
+        {
+          "id": "c",
+          "text_md": "The vertical axis does not start at $0$"
+        },
+        {
+          "id": "d",
+          "text_md": "The bars have different widths"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-2",
+      "stem_md": "The chart makes you think that the price is four times as high in 2026. Why is it misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the two values on the axis: $82$ and $88$. They are nearly equal.\n\nLook at the lowest number on the axis. Only the tops of the bars are drawn, so a small difference looks big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Price of a ticket",
+        "categories": ["2025", "2026"],
+        "y": {
+          "min": 80,
+          "max": 90,
+          "step": 2,
+          "label": "Price of a ticket",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [82, 88]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers on the axis are not equally spaced"
+        },
+        {
+          "id": "b",
+          "text_md": "There are too few bars"
+        },
+        {
+          "id": "c",
+          "text_md": "The vertical axis does not start at $0$"
+        },
+        {
+          "id": "d",
+          "text_md": "The bars have different widths"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-3",
+      "stem_md": "The chart makes you think that the blue team has three times as many points. Why is it misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the two values on the axis: $205$ and $215$. They are nearly equal.\n\nLook at the lowest number on the axis. Only the tops of the bars are drawn, so a small difference looks big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Points",
+        "categories": ["Red team", "Blue team"],
+        "y": {
+          "min": 200,
+          "max": 220,
+          "step": 5,
+          "label": "Points",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [205, 215]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers on the axis are not equally spaced"
+        },
+        {
+          "id": "b",
+          "text_md": "There are too few bars"
+        },
+        {
+          "id": "c",
+          "text_md": "The vertical axis does not start at $0$"
+        },
+        {
+          "id": "d",
+          "text_md": "The bars have different widths"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-4",
+      "stem_md": "The chart makes you think that it rained three times as much in April. Why is it misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the two values on the axis: $44$ and $48$. They are nearly equal.\n\nLook at the lowest number on the axis. Only the tops of the bars are drawn, so a small difference looks big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Rain in mm",
+        "categories": ["March", "April"],
+        "y": {
+          "min": 42,
+          "max": 50,
+          "step": 2,
+          "label": "Rain in mm",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [44, 48]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers on the axis are not equally spaced"
+        },
+        {
+          "id": "b",
+          "text_md": "The vertical axis does not start at $0$"
+        },
+        {
+          "id": "c",
+          "text_md": "The bars have different widths"
+        },
+        {
+          "id": "d",
+          "text_md": "There are too few bars"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t211-1",
+      "stem_md": "Farida wants to find out about the height of the students in a school with ages from 4 to 18. There are $1000$ students. She asks only one class of 18-year-olds.\n\nWhy is her sample biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample is biased when some people have no chance of being chosen, and the group chosen is special in a way that matters for the question.\n\nThink about how the answers of this group may differ from the others.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The data are numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "She should ask only her friends"
+        },
+        {
+          "id": "c",
+          "text_md": "The group she asks is not like all the students"
+        },
+        {
+          "id": "d",
+          "text_md": "A sample must always hold every student"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t211-2",
+      "stem_md": "Farida wants to find out about the sport that students like best. There are $800$ students. She asks only the members of the basketball team.\n\nWhy is her sample biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample is biased when some people have no chance of being chosen, and the group chosen is special in a way that matters for the question.\n\nThink about how the answers of this group may differ from the others.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The data are numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "The group she asks is not like all the students"
+        },
+        {
+          "id": "c",
+          "text_md": "She should ask only her friends"
+        },
+        {
+          "id": "d",
+          "text_md": "A sample must always hold every student"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t211-3",
+      "stem_md": "Farida wants to find out about how many books students read in a month. There are $600$ students. She asks only the students in the library at lunchtime.\n\nWhy is her sample biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample is biased when some people have no chance of being chosen, and the group chosen is special in a way that matters for the question.\n\nThink about how the answers of this group may differ from the others.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A sample must always hold every student"
+        },
+        {
+          "id": "b",
+          "text_md": "She should ask only her friends"
+        },
+        {
+          "id": "c",
+          "text_md": "The group she asks is not like all the students"
+        },
+        {
+          "id": "d",
+          "text_md": "The data are numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t211-4",
+      "stem_md": "Farida wants to find out about how long students take to get to school. There are $900$ students. She asks only the students who come by bus.\n\nWhy is her sample biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample is biased when some people have no chance of being chosen, and the group chosen is special in a way that matters for the question.\n\nThink about how the answers of this group may differ from the others.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She should ask only her friends"
+        },
+        {
+          "id": "b",
+          "text_md": "A sample must always hold every student"
+        },
+        {
+          "id": "c",
+          "text_md": "The group she asks is not like all the students"
+        },
+        {
+          "id": "d",
+          "text_md": "The data are numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0a-k1-1",
+      "stem_md": "A survey about sport asks people who leave a sports club. Why may the sample be biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample is biased when some people have a greater chance to be in it, and they are different from the others.\n\nThink about who is there, and who is missing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They are too few"
+        },
+        {
+          "id": "b",
+          "text_md": "They were asked too late"
+        },
+        {
+          "id": "c",
+          "text_md": "They all live in different places"
+        },
+        {
+          "id": "d",
+          "text_md": "They like sport more than most people do"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0a-k1-2",
+      "stem_md": "A survey about buses asks people in their cars at a petrol station. Why may the sample be biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample is biased when some people have a greater chance to be in it, and they are different from the others.\n\nThink about who is there, and who is missing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Petrol is too expensive"
+        },
+        {
+          "id": "b",
+          "text_md": "They may use buses less than most people do"
+        },
+        {
+          "id": "c",
+          "text_md": "They are all children"
+        },
+        {
+          "id": "d",
+          "text_md": "They know too much about buses"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0a-k1-3",
+      "stem_md": "A survey about homework asks only the first ten students who finish a test. Why may the sample be biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample is biased when some people have a greater chance to be in it, and they are different from the others.\n\nThink about who is there, and who is missing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ten is an even number"
+        },
+        {
+          "id": "b",
+          "text_md": "They are in different classes"
+        },
+        {
+          "id": "c",
+          "text_md": "They may be faster workers than most students"
+        },
+        {
+          "id": "d",
+          "text_md": "The test was too long"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0a-k1-4",
+      "stem_md": "A survey about the internet is sent out by email only. Why may the sample be biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample is biased when some people have a greater chance to be in it, and they are different from the others.\n\nThink about who is there, and who is missing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Emails are free"
+        },
+        {
+          "id": "b",
+          "text_md": "People who do not use the internet cannot answer"
+        },
+        {
+          "id": "c",
+          "text_md": "The answers come too quickly"
+        },
+        {
+          "id": "d",
+          "text_md": "Too many people can answer"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0a-k2-1",
+      "stem_md": "Which way gives the fairest sample of the students in a school?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In a fair sample every student has the same chance to be chosen.\n\nFriends, readers and one class are special groups.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Ask the students in the library"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask your friends"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask the first class you meet"
+        },
+        {
+          "id": "d",
+          "text_md": "Pick names at random from the list of all students"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0a-k2-2",
+      "stem_md": "A town wants to know what people think of a new park. Which way is the least biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The people who use a park, live beside it, or call about it may think differently from the others.\n\nChoosing by chance from everywhere gives each person the same chance.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Choose addresses at random from all parts of the town"
+        },
+        {
+          "id": "b",
+          "text_md": "Ask the families next to the new park"
+        },
+        {
+          "id": "c",
+          "text_md": "Ask people who walk in the old park"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask people who call the town hall"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0a-k2-3",
+      "stem_md": "A sample is taken on a Monday morning in a shopping street. Who is likely to be missing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think about where people are at that time.\n\nOn a working day in the morning many are not in the street.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "People who live near the street"
+        },
+        {
+          "id": "b",
+          "text_md": "Older people who do not work"
+        },
+        {
+          "id": "c",
+          "text_md": "People who are at work or at school"
+        },
+        {
+          "id": "d",
+          "text_md": "People who like shopping"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0a-k2-4",
+      "stem_md": "A bigger sample is taken in the same biased way. What happens to the bias?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The size of a sample helps against chance, not against an unfair way of choosing.\n\nThe same kind of people are still missing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It stays"
+        },
+        {
+          "id": "b",
+          "text_md": "It is halved"
+        },
+        {
+          "id": "c",
+          "text_md": "It becomes its opposite"
+        },
+        {
+          "id": "d",
+          "text_md": "It disappears"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k1-1",
+      "stem_md": "Why is this question biased?\n\n\"Do you agree that the boring old library should be closed?\"",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair question does not push you to one answer.\n\nLook for a word or a sentence that praises, blames, or tells you what others think.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It asks for a number"
+        },
+        {
+          "id": "b",
+          "text_md": "It is too short"
+        },
+        {
+          "id": "c",
+          "text_md": "It has too many answers"
+        },
+        {
+          "id": "d",
+          "text_md": "It tells people what to think"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k1-2",
+      "stem_md": "Why is this question biased?\n\n\"You do exercise every day, like all healthy people, don't you?\"",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair question does not push you to one answer.\n\nLook for a word or a sentence that praises, blames, or tells you what others think.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is not about exercise"
+        },
+        {
+          "id": "b",
+          "text_md": "It asks about the past"
+        },
+        {
+          "id": "c",
+          "text_md": "It makes it hard to say no"
+        },
+        {
+          "id": "d",
+          "text_md": "It is too easy"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k1-3",
+      "stem_md": "Why is this question biased?\n\n\"How much do you love our wonderful new juice?\"",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair question does not push you to one answer.\n\nLook for a word or a sentence that praises, blames, or tells you what others think.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It takes for granted that you love it"
+        },
+        {
+          "id": "b",
+          "text_md": "It is a question about price"
+        },
+        {
+          "id": "c",
+          "text_md": "It does not say which juice"
+        },
+        {
+          "id": "d",
+          "text_md": "It can be answered with a number"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k1-4",
+      "stem_md": "Why is this question biased?\n\n\"Most people want more trees. Do you want more trees too?\"",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair question does not push you to one answer.\n\nLook for a word or a sentence that praises, blames, or tells you what others think.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It cannot be answered"
+        },
+        {
+          "id": "b",
+          "text_md": "It tells you what most people think first"
+        },
+        {
+          "id": "c",
+          "text_md": "It is about two things"
+        },
+        {
+          "id": "d",
+          "text_md": "It uses long words"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k2-1",
+      "stem_md": "You want to know what people think or do about the food in the canteen. Which question is fair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair question leaves every answer open. It has no word that praises or blames.\n\n\"Don't you agree\", \"waste\" and \"why do you\" push people to one side.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Why do you dislike the canteen food?"
+        },
+        {
+          "id": "b",
+          "text_md": "Do you agree that the canteen food is great?"
+        },
+        {
+          "id": "c",
+          "text_md": "What do you think of the food in the canteen?"
+        },
+        {
+          "id": "d",
+          "text_md": "Don't you think the canteen food is awful?"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k2-2",
+      "stem_md": "You want to know what people think or do about a new bus line. Which question is fair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair question leaves every answer open. It has no word that praises or blames.\n\n\"Don't you agree\", \"waste\" and \"why do you\" push people to one side.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Do you agree that everybody needs the new bus line?"
+        },
+        {
+          "id": "b",
+          "text_md": "You would use the great new bus line, wouldn't you?"
+        },
+        {
+          "id": "c",
+          "text_md": "Would you use the new bus line: yes, no or not sure?"
+        },
+        {
+          "id": "d",
+          "text_md": "Why is the new bus line a waste of money?"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k2-3",
+      "stem_md": "You want to know what people think or do about school uniforms. Which question is fair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair question leaves every answer open. It has no word that praises or blames.\n\n\"Don't you agree\", \"waste\" and \"why do you\" push people to one side.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Are you against ugly school uniforms?"
+        },
+        {
+          "id": "b",
+          "text_md": "How much do you hate wearing a uniform?"
+        },
+        {
+          "id": "c",
+          "text_md": "Are you for or against school uniforms, or do you have no opinion?"
+        },
+        {
+          "id": "d",
+          "text_md": "Don't you agree that uniforms look smart?"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k2-4",
+      "stem_md": "You want to know what people think or do about screen time. Which question is fair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair question leaves every answer open. It has no word that praises or blames.\n\n\"Don't you agree\", \"waste\" and \"why do you\" push people to one side.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Why do you look at a screen so much?"
+        },
+        {
+          "id": "b",
+          "text_md": "Do you waste too many hours at a screen?"
+        },
+        {
+          "id": "c",
+          "text_md": "You do not look at a screen all day, do you?"
+        },
+        {
+          "id": "d",
+          "text_md": "How many hours did you look at a screen yesterday?"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k3-1",
+      "stem_md": "What is wrong with this question of a survey?\n\nHow often do you read?\n\nA: never, B: once a week, C: twice a week",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try to answer it as different people: a child, an adult, somebody in the middle.\n\nEach person must find exactly one answer that fits, and understand it in the same way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There are too many answers"
+        },
+        {
+          "id": "b",
+          "text_md": "The answers overlap"
+        },
+        {
+          "id": "c",
+          "text_md": "There is no answer for people who read more often"
+        },
+        {
+          "id": "d",
+          "text_md": "The question is biased by praise"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k3-2",
+      "stem_md": "What is wrong with this question of a survey?\n\nHow old are you?\n\nA: 10 to 15, B: 15 to 20, C: over 20",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try to answer it as different people: a child, an adult, somebody in the middle.\n\nEach person must find exactly one answer that fits, and understand it in the same way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The question is too personal"
+        },
+        {
+          "id": "b",
+          "text_md": "A person aged $15$ fits two answers"
+        },
+        {
+          "id": "c",
+          "text_md": "There is no answer for adults"
+        },
+        {
+          "id": "d",
+          "text_md": "There are too few answers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k3-3",
+      "stem_md": "What is wrong with this question of a survey?\n\nHow many hours do you sleep?\n\nA: a few, B: some, C: a lot",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try to answer it as different people: a child, an adult, somebody in the middle.\n\nEach person must find exactly one answer that fits, and understand it in the same way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nobody can answer it"
+        },
+        {
+          "id": "b",
+          "text_md": "People understand the answers differently"
+        },
+        {
+          "id": "c",
+          "text_md": "There are too many answers"
+        },
+        {
+          "id": "d",
+          "text_md": "The answers overlap with the question"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0b-k3-4",
+      "stem_md": "What is wrong with this question of a survey?\n\nDo you like tea and coffee?\n\nA: yes, B: no",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try to answer it as different people: a child, an adult, somebody in the middle.\n\nEach person must find exactly one answer that fits, and understand it in the same way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It has too few words"
+        },
+        {
+          "id": "b",
+          "text_md": "It asks about two things at once"
+        },
+        {
+          "id": "c",
+          "text_md": "It asks for a number"
+        },
+        {
+          "id": "d",
+          "text_md": "It tells you what to think"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k1-1",
+      "stem_md": "Nour predicts that team A scores more points on average than team B. These are the points in four games.\n\nTeam A: $12, 15, 18, 11$\n\nTeam B: $9, 13, 10, 12$\n\nWork out the difference between the two means, to test her prediction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mean is the total divided by the number of games. Team A: $56 \\div 4 = 14$. Team B: $44 \\div 4 = 11$.\n\nTeam A has the larger mean, so the results support the prediction. Subtract the two means.\n\nThe answer is **$3$** points.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["points"]
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k1-2",
+      "stem_md": "Nour predicts that team A scores more points on average than team B. These are the points in four games.\n\nTeam A: $7, 9, 8, 12$\n\nTeam B: $4, 5, 6, 5$\n\nWork out the difference between the two means, to test her prediction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mean is the total divided by the number of games. Team A: $36 \\div 4 = 9$. Team B: $20 \\div 4 = 5$.\n\nTeam A has the larger mean, so the results support the prediction. Subtract the two means.\n\nThe answer is **$4$** points.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["points"]
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k1-3",
+      "stem_md": "Nour predicts that team A scores more points on average than team B. These are the points in four games.\n\nTeam A: $21, 25, 20, 22$\n\nTeam B: $18, 19, 15, 16$\n\nWork out the difference between the two means, to test her prediction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mean is the total divided by the number of games. Team A: $88 \\div 4 = 22$. Team B: $68 \\div 4 = 17$.\n\nTeam A has the larger mean, so the results support the prediction. Subtract the two means.\n\nThe answer is **$5$** points.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["points"]
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k1-4",
+      "stem_md": "Nour predicts that team A scores more points on average than team B. These are the points in four games.\n\nTeam A: $3, 5, 6, 10$\n\nTeam B: $2, 4, 7, 3$\n\nWork out the difference between the two means, to test her prediction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mean is the total divided by the number of games. Team A: $24 \\div 4 = 6$. Team B: $16 \\div 4 = 4$.\n\nTeam A has the larger mean, so the results support the prediction. Subtract the two means.\n\nThe answer is **$2$** points.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["points"]
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k2-1",
+      "stem_md": "Rana predicts that class A reads more pages a day than class B. She asks five students of each class.\n\nClass A: $12, 7, 15, 9, 11$\n\nClass B: $6, 8, 13, 5, 7$\n\nWork out the difference between the two medians, to test her prediction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each list in order and take the middle value. Class A: $11$. Class B: $7$.\n\nClass A has the larger median, so the results support the prediction. Subtract the two medians.\n\nThe answer is **$4$** pages.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["pages"]
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k2-2",
+      "stem_md": "Rana predicts that class A reads more pages a day than class B. She asks five students of each class.\n\nClass A: $21, 18, 25, 30, 19$\n\nClass B: $14, 16, 20, 12, 15$\n\nWork out the difference between the two medians, to test her prediction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each list in order and take the middle value. Class A: $21$. Class B: $15$.\n\nClass A has the larger median, so the results support the prediction. Subtract the two medians.\n\nThe answer is **$6$** pages.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["pages"]
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k2-3",
+      "stem_md": "Rana predicts that class A reads more pages a day than class B. She asks five students of each class.\n\nClass A: $3, 8, 6, 5, 9$\n\nClass B: $4, 1, 7, 2, 4$\n\nWork out the difference between the two medians, to test her prediction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each list in order and take the middle value. Class A: $6$. Class B: $4$.\n\nClass A has the larger median, so the results support the prediction. Subtract the two medians.\n\nThe answer is **$2$** pages.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["pages"]
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k2-4",
+      "stem_md": "Rana predicts that class A reads more pages a day than class B. She asks five students of each class.\n\nClass A: $40, 52, 47, 45, 60$\n\nClass B: $38, 44, 35, 50, 39$\n\nWork out the difference between the two medians, to test her prediction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each list in order and take the middle value. Class A: $47$. Class B: $39$.\n\nClass A has the larger median, so the results support the prediction. Subtract the two medians.\n\nThe answer is **$8$** pages.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["pages"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0a-k1-1",
+      "stem_md": "A company sends a survey to $400$ people. Only $18\\%$ of them answer, so the sample may be biased.\n\nHow many people do not answer?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$100\\% - 18\\% = 82\\%$ of the people do not answer.\n\nWork out $82\\%$ of $400$: $400 \\div 100 \\times 82$.\n\nThe answer is **$328$** people.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 328,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0a-k1-2",
+      "stem_md": "A company sends a survey to $250$ people. Only $36\\%$ of them answer, so the sample may be biased.\n\nHow many people do not answer?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$100\\% - 36\\% = 64\\%$ of the people do not answer.\n\nWork out $64\\%$ of $250$: $250 \\div 100 \\times 64$.\n\nThe answer is **$160$** people.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 160,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0a-k1-3",
+      "stem_md": "A company sends a survey to $600$ people. Only $45\\%$ of them answer, so the sample may be biased.\n\nHow many people do not answer?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$100\\% - 45\\% = 55\\%$ of the people do not answer.\n\nWork out $55\\%$ of $600$: $600 \\div 100 \\times 55$.\n\nThe answer is **$330$** people.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 330,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0a-k1-4",
+      "stem_md": "A company sends a survey to $150$ people. Only $14\\%$ of them answer, so the sample may be biased.\n\nHow many people do not answer?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$100\\% - 14\\% = 86\\%$ of the people do not answer.\n\nWork out $86\\%$ of $150$: $150 \\div 100 \\times 86$.\n\nThe answer is **$129$** people.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 129,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0b-k1-1",
+      "stem_md": "A survey asks $160$ people a biased question, and $65\\%$ say yes. Then it asks the same people a fair question, and $40\\%$ say yes.\n\nWork out the difference between the numbers of people who say yes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The same people answer both times, so subtract the percentages: $65\\% - 40\\% = 25\\%$.\n\nWork out $25\\%$ of $160$.\n\nThe answer is **$40$** people.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0b-k1-2",
+      "stem_md": "A survey asks $200$ people a biased question, and $72\\%$ say yes. Then it asks the same people a fair question, and $45\\%$ say yes.\n\nWork out the difference between the numbers of people who say yes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The same people answer both times, so subtract the percentages: $72\\% - 45\\% = 27\\%$.\n\nWork out $27\\%$ of $200$.\n\nThe answer is **$54$** people.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0b-k1-3",
+      "stem_md": "A survey asks $120$ people a biased question, and $80\\%$ say yes. Then it asks the same people a fair question, and $55\\%$ say yes.\n\nWork out the difference between the numbers of people who say yes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The same people answer both times, so subtract the percentages: $80\\% - 55\\% = 25\\%$.\n\nWork out $25\\%$ of $120$.\n\nThe answer is **$30$** people.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0b-k1-4",
+      "stem_md": "A survey asks $80$ people a biased question, and $75\\%$ say yes. Then it asks the same people a fair question, and $30\\%$ say yes.\n\nWork out the difference between the numbers of people who say yes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The same people answer both times, so subtract the percentages: $75\\% - 30\\% = 45\\%$.\n\nWork out $45\\%$ of $80$.\n\nThe answer is **$36$** people.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["people"]
+      }
+    },
+    {
+      "ref": "bank-t212-1",
+      "stem_md": "A school has $500$ girls and $550$ boys. A sample of $105$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{500}{1050}$ of the school.\n\nTake the same fraction of the sample: $\\frac{500}{1050} \\times 105 = 50$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["girls"]
+      }
+    },
+    {
+      "ref": "bank-t212-2",
+      "stem_md": "A school has $300$ girls and $500$ boys. A sample of $80$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{300}{800}$ of the school.\n\nTake the same fraction of the sample: $\\frac{300}{800} \\times 80 = 30$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["girls"]
+      }
+    },
+    {
+      "ref": "bank-t212-3",
+      "stem_md": "A school has $240$ girls and $360$ boys. A sample of $50$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{240}{600}$ of the school.\n\nTake the same fraction of the sample: $\\frac{240}{600} \\times 50 = 20$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["girls"]
+      }
+    },
+    {
+      "ref": "bank-t212-4",
+      "stem_md": "A school has $450$ girls and $350$ boys. A sample of $48$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{450}{800}$ of the school.\n\nTake the same fraction of the sample: $\\frac{450}{800} \\times 48 = 27$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27,
+        "units": ["girls"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k1-1",
+      "stem_md": "There are $300$ girls and $200$ boys in a group. A sample of $50$ must have them in the same proportion.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the whole group: $300 + 200 = 500$.\n\nThe fraction of girls is $\\frac{300}{500}$. Multiply it by the size of the sample, $50$.\n\nThe answer is **$30$** girls.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["girls"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k1-2",
+      "stem_md": "There are $480$ adults and $320$ children in a group. A sample of $40$ must have them in the same proportion.\n\nHow many adults should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the whole group: $480 + 320 = 800$.\n\nThe fraction of adults is $\\frac{480}{800}$. Multiply it by the size of the sample, $40$.\n\nThe answer is **$24$** adults.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["adults"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k1-3",
+      "stem_md": "There are $90$ cars and $210$ bikes in a group. A sample of $30$ must have them in the same proportion.\n\nHow many cars should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the whole group: $90 + 210 = 300$.\n\nThe fraction of cars is $\\frac{90}{300}$. Multiply it by the size of the sample, $30$.\n\nThe answer is **$9$** cars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k1-4",
+      "stem_md": "There are $350$ men and $150$ women in a group. A sample of $60$ must have them in the same proportion.\n\nHow many men should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the whole group: $350 + 150 = 500$.\n\nThe fraction of men is $\\frac{350}{500}$. Multiply it by the size of the sample, $60$.\n\nThe answer is **$42$** men.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["men"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k3-1",
+      "stem_md": "In a big group of teachers, $40\\%$ are men and $60\\%$ are women. A sample in the same proportion has $28$ men.\n\nHow many women are in it?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$40\\%$ of the sample is $28$ people, so $1\\%$ is $28 \\div 40 = 0.7$.\n\nThe women are $60\\%$, so multiply by $60$.\n\nThe answer is **$42$** women.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["women"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k3-2",
+      "stem_md": "In a big group of teachers, $25\\%$ are men and $75\\%$ are women. A sample in the same proportion has $15$ men.\n\nHow many women are in it?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$25\\%$ of the sample is $15$ people, so $1\\%$ is $15 \\div 25 = 0.6$.\n\nThe women are $75\\%$, so multiply by $75$.\n\nThe answer is **$45$** women.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["women"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k3-3",
+      "stem_md": "In a big group of teachers, $30\\%$ are men and $70\\%$ are women. A sample in the same proportion has $24$ men.\n\nHow many women are in it?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$30\\%$ of the sample is $24$ people, so $1\\%$ is $24 \\div 30 = 0.8$.\n\nThe women are $70\\%$, so multiply by $70$.\n\nThe answer is **$56$** women.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["women"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k3-4",
+      "stem_md": "In a big group of teachers, $45\\%$ are men and $55\\%$ are women. A sample in the same proportion has $36$ men.\n\nHow many women are in it?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$45\\%$ of the sample is $36$ people, so $1\\%$ is $36 \\div 45 = 0.8$.\n\nThe women are $55\\%$, so multiply by $55$.\n\nThe answer is **$44$** women.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "units": ["women"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0d-k1-1",
+      "stem_md": "The vertical axis of the bar chart does not start at zero.\n\nHow many times as tall does the second bar look as the first one?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A bar begins at $80$, so its height on the page is its value minus $80$.\n\nThe first bar: $84 - 80 = 4$. The second bar: $92 - 80 = 12$.\n\nDivide the second height by the first. The values themselves, $84$ and $92$, are nearly the same.\n\nThe answer is **$3$** times.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["times"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Points",
+        "categories": ["Red team", "Blue team"],
+        "y": {
+          "min": 80,
+          "max": 100,
+          "step": 4,
+          "label": "Points",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [84, 92]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(second - start) / (first - start)"
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0d-k1-2",
+      "stem_md": "The vertical axis of the bar chart does not start at zero.\n\nHow many times as tall does the second bar look as the first one?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A bar begins at $200$, so its height on the page is its value minus $200$.\n\nThe first bar: $205 - 200 = 5$. The second bar: $220 - 200 = 20$.\n\nDivide the second height by the first. The values themselves, $205$ and $220$, are nearly the same.\n\nThe answer is **$4$** times.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["times"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors",
+        "categories": ["Museum A", "Museum B"],
+        "y": {
+          "min": 200,
+          "max": 225,
+          "step": 5,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [205, 220]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(second - start) / (first - start)"
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0d-k1-3",
+      "stem_md": "The vertical axis of the bar chart does not start at zero.\n\nHow many times as tall does the second bar look as the first one?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A bar begins at $42$, so its height on the page is its value minus $42$.\n\nThe first bar: $44 - 42 = 2$. The second bar: $52 - 42 = 10$.\n\nDivide the second height by the first. The values themselves, $44$ and $52$, are nearly the same.\n\nThe answer is **$5$** times.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["times"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Rain in mm",
+        "categories": ["March", "April"],
+        "y": {
+          "min": 42,
+          "max": 56,
+          "step": 2,
+          "label": "Rain in mm",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [44, 52]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(second - start) / (first - start)"
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0d-k1-4",
+      "stem_md": "The vertical axis of the bar chart does not start at zero.\n\nHow many times as tall does the second bar look as the first one?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A bar begins at $500$, so its height on the page is its value minus $500$.\n\nThe first bar: $510 - 500 = 10$. The second bar: $520 - 500 = 20$.\n\nDivide the second height by the first. The values themselves, $510$ and $520$, are nearly the same.\n\nThe answer is **$2$** times.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["times"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Price of a ticket",
+        "categories": ["2025", "2026"],
+        "y": {
+          "min": 500,
+          "max": 530,
+          "step": 10,
+          "label": "Price of a ticket",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [510, 520]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(second - start) / (first - start)"
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k3-1",
+      "stem_md": "To test a prediction about sleep, Seif asks $6$ adults and $4$ children. The adults sleep $7.5$ hours on average, and the children $9$ hours.\n\nWork out the mean time for all the people he asked, in hours.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The groups may have different sizes, so go back to the totals: $6 \\times 7.5 = 45$ hours and $4 \\times 9 = 36$ hours.\n\nTogether: $81$ hours for $6 + 4 = 10$ people.\n\nDivide the total by $10$.\n\nThe answer is **$8.1$** hours.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.1,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k3-2",
+      "stem_md": "To test a prediction about sleep, Seif asks $5$ adults and $15$ children. The adults sleep $8$ hours on average, and the children $6$ hours.\n\nWork out the mean time for all the people he asked, in hours.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The groups may have different sizes, so go back to the totals: $5 \\times 8 = 40$ hours and $15 \\times 6 = 90$ hours.\n\nTogether: $130$ hours for $5 + 15 = 20$ people.\n\nDivide the total by $20$.\n\nThe answer is **$6.5$** hours.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.5,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k3-3",
+      "stem_md": "To test a prediction about sleep, Seif asks $8$ adults and $12$ children. The adults sleep $10$ hours on average, and the children $5$ hours.\n\nWork out the mean time for all the people he asked, in hours.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The groups may have different sizes, so go back to the totals: $8 \\times 10 = 80$ hours and $12 \\times 5 = 60$ hours.\n\nTogether: $140$ hours for $8 + 12 = 20$ people.\n\nDivide the total by $20$.\n\nThe answer is **$7$** hours.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-106-6-1-0a-k3-4",
+      "stem_md": "To test a prediction about sleep, Seif asks $10$ adults and $10$ children. The adults sleep $4$ hours on average, and the children $7$ hours.\n\nWork out the mean time for all the people he asked, in hours.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The groups may have different sizes, so go back to the totals: $10 \\times 4 = 40$ hours and $10 \\times 7 = 70$ hours.\n\nTogether: $110$ hours for $10 + 10 = 20$ people.\n\nDivide the total by $20$.\n\nThe answer is **$5.5$** hours.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5.5,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k4-1",
+      "stem_md": "The table of a club shows $120$ children, $180$ teenagers and $300$ adults. A sample of $50$ members must have the same proportions.\n\nHow many teenagers should be in the sample?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Add the three groups: $120 + 180 + 300 = 600$.\n\nThe teenagers are $\\frac{180}{600}$ of the club. Multiply by $50$.\n\nThe answer is **$15$** teenagers.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["teenagers"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k4-2",
+      "stem_md": "The table of a club shows $60$ children, $100$ teenagers and $40$ adults. A sample of $20$ members must have the same proportions.\n\nHow many teenagers should be in the sample?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Add the three groups: $60 + 100 + 40 = 200$.\n\nThe teenagers are $\\frac{100}{200}$ of the club. Multiply by $20$.\n\nThe answer is **$10$** teenagers.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["teenagers"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k4-3",
+      "stem_md": "The table of a club shows $250$ children, $350$ teenagers and $400$ adults. A sample of $40$ members must have the same proportions.\n\nHow many teenagers should be in the sample?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Add the three groups: $250 + 350 + 400 = 1000$.\n\nThe teenagers are $\\frac{350}{1000}$ of the club. Multiply by $40$.\n\nThe answer is **$14$** teenagers.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["teenagers"]
+      }
+    },
+    {
+      "ref": "own-106-6-2-0c-k4-4",
+      "stem_md": "The table of a club shows $72$ children, $108$ teenagers and $180$ adults. A sample of $30$ members must have the same proportions.\n\nHow many teenagers should be in the sample?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Add the three groups: $72 + 108 + 180 = 360$.\n\nThe teenagers are $\\frac{108}{360}$ of the club. Multiply by $30$.\n\nThe answer is **$9$** teenagers.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["teenagers"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0c-k1-1",
+      "stem_md": "A club has $120$ children, $80$ teenagers and $200$ adults. A sample of $50$ members must have the same proportions.\n\nWork out the difference between the number of adults and the number of children in the sample.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The club has $120 + 80 + 200 = 400$ members, and the sample is $\\frac{50}{400} = \\frac{1}{8}$ of them.\n\nAdults: $200 \\div 8 = 25$. Children: $120 \\div 8 = 15$.\n\nSubtract the two numbers.\n\nThe answer is **$10$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0c-k1-2",
+      "stem_md": "A club has $90$ children, $60$ teenagers and $150$ adults. A sample of $60$ members must have the same proportions.\n\nWork out the difference between the number of adults and the number of children in the sample.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The club has $90 + 60 + 150 = 300$ members, and the sample is $\\frac{60}{300} = \\frac{1}{5}$ of them.\n\nAdults: $150 \\div 5 = 30$. Children: $90 \\div 5 = 18$.\n\nSubtract the two numbers.\n\nThe answer is **$12$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0c-k1-3",
+      "stem_md": "A club has $200$ children, $100$ teenagers and $500$ adults. A sample of $40$ members must have the same proportions.\n\nWork out the difference between the number of adults and the number of children in the sample.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The club has $200 + 100 + 500 = 800$ members, and the sample is $\\frac{40}{800} = \\frac{1}{20}$ of them.\n\nAdults: $500 \\div 20 = 25$. Children: $200 \\div 20 = 10$.\n\nSubtract the two numbers.\n\nThe answer is **$15$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0c-k1-4",
+      "stem_md": "A club has $140$ children, $60$ teenagers and $300$ adults. A sample of $25$ members must have the same proportions.\n\nWork out the difference between the number of adults and the number of children in the sample.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The club has $140 + 60 + 300 = 500$ members, and the sample is $\\frac{25}{500} = \\frac{1}{20}$ of them.\n\nAdults: $300 \\div 20 = 15$. Children: $140 \\div 20 = 7$.\n\nSubtract the two numbers.\n\nThe answer is **$8$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0c-k2-1",
+      "stem_md": "A school has $150$ students in Year 7, $200$ in Year 8 and $250$ in Year 9. A sample has the same proportions as the school, and $18$ of the sample are in Year 7.\n\nHow many students are in the whole sample?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The school has $150 + 200 + 250 = 600$ students.\n\nIn Year 7 the sample takes $18$ of $150$ students.\n\nThe whole sample takes the same fraction of the school: $600 \\times \\frac{18}{150}$.\n\nThe answer is **$72$** students.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["students"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0c-k2-2",
+      "stem_md": "A school has $120$ students in Year 7, $180$ in Year 8 and $300$ in Year 9. A sample has the same proportions as the school, and $12$ of the sample are in Year 7.\n\nHow many students are in the whole sample?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The school has $120 + 180 + 300 = 600$ students.\n\nIn Year 7 the sample takes $12$ of $120$ students.\n\nThe whole sample takes the same fraction of the school: $600 \\times \\frac{12}{120}$.\n\nThe answer is **$60$** students.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["students"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0c-k2-3",
+      "stem_md": "A school has $90$ students in Year 7, $60$ in Year 8 and $150$ in Year 9. A sample has the same proportions as the school, and $15$ of the sample are in Year 7.\n\nHow many students are in the whole sample?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The school has $90 + 60 + 150 = 300$ students.\n\nIn Year 7 the sample takes $15$ of $90$ students.\n\nThe whole sample takes the same fraction of the school: $300 \\times \\frac{15}{90}$.\n\nThe answer is **$50$** students.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["students"]
+      }
+    },
+    {
+      "ref": "exam-106-6-2-0c-k2-4",
+      "stem_md": "A school has $80$ students in Year 7, $140$ in Year 8 and $100$ in Year 9. A sample has the same proportions as the school, and $20$ of the sample are in Year 7.\n\nHow many students are in the whole sample?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The school has $80 + 140 + 100 = 320$ students.\n\nIn Year 7 the sample takes $20$ of $80$ students.\n\nThe whole sample takes the same fraction of the school: $320 \\times \\frac{20}{80}$.\n\nThe answer is **$80$** students.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["students"]
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "bank-t366-1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "bank-t366-2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "bank-t366-3",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "bank-t366-4",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k1-1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k1-2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k1-3",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k1-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k2-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k2-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k2-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k2-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k3-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k3-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k3-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k3-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k4-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k4-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k4-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-1-0a-k4-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-2-0c-k2-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k2-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k2-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k2-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0b-k4-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k4-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k4-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k4-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k5-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k5-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k5-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k5-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "b-e01-library",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "b-e02-response",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "b-e06-who-ran",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "b-e07-time",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "b-e09-social",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "e16-volunteers",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "e17-arrive-first",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "b-e12-low-response",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "bank-t213-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "bank-t213-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "bank-t213-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "bank-t213-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "bank-t211-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "bank-t211-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "bank-t211-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "bank-t211-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "b-e18-best-plan",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0a-biased-samples",
+      "ref": "b-e21-two-surveys",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "ref": "own-106-6-2-0a-k1-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "own-106-6-2-0a-k1-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "own-106-6-2-0a-k1-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "own-106-6-2-0a-k1-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "own-106-6-2-0a-k2-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "own-106-6-2-0a-k2-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "own-106-6-2-0a-k2-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "own-106-6-2-0a-k2-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "own-106-6-2-0b-k1-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k1-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k1-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k1-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "lesson": "6-2-0b-biased-questions",
+      "ref": "b-e14-new-recipe",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0b-biased-questions",
+      "ref": "b-e03-fix-question",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "6-2-0b-biased-questions",
+      "ref": "b-e08-personal",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "ref": "own-106-6-2-0b-k2-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k2-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k2-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k2-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k3-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k3-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k3-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "own-106-6-2-0b-k3-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k1-1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k1-2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k1-3",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k1-4",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k2-1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k2-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k2-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k2-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-2-0a-k1-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "exam-106-6-2-0a-k1-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "exam-106-6-2-0a-k1-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "exam-106-6-2-0a-k1-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
+      "ref": "exam-106-6-2-0b-k1-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "exam-106-6-2-0b-k1-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "exam-106-6-2-0b-k1-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "exam-106-6-2-0b-k1-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0b-biased-questions"
+    },
+    {
+      "ref": "bank-t212-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "bank-t212-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "bank-t212-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "bank-t212-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k1-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k1-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k1-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k1-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k3-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k3-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k3-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k3-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "exam-106-6-2-0d-k1-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "exam-106-6-2-0d-k1-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "exam-106-6-2-0d-k1-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "exam-106-6-2-0d-k1-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k3-1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k3-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k3-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "exam-106-6-1-0a-k3-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
+      "ref": "own-106-6-2-0c-k4-1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k4-2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k4-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "own-106-6-2-0c-k4-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "exam-106-6-2-0c-k1-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "exam-106-6-2-0c-k1-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "exam-106-6-2-0c-k1-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "exam-106-6-2-0c-k1-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "exam-106-6-2-0c-k2-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "exam-106-6-2-0c-k2-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "exam-106-6-2-0c-k2-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "exam-106-6-2-0c-k2-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    }
+  ]
+}
