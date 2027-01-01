@@ -351,7 +351,7 @@ describe('KidDevice', () => {
 
 describe('DeviceCodeView', () => {
   const now = { mono: 18_000, wall: 18_000 };
-  const live = { code: '48207153', lifetimeMs: 600_000, issuedAt: { mono: 0, wall: 0 } };
+  const live = { code: '48207153', lifetimeMs: 600_000, issuedAt: { mono: 0, wall: 0 }, madeAt: 0 };
   function props() {
     return {
       name: 'Laila',
@@ -369,7 +369,7 @@ describe('DeviceCodeView', () => {
   it('shows the code as two groups of four with the time it has left', async () => {
     await render(<DeviceCodeView {...props()} issued={live} />);
     expect(screen.getByText('4820 7153')).toBeTruthy();
-    expect(screen.getByText(words.device.left('9:42'))).toBeTruthy();
+    expect(screen.getByText('9:42')).toBeTruthy();
     expect(screen.getByText(words.device.rules('Laila'))).toBeTruthy();
   });
 
@@ -393,7 +393,7 @@ describe('DeviceCodeView', () => {
     await render(<DeviceCodeView {...p} issued={issued} />);
     expect(screen.queryByText('4820 7153')).toBeNull();
     expect(screen.queryByRole('button', { name: words.device.share })).toBeNull();
-    expect(screen.getByText(words.device.expired)).toBeTruthy();
+    expect(screen.getByText(words.device.expired('Laila'))).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: words.device.again }));
     expect(p.onRequest).toHaveBeenCalled();
   });

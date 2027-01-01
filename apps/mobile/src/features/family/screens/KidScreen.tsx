@@ -24,6 +24,7 @@ import { KidConsent } from '../components/KidConsent';
 import { KidGate } from '../components/KidGate';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
 import { KidManage } from '../components/KidManage';
+import { KidCodeRow } from '../components/KidCodeRow';
 import { KidSummaryCard } from '../components/KidSummaryCard';
 import { KidTabBody, type KidTabState } from '../components/KidTabBody';
 import { TimeSpent } from '../components/TimeSpent';
@@ -60,6 +61,8 @@ export interface KidViewProps {
   /** The child's finished exams with their reports (docs/adr/0186); left out, there is no line. */
   onReports?: () => void;
   onDeviceCode: () => void;
+  /** The code on show and its countdown. */
+  code?: ReactNode;
   onEdit: () => void;
   onRemove: () => void;
   /** Where the child needs help (docs/adr/0165). */
@@ -87,6 +90,7 @@ export function KidView(props: KidViewProps) {
       onBack={props.onBack}
     >
       <KidSummaryCard kid={props.kid} onDeviceCode={props.onDeviceCode} />
+      {props.code}
       {props.onReports ? (
         <Row
           icon={FileText}
@@ -207,6 +211,13 @@ export function KidScreen({ kidId }: { kidId: string }) {
           consent={consent.data}
           onReports={() => router.push(familyRoutes.reports(kidId))}
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
+          code={
+            <KidCodeRow
+              kidId={kidId}
+              name={kidName(kid)}
+              onOpen={() => router.push(familyRoutes.deviceCode(kidId))}
+            />
+          }
           onEdit={() => router.push(familyRoutes.edit(kidId))}
           rewards={
             <View>

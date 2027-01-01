@@ -11,6 +11,8 @@ export const familyKeys = {
   attempts: (kidId: string) => ['family', 'kid', kidId, 'attempts'] as const,
   kidConsent: (kidId: string) => ['family', 'kid', kidId, 'consent'] as const,
   device: (kidId: string) => ['family', 'kid', kidId, 'device'] as const,
+  /** The code on show, in memory only; never fetched. */
+  code: (kidId: string) => ['family', 'kid', kidId, 'code'] as const,
   timeSpent: (kidId: string) => ['family', 'kid', kidId, 'time-spent'] as const,
   schoolYear: (kidId: string) => ['family', 'kid', kidId, 'school-year'] as const,
 };

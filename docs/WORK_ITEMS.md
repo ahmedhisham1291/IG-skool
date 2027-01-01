@@ -640,3 +640,10 @@ Asked by the owner on 1 January 2027: the questions of the bank (docs/adr/0183) 
 ## W528 A mistake in an exam report opens its own question
 
 Reported by the owner on 1 January 2027: in a parent's report of an exam, "Question 7" under "Mistakes to learn from" opened question 6, the first of its page; a mistake of the first page did not move at all. Done when: a tapped mistake is at the top of the screen and stays there while the maths above it is drawn, for parents and kids, with a test, and CI is green.
+## W529 "Share code" gives the code alone
+
+Asked by the owner on 1 January 2027: "Share code" and then Copy put a whole sentence on the clipboard. Done when: the parent's share holds the 8 digits only, with a test, and CI is green.
+
+## W530 The countdown of a sign-in code
+
+Asked by the owner on 1 January 2027: after making a code the parent sees a 10-minute countdown; when the child signs in the parent is told and the countdown ends; when the time is over a warning says that the code no longer works and a new one is needed. The code screen and the child's page share one code (`useKidCode`, in memory only) and ask every 4 seconds, while it is live, whether the child has a newer sign-in (`kid_sessions`, readable by the parent). Done when: the three endings have tests, the screens are in the gallery, and CI is green.
