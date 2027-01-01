@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Function machines lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Function machines<small>Level 8, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers algebra sequences patterns -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'In, two steps, out',
+          intro:
+            'A number goes in, the machine does its steps in order, and exactly one number comes out.',
+          words: [
+            ['Input', 'the number that goes in: *x*'],
+            ['Output', 'the number that comes out: *y*'],
+            ['× 4, then − 9', '*y* = 4*x* − 9'],
+            ['− 9, then × 4', '*y* = 4(*x* − 9)'],
+            ['Function', 'one output for each input'],
+          ],
+          run: [
+            {
+              q: 'The machine: multiply by 4, then subtract 9. The input is 7.',
+              first: 7,
+              names: ['Input', 'Output'],
+              ops: [
+                ['× 4', 'mul', 4],
+                ['− 9', 'add', -9],
+              ],
+              times: 1,
+              no: 'The machine multiplies first.',
+              ok: '7 × 4 − 9 = 19.',
+            },
+            {
+              q: 'The same steps in the other order: subtract 9, then multiply by 4.',
+              first: 7,
+              names: ['Input', 'Output'],
+              ops: [
+                ['− 9', 'add', -9],
+                ['× 4', 'mul', 4],
+              ],
+              times: 1,
+              no: 'This machine subtracts first.',
+              ok: '(7 − 9) × 4 = −8. The order changes the output.',
+            },
+            {
+              q: 'Three steps: divide by 3, add 5, multiply by 2.',
+              first: 18,
+              names: ['Input', 'Output'],
+              ops: [
+                ['÷ 3', 'div', 3],
+                ['+ 5', 'add', 5],
+                ['× 2', 'mul', 2],
+              ],
+              times: 1,
+              no: 'Keep to the order: ÷ 3, + 5, × 2.',
+              ok: '6, then 11, then 22.',
+            },
+          ],
+          match: [
+            {
+              q: 'Which machine belongs to the equation?',
+              groups: ['× 3, then + 6', '+ 6, then × 3', '÷ 3, then + 6'],
+              items: [
+                ['*y* = 3*x* + 6', 0, 'First 3*x*, then + 6.'],
+                ['*y* = 3(*x* + 6)', 1, 'The bracket comes first.'],
+                ['*y* = [[*x*/3]] + 6', 2, 'The line means: divided by 3.'],
+                ['Input 1, output 21', 1, '1 + 6 = 7, and 7 × 3 = 21.'],
+                ['Input 1, output 9', 0, '1 × 3 = 3, and 3 + 6 = 9.'],
+              ],
+              ok: 'A bracket says: do this first.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the output for each input.',
+              pic: ['machine', { ops: ['× 5', '+ 2'] }],
+              parts: ['3 → ', 17, '\n0 → ', 2, '\n10 → ', 52],
+              why: [
+                [[25, 10, 60], 'First × 5, then + 2.'],
+                [[17, 0, 52], '0 × 5 = 0. Then add 2.'],
+                [[10, 7, 17], 'Multiply by 5, do not add 5.'],
+              ],
+              hint: '3 × 5 + 2.',
+              ok: 'The steps stay, only the input changes.',
+            },
+            {
+              q: 'Use *y* = 3*x* − 7.',
+              neg: true,
+              parts: ['*x* = 2: *y* = ', -1, '\n*x* = 9: *y* = ', 20],
+              why: [
+                [[-15, 6], 'First 3 × *x*, then − 7.'],
+                [[1, 20], '6 − 7 is below zero.'],
+                [[25, 32], '3*x* is 3 × *x*, not digits side by side.'],
+              ],
+              hint: '3 × 2 − 7.',
+              ok: '6 − 7 and 27 − 7.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The input is 4. Find the output.',
+              pic: ['machine', { ops: ['+ 6', '× 2'] }],
+              parts: [20, ''],
+              why: [
+                [[14], 'This machine adds first.'],
+                [[10], 'That is only the first step.'],
+                [[12], 'Add 6, then multiply by 2.'],
+              ],
+              hint: '4 + 6 = 10.',
+              ok: '10 × 2.',
+            },
+            {
+              q: 'The input is 48. Find the output.',
+              pic: ['machine', { ops: ['÷ 6', '− 2'] }],
+              parts: [6, ''],
+              why: [
+                [[7.67], 'This machine divides first.'],
+                [[8], 'That is only the first step.'],
+                [[286], 'Divide, do not multiply.'],
+              ],
+              hint: '48 ÷ 6 = 8.',
+              ok: '8 − 2.',
+            },
+            {
+              q: 'Write the machine as an equation.',
+              pic: ['machine', { ops: ['× 8', '+ 3'] }],
+              cols: 2,
+              options: ['*y* = 8(*x* + 3)', '*y* = *x* + 8', '*y* = 8*x* + 3', '*y* = 11*x*'],
+              a: 2,
+              why: [
+                'Here + 3 comes first.',
+                'The machine multiplies by 8.',
+                '',
+                'You cannot put × 8 and + 3 together.',
+              ],
+              hint: 'First 8*x*. Then?',
+              ok: 'No bracket: × 8 comes first.',
+            },
+            {
+              q: 'Write the machine as an equation.',
+              pic: ['machine', { ops: ['+ 3', '× 8'] }],
+              cols: 2,
+              options: ['*y* = 8*x* + 3', '*y* = *x* + 8', '*y* = 8(*x* + 3)', '*y* = 8 + *x* + 3'],
+              a: 2,
+              why: [
+                'Here × 8 comes first.',
+                'The machine multiplies by 8.',
+                '',
+                'The machine multiplies by 8.',
+              ],
+              hint: 'First *x* + 3. Then all of it × 8.',
+              ok: 'The bracket keeps *x* + 3 together.',
+            },
+            {
+              q: 'The function is *y* = 4*x* + 7. Find *y* for *x* = −3.',
+              neg: true,
+              parts: [-5, ''],
+              why: [
+                [[19], '4 × (−3) = −12, not 12.'],
+                [[5], '−12 + 7 is below zero.'],
+                [[16], 'First multiply, then add.'],
+              ],
+              hint: '4 × (−3) = −12.',
+              ok: '−12 + 7.',
+            },
+            {
+              q: 'The function is *y* = 10 − *x*. Find *y* for *x* = 3.5.',
+              parts: [6.5, ''],
+              why: [
+                [[7.5], '10 − 3 = 7. Take away the 0.5 too.'],
+                [[13.5], 'Subtract, do not add.'],
+                [[35], 'Subtract, do not multiply.'],
+              ],
+              hint: '10 − 3 = 7.',
+              ok: '7 − 0.5.',
+            },
+            {
+              q: 'Which input comes out unchanged?',
+              pic: ['machine', { ops: ['× 2', '− 5'] }],
+              parts: [5, ''],
+              why: [
+                [[0], '0 comes out as −5.'],
+                [[2.5], '2.5 comes out as 0.'],
+                [[10], '10 comes out as 15.'],
+              ],
+              hint: 'Try 3, 4, 5.',
+              ok: '5 × 2 − 5 = 5.',
+            },
+            {
+              q: 'The function is *y* = [[*x*/2]] + 4. Find *y* for *x* = 11.',
+              parts: [9.5, ''],
+              why: [
+                [[7.5], 'Divide first, then add 4.'],
+                [[26], 'Divide, do not multiply.'],
+                [[9], '11 ÷ 2 = 5.5.'],
+              ],
+              hint: '11 ÷ 2 = 5.5.',
+              ok: '5.5 + 4.',
+            },
+            {
+              q: 'Machine A: × 3, then + 2. Machine B: + 2, then × 3. The same number goes into both. What is true?',
+              options: [
+                'They give the same',
+                'B always gives 4 more',
+                'A always gives 4 more',
+                'It depends on the number',
+              ],
+              a: 1,
+              why: [
+                'Try 1: 5 and 9.',
+                '',
+                'Try 1: 5 and 9.',
+                'Try 1, then 10. Look at the difference.',
+              ],
+              hint: 'Try 1 and 10.',
+              ok: '3*x* + 2 and 3*x* + 6.',
+            },
+            {
+              q: 'Which pairs do NOT come from a function?',
+              options: ['3 → 5 and 4 → 5', '3 → 5 and 4 → 8', '3 → 3 and 4 → 4', '3 → 5 and 3 → 8'],
+              a: 3,
+              why: [
+                'Two inputs may have the same output.',
+                'Each input has one output.',
+                'An output may be equal to its input.',
+                '',
+              ],
+              hint: 'Look for an input with two outputs.',
+              ok: 'For the input 3 you would not know the output.',
+            },
+          ],
+          end: 'You can use a function machine.',
+          how: [
+            'For every question',
+            'What is the first step?',
+            'Take its result into the next step.',
+            'Equation with a bracket: bracket first.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Patterns.pictures,
+            steps: [
+              Sequences.runStep(
+                {
+                  id: 'run',
+                  tab: 'Run',
+                  how: [
+                    'What to look for',
+                    'Read the order of the steps.',
+                    'Tap them in this order.',
+                    'Another order gives another output.',
+                  ],
+                },
+                DATA.run,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'match',
+                  tab: 'Match',
+                  how: [
+                    'What to look for',
+                    'Is there a bracket?',
+                    'Then it comes first.',
+                    'You can also test with a number.',
+                  ],
+                },
+                DATA.match,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '5*x* is 5 × *x*.',
+                  '0 times anything is 0.',
+                  'Watch the minus sign.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

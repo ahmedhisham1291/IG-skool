@@ -56,6 +56,8 @@ const EXTRAS = [
   'samples',
   'mixed',
   'figures',
+  'patterns',
+  'percents',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;

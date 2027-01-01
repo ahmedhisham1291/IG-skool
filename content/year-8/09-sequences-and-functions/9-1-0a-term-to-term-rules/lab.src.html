@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Term-to-term rules lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Term-to-term rules<small>Level 8, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers algebra sequences patterns -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'From one term to the next',
+          intro: 'A first term and one rule make a whole sequence. Use the rule again and again.',
+          words: [
+            ['Term', 'a number of the sequence'],
+            ['Term-to-term rule', 'how to get the next term'],
+            ['First term', 'you need it too: the rule alone is not enough'],
+            ['Going back', 'use the opposite: + 6 becomes − 6'],
+          ],
+          next: [
+            {
+              q: 'The first term is 7. The rule is "add 6".',
+              list: [7, 13, 19, 25, 31],
+              show: 1,
+              tries: [
+                [
+                  [42, 'Add 6, do not multiply.'],
+                  [1, 'Add, do not subtract.'],
+                ],
+                [
+                  [14, 'Add 6, not 1.'],
+                  [26, 'Do not double. Add 6.'],
+                ],
+                [
+                  [24, '19 + 6 = 25.'],
+                  [38, 'Do not double. Add 6.'],
+                ],
+                [
+                  [30, '25 + 6 = 31.'],
+                  [32, '25 + 6 = 31.'],
+                ],
+              ],
+              ok: 'Each term is 6 more than the one before.',
+            },
+            {
+              q: 'The first term is 2. The rule is "multiply by 3".',
+              list: [2, 6, 18, 54],
+              show: 1,
+              tries: [
+                [
+                  [5, 'Multiply by 3, do not add 3.'],
+                  [23, 'Multiply, do not write the digits side by side.'],
+                ],
+                [
+                  [9, 'Multiply by 3, do not add 3.'],
+                  [12, 'Multiply by 3, not by 2.'],
+                ],
+                [
+                  [21, 'Multiply by 3, do not add 3.'],
+                  [30, 'Adding 12 again is not the rule.'],
+                ],
+              ],
+              ok: 'The steps get larger and larger.',
+            },
+            {
+              q: 'The first term is 10. The rule is "subtract 4".',
+              list: [10, 6, 2, -2, -6],
+              show: 1,
+              tries: [
+                [
+                  [14, 'Subtract, do not add.'],
+                  [4, 'Subtract 4 from 10.'],
+                ],
+                [
+                  [10, 'Subtract again. Do not go back.'],
+                  [4, '6 − 4 = 2.'],
+                ],
+                [
+                  [0, 'Do not stop at 0. Go on below it.'],
+                  [2, '2 − 4 is less than 0.'],
+                ],
+                [
+                  [2, 'You added 4. Subtract it.'],
+                  [-4, '−2 − 4: go 4 further down.'],
+                ],
+              ],
+              ok: 'A sequence can go below zero.',
+            },
+          ],
+          rule: [
+            {
+              q: 'What does the rule do?',
+              groups: ['Add', 'Subtract', 'Multiply', 'Divide'],
+              items: [
+                ['5, 9, 13, 17', 0, 'Each step is + 4.'],
+                ['2, 10, 50, 250', 2, 'The steps are 8, 40, 200: not the same. Try ×.'],
+                ['40, 20, 10, 5', 3, 'The steps are 20, 10, 5: not the same. Try ÷.'],
+                ['31, 24, 17, 10', 1, 'Each step is − 7.'],
+                ['1, 4, 16, 64', 2, 'From 1 to 4 is + 3, but from 4 to 16 is not.'],
+              ],
+              ok: 'Check every step, not only the first one.',
+            },
+          ],
+          work: [
+            {
+              q: 'The first term is 9, and the rule is "add 8". Go on with the sequence.',
+              parts: ['9, ', 17, ', ', 25, ', ', 33],
+              why: [
+                [[72, 576, 4608], 'Add 8, do not multiply.'],
+                [[17, 24, 31], 'Add 8 each time, not 7.'],
+              ],
+              hint: '9 + 8 = 17.',
+              ok: 'Each time 8 more.',
+            },
+            {
+              q: 'The rule is "multiply by 3". The third term is 45. Find the two terms before it.',
+              parts: ['Term 2: ', 15, '\nTerm 1: ', 5],
+              why: [
+                [[135, 405], 'You go back: divide by 3.'],
+                [[42, 39], 'The opposite of × 3 is ÷ 3, not − 3.'],
+              ],
+              hint: '45 ÷ 3.',
+              ok: '5, 15, 45.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The first term is 14. The rule is "add 9". Find the third term.',
+              parts: [32, ''],
+              why: [
+                [[41], 'That is the fourth term: 14 is term 1.'],
+                [[23], 'That is the second term.'],
+                [[126], 'Add, do not multiply.'],
+              ],
+              hint: '14, 23, …',
+              ok: '14 + 9 + 9.',
+            },
+            {
+              q: 'What is the rule of this sequence?',
+              eq: '3, 12, 48, 192',
+              cols: 2,
+              options: ['Add 9', 'Multiply by 3', 'Multiply by 4', 'Add 36'],
+              a: 2,
+              why: [
+                '3 + 9 = 12, but 12 + 9 is not 48.',
+                '3 × 3 = 9, not 12.',
+                '',
+                '12 + 36 = 48, but 3 + 36 is not 12.',
+              ],
+              hint: 'Test the rule on every step.',
+              ok: '3 × 4, 12 × 4, 48 × 4.',
+            },
+            {
+              q: 'Find the next term.',
+              eq: '50, 43, 36, ?',
+              parts: [29, ''],
+              why: [
+                [[43], 'The sequence goes down.'],
+                [[30], 'Each step is − 7.'],
+              ],
+              hint: '50 − 43.',
+              ok: '36 − 7.',
+            },
+            {
+              q: 'The first term is 64. The rule is "divide by 2". Find the fifth term.',
+              parts: [4, ''],
+              why: [
+                [[2], 'That is the sixth term.'],
+                [[8], 'That is the fourth term.'],
+                [[56], 'Divide by 2, do not subtract 2.'],
+              ],
+              hint: '64, 32, 16, …',
+              ok: '64, 32, 16, 8, 4.',
+            },
+            {
+              q: 'The rule adds the same number each time. Which number is missing?',
+              eq: '6, ?, 20, 27',
+              parts: [13, ''],
+              why: [
+                [[14], '20 − 6 = 14 are two steps.'],
+                [[12], 'Look at the last step: 27 − 20.'],
+              ],
+              hint: '27 − 20 = 7.',
+              ok: '6 + 7 = 13 and 13 + 7 = 20.',
+            },
+            {
+              q: 'Find the next term.',
+              eq: '5, −1, −7, ?',
+              neg: true,
+              parts: [-13, ''],
+              why: [
+                [[-1], 'The sequence goes down.'],
+                [[-8], 'Each step is − 6, not − 1.'],
+                [[13], 'It is below zero.'],
+              ],
+              hint: '5 − 6 = −1.',
+              ok: '−7 − 6.',
+            },
+            {
+              q: 'The first term is 1.2. The rule is "add 0.4". Find the sixth term.',
+              parts: [3.2, ''],
+              why: [
+                [[3.6], 'That is the seventh term. From term 1 to term 6 are 5 steps.'],
+                [[2.8], 'That is the fifth term.'],
+                [[2.4], 'Do not stop after three steps.'],
+              ],
+              hint: '5 steps of 0.4.',
+              ok: '1.2 + 5 × 0.4 = 1.2 + 2.',
+            },
+            {
+              q: 'The rule is "subtract 7". The fourth term is 20. Find the first term.',
+              parts: [41, ''],
+              why: [
+                [[13], 'That is the next term. You go back, so add 7.'],
+                [[48], 'From term 4 to term 1 are 3 steps, not 4.'],
+                [[27], 'That is only one step back.'],
+              ],
+              hint: 'Go back 3 steps: + 7 each time.',
+              ok: '41, 34, 27, 20.',
+            },
+            {
+              q: 'The first term is 4. The rule is "multiply by 3". How many terms are less than 100?',
+              parts: [3, ' terms'],
+              why: [
+                [[4], 'The fourth term is 108.'],
+                [[32], 'Multiply by 3, do not add 3.'],
+              ],
+              hint: '4, 12, 36, …',
+              ok: 'Only 4, 12 and 36.',
+            },
+            {
+              q: 'A sequence begins 3, 6. The rule adds the same number or multiplies by the same number. Tap both numbers that can come next.',
+              eq: '3, 6, ?',
+              cols: 2,
+              options: ['9', '12', '10', '18'],
+              a: ['9', '12'],
+              why: {
+                10: 'This needs + 3, then + 4: not the same number.',
+                18: 'This needs × 2, then × 3: not the same number.',
+              },
+              hint: 'Add 3, or multiply by 2.',
+              ok: 'Two terms are not enough to know the rule.',
+            },
+          ],
+          end: 'You can use a term-to-term rule.',
+          how: [
+            'For every question',
+            'What happens from term 1 to term 2?',
+            'Does it work for every step?',
+            'From term 1 to term 5: only 4 steps.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Patterns.pictures,
+            steps: [
+              Patterns.nextStep(
+                {
+                  id: 'next',
+                  tab: 'Go on',
+                  how: [
+                    'What to look for',
+                    'Take the last term.',
+                    'Use the rule once.',
+                    'Then take the new term.',
+                  ],
+                },
+                DATA.next,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'rule',
+                  tab: 'Find',
+                  how: [
+                    'What to look for',
+                    'Is each step the same number? + or −.',
+                    'If not, try × or ÷.',
+                    'Check the last step too.',
+                  ],
+                },
+                DATA.rule,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Forward: use the rule.',
+                  'Back: use the opposite.',
+                  'The opposite of × 3 is ÷ 3.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

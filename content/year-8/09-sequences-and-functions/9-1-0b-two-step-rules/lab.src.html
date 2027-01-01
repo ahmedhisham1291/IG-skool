@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Two-step rules lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Two-step rules<small>Level 8, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers algebra sequences patterns -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Two steps for each new term',
+          intro:
+            'Do both steps in their order, then the new term is ready. Then start again with it.',
+          words: [
+            ['× 2, then + 3', 'first multiply, then add'],
+            ['The order', 'another order gives another sequence'],
+            ['New term', 'only after both steps'],
+            ['Going back', 'last step first, with the opposite'],
+          ],
+          rule: [
+            {
+              q: 'The rule is: multiply by 2, then add 3.',
+              first: 4,
+              ops: [
+                ['× 2', 'mul', 2],
+                ['+ 3', 'add', 3],
+              ],
+              times: 3,
+              no: 'Read the rule again: first × 2, then + 3.',
+              ok: '4, 11, 25, 53.',
+            },
+            {
+              q: 'The same steps in the other order: add 3, then multiply by 2.',
+              first: 4,
+              ops: [
+                ['+ 3', 'add', 3],
+                ['× 2', 'mul', 2],
+              ],
+              times: 3,
+              no: 'Read the rule again: first + 3, then × 2.',
+              ok: '4, 14, 34, 74. Another order, another sequence.',
+            },
+            {
+              q: 'The rule is: multiply by 3, then subtract 2. The third term is 37. Go back to the first term.',
+              first: 37,
+              back: true,
+              ops: [
+                ['+ 2', 'add', 2],
+                ['÷ 3', 'div', 3],
+              ],
+              times: 2,
+              no: 'Undo the last step first: − 2 was last, so + 2 comes now.',
+              ok: '5, 13, 37. Check: 5 × 3 − 2 = 13.',
+            },
+          ],
+          work: [
+            {
+              q: 'The rule is "subtract 1, then multiply by 4". Go on with the sequence.',
+              parts: ['3, ', 8, ', ', 28, ', ', 108],
+              why: [
+                [[11, 43, 171], 'First subtract 1, then multiply.'],
+                [[2, 7, 27], 'These are only half done. Do both steps.'],
+              ],
+              hint: '3 − 1 = 2. Then 2 × 4.',
+              ok: '(3 − 1) × 4, (8 − 1) × 4, (28 − 1) × 4.',
+            },
+            {
+              q: 'The rule is "multiply by 3, then add a number". Find the number.',
+              eq: '2, 11, 38, 119',
+              parts: ['2 × 3 = ', 6, '\nNumber to add: ', 5],
+              why: [
+                [[6, 9], '9 is the step from 2 to 11. First multiply.'],
+                [[6, 11], '11 is the next term. How far is it from 6?'],
+              ],
+              hint: 'From 6 to 11.',
+              ok: 'Check: 11 × 3 + 5 = 38.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The first term is 1. The rule is "multiply by 2, then add 5". Find the next two terms.',
+              parts: ['Term 2: ', 7, '\nTerm 3: ', 19],
+              why: [
+                [[12, 34], 'First multiply, then add.'],
+                [[2, 7], 'Do both steps for each new term.'],
+                [[7, 12], 'Multiply by 2 again too.'],
+              ],
+              hint: '1 × 2 + 5.',
+              ok: '7 × 2 + 5 = 19.',
+            },
+            {
+              q: 'The first term is 20. The rule is "divide by 2, then add 2". Find the third term.',
+              parts: [8, ''],
+              why: [
+                [[12], 'That is the second term.'],
+                [[11], 'First divide, then add.'],
+                [[6], 'That is the fourth term.'],
+                [[6.5], 'First divide, then add.'],
+              ],
+              hint: '20 ÷ 2 + 2 = 12.',
+              ok: '12 ÷ 2 + 2 = 8.',
+            },
+            {
+              q: 'The rule is "add 4, then double". What comes after 6?',
+              parts: [20, ''],
+              why: [
+                [[16], 'First add 4, then double.'],
+                [[10], 'That is only the first step.'],
+                [[24], '6 + 4 = 10, and 10 × 2 = 20.'],
+              ],
+              hint: '6 + 4 = 10.',
+              ok: '10 × 2.',
+            },
+            {
+              q: 'Which rule makes this sequence?',
+              eq: '1, 4, 13, 40',
+              options: [
+                'Add 3',
+                'Multiply by 3, then add 1',
+                'Multiply by 4',
+                'Multiply by 2, then add 2',
+              ],
+              a: 1,
+              why: ['4 + 3 is not 13.', '', '4 × 4 is not 13.', '4 × 2 + 2 = 10, not 13.'],
+              hint: 'Test each rule on the step from 4 to 13.',
+              ok: '4 × 3 + 1 = 13 and 13 × 3 + 1 = 40.',
+            },
+            {
+              q: 'The rule is "multiply by 4, then subtract 9". Ali starts with 3, and Mona starts with 4. What happens?',
+              options: [
+                'Both get larger',
+                'Ali: always 3. Mona: always 4',
+                'Both get smaller',
+                'Ali: always 3. Mona: larger and larger',
+              ],
+              a: 3,
+              why: [
+                '3 × 4 − 9 = 3.',
+                '4 × 4 − 9 = 7, not 4.',
+                '4 × 4 − 9 = 7. That is larger.',
+                '',
+              ],
+              hint: 'Work out term 2 for both.',
+              ok: '3, 3, 3 and 4, 7, 19.',
+            },
+            {
+              q: 'The rule is "multiply by 4, then add 2". The second term is 30. Find the first term.',
+              parts: [7, ''],
+              why: [
+                [[122], 'You go back: undo both steps.'],
+                [[5.5], 'Undo the + 2 first, then divide.'],
+                [[8], 'Subtract 2 before you divide.'],
+              ],
+              hint: '30 − 2, then ÷ 4.',
+              ok: 'Check: 7 × 4 + 2 = 30.',
+            },
+            {
+              q: 'The rule is "double, then subtract a number". Find the number.',
+              eq: '9, 14, 24, 44',
+              parts: [4, ''],
+              why: [
+                [[5], 'That is the step from 9 to 14. First double.'],
+                [[14], 'Double 9. How far is it from 14?'],
+              ],
+              hint: '9 × 2 = 18. From 18 to 14.',
+              ok: 'Check: 14 × 2 − 4 = 24.',
+            },
+            {
+              q: 'The first term is 12. The rule is "halve, then subtract 4". Find the third term.',
+              neg: true,
+              parts: [-3, ''],
+              why: [
+                [[2], 'That is the second term.'],
+                [[3], '1 − 4 is below zero.'],
+                [[1], 'Subtract 4 too.'],
+              ],
+              hint: '12 ÷ 2 − 4 = 2. Then 2 ÷ 2 − 4.',
+              ok: '1 − 4 = −3.',
+            },
+            {
+              q: 'The first term is 0.5. The rule is "multiply by 10, then add 1". Find the third term.',
+              parts: [61, ''],
+              why: [
+                [[6], 'That is the second term.'],
+                [[15], 'First multiply, then add.'],
+                [[51], '5 + 1 = 6, and 6 × 10 + 1.'],
+              ],
+              hint: '0.5 × 10 + 1 = 6.',
+              ok: '6 × 10 + 1.',
+            },
+            {
+              q: 'The first term is 2. The rule is "multiply by 4, then subtract 3". How many terms are less than 150?',
+              parts: [4, ' terms'],
+              why: [
+                [[5], 'The fifth term is 257.'],
+                [[65], 'That is the last one. Count them.'],
+                [[3], 'The fourth term is 65. It counts too.'],
+              ],
+              hint: '2, 5, 17, …',
+              ok: '2, 5, 17, 65. The next one is 257.',
+            },
+          ],
+          end: 'You can use a rule with two steps.',
+          how: [
+            'For every question',
+            'Which step comes first?',
+            'Do both steps, then write the term.',
+            'Going back: last step first.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Patterns.pictures,
+            steps: [
+              Sequences.runStep(
+                {
+                  id: 'rule',
+                  tab: 'Run',
+                  how: [
+                    'What to look for',
+                    'Tap the steps in their order.',
+                    'After both steps a new term is ready.',
+                    'Going back: the last step first.',
+                  ],
+                },
+                DATA.rule,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Write both steps in one line.',
+                  'To find a number: do the known step first.',
+                  'Check with the next pair.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

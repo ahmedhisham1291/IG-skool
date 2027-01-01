@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>A change as a percentage lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">A change as a percentage<small>Level 8, Chapter 10</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers changes percents -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Always compare with the start',
+          intro:
+            'How much is the change, compared with the old amount? Divide the change by the old amount.',
+          words: [
+            ['The change', 'new − old, or old − new'],
+            ['Percentage change', 'change ÷ old × 100'],
+            ['Never', 'divide by the new amount'],
+            ['+100%', 'twice as much as before'],
+          ],
+          shift: [
+            {
+              q: 'The old amount is 50. Make an increase of 20%.',
+              old: 50,
+              by: 2,
+              want: 20,
+              max: 80,
+              unit: 'kg',
+              ok: '10 ÷ 50 = 20%.',
+            },
+            {
+              q: 'The old amount is 80. Make a decrease of 25%.',
+              old: 80,
+              by: 5,
+              want: -25,
+              max: 100,
+              unit: 'kg',
+              ok: '20 ÷ 80 = 25%.',
+            },
+            {
+              q: 'The old amount is 40. Make an increase of 150%.',
+              old: 40,
+              by: 10,
+              want: 150,
+              max: 120,
+              unit: 'kg',
+              ok: 'More than 100%: the change is greater than the old amount.',
+            },
+          ],
+          work: [
+            {
+              q: 'The number of pupils in a club goes from 160 to 200.',
+              parts: ['Change: ', 40, '\nIncrease: ', 25, '%'],
+              why: [
+                [[40, 20], 'Divide by the old number, 160.'],
+                [[40, 40], '40 is the change. Divide it by 160.'],
+                [[40, 125], 'That compares 200 with 160. Take only the change.'],
+              ],
+              hint: '40 ÷ 160 × 100.',
+              ok: '40 is a quarter of 160.',
+            },
+            {
+              q: 'Wet clay dries. Its mass goes from 6.5 kg to 5.2 kg.',
+              parts: ['Change: ', 1.3, ' kg\nDecrease: ', 20, '%'],
+              why: [
+                [[1.3, 25], 'Divide by the old mass, 6.5.'],
+                [[1.3, 80], 'That is what is left.'],
+                [[1.3, 13], '1.3 ÷ 6.5 = 0.2.'],
+              ],
+              hint: '1.3 ÷ 6.5 × 100.',
+              ok: '1.3 is a fifth of 6.5.',
+            },
+          ],
+          practice: [
+            {
+              q: 'An amount goes from 20 to 23. Find the percentage increase.',
+              parts: [15, '%'],
+              why: [
+                [[3], 'That is the change. Divide it by 20.'],
+                [[13], 'Divide by the old amount, 20.'],
+                [[115], 'Take only the change.'],
+              ],
+              hint: '3 ÷ 20 × 100.',
+              ok: '[[3/20]] = [[15/100]].',
+            },
+            {
+              q: 'An amount goes from 400 to 372. Find the percentage decrease.',
+              parts: [7, '%'],
+              why: [
+                [[28], 'That is the change. Divide it by 400.'],
+                [[93], 'That is what is left.'],
+                [[7.5], 'Divide by 400, not by 372.'],
+              ],
+              hint: '28 ÷ 400 × 100.',
+              ok: '28 ÷ 4 = 7.',
+            },
+            {
+              q: 'A plant grows from 50 cm to 125 cm. Find the percentage increase.',
+              parts: [150, '%'],
+              why: [
+                [[75], 'That is the change in cm.'],
+                [[250], 'That compares 125 with 50. Take only the change.'],
+                [[60], 'Divide by the old height, 50.'],
+              ],
+              hint: '75 ÷ 50 × 100.',
+              ok: 'The change is one and a half times the old height.',
+            },
+            {
+              q: 'An amount doubles. What is the percentage increase?',
+              cols: 2,
+              options: ['200%', '100%', '50%', '2%'],
+              a: 1,
+              why: [
+                'It is 200% of the old amount, but the increase is only the new part.',
+                '',
+                'Half is for the way back.',
+                '2 times is not 2%.',
+              ],
+              hint: 'Try 30 and 60.',
+              ok: 'From 30 to 60: the change 30 is 100% of 30.',
+            },
+            {
+              q: 'An amount goes from 80 to 100. Ziad says: "20 of 100: that is 20%." What is wrong?',
+              options: [
+                'He must divide by 80',
+                'He must divide by 180',
+                'The change is not 20',
+                'Nothing, it is right',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Do not add the two amounts.',
+                '100 − 80 = 20.',
+                'With which amount do you compare?',
+              ],
+              hint: 'Which amount was there first?',
+              ok: '20 ÷ 80 = 25%.',
+            },
+            {
+              q: 'Amount A goes from 40 to 50, amount B from 200 to 220. Which one has the greater percentage increase?',
+              cols: 3,
+              options: ['B', 'A', 'They are equal'],
+              a: 1,
+              why: [
+                'Its change is greater, but it is only 10% of 200.',
+                '',
+                '10 ÷ 40 and 20 ÷ 200.',
+              ],
+              hint: '10 ÷ 40 and 20 ÷ 200.',
+              ok: '25% and 10%.',
+            },
+            {
+              q: 'An amount goes from 90 to 30. Find the percentage decrease to 1 decimal place.',
+              parts: [66.7, '%'],
+              why: [
+                [[33.3], 'That is what is left.'],
+                [[200], 'Divide by the old amount, 90.'],
+                [[60], 'That is the change. Divide it by 90.'],
+                [[66.6], 'The next digit is 6: round up.'],
+              ],
+              hint: '60 ÷ 90 × 100.',
+              ok: 'Two thirds.',
+            },
+            {
+              q: 'An amount goes from 25 to 50, then back to 25.',
+              parts: ['Up: ', 100, '%\nDown: ', 50, '%'],
+              why: [
+                [[100, 100], 'For the way back, divide by 50.'],
+                [[50, 50], 'For the way up, divide by 25.'],
+                [[50, 100], 'It is the other way round.'],
+              ],
+              hint: '25 ÷ 25, then 25 ÷ 50.',
+              ok: 'The same change, but another start.',
+            },
+            {
+              q: 'A runner takes 8.5 s for a short run. With a heavy bag it takes 10.2 s. Find the percentage increase of the time.',
+              parts: [20, '%'],
+              why: [
+                [[1.7], 'That is the change in seconds.'],
+                [[16.7], 'Divide by the first time, 8.5.'],
+                [[120], 'Take only the change.'],
+              ],
+              hint: '1.7 ÷ 8.5 × 100.',
+              ok: '1.7 is a fifth of 8.5.',
+            },
+            {
+              q: 'Read the table. Find both percentage increases.',
+              pic: [
+                'table',
+                [
+                  ['Year', '1', '2', '3'],
+                  ['Trees in a park', '200', '250', '300'],
+                ],
+              ],
+              parts: ['Year 1 to 2: ', 25, '%\nYear 2 to 3: ', 20, '%'],
+              why: [
+                [[25, 25], 'The change is 50 again, but now you start from 250.'],
+                [[50, 50], '50 is the change. Divide by the old number.'],
+                [[20, 16.7], 'Divide by the old number, not by the new one.'],
+              ],
+              hint: '50 ÷ 200, then 50 ÷ 250.',
+              ok: 'The same change can be another percentage.',
+            },
+          ],
+          end: 'You can write a change as a percentage.',
+          how: [
+            'For every question',
+            'How much is the change?',
+            'Which amount was there first?',
+            'Change ÷ old × 100.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Percents.pictures,
+            steps: [
+              Percents.shiftStep(
+                {
+                  id: 'shift',
+                  tab: 'Move',
+                  how: [
+                    'What to look for',
+                    'Compare the change with the bar above.',
+                    'Half of it: 50%. A quarter: 25%.',
+                    'As long as the bar: 100%.',
+                  ],
+                },
+                DATA.shift,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'First subtract.',
+                  'Then divide by the old amount.',
+                  'Then × 100.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

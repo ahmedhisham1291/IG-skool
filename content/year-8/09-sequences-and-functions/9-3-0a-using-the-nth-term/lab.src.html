@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Using the nth term lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Using the nth term<small>Level 8, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers algebra sequences patterns -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Jump to any term',
+          intro:
+            '*n* is the number of the place. Put it into the rule, and you have the term. No need to write all terms before it.',
+          words: [
+            ['*n*', 'the place: 1, 2, 3, …'],
+            ['6*n*', '6 × *n*, not digits side by side'],
+            ['6*n* − 5', 'first multiply, then subtract'],
+            ['The step', 'the number before *n*'],
+          ],
+          value: [
+            {
+              q: 'The rule is 6*n* − 5. Change *n* until the term is 37.',
+              letter: 'n',
+              a: 6,
+              p: 1,
+              b: -5,
+              from: 0,
+              to: 45,
+              by: 5,
+              start: 2,
+              want: 37,
+              ok: '6 × 7 − 5 = 37: the 7th term.',
+            },
+            {
+              q: 'The rule is −2*n* + 20. Change *n* until the term is 4.',
+              letter: 'n',
+              a: -2,
+              p: 1,
+              b: 20,
+              from: -20,
+              to: 20,
+              by: 5,
+              start: 3,
+              want: 4,
+              ok: 'The number before *n* is negative: the sequence goes down.',
+            },
+            {
+              q: 'The rule is 0.5*n* + 4. Change *n* until the term is 8.5.',
+              letter: 'n',
+              a: 0.5,
+              p: 1,
+              b: 4,
+              from: 0,
+              to: 12,
+              start: 4,
+              want: 8.5,
+              ok: '0.5 × 9 + 4 = 8.5. The terms go up by 0.5.',
+            },
+          ],
+          work: [
+            {
+              q: 'The *n*th term is 8*n* − 5. Write the first three terms.',
+              parts: ['Term 1: ', 3, '\nTerm 2: ', 11, '\nTerm 3: ', 19],
+              why: [
+                [[8, 16, 24], 'Subtract 5 from each one.'],
+                [[3, 6, 9], 'The terms go up by 8.'],
+                [[-5, 3, 11], '*n* starts with 1, not with 0.'],
+              ],
+              hint: '8 × 1 − 5.',
+              ok: 'They go up by 8, the number before *n*.',
+              neg: true,
+            },
+            {
+              q: 'The *n*th term is 30 − 4*n*.',
+              neg: true,
+              parts: ['Term 5: ', 10, '\nTerm 10: ', -10],
+              why: [
+                [[130, 260], 'First 4 × *n*, then subtract it from 30.'],
+                [[10, 10], '30 − 40 is below zero.'],
+                [[50, 70], 'Subtract 4*n*, do not add.'],
+              ],
+              hint: '30 − 4 × 5.',
+              ok: '30 − 20 and 30 − 40.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The *n*th term is 3*n* + 8. Find the first term.',
+              parts: [11, ''],
+              why: [
+                [[8], 'The first term has *n* = 1, not 0.'],
+                [[39], '3*n* is 3 × 1.'],
+                [[27], 'Multiply first, then add.'],
+              ],
+              hint: '3 × 1 + 8.',
+              ok: 'The first term is not the number at the end.',
+            },
+            {
+              q: 'The *n*th term is 9*n* − 2. Find the 10th term.',
+              parts: [88, ''],
+              why: [
+                [[72], 'Multiply first, then subtract.'],
+                [[908], '9*n* is 9 × 10, not 910.'],
+                [[90], 'Subtract 2.'],
+              ],
+              hint: '9 × 10 − 2.',
+              ok: '90 − 2.',
+            },
+            {
+              q: 'The *n*th term is 6*n* + 5. How much do the terms go up each time?',
+              parts: [6, ''],
+              why: [
+                [[5], 'That is only added once to each term.'],
+                [[11], 'That is the first term.'],
+              ],
+              hint: 'Work out term 1 and term 2.',
+              ok: '11, 17, 23: + 6.',
+            },
+            {
+              q: 'The *n*th term is 2*n* + 7. Find the 15th term.',
+              parts: [37, ''],
+              why: [
+                [[222], '2*n* is 2 × 15, not 215.'],
+                [[44], 'Multiply first, then add.'],
+                [[24], 'Multiply 15 by 2.'],
+              ],
+              hint: '2 × 15 + 7.',
+              ok: '30 + 7.',
+            },
+            {
+              q: 'Which sequence has the *n*th term 6*n* − 2?',
+              cols: 2,
+              options: ['6, 4, 2, 0', '6, 12, 18, 24', '4, 10, 16, 22', '8, 14, 20, 26'],
+              a: 2,
+              why: [
+                'It goes up by 6, not down by 2.',
+                'That is 6*n*. Subtract 2.',
+                '',
+                'That is 6*n* + 2.',
+              ],
+              hint: 'Put in *n* = 1.',
+              ok: '6 × 1 − 2 = 4, then + 6 each time.',
+            },
+            {
+              q: 'The *n*th term is 25 − 6*n*. Find the 7th term.',
+              neg: true,
+              parts: [-17, ''],
+              why: [
+                [[133], 'First 6 × 7, then subtract it from 25.'],
+                [[17], '25 − 42 is below zero.'],
+                [[67], 'Subtract, do not add.'],
+              ],
+              hint: '25 − 42.',
+              ok: 'It goes down by 6 each time.',
+            },
+            {
+              q: 'The *n*th term is [[*n*/3]] + 5. Find the 12th term.',
+              parts: [9, ''],
+              why: [
+                [[5.67], 'Divide first, then add 5.'],
+                [[41], 'Divide by 3, do not multiply.'],
+                [[17], 'Divide 12 by 3 first.'],
+              ],
+              hint: '12 ÷ 3 + 5.',
+              ok: '4 + 5.',
+            },
+            {
+              q: 'The *n*th term is 8*n* + 3. How much greater is the 100th term than the 99th term?',
+              parts: [8, ''],
+              why: [
+                [[803], 'That is the 100th term.'],
+                [[1], 'The places differ by 1. And the terms?'],
+                [[11], 'That is the first term.'],
+              ],
+              hint: 'How much do the terms go up each time?',
+              ok: 'The step is always the number before *n*.',
+            },
+            {
+              q: 'Sequence A has 5*n*, sequence B has 5*n* + 2. What is true?',
+              options: [
+                'B grows faster',
+                'Only the first term is different',
+                'Every term of B is 2 more',
+                'B grows more slowly',
+              ],
+              a: 2,
+              why: ['Both go up by 5.', 'Compare 10 and 12, 15 and 17.', '', 'Both go up by 5.'],
+              hint: '5, 10, 15 and 7, 12, 17.',
+              ok: 'The same steps, but 2 higher.',
+            },
+            {
+              q: 'The *n*th term is 7*n* + 2. Which is the first term greater than 100?',
+              parts: ['*n* = ', 15],
+              why: [
+                [[14], '7 × 14 + 2 = 100. That is not greater.'],
+                [[107], 'That is the term. Find its place.'],
+                [[13], '7 × 13 + 2 = 93.'],
+              ],
+              hint: '7 × 14 = 98.',
+              ok: '7 × 15 + 2 = 107.',
+            },
+          ],
+          end: 'You can find any term.',
+          how: [
+            'For every question',
+            'Put the place in for *n*.',
+            'Multiply first.',
+            'Then add or subtract.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Patterns.pictures,
+            steps: [
+              Algebra.valueStep(
+                {
+                  id: 'value',
+                  tab: 'Change',
+                  how: [
+                    'What to look for',
+                    '*n* is the place of the term.',
+                    'How much does the term change?',
+                    'It is the number before *n*.',
+                  ],
+                },
+                DATA.value,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'The first term has *n* = 1.',
+                  '7*n* is 7 × *n*.',
+                  '30 − 4*n*: first 4 × *n*.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -47,6 +47,8 @@ const NAMES = {
   samples: 'Samples',
   mixed: 'Mixed',
   figures: 'Figures',
+  patterns: 'Patterns',
+  percents: 'Percents',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))

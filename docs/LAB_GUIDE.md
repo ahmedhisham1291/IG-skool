@@ -1,7 +1,7 @@
 # How to make a lesson lab
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
-30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 13, 15 and 16 and of
+30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15 and 16 and of
 Level 9 chapters 1 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
@@ -151,6 +151,8 @@ write a space: `24 000`.
 | `with charts samples` | `kit/samples.js`: `Samples` | tap the data that each question needs (`planStep`), look between two values for the kind of data (`betweenStep`), put results into the rows of a tally chart (`tallyStep`), draw numbers by chance (`drawStep`), take every *k*th name (`jumpStep`), compare one sample after another (`againStep`); picture `tally` |
 | `with fractions mixed` | `kit/mixed.js`: `Mixed` | put the dots on a recurring decimal (`dotStep`), put fractions in order on a line (`rankStep`), open a whole to subtract (`openStep`), split an area for a mixed number (`areaStep`), fill a fraction into wholes (`fitStep`), cut two bars alike (`cutStep`), pair numbers that make a whole (`wholeStep`) |
 | `with figures` (also `angles circles figures`) | `kit/figures.js`: `Figures` | fold a shape along a line (`foldStep`), turn it once round (`spinStep`), change a parallelogram until it has the name (`bendStep`), walk down the family of quadrilaterals (`treeStep`), a drawing with one question after another (`askStep`), roll a wheel once round (`rollStep`), change a circle for a circumference in terms of π (`sizeStep`), bend a wire into a circle (`wireStep`), change the base of a prism or pyramid and count (`growStep`), draw a view of a building of cubes (`viewStep`), draw a view to scale (`scaleStep`); pictures `shape`, `tree`, `ring`, `tower`, `cubes`, `views`, `box`, and those of `angles` and `circles` when they come before it |
+| `with powers algebra sequences patterns` | `Patterns.nextStep`, `.buildStep`, `.seekStep`, `.matchStep` | the next terms one by one, patterns of matches and dots that grow, "is this number a term?" on a line, a function that fits a table of pairs; picture `grow`; it keeps the pictures of the sequences part |
+| `with powers changes percents` | `Percents.pieceStep`, `.riseStep`, `.shiftStep` | a percentage built from easy pieces, an increase or a decrease on a bar, a change until it is the percentage asked for |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of

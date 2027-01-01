@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Percentage increase and decrease lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Percentage increase and decrease<small>Level 8, Chapter 10</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers changes percents -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'First the part, then the new amount',
+          intro: 'Work out the percentage of the start. Up? Add it. Down? Subtract it.',
+          words: [
+            ['100%', 'the amount at the start'],
+            ['10%', 'divide by 10'],
+            ['5% and 1%', 'half of 10%, and a tenth of 10%'],
+            ['Increase', 'start + part'],
+            ['Decrease', 'start − part'],
+          ],
+          piece: [
+            {
+              q: 'Build 35% of 260 g from easy pieces.',
+              of: 260,
+              want: 35,
+              unit: 'g',
+              ok: '35% = 25% + 10%, or 10% + 10% + 10% + 5%.',
+            },
+            {
+              q: 'Build 15% of 340 m.',
+              of: 340,
+              want: 15,
+              unit: 'm',
+              ok: '10% is 34 and 5% is 17.',
+            },
+            { q: 'Build 62% of 150 L.', of: 150, want: 62, unit: 'L', ok: '50% + 10% + 1% + 1%.' },
+          ],
+          rise: [
+            {
+              q: 'A field is 420 m². It is made 15% larger.',
+              from: 420,
+              by: 15,
+              unit: 'm²',
+              part: [
+                [15, 'That is the number of the percentage, not 15% of 420.'],
+                [42, 'That is 10%.'],
+                [84, 'That is 20%.'],
+              ],
+              end: [
+                [63, 'That is only the new part.'],
+                [357, 'It gets larger: add.'],
+                [435, 'Add 15% of 420, not 15.'],
+              ],
+              ok: '420 + 63 = 483 m².',
+            },
+            {
+              q: 'A lake has 480 m³ of water. It loses 35%.',
+              from: 480,
+              by: -35,
+              unit: 'm³',
+              part: [
+                [35, 'That is the number of the percentage, not 35% of 480.'],
+                [144, 'That is 30%.'],
+                [192, 'That is 40%.'],
+              ],
+              end: [
+                [168, 'That is what is lost.'],
+                [648, 'It loses water: subtract.'],
+                [445, 'Subtract 35% of 480, not 35.'],
+              ],
+              ok: '480 − 168 = 312 m³.',
+            },
+          ],
+          work: [
+            {
+              q: 'Increase 240 by 15%.',
+              parts: ['15% of 240: ', 36, '\nNew amount: ', 276],
+              why: [
+                [[36, 204], 'Increase: add.'],
+                [[15, 255], 'Find 15% of 240 first.'],
+                [[24, 264], 'That is only 10%.'],
+              ],
+              hint: '24 + 12 = 36.',
+              ok: '240 + 36.',
+            },
+            {
+              q: 'Decrease 85 by 20%.',
+              parts: ['20% of 85: ', 17, '\nNew amount: ', 68],
+              why: [
+                [[17, 102], 'Decrease: subtract.'],
+                [[20, 65], 'Find 20% of 85 first.'],
+                [[8.5, 76.5], 'That is only 10%.'],
+              ],
+              hint: '8.5 × 2.',
+              ok: '85 − 17.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find 10% of 370.',
+              parts: [37, ''],
+              why: [
+                [[3.7], 'That is 1%.'],
+                [[360], 'Divide by 10, do not subtract.'],
+                [[3700], 'Divide, do not multiply.'],
+              ],
+              hint: '370 ÷ 10.',
+              ok: '10% is a tenth.',
+            },
+            {
+              q: 'Increase 60 by 25%.',
+              parts: [75, ''],
+              why: [
+                [[15], 'That is only the part. Add it.'],
+                [[85], 'Add 25% of 60, not 25.'],
+                [[45], 'Increase: add.'],
+              ],
+              hint: '25% is a quarter.',
+              ok: '60 + 15.',
+            },
+            {
+              q: 'Decrease 450 by 30%.',
+              parts: [315, ''],
+              why: [
+                [[135], 'That is what you take away.'],
+                [[420], 'Take away 30% of 450, not 30.'],
+                [[585], 'Decrease: subtract.'],
+              ],
+              hint: '45 × 3 = 135.',
+              ok: '450 − 135.',
+            },
+            {
+              q: 'A machine fills 180 bags in an hour. Now it fills 5% more. How many bags is that?',
+              parts: [189, ' bags'],
+              why: [
+                [[9], 'That is how many more.'],
+                [[185], 'Add 5% of 180, not 5.'],
+                [[198], 'That is 10% more.'],
+              ],
+              hint: '10% is 18. Half of it is 9.',
+              ok: '180 + 9.',
+            },
+            {
+              q: 'A jar holds 320 g. The new jar holds 12.5% more. How much does it hold?',
+              parts: [360, ' g'],
+              why: [
+                [[40], 'That is how much more.'],
+                [[332.5], 'Add 12.5% of 320, not 12.5.'],
+                [[400], 'That is 25% more.'],
+              ],
+              hint: '25% is 80. Half of it?',
+              ok: '320 + 40.',
+            },
+            {
+              q: 'Increase 800 by 1%.',
+              parts: [808, ''],
+              why: [
+                [[801], 'Add 1% of 800, not 1.'],
+                [[880], 'That is 10%.'],
+                [[8], 'That is only the part. Add it.'],
+              ],
+              hint: '800 ÷ 100.',
+              ok: '800 + 8.',
+            },
+            {
+              q: 'Which is greater, 40% of 90 or 90% of 40?',
+              cols: 3,
+              options: ['40% of 90', '90% of 40', 'They are equal'],
+              a: 2,
+              why: ['40% of 90 is 36. And 90% of 40?', '90% of 40 is 36. And 40% of 90?', ''],
+              hint: 'Work out both.',
+              ok: 'Both are 36: 40 × 90 ÷ 100.',
+            },
+            {
+              q: 'Increase 35 by 100%.',
+              parts: [70, ''],
+              why: [
+                [[135], 'Add 100% of 35, not 100.'],
+                [[35], 'It grows by 35.'],
+                [[3500], '100% of 35 is 35.'],
+              ],
+              hint: '100% of 35 is 35.',
+              ok: 'An increase of 100% doubles the amount.',
+            },
+            {
+              q: 'Increase 150 by 20%. Then decrease the new amount by 20%.',
+              parts: ['After the increase: ', 180, '\nAfter the decrease: ', 144],
+              why: [
+                [[180, 150], '20% of 180 is more than 20% of 150.'],
+                [[170, 150], 'Use 20% of the amount, not 20.'],
+              ],
+              hint: '20% of 180 is 36.',
+              ok: 'You do not come back to 150: the second 20% is of 180.',
+            },
+            {
+              q: 'A water tank holds 1200 L. On a hot day 35% is used. How much is left?',
+              parts: [780, ' L'],
+              why: [
+                [[420], 'That is how much is used.'],
+                [[1165], 'Subtract 35% of 1200, not 35.'],
+                [[1620], 'Water is used: subtract.'],
+              ],
+              hint: '10% is 120. So 35% is 360 + 60.',
+              ok: '1200 − 420.',
+            },
+          ],
+          end: 'You can increase and decrease by a percentage.',
+          how: [
+            'For every question',
+            'Find 10% first.',
+            'Build the percentage from pieces.',
+            'Up: add. Down: subtract.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Percents.pictures,
+            steps: [
+              Percents.pieceStep(
+                {
+                  id: 'piece',
+                  tab: 'Pieces',
+                  how: [
+                    'What to look for',
+                    'The red line is where you want to be.',
+                    'Take large pieces first.',
+                    'The last ones are 5% or 1%.',
+                  ],
+                },
+                DATA.piece,
+              ),
+              Percents.riseStep(
+                {
+                  id: 'rise',
+                  tab: 'Change',
+                  how: [
+                    'What to look for',
+                    'The blue bar is 100%.',
+                    'How much is the part?',
+                    'Does it come on top, or is it lost?',
+                  ],
+                },
+                DATA.rise,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Good to know', '15% = 10% + 5%.', '20% = 2 × 10%.', '25% is a quarter.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
