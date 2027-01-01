@@ -235,6 +235,32 @@
       "answer_key": {
         "value": 40,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "regular",
+            "sides": 9,
+            "side": 3
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.8
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9 equal exterior angles make 360 degrees"
       }
     },
     {
@@ -442,6 +468,23 @@
       "answer_key": {
         "value": 6,
         "units": ["planes"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [-1.763, -2.427],
+            [1.763, -2.427],
+            [2.853, 0.927],
+            [0, 3],
+            [-2.853, 0.927]
+          ],
+          "length": 8
+        }
+      },
+      "figure_check": {
+        "by_eye": "5 planes along the prism and one across it"
       }
     },
     {
@@ -455,6 +498,24 @@
       "answer_key": {
         "value": 7,
         "units": ["planes"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [-1.5, -2.598],
+            [1.5, -2.598],
+            [3, 0],
+            [1.5, 2.598],
+            [-1.5, 2.598],
+            [-3, 0]
+          ],
+          "length": 8
+        }
+      },
+      "figure_check": {
+        "by_eye": "6 planes along the prism and one across it"
       }
     },
     {
@@ -468,6 +529,28 @@
       "answer_key": {
         "value": 11,
         "units": ["planes"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [-0.927, -2.853],
+            [0.927, -2.853],
+            [2.427, -1.763],
+            [3, 0],
+            [2.427, 1.763],
+            [0.927, 2.853],
+            [-0.927, 2.853],
+            [-2.427, 1.763],
+            [-3, 0],
+            [-2.427, -1.763]
+          ],
+          "length": 8
+        }
+      },
+      "figure_check": {
+        "by_eye": "10 planes along the prism and one across it"
       }
     },
     {
@@ -803,6 +886,26 @@
         "value": 21.708734237734525,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circumference is in the question, the radius r is asked"
       }
     },
     {
@@ -817,6 +920,26 @@
         "value": 15.469860468532227,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circumference is in the question, the radius r is asked"
       }
     },
     {
@@ -831,6 +954,26 @@
         "value": 13.464508185574346,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circumference is in the question, the radius r is asked"
       }
     },
     {

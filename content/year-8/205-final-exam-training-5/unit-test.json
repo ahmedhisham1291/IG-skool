@@ -223,6 +223,69 @@
       "answer_key": {
         "value": 30,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.294, -4.83],
+              [1.294, -4.83],
+              [3.536, -3.536],
+              [4.83, -1.294],
+              [4.83, 1.294],
+              [3.536, 3.536],
+              [1.294, 4.83],
+              [-1.294, 4.83],
+              [-3.536, 3.536],
+              [-4.83, 1.294],
+              [-4.83, -1.294],
+              [-3.536, -3.536]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "G"
+          },
+          {
+            "from": "B",
+            "to": "H"
+          },
+          {
+            "from": "C",
+            "to": "I"
+          },
+          {
+            "from": "D",
+            "to": "J"
+          },
+          {
+            "from": "E",
+            "to": "K"
+          },
+          {
+            "from": "F",
+            "to": "L"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "12 equal angles at the centre"
       }
     },
     {
@@ -236,6 +299,58 @@
       "answer_key": {
         "value": 72,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.939, -4.045],
+              [2.939, -4.045],
+              [4.755, 1.545],
+              [0, 5],
+              [-4.755, 1.545]
+            ],
+            "names": ["A", "B", "C", "D", "E"]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "O",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "C"
+          },
+          {
+            "from": "O",
+            "to": "D"
+          },
+          {
+            "from": "O",
+            "to": "E"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 equal angles at the centre"
       }
     },
     {
@@ -249,6 +364,82 @@
       "answer_key": {
         "value": 40,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.71, -4.698],
+              [1.71, -4.698],
+              [4.33, -2.5],
+              [4.924, 0.868],
+              [3.214, 3.83],
+              [0, 5],
+              [-3.214, 3.83],
+              [-4.924, 0.868],
+              [-4.33, -2.5]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H", "I"]
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-4.33, -2.5],
+              [-1.71, -4.698],
+              [0, 0]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "O",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "C"
+          },
+          {
+            "from": "O",
+            "to": "D"
+          },
+          {
+            "from": "O",
+            "to": "E"
+          },
+          {
+            "from": "O",
+            "to": "F"
+          },
+          {
+            "from": "O",
+            "to": "G"
+          },
+          {
+            "from": "O",
+            "to": "H"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9 equal angles at the centre"
       }
     },
     {
@@ -756,6 +947,26 @@
         "form": "simplest",
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC",
+            "text": "x + 3"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "width x + 3, length twice as long: 6x + 18"
       }
     },
     {
@@ -771,6 +982,26 @@
         "form": "simplest",
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC",
+            "text": "x + 5"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "width x + 5, length twice as long: 6x + 30"
       }
     },
     {
@@ -786,6 +1017,21 @@
         "form": "simplest",
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "lengths": []
+      },
+      "figure_check": {
+        "by_eye": "width x + 6, length twice as long: 6x + 36"
       }
     },
     {

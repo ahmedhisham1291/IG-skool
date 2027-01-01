@@ -1068,6 +1068,34 @@
       "answer_key": {
         "value": 45,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.169, -4.505],
+              [2.169, -4.505],
+              [4.445, -2.29],
+              [3.011, 3.992],
+              [1.243, 4.843],
+              [-4.562, 2.047],
+              [-4.998, 0.135]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "GAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "7 sides, one interior angle x"
       }
     },
     {
@@ -1081,6 +1109,33 @@
       "answer_key": {
         "value": 110,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.5, -4.33],
+              [2.5, -4.33],
+              [4.787, -1.445],
+              [1.142, 4.868],
+              [-1.142, 4.868],
+              [-4.787, -1.445]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "FAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 sides, one interior angle x"
       }
     },
     {
@@ -1094,6 +1149,38 @@
       "answer_key": {
         "value": 130,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.409, -4.797],
+              [1.409, -4.797],
+              [3.209, -3.834],
+              [4.999, 0.086],
+              [4.821, 1.326],
+              [1.999, 4.583],
+              [0.796, 4.936],
+              [-3.339, 3.722],
+              [-4.159, 2.775],
+              [-4.773, -1.491],
+              [-4.252, -2.631]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "KAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "11 sides, one interior angle x"
       }
     },
     {
@@ -1107,6 +1194,46 @@
       "answer_key": {
         "value": 90,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.5, -4.33],
+              [2.5, -4.33],
+              [4.787, -1.445],
+              [1.142, 4.868],
+              [-1.142, 4.868],
+              [-4.787, -1.445]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 sides, one exterior angle x"
       }
     },
     {
@@ -1120,6 +1247,45 @@
       "answer_key": {
         "value": 36,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.939, -4.045],
+              [2.939, -4.045],
+              [4.996, -0.188],
+              [-1.723, 4.694],
+              [-3.931, 3.089]
+            ],
+            "names": ["A", "B", "C", "D", "E"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 sides, one exterior angle x"
       }
     },
     {
@@ -1133,6 +1299,47 @@
       "answer_key": {
         "value": 66,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.169, -4.505],
+              [2.169, -4.505],
+              [4.445, -2.29],
+              [3.011, 3.992],
+              [1.243, 4.843],
+              [-4.562, 2.047],
+              [-4.998, 0.135]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "7 sides, one exterior angle x"
       }
     },
     {
@@ -1379,6 +1586,38 @@
         "value": 15.151550582348436,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 23.8,
+            "height": 23.8
+          },
+          {
+            "shape": "circle",
+            "radius": 15.152,
+            "at": [50.852, 11.9]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the wire is 4*23.8 cm long"
       }
     },
     {
@@ -1393,6 +1632,38 @@
         "value": 9.867606471697512,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 15.5,
+            "height": 15.5
+          },
+          {
+            "shape": "circle",
+            "radius": 9.868,
+            "at": [33.118, 7.75]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the wire is 4*15.5 cm long"
       }
     },
     {
@@ -1407,6 +1678,38 @@
         "value": 8.085071109068283,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 12.7,
+            "height": 12.7
+          },
+          {
+            "shape": "circle",
+            "radius": 8.085,
+            "at": [27.135, 6.35]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the wire is 4*12.7 cm long"
       }
     }
   ],

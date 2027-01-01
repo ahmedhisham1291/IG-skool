@@ -6,84 +6,6 @@
   "max_attempts": 4,
   "questions": [
     {
-      "ref": "own-8-8-1-0a-k1-1",
-      "stem_md": "How many lines of symmetry does a regular polygon with $9$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$9$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 9,
-        "units": ["lines", "lines of symmetry"]
-      }
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-2",
-      "stem_md": "How many lines of symmetry does a regular polygon with $12$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$12$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 12,
-        "units": ["lines", "lines of symmetry"]
-      }
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-3",
-      "stem_md": "How many lines of symmetry does a regular polygon with $15$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$15$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 15,
-        "units": ["lines", "lines of symmetry"]
-      }
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-4",
-      "stem_md": "How many lines of symmetry does a regular polygon with $20$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$20$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 20,
-        "units": ["lines", "lines of symmetry"]
-      }
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-5",
-      "stem_md": "How many lines of symmetry does a regular polygon with $11$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$11$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 11,
-        "units": ["lines", "lines of symmetry"]
-      }
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-6",
-      "stem_md": "How many lines of symmetry does a regular polygon with $18$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$18$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 18,
-        "units": ["lines", "lines of symmetry"]
-      }
-    },
-    {
       "ref": "own-8-8-2-0c-k1-1",
       "stem_md": "The circumference of a circle is $31.4$ cm. Work out its diameter, in cm. Use $3.14$ for $\\pi$.",
       "marks": 1,
@@ -348,51 +270,135 @@
       }
     },
     {
-      "ref": "bank-t052-1",
-      "stem_md": "A regular polygon has exactly $13$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "ref": "own-8-8-2-0b-k1-1",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
       "marks": 1,
-      "calculator": false,
-      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $13$. It is not double or half of it.",
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 7 = 21.98$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 13
+        "value": 21.98,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [3.5, 3.5],
+            "radius": 3.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*7 = 21.98"
       }
     },
     {
-      "ref": "bank-t052-2",
-      "stem_md": "A regular polygon has exactly $11$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "ref": "own-8-8-2-0b-k1-2",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
       "marks": 1,
-      "calculator": false,
-      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $11$. It is not double or half of it.",
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 12 = 37.68$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 11
+        "value": 37.68,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [6, 6],
+            "radius": 6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*12 = 37.68"
       }
     },
     {
-      "ref": "bank-t052-3",
-      "stem_md": "A regular polygon has exactly $9$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "ref": "own-8-8-2-0b-k1-3",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
       "marks": 1,
-      "calculator": false,
-      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $9$. It is not double or half of it.",
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 4.5 = 14.13$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 9
+        "value": 14.13,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [2.25, 2.25],
+            "radius": 2.25
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*4.5 = 14.13"
       }
     },
     {
-      "ref": "bank-t052-4",
-      "stem_md": "A regular polygon has exactly $15$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "ref": "own-8-8-2-0b-k1-4",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
       "marks": 1,
-      "calculator": false,
-      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $15$. It is not double or half of it.",
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 20 = 62.8$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 15
+        "value": 62.8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [10, 10],
+            "radius": 10
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*20 = 62.8"
       }
     },
     {
@@ -699,6 +705,132 @@
       "answer_key": {
         "value": 15,
         "units": ["edges"]
+      }
+    },
+    {
+      "ref": "bank-t052-1",
+      "stem_md": "A regular polygon has exactly $13$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $13$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "bank-t052-2",
+      "stem_md": "A regular polygon has exactly $11$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $11$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t052-3",
+      "stem_md": "A regular polygon has exactly $9$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $9$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t052-4",
+      "stem_md": "A regular polygon has exactly $15$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $15$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-1",
+      "stem_md": "How many lines of symmetry does a regular polygon with $9$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$9$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-2",
+      "stem_md": "How many lines of symmetry does a regular polygon with $12$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$12$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-3",
+      "stem_md": "How many lines of symmetry does a regular polygon with $15$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$15$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-4",
+      "stem_md": "How many lines of symmetry does a regular polygon with $20$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$20$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-5",
+      "stem_md": "How many lines of symmetry does a regular polygon with $11$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$11$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-6",
+      "stem_md": "How many lines of symmetry does a regular polygon with $18$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$18$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["lines", "lines of symmetry"]
       }
     },
     {
@@ -2058,138 +2190,6 @@
       }
     },
     {
-      "ref": "own-8-8-2-0b-k1-1",
-      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
-      "marks": 1,
-      "calculator": true,
-      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 7 = 21.98$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 21.98,
-        "units": ["cm"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [3.5, 3.5],
-            "radius": 3.5
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "diameter"
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "3.14*7 = 21.98"
-      }
-    },
-    {
-      "ref": "own-8-8-2-0b-k1-2",
-      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
-      "marks": 1,
-      "calculator": true,
-      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 12 = 37.68$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 37.68,
-        "units": ["cm"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [6, 6],
-            "radius": 6
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "diameter"
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "3.14*12 = 37.68"
-      }
-    },
-    {
-      "ref": "own-8-8-2-0b-k1-3",
-      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
-      "marks": 1,
-      "calculator": true,
-      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 4.5 = 14.13$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 14.13,
-        "units": ["cm"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [2.25, 2.25],
-            "radius": 2.25
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "diameter"
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "3.14*4.5 = 14.13"
-      }
-    },
-    {
-      "ref": "own-8-8-2-0b-k1-4",
-      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
-      "marks": 1,
-      "calculator": true,
-      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 20 = 62.8$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 62.8,
-        "units": ["cm"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [10, 10],
-            "radius": 10
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "diameter"
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "3.14*20 = 62.8"
-      }
-    },
-    {
       "ref": "own-8-8-3-0b-k2-1",
       "stem_md": "What shape is the plan view of a cylinder that stands on its circular base?",
       "marks": 1,
@@ -3307,6 +3307,26 @@
         "value": 21.708734237734525,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circumference is in the question, the radius r is asked"
       }
     },
     {
@@ -3321,6 +3341,26 @@
         "value": 15.469860468532227,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circumference is in the question, the radius r is asked"
       }
     },
     {
@@ -3335,6 +3375,26 @@
         "value": 9.374226148112635,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circumference is in the question, the radius r is asked"
       }
     },
     {
@@ -3349,6 +3409,26 @@
         "value": 33.661270463935864,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circumference is in the question, the radius r is asked"
       }
     },
     {
@@ -3363,6 +3443,26 @@
         "value": 13.464508185574346,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circumference is in the question, the radius r is asked"
       }
     },
     {
@@ -3377,6 +3477,26 @@
         "value": 26.06957967845246,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circumference is in the question, the radius r is asked"
       }
     },
     {
@@ -3871,6 +3991,25 @@
         "value": 778.0908328937106,
         "decimal_places": 0,
         "units": ["times", "turns"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 22.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "one turn is 2*pi*22.5 cm"
       }
     },
     {
@@ -3885,6 +4024,25 @@
         "value": 954.9296585513721,
         "decimal_places": 0,
         "units": ["times", "turns"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 30
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "one turn is 2*pi*30 cm"
       }
     },
     {
@@ -3899,6 +4057,25 @@
         "value": 1388.988594256541,
         "decimal_places": 0,
         "units": ["times", "turns"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 27.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "one turn is 2*pi*27.5 cm"
       }
     },
     {
@@ -3913,6 +4090,25 @@
         "value": 682.0926132509801,
         "decimal_places": 0,
         "units": ["times", "turns"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 35
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "one turn is 2*pi*35 cm"
       }
     },
     {
@@ -3927,6 +4123,25 @@
         "value": 596.8310365946076,
         "decimal_places": 0,
         "units": ["times", "turns"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 32
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "one turn is 2*pi*32 cm"
       }
     },
     {
@@ -3941,6 +4156,25 @@
         "value": 1336.9015219719208,
         "decimal_places": 0,
         "units": ["times", "turns"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 25
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "one turn is 2*pi*25 cm"
       }
     },
     {
@@ -3955,6 +4189,38 @@
         "value": 15.151550582348436,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 23.8,
+            "height": 23.8
+          },
+          {
+            "shape": "circle",
+            "radius": 15.152,
+            "at": [50.852, 11.9]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the wire is 4*23.8 cm long"
       }
     },
     {
@@ -3969,6 +4235,38 @@
         "value": 9.867606471697512,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 15.5,
+            "height": 15.5
+          },
+          {
+            "shape": "circle",
+            "radius": 9.868,
+            "at": [33.118, 7.75]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the wire is 4*15.5 cm long"
       }
     },
     {
@@ -3983,6 +4281,38 @@
         "value": 19.862536897868537,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 31.2,
+            "height": 31.2
+          },
+          {
+            "shape": "circle",
+            "radius": 19.863,
+            "at": [66.663, 15.6]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the wire is 4*31.2 cm long"
       }
     },
     {
@@ -3997,6 +4327,38 @@
         "value": 11.713803811563496,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18.4,
+            "height": 18.4
+          },
+          {
+            "shape": "circle",
+            "radius": 11.714,
+            "at": [39.314, 9.2]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the wire is 4*18.4 cm long"
       }
     },
     {
@@ -4011,6 +4373,38 @@
         "value": 8.085071109068283,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 12.7,
+            "height": 12.7
+          },
+          {
+            "shape": "circle",
+            "radius": 8.085,
+            "at": [27.135, 6.35]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the wire is 4*12.7 cm long"
       }
     },
     {
@@ -4025,6 +4419,38 @@
         "value": 16.74310001326739,
         "decimal_places": 1,
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 26.3,
+            "height": 26.3
+          },
+          {
+            "shape": "circle",
+            "radius": 16.743,
+            "at": [56.193, 13.15]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the wire is 4*26.3 cm long"
       }
     },
     {

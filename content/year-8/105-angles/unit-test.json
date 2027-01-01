@@ -490,6 +490,32 @@
       "answer_key": {
         "value": 36,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "regular",
+            "sides": 10,
+            "side": 3
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.8
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "10 equal exterior angles make 360 degrees"
       }
     },
     {
@@ -503,6 +529,32 @@
       "answer_key": {
         "value": 30,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "regular",
+            "sides": 12,
+            "side": 3
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.8
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "12 equal exterior angles make 360 degrees"
       }
     },
     {
@@ -516,6 +568,32 @@
       "answer_key": {
         "value": 40,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "regular",
+            "sides": 9,
+            "side": 3
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.8
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9 equal exterior angles make 360 degrees"
       }
     },
     {
@@ -1186,6 +1264,57 @@
       "answer_key": {
         "value": 45,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.913, -4.619],
+              [1.913, -4.619],
+              [4.619, -1.913],
+              [4.619, 1.913],
+              [1.913, 4.619],
+              [-1.913, 4.619],
+              [-4.619, 1.913],
+              [-4.619, -1.913]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H"]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "E"
+          },
+          {
+            "from": "B",
+            "to": "F"
+          },
+          {
+            "from": "C",
+            "to": "G"
+          },
+          {
+            "from": "D",
+            "to": "H"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8 equal angles at the centre"
       }
     },
     {
@@ -1199,6 +1328,51 @@
       "answer_key": {
         "value": 60,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.5, -4.33],
+              [2.5, -4.33],
+              [5, 0],
+              [2.5, 4.33],
+              [-2.5, 4.33],
+              [-5, 0]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F"]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "D"
+          },
+          {
+            "from": "B",
+            "to": "E"
+          },
+          {
+            "from": "C",
+            "to": "F"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 equal angles at the centre"
       }
     },
     {
@@ -1212,6 +1386,69 @@
       "answer_key": {
         "value": 30,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.294, -4.83],
+              [1.294, -4.83],
+              [3.536, -3.536],
+              [4.83, -1.294],
+              [4.83, 1.294],
+              [3.536, 3.536],
+              [1.294, 4.83],
+              [-1.294, 4.83],
+              [-3.536, 3.536],
+              [-4.83, 1.294],
+              [-4.83, -1.294],
+              [-3.536, -3.536]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "G"
+          },
+          {
+            "from": "B",
+            "to": "H"
+          },
+          {
+            "from": "C",
+            "to": "I"
+          },
+          {
+            "from": "D",
+            "to": "J"
+          },
+          {
+            "from": "E",
+            "to": "K"
+          },
+          {
+            "from": "F",
+            "to": "L"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "12 equal angles at the centre"
       }
     },
     {
@@ -1225,6 +1462,58 @@
       "answer_key": {
         "value": 72,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.939, -4.045],
+              [2.939, -4.045],
+              [4.755, 1.545],
+              [0, 5],
+              [-4.755, 1.545]
+            ],
+            "names": ["A", "B", "C", "D", "E"]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "O",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "C"
+          },
+          {
+            "from": "O",
+            "to": "D"
+          },
+          {
+            "from": "O",
+            "to": "E"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 equal angles at the centre"
       }
     },
     {
@@ -3159,6 +3448,34 @@
       "answer_key": {
         "value": 45,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.169, -4.505],
+              [2.169, -4.505],
+              [4.445, -2.29],
+              [3.011, 3.992],
+              [1.243, 4.843],
+              [-4.562, 2.047],
+              [-4.998, 0.135]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "GAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "7 sides, one interior angle x"
       }
     },
     {
@@ -3172,6 +3489,33 @@
       "answer_key": {
         "value": 110,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.5, -4.33],
+              [2.5, -4.33],
+              [4.787, -1.445],
+              [1.142, 4.868],
+              [-1.142, 4.868],
+              [-4.787, -1.445]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "FAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 sides, one interior angle x"
       }
     },
     {
@@ -3185,6 +3529,35 @@
       "answer_key": {
         "value": 118,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.913, -4.619],
+              [1.913, -4.619],
+              [4.091, -2.875],
+              [4.091, 2.875],
+              [2.875, 4.091],
+              [-2.875, 4.091],
+              [-4.091, 2.875],
+              [-4.091, -2.875]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "HAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8 sides, one interior angle x"
       }
     },
     {
@@ -3198,6 +3571,32 @@
       "answer_key": {
         "value": 108,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.939, -4.045],
+              [2.939, -4.045],
+              [4.996, -0.188],
+              [-1.723, 4.694],
+              [-3.931, 3.089]
+            ],
+            "names": ["A", "B", "C", "D", "E"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "EAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 sides, one interior angle x"
       }
     },
     {
@@ -3211,6 +3610,36 @@
       "answer_key": {
         "value": 130,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.71, -4.698],
+              [1.71, -4.698],
+              [3.762, -3.293],
+              [4.662, 1.808],
+              [3.897, 3.133],
+              [-0.971, 4.905],
+              [-2.409, 4.382],
+              [-4.999, -0.105],
+              [-4.733, -1.611]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H", "I"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "IAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9 sides, one interior angle x"
       }
     },
     {
@@ -3827,6 +4256,45 @@
       "answer_key": {
         "value": 60,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.939, -4.045],
+              [2.939, -4.045],
+              [4.996, -0.188],
+              [-1.723, 4.694],
+              [-3.931, 3.089]
+            ],
+            "names": ["A", "B", "C", "D", "E"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 sides, one exterior angle x"
       }
     },
     {
@@ -3840,6 +4308,44 @@
       "answer_key": {
         "value": 96,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-3.536, -3.536],
+              [3.536, -3.536],
+              [4.704, 1.694],
+              [-4.704, 1.694]
+            ],
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4 sides, one exterior angle x"
       }
     },
     {
@@ -3853,6 +4359,46 @@
       "answer_key": {
         "value": 90,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.5, -4.33],
+              [2.5, -4.33],
+              [4.787, -1.445],
+              [1.142, 4.868],
+              [-1.142, 4.868],
+              [-4.787, -1.445]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 sides, one exterior angle x"
       }
     },
     {
@@ -3866,6 +4412,45 @@
       "answer_key": {
         "value": 36,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.939, -4.045],
+              [2.939, -4.045],
+              [4.996, -0.188],
+              [-1.723, 4.694],
+              [-3.931, 3.089]
+            ],
+            "names": ["A", "B", "C", "D", "E"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 sides, one exterior angle x"
       }
     },
     {

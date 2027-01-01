@@ -822,78 +822,6 @@
       }
     },
     {
-      "ref": "bank-t090-1",
-      "stem_md": "$M(1, 3)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, -1)$.\n\nWork out the coordinates of $B$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-2$ to $1$ is $3$. Up: from $-1$ to $3$ is $4$.\n\nTake the same step again from $M$: $B = (4, 7)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(4, 7)"]
-      }
-    },
-    {
-      "ref": "bank-t090-2",
-      "stem_md": "$M(2, 5)$ is the midpoint of the line segment $AB$. $A$ is the point $(-3, 7)$.\n\nWork out the coordinates of $B$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-3$ to $2$ is $5$. Up: from $7$ to $5$ is $-2$.\n\nTake the same step again from $M$: $B = (7, 3)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(7, 3)"]
-      }
-    },
-    {
-      "ref": "bank-t090-3",
-      "stem_md": "$M(-1, 2)$ is the midpoint of the line segment $AB$. $A$ is the point $(3, -4)$.\n\nWork out the coordinates of $B$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $3$ to $-1$ is $-4$. Up: from $-4$ to $2$ is $6$.\n\nTake the same step again from $M$: $B = (-5, 8)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(-5, 8)"]
-      }
-    },
-    {
-      "ref": "bank-t090-4",
-      "stem_md": "$M(4, -1)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, 6)$.\n\nWork out the coordinates of $B$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-2$ to $4$ is $6$. Up: from $6$ to $-1$ is $-7$.\n\nTake the same step again from $M$: $B = (10, -8)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(10, -8)"]
-      }
-    },
-    {
-      "ref": "bank-t090-5",
-      "stem_md": "$M(3, 2)$ is the midpoint of the line segment $AB$. $A$ is the point $(-1, 5)$.\n\nWork out the coordinates of $B$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-1$ to $3$ is $4$. Up: from $5$ to $2$ is $-3$.\n\nTake the same step again from $M$: $B = (7, -1)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(7, -1)"]
-      }
-    },
-    {
-      "ref": "bank-t090-6",
-      "stem_md": "$M(-2, 4)$ is the midpoint of the line segment $AB$. $A$ is the point $(1, 7)$.\n\nWork out the coordinates of $B$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $1$ to $-2$ is $-3$. Up: from $7$ to $4$ is $-3$.\n\nTake the same step again from $M$: $B = (-5, 1)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(-5, 1)"]
-      }
-    },
-    {
       "ref": "bank-t340-1",
       "stem_md": "$ABCD$ is a rectangle. $M(5, 4)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(6, 1)$.\n\nWork out the coordinates of $A$.",
       "marks": 2,
@@ -903,6 +831,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(4, 7)"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 5,
+            "names": ["B", "C", "D", "A"]
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": "BD",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "M is in the middle of BD, so also of AC"
       }
     },
     {
@@ -915,6 +872,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-1, 8)"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 5,
+            "names": ["B", "C", "D", "A"]
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": "BD",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "M is in the middle of BD, so also of AC"
       }
     },
     {
@@ -927,6 +913,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-1, 9)"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 5,
+            "names": ["B", "C", "D", "A"]
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": "BD",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "M is in the middle of BD, so also of AC"
       }
     },
     {
@@ -939,6 +954,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-1, 10)"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 5,
+            "names": ["B", "C", "D", "A"]
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": "BD",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "M is in the middle of BD, so also of AC"
       }
     },
     {
@@ -951,6 +995,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(4, 1)"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 5,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": "BD",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "M is in the middle of BD, so also of AC"
       }
     },
     {
@@ -963,6 +1036,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(1, 3)"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 5,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": "BD",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "M is in the middle of BD, so also of AC"
       }
     },
     {
@@ -1401,6 +1503,78 @@
       },
       "figure_check": {
         "by_eye": "13*18/6 = 39"
+      }
+    },
+    {
+      "ref": "bank-t090-1",
+      "stem_md": "$M(1, 3)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, -1)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-2$ to $1$ is $3$. Up: from $-1$ to $3$ is $4$.\n\nTake the same step again from $M$: $B = (4, 7)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 7)"]
+      }
+    },
+    {
+      "ref": "bank-t090-2",
+      "stem_md": "$M(2, 5)$ is the midpoint of the line segment $AB$. $A$ is the point $(-3, 7)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-3$ to $2$ is $5$. Up: from $7$ to $5$ is $-2$.\n\nTake the same step again from $M$: $B = (7, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t090-3",
+      "stem_md": "$M(-1, 2)$ is the midpoint of the line segment $AB$. $A$ is the point $(3, -4)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $3$ to $-1$ is $-4$. Up: from $-4$ to $2$ is $6$.\n\nTake the same step again from $M$: $B = (-5, 8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-5, 8)"]
+      }
+    },
+    {
+      "ref": "bank-t090-4",
+      "stem_md": "$M(4, -1)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, 6)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-2$ to $4$ is $6$. Up: from $6$ to $-1$ is $-7$.\n\nTake the same step again from $M$: $B = (10, -8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(10, -8)"]
+      }
+    },
+    {
+      "ref": "bank-t090-5",
+      "stem_md": "$M(3, 2)$ is the midpoint of the line segment $AB$. $A$ is the point $(-1, 5)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-1$ to $3$ is $4$. Up: from $5$ to $2$ is $-3$.\n\nTake the same step again from $M$: $B = (7, -1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, -1)"]
+      }
+    },
+    {
+      "ref": "bank-t090-6",
+      "stem_md": "$M(-2, 4)$ is the midpoint of the line segment $AB$. $A$ is the point $(1, 7)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $1$ to $-2$ is $-3$. Up: from $7$ to $4$ is $-3$.\n\nTake the same step again from $M$: $B = (-5, 1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-5, 1)"]
       }
     },
     {

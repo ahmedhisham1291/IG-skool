@@ -681,6 +681,10 @@ Approved by the owner on 1 January 2027 for all the chapters that were left afte
 
 Approved by the owner on 1 January 2027, after W551: every slot of the 26 training exams gets a third question that no lesson quiz holds. Done when: every slot has one, no old question has changed, each answer has been read, the pictures have been looked at, a test holds the exams to it, and CI is green (docs/adr/0191).
 
+## W555 Pictures for the bank's shape questions
+
+From the review of 1 January 2027: questions of the bank name a shape and have no picture (the owner's rule of 28 December 2026). Here: 14 templates get one, in every quiz and exam that asks them; `tooling/exam-bank/pictures.mjs` says which templates have none on purpose, and why. Done when: 190 questions have their picture and have changed in nothing else, no quiz or exam has changed its slots, every picture has been looked at, and CI is green.
+
 ## W524 The question bank in the lesson quizzes
 
 Asked by the owner on 1 January 2027: the questions of the bank (docs/adr/0183) join the quiz of the lesson they teach, a lesson without a quiz gets one, no old quiz question is removed or replaced, and each try shows 10 questions that change (docs/adr/0187). The same day he asked for new questions for the 121 lessons that still had fewer than 20. Done when: every question of the bank is in its lesson's quiz, every Year 8 lesson that is not withdrawn has 20 questions or more and shows 10, the old questions are unchanged, and CI is green.

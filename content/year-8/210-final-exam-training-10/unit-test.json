@@ -511,6 +511,57 @@
       "answer_key": {
         "value": 45,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.913, -4.619],
+              [1.913, -4.619],
+              [4.619, -1.913],
+              [4.619, 1.913],
+              [1.913, 4.619],
+              [-1.913, 4.619],
+              [-4.619, 1.913],
+              [-4.619, -1.913]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H"]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "E"
+          },
+          {
+            "from": "B",
+            "to": "F"
+          },
+          {
+            "from": "C",
+            "to": "G"
+          },
+          {
+            "from": "D",
+            "to": "H"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8 equal angles at the centre"
       }
     },
     {
@@ -524,6 +575,51 @@
       "answer_key": {
         "value": 60,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.5, -4.33],
+              [2.5, -4.33],
+              [5, 0],
+              [2.5, 4.33],
+              [-2.5, 4.33],
+              [-5, 0]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F"]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "D"
+          },
+          {
+            "from": "B",
+            "to": "E"
+          },
+          {
+            "from": "C",
+            "to": "F"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 equal angles at the centre"
       }
     },
     {
@@ -537,6 +633,63 @@
       "answer_key": {
         "value": 36,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.545, -4.755],
+              [1.545, -4.755],
+              [4.045, -2.939],
+              [5, 0],
+              [4.045, 2.939],
+              [1.545, 4.755],
+              [-1.545, 4.755],
+              [-4.045, 2.939],
+              [-5, 0],
+              [-4.045, -2.939]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "F"
+          },
+          {
+            "from": "B",
+            "to": "G"
+          },
+          {
+            "from": "C",
+            "to": "H"
+          },
+          {
+            "from": "D",
+            "to": "I"
+          },
+          {
+            "from": "E",
+            "to": "J"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "10 equal angles at the centre"
       }
     },
     {
