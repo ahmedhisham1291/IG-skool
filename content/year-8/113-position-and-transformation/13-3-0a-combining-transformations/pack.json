@@ -35,7 +35,37 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$: $(1, 2) \\to (3, 1)$.\n\nReflect in $y = 3$: the point is $2$ units below the line, so it goes as far to the other side: $(3, 1) \\to (3, 5)$.\n\nThe final image is **$(3, 5)$**. Doing them in the other order gives $(3, 3)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 2],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 3,
+            "name": "y = 3",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (3,5)"
+      }
     },
     {
       "ref": "ct05-tr-then-rx",
@@ -47,7 +77,36 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix}$: $(-3, 4) \\to (-4, 2)$.\n\nReflect in $x = 1$: the point is $5$ units left of the line, so it goes as far to the other side: $(-4, 2) \\to (6, 2)$.\n\nThe final image is **$(6, 2)$**. Doing them in the other order gives $(4, 2)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-3, 4],
+            "name": "Q"
+          }
+        ],
+        "lines": [
+          {
+            "x": 1,
+            "name": "x = 1",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (6,2)"
+      }
     },
     {
       "ref": "ct06-tr-then-ry-b",
@@ -59,7 +118,37 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$: $(4, -1) \\to (1, 4)$.\n\nReflect in $y = 2$: the point is $2$ units above the line, so it goes as far to the other side: $(1, 4) \\to (1, 0)$.\n\nThe final image is **$(1, 0)$**. Doing them in the other order gives $(1, 10)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [4, -1],
+            "name": "R"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 2,
+            "name": "y = 2",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (1,0)"
+      }
     },
     {
       "ref": "ct07-rx-then-half",
@@ -71,7 +160,33 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nReflect in the $y$-axis: the point is $2$ units right of the line, so it goes as far to the other side: $(2, 3) \\to (-2, 3)$.\n\nRotate $180^\\circ$ about $(1, 1)$: from the centre the point is $3$ left and $2$ up; the image is $3$ right and $2$ down from it: $(-2, 3) \\to (4, -1)$.\n\nThe final image is **$(4, -1)$**. Doing them in the other order gives $(0, -1)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 4,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, 3],
+            "name": "S"
+          },
+          {
+            "at": [1, 1],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (4,-1)"
+      }
     },
     {
       "ref": "ct08-ry-then-half",
@@ -83,7 +198,33 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nReflect in the $x$-axis: the point is $4$ units above the line, so it goes as far to the other side: $(-1, 4) \\to (-1, -4)$.\n\nRotate $180^\\circ$ about $(0, 2)$: from the centre the point is $1$ left and $6$ down; the image is $1$ right and $6$ up from it: $(-1, -4) \\to (1, 8)$.\n\nThe final image is **$(1, 8)$**. Doing them in the other order gives $(1, 0)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 2,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 9,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-1, 4],
+            "name": "T"
+          },
+          {
+            "at": [0, 2],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (1,8)"
+      }
     },
     {
       "ref": "ct09-rx-then-half-b",
@@ -95,7 +236,40 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nReflect in $x = 3$: the point is $2$ units right of the line, so it goes as far to the other side: $(5, -2) \\to (1, -2)$.\n\nRotate $180^\\circ$ about $(0, 0)$: from the centre the point is $1$ right and $2$ down; the image is $1$ left and $2$ up from it: $(1, -2) \\to (-1, 2)$.\n\nThe final image is **$(-1, 2)$**. Doing them in the other order gives $(11, 2)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [5, -2],
+            "name": "U"
+          },
+          {
+            "at": [0, 0],
+            "name": "O"
+          }
+        ],
+        "lines": [
+          {
+            "x": 3,
+            "name": "x = 3",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (-1,2)"
+      }
     },
     {
       "ref": "ct16-cw-then-tr",
@@ -107,7 +281,33 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ clockwise about $(2, 1)$: from the centre the point is $2$ right and $1$ up; turned a quarter clockwise that is $1$ right and $2$ down: $(4, 2) \\to (3, -1)$.\n\nTranslate by $\\begin{pmatrix} -1 \\\\ 3 \\end{pmatrix}$: $(3, -1) \\to (2, 2)$.\n\nThe final image is **$(2, 2)$**. Doing them in the other order gives $(6, 0)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [4, 2],
+            "name": "V"
+          },
+          {
+            "at": [2, 1],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (2,2)"
+      }
     },
     {
       "ref": "ct17-acw-then-tr",
@@ -119,7 +319,33 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ anticlockwise about $(3, 3)$: from the centre the point is $2$ left and $2$ up; turned a quarter anticlockwise that is $2$ left and $2$ down: $(1, 5) \\to (1, 1)$.\n\nTranslate by $\\begin{pmatrix} 2 \\\\ -2 \\end{pmatrix}$: $(1, 1) \\to (3, -1)$.\n\nThe final image is **$(3, -1)$**. Doing them in the other order gives $(3, 3)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 5],
+            "name": "W"
+          },
+          {
+            "at": [3, 3],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (3,-1)"
+      }
     },
     {
       "ref": "ct18-cw-then-tr-b",
@@ -131,7 +357,33 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ clockwise about $(0, 1)$: from the centre the point is $2$ left and $2$ up; turned a quarter clockwise that is $2$ right and $2$ up: $(-2, 3) \\to (2, 3)$.\n\nTranslate by $\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$: $(2, 3) \\to (5, 4)$.\n\nThe final image is **$(5, 4)$**. Doing them in the other order gives $(3, 0)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-2, 3],
+            "name": "X"
+          },
+          {
+            "at": [0, 1],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (5,4)"
+      }
     },
     {
       "ref": "ct36-refl-rot-a",
@@ -143,7 +395,41 @@
       "solution_md": "Do the transformations in order.\n\nReflection in the line $y = 1$: the point is $1$ from the mirror line, so its image is $1$ away on the other side. $(3, 2) \\to (3, 0)$.\n\nRotation of $90^\\circ$ anticlockwise, centre $(1, 0)$: from the centre the point is $2$ right, and after the turn it is $2$ up. $(3, 0) \\to (1, 2)$.\n\nThe final image is **$(1, 2)$**. $(3, 0)$ is the image after the first transformation only.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 2],
+            "name": "A"
+          },
+          {
+            "at": [1, 0],
+            "name": "centre"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 1,
+            "name": "y = 1",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (1,2)"
+      }
     },
     {
       "ref": "ct37-refl-rot-b",
@@ -155,7 +441,40 @@
       "solution_md": "Do the transformations in order.\n\nReflection in the line $x = 1$: the point is $3$ from the mirror line, so its image is $3$ away on the other side. $(-2, 3) \\to (4, 3)$.\n\nRotation of $90^\\circ$ clockwise, centre $(2, 1)$: from the centre the point is $2$ right and $2$ up, and after the turn it is $2$ right and $2$ down. $(4, 3) \\to (4, -1)$.\n\nThe final image is **$(4, -1)$**. $(4, 3)$ is the image after the first transformation only.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 4,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-2, 3],
+            "name": "B"
+          },
+          {
+            "at": [2, 1],
+            "name": "centre"
+          }
+        ],
+        "lines": [
+          {
+            "x": 1,
+            "name": "x = 1",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (4,-1)"
+      }
     },
     {
       "ref": "ct38-refl-rot-c",
@@ -167,7 +486,40 @@
       "solution_md": "Do the transformations in order.\n\nReflection in the line $y = -1$: the point is $2$ from the mirror line, so its image is $2$ away on the other side. $(1, -3) \\to (1, 1)$.\n\nRotation of $90^\\circ$ anticlockwise, centre $(-1, 0)$: from the centre the point is $2$ right and $1$ up, and after the turn it is $1$ left and $2$ up. $(1, 1) \\to (-2, 2)$.\n\nThe final image is **$(-2, 2)$**. $(1, 1)$ is the image after the first transformation only.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 2,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, -3],
+            "name": "C"
+          },
+          {
+            "at": [-1, 0],
+            "name": "centre"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": -1,
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (-2,2)"
+      }
     },
     {
       "ref": "ct33-whole-a",
@@ -197,7 +549,33 @@
       "solution_md": "Draw the first image, then transform **that** image.\n\nA translation by $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$: $(2, 3)$, $(5, 3)$, $(2, 5)$.\n\nA reflection in the $y$-axis: $(-2, 3)$, $(-5, 3)$, $(-2, 5)$.\n\nThe final image has vertices **$(-2, 3)$, $(-5, 3)$, $(-2, 5)$**. Stopping after the first transformation, or doing them in the other order, gives a different triangle.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "draw", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "draw", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [4, 1],
+              [1, 3]
+            ]
+          }
+        ],
+        "points": []
+      },
+      "figure_check": {
+        "by_eye": "the final image is (-2,3) (-5,3) (-2,5)"
+      }
     },
     {
       "ref": "ct34-whole-b",
@@ -227,7 +605,38 @@
       "solution_md": "Draw the first image, then transform **that** image.\n\nA reflection in the $x$-axis: $(-3, -1)$, $(-1, -1)$, $(-1, -4)$.\n\nA rotation of $90^\\circ$ clockwise, centre $(0, 0)$: $(-1, 3)$, $(-1, 1)$, $(-4, 1)$.\n\nThe final image has vertices **$(-1, 3)$, $(-1, 1)$, $(-4, 1)$**. Stopping after the first transformation, or doing them in the other order, gives a different triangle.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "draw", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "draw", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 1,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-3, 1],
+              [-1, 1],
+              [-1, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (-1,3) (-1,1) (-4,1)"
+      }
     },
     {
       "ref": "ct35-whole-c",
@@ -257,7 +666,38 @@
       "solution_md": "Draw the first image, then transform **that** image.\n\nA rotation of $180^\\circ$, centre $(2, 2)$: $(2, 2)$, $(-1, 2)$, $(2, 0)$.\n\nA translation by $\\begin{pmatrix} -1 \\\\ 3 \\end{pmatrix}$: $(1, 5)$, $(-2, 5)$, $(1, 3)$.\n\nThe final image has vertices **$(1, 5)$, $(-2, 5)$, $(1, 3)$**. Stopping after the first transformation, or doing them in the other order, gives a different triangle.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "draw", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "draw", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 2],
+              [5, 2],
+              [2, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [2, 2],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (1,5) (-2,5) (1,3)"
+      }
     },
     {
       "ref": "ct10-congruent-after-two",
@@ -359,7 +799,36 @@
       "solution_md": "Omar starts with the other transformation.\n\nReflection in the line $x = 4$: the point is $2$ from the mirror line, so its image is $2$ away on the other side. $(2, 1) \\to (6, 1)$.\n\nTranslation by $\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$: move $3$ right and $1$ up. $(6, 1) \\to (9, 2)$.\n\nThe final image is **$(9, 2)$**. In the first order the image is $(3, 2)$, so here the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, 1],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "x": 4,
+            "name": "x = 4",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (9,2)"
+      }
     },
     {
       "ref": "ct26-order-b",
@@ -371,7 +840,41 @@
       "solution_md": "Rehab starts with the other transformation.\n\nRotation of $90^\\circ$ clockwise, centre $(0, 0)$: from the centre the point is $1$ right and $3$ up, and after the turn it is $3$ right and $1$ down. $(1, 3) \\to (3, -1)$.\n\nReflection in the line $y = 2$: the point is $3$ from the mirror line, so its image is $3$ away on the other side. $(3, -1) \\to (3, 5)$.\n\nThe final image is **$(3, 5)$**. In the first order the image is $(1, -1)$, so here the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 3],
+            "name": "Q"
+          },
+          {
+            "at": [0, 0],
+            "name": "O"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 2,
+            "name": "y = 2",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (3,5)"
+      }
     },
     {
       "ref": "ct27-order-c",
@@ -383,7 +886,33 @@
       "solution_md": "Eslam starts with the other transformation.\n\nTranslation by $\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix}$: move $2$ right and $3$ down. $(-2, 2) \\to (0, -1)$.\n\nRotation of $180^\\circ$, centre $(1, 1)$: from the centre the point is $1$ left and $2$ down, and after the turn it is $1$ right and $2$ up. $(0, -1) \\to (2, 3)$.\n\nThe final image is **$(2, 3)$**. In the first order the image is $(6, -3)$, so here the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 4,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-2, 2],
+            "name": "R"
+          },
+          {
+            "at": [1, 1],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (2,3)"
+      }
     },
     {
       "ref": "ct28-matter-a",
@@ -413,7 +942,34 @@
       "solution_md": "Try both orders on the vertices.\n\nFirst order: $(1, -2)$, $(-1, -2)$, $(1, -1)$. Other order: $(-3, -2)$, $(-5, -2)$, $(-3, -1)$.\n\nThe final images are different, so **the order matters**. Both images are still congruent to $A$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 2]
+            ],
+            "name": "A"
+          }
+        ],
+        "points": []
+      },
+      "figure_check": {
+        "by_eye": "the final image is (1,-2) (-1,-2) (1,-1)"
+      }
     },
     {
       "ref": "ct29-matter-b",
@@ -443,7 +999,34 @@
       "solution_md": "Try both orders on the vertices.\n\nFirst order: $(-2, 4)$, $(-4, 4)$, $(-4, 5)$. Other order: $(-2, 4)$, $(-4, 4)$, $(-4, 5)$.\n\nThe final images are the same, so here **the order does not matter**. For many other pairs it does, so always check.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [4, 1],
+              [4, 2]
+            ],
+            "name": "A"
+          }
+        ],
+        "points": []
+      },
+      "figure_check": {
+        "by_eye": "the final image is (-2,4) (-4,4) (-4,5)"
+      }
     },
     {
       "ref": "ct30-matter-c",
@@ -473,7 +1056,47 @@
       "solution_md": "Try both orders on the vertices.\n\nFirst order: $(0, 1)$, $(0, 2)$, $(2, 1)$. Other order: $(-2, 1)$, $(-2, 0)$, $(-4, 1)$.\n\nThe final images are different, so **the order matters**. Both images are still congruent to $C$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 2],
+              [2, 2],
+              [1, 4]
+            ],
+            "name": "A"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 1,
+            "name": "y = 1",
+            "style": "mirror"
+          }
+        ],
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (0,1) (0,2) (2,1)"
+      }
     },
     {
       "ref": "ct14-axes",
@@ -545,7 +1168,47 @@
         "single transformation",
         "transformations",
         "combined transformation"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 2]
+            ],
+            "name": "A"
+          }
+        ],
+        "lines": [
+          {
+            "x": 4,
+            "name": "x = 4",
+            "style": "mirror"
+          }
+        ],
+        "points": [
+          {
+            "at": [4, 3],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (1,5) (3,5) (1,4)"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "ct32-single-b",
@@ -581,7 +1244,45 @@
         "single transformation",
         "transformations",
         "combined transformation"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 3,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 2]
+            ],
+            "name": "A"
+          }
+        ],
+        "lines": [
+          {
+            "x": 2,
+            "style": "mirror"
+          },
+          {
+            "m": 0,
+            "c": -1,
+            "style": "mirror"
+          }
+        ],
+        "points": []
+      },
+      "figure_check": {
+        "by_eye": "the final image is (3,-3) (1,-3) (3,-4)"
+      }
     },
     {
       "ref": "ct39-who-a",
@@ -611,7 +1312,42 @@
       "solution_md": "Carry out each combination on the vertices of $G$.\n\nLayla: $(-2, 1)$, $(-4, 1)$, $(-2, 2)$, then $(-2, 4)$, $(-4, 4)$, $(-2, 5)$. This is $H$.\n\nAhmed: $(2, 4)$, $(4, 4)$, $(2, 5)$, then $(-2, 4)$, $(-4, 4)$, $(-2, 5)$. This is $H$.\n\nSo the answer is **both of them**. More than one combination can take one shape to another.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "explain", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "explain", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [4, 1],
+              [2, 2]
+            ],
+            "name": "G"
+          },
+          {
+            "points": [
+              [-2, 4],
+              [-4, 4],
+              [-2, 5]
+            ],
+            "name": "H",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "ct40-who-b",
@@ -641,7 +1377,42 @@
       "solution_md": "Carry out each combination on the vertices of $G$.\n\nMahmoud: $(2, 5)$, $(4, 5)$, $(2, 4)$, then $(1, 5)$, $(3, 5)$, $(1, 4)$. This is $H$.\n\nAya: $(1, 3)$, $(3, 3)$, $(1, 4)$, then $(1, 3)$, $(3, 3)$, $(1, 2)$. This is not $H$.\n\nSo the answer is **only Mahmoud**. More than one combination can take one shape to another.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "explain", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "explain", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [4, 1],
+              [2, 2]
+            ],
+            "name": "G"
+          },
+          {
+            "points": [
+              [1, 5],
+              [3, 5],
+              [1, 4]
+            ],
+            "name": "H",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "ct41-who-c",
@@ -671,7 +1442,42 @@
       "solution_md": "Carry out each combination on the vertices of $G$.\n\nHadeer: $(5, 3)$, $(7, 3)$, $(7, 4)$, then $(-3, 3)$, $(-5, 3)$, $(-5, 4)$. This is not $H$.\n\nYoussef: $(1, 3)$, $(-1, 3)$, $(-1, 4)$, then $(5, 3)$, $(3, 3)$, $(3, 4)$. This is $H$.\n\nSo the answer is **only Youssef**. More than one combination can take one shape to another.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "explain", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "explain", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 3],
+              [3, 3],
+              [3, 4]
+            ],
+            "name": "G"
+          },
+          {
+            "points": [
+              [5, 3],
+              [3, 3],
+              [3, 4]
+            ],
+            "name": "H",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "x13-ct-tr-then-ry",
@@ -683,7 +1489,37 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$: $(3, 1) \\to (4, 3)$.\n\nReflect in $y = 5$: the point is $2$ units below the line, so it goes as far to the other side: $(4, 3) \\to (4, 7)$.\n\nThe final image is **$(4, 7)$**. Doing them in the other order gives $(4, 11)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 1],
+            "name": "D"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 5,
+            "name": "y = 5",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (4,7)"
+      }
     },
     {
       "ref": "x13-ct-tr-then-rx",
@@ -695,7 +1531,35 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nTranslate by $\\begin{pmatrix} 4 \\\\ 1 \\end{pmatrix}$: $(-2, -3) \\to (2, -2)$.\n\nReflect in $x = -1$: the point is $3$ units right of the line, so it goes as far to the other side: $(2, -2) \\to (-4, -2)$.\n\nThe final image is **$(-4, -2)$**. Doing them in the other order gives $(4, -2)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 1,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-2, -3],
+            "name": "E"
+          }
+        ],
+        "lines": [
+          {
+            "x": -1,
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (-4,-2)"
+      }
     },
     {
       "ref": "x13-ct-cw-then-tr",
@@ -707,7 +1571,33 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ clockwise about $(3, 3)$: from the centre the point is $2$ right; turned a quarter clockwise that is $2$ down: $(5, 3) \\to (3, 1)$.\n\nTranslate by $\\begin{pmatrix} -1 \\\\ -1 \\end{pmatrix}$: $(3, 1) \\to (2, 0)$.\n\nThe final image is **$(2, 0)$**. Doing them in the other order gives $(2, 2)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [5, 3],
+            "name": "F"
+          },
+          {
+            "at": [3, 3],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (2,0)"
+      }
     },
     {
       "ref": "x13-ct-acw-then-tr",
@@ -719,7 +1609,33 @@
       "solution_md": "Do the transformations in order, one point at a time.\n\nRotate $90^\\circ$ anticlockwise about $(1, 2)$: from the centre the point is $1$ right and $2$ up; turned a quarter anticlockwise that is $2$ left and $1$ up: $(2, 4) \\to (-1, 3)$.\n\nTranslate by $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$: $(-1, 3) \\to (2, 1)$.\n\nThe final image is **$(2, 1)$**. Doing them in the other order gives $(1, 6)$: the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "combined transformations", "transformations"]
+      "tags": ["level-2", "multi-step", "combined transformations", "transformations"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, 4],
+            "name": "G"
+          },
+          {
+            "at": [1, 2],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (2,1)"
+      }
     },
     {
       "ref": "x13-ct-single-a",
@@ -755,7 +1671,47 @@
         "single transformation",
         "transformations",
         "combined transformation"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [4, 1],
+              [4, 2]
+            ],
+            "name": "A"
+          }
+        ],
+        "lines": [
+          {
+            "x": 5,
+            "name": "x = 5",
+            "style": "mirror"
+          },
+          {
+            "m": 0,
+            "c": 2,
+            "name": "y = 2",
+            "style": "mirror"
+          }
+        ],
+        "points": []
+      },
+      "figure_check": {
+        "by_eye": "the final image is (8,3) (6,3) (6,2)"
+      }
     },
     {
       "ref": "x13-ct-single-b",
@@ -791,7 +1747,48 @@
         "single transformation",
         "transformations",
         "combined transformation"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 2],
+              [2, 2],
+              [1, 4]
+            ],
+            "name": "A"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 1,
+            "name": "y = 1",
+            "style": "mirror"
+          }
+        ],
+        "points": [
+          {
+            "at": [3, 1],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (5,2) (4,2) (5,4)"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "x13-ct-order-a",
@@ -803,7 +1800,37 @@
       "solution_md": "Mohamed starts with the other transformation.\n\nReflection in the line $y = 4$: the point is $2$ from the mirror line, so its image is $2$ away on the other side. $(1, 2) \\to (1, 6)$.\n\nTranslation by $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$: move $2$ right and $3$ up. $(1, 6) \\to (3, 9)$.\n\nThe final image is **$(3, 9)$**. In the first order the image is $(3, 3)$, so here the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 2],
+            "name": "K"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 4,
+            "name": "y = 4",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (3,9)"
+      }
     },
     {
       "ref": "x13-ct-order-b",
@@ -815,7 +1842,36 @@
       "solution_md": "Yassir starts with the other transformation.\n\nReflection in the line $x = 5$: the point is $2$ from the mirror line, so its image is $2$ away on the other side. $(3, 1) \\to (7, 1)$.\n\nTranslation by $\\begin{pmatrix} -1 \\\\ 4 \\end{pmatrix}$: move $1$ left and $4$ up. $(7, 1) \\to (6, 5)$.\n\nThe final image is **$(6, 5)$**. In the first order the image is $(8, 5)$, so here the order matters.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"]
+      "tags": ["level-2", "reasoning", "order", "transformations", "combined transformation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 1],
+            "name": "L"
+          }
+        ],
+        "lines": [
+          {
+            "x": 5,
+            "name": "x = 5",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final image is (6,5)"
+      }
     },
     {
       "ref": "x13-ct-congruent-a",
@@ -1153,6 +2209,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(2, -1)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, 5],
+            "name": "P"
+          },
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [0, -3]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Q is (2, -1)"
       }
     },
     {
@@ -1165,6 +2250,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(4, -3)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 2,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [4, 1],
+            "name": "P"
+          },
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [0, -2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Q is (4, -3)"
       }
     },
     {
@@ -1177,6 +2291,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-3, -2)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -7,
+          "max": 7,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-3, 6],
+            "name": "P"
+          },
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [0, -4]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Q is (-3, -2)"
       }
     },
     {
@@ -1189,6 +2332,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(5, -4)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [5, -2],
+            "name": "P"
+          },
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [0, -1]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Q is (5, -4)"
       }
     },
     {
@@ -1201,6 +2373,36 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(1, -4)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 2,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 5],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 2,
+            "name": "y = 2",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final point is (1, -4)"
       }
     },
     {
@@ -1213,6 +2415,36 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-2, 3)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 7],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 4,
+            "name": "y = 4",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final point is (-2, 3)"
       }
     },
     {
@@ -1225,6 +2457,36 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(2, -1)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-2, 1],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 3,
+            "name": "y = 3",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final point is (2, -1)"
       }
     },
     {
@@ -1237,6 +2499,36 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(3, 3)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [6, 4],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 1,
+            "name": "y = 1",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final point is (3, 3)"
       }
     }
   ],

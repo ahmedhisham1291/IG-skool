@@ -434,7 +434,39 @@
       "solution_md": "Lengths on the drawing: $90 \\div 10 = 9$ cm and $70 \\div 10 = 7$ cm. Both bearings are measured clockwise from the **same** north arrow, because both walks start at the same place.\n\nThe gap between the two end points measures about $11.4$ cm. In real life: $11.4 \\times 10 = 114$, so about **$114$ m**. The answer is the real distance, not the length on the drawing.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"]
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "m",
+        "start": "Start",
+        "legs": [
+          {
+            "from": "Start",
+            "to": "Layla",
+            "bearing": 60,
+            "distance": 90,
+            "show_distance": true
+          },
+          {
+            "from": "Start",
+            "to": "Omar",
+            "bearing": 150,
+            "distance": 70,
+            "show_distance": true
+          }
+        ],
+        "north": ["Start"],
+        "angles": [
+          {
+            "at": "Start",
+            "to": "Layla"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two walks from one point"
+      }
     },
     {
       "ref": "sd25-gap-b",
@@ -451,7 +483,39 @@
       "solution_md": "Lengths on the drawing: $400 \\div 50 = 8$ cm and $250 \\div 50 = 5$ cm. Both bearings are measured clockwise from the **same** north arrow, because both walks start at the same place.\n\nThe gap between the two end points measures about $8.3$ cm. In real life: $8.3 \\times 50 = 415$, so about **$415$ m**. The answer is the real distance, not the length on the drawing.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"]
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "m",
+        "start": "Start",
+        "legs": [
+          {
+            "from": "Start",
+            "to": "Hana",
+            "bearing": 35,
+            "distance": 400,
+            "show_distance": true
+          },
+          {
+            "from": "Start",
+            "to": "Yassin",
+            "bearing": 110,
+            "distance": 250,
+            "show_distance": true
+          }
+        ],
+        "north": ["Start"],
+        "angles": [
+          {
+            "at": "Start",
+            "to": "Hana"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two walks from one point"
+      }
     },
     {
       "ref": "sd26-gap-c",
@@ -468,7 +532,39 @@
       "solution_md": "Lengths on the drawing: $60 \\div 10 = 6$ cm and $80 \\div 10 = 8$ cm. Both bearings are measured clockwise from the **same** north arrow, because both walks start at the same place.\n\nThe gap between the two end points measures about $11.5$ cm. In real life: $11.5 \\times 10 = 115$, so about **$115$ m**. The answer is the real distance, not the length on the drawing.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"]
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "m",
+        "start": "Start",
+        "legs": [
+          {
+            "from": "Start",
+            "to": "Talia",
+            "bearing": 200,
+            "distance": 60,
+            "show_distance": true
+          },
+          {
+            "from": "Start",
+            "to": "Ahmed",
+            "bearing": 310,
+            "distance": 80,
+            "show_distance": true
+          }
+        ],
+        "north": ["Start"],
+        "angles": [
+          {
+            "at": "Start",
+            "to": "Talia"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two walks from one point"
+      }
     },
     {
       "ref": "sd30-place-a",
@@ -485,7 +581,39 @@
       "solution_md": "On the drawing the school is $12 \\div 2 = 6$ cm to the right of the village. Draw a north arrow at the village, measure $030^\\circ$ clockwise and draw a line of $10 \\div 2 = 5$ cm.\n\nJoin the end of that line to the school and measure: about $5.6$ cm. In real life: $5.6 \\times 2 = 11.2$, so about **$11.2$ km**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"]
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Village",
+        "legs": [
+          {
+            "from": "Village",
+            "to": "School",
+            "bearing": 90,
+            "distance": 12,
+            "show_distance": true
+          },
+          {
+            "from": "Village",
+            "to": "Farm",
+            "bearing": 30,
+            "distance": 10,
+            "show_distance": true
+          }
+        ],
+        "north": ["Village"],
+        "angles": [
+          {
+            "at": "Village",
+            "to": "Farm"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two places seen from one place"
+      }
     },
     {
       "ref": "sd31-place-b",
@@ -502,7 +630,39 @@
       "solution_md": "On the drawing the lighthouse is $60 \\div 10 = 6$ cm straight up from the harbour. Draw a north arrow at the harbour, measure $075^\\circ$ clockwise and draw a line of $50 \\div 10 = 5$ cm.\n\nJoin the end of that line to the lighthouse and measure: about $6.7$ cm. In real life: $6.7 \\times 10 = 67$, so about **$67$ km**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"]
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Harbour",
+        "legs": [
+          {
+            "from": "Harbour",
+            "to": "Lighthouse",
+            "bearing": 0,
+            "distance": 60,
+            "show_distance": true
+          },
+          {
+            "from": "Harbour",
+            "to": "Island",
+            "bearing": 75,
+            "distance": 50,
+            "show_distance": true
+          }
+        ],
+        "north": ["Harbour"],
+        "angles": [
+          {
+            "at": "Harbour",
+            "to": "Island"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two places seen from one place"
+      }
     },
     {
       "ref": "sd32-place-c",
@@ -519,7 +679,39 @@
       "solution_md": "On the drawing the museum is $16 \\div 2 = 8$ cm to the right of the hotel. Draw a north arrow at the hotel, measure $330^\\circ$ clockwise and draw a line of $12 \\div 2 = 6$ cm.\n\nJoin the end of that line to the museum and measure: about $12.2$ cm. In real life: $12.2 \\times 2 = 24.4$, so about **$24.4$ km**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"]
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "draw and measure"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Hotel",
+        "legs": [
+          {
+            "from": "Hotel",
+            "to": "Museum",
+            "bearing": 90,
+            "distance": 16,
+            "show_distance": true
+          },
+          {
+            "from": "Hotel",
+            "to": "Cafe",
+            "bearing": 330,
+            "distance": 12,
+            "show_distance": true
+          }
+        ],
+        "north": ["Hotel"],
+        "angles": [
+          {
+            "at": "Hotel",
+            "to": "Cafe"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two places seen from one place"
+      }
     },
     {
       "ref": "sd33-route-a",

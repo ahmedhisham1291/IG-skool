@@ -226,7 +226,32 @@
       "solution_md": "Use the alternate angle at the other point and the $180^\\circ$ of the half circle. $330^\\circ$ is more than $180^\\circ$, so subtract: $330^\\circ - 180^\\circ = 150^\\circ$. The bearing is **$150^\\circ$**.\n\nAdding gives $510^\\circ$, more than a full turn, so it is not a bearing.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "V",
+        "legs": [
+          {
+            "from": "V",
+            "to": "W",
+            "bearing": 330,
+            "distance": 5
+          }
+        ],
+        "north": ["V", "W"],
+        "angles": [
+          {
+            "at": "V",
+            "to": "W"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "W",
+        "to": "V"
+      }
     },
     {
       "ref": "k-rule-a",
@@ -1232,7 +1257,32 @@
       "solution_md": "$312^\\circ$ is more than $180^\\circ$, so subtract: $312^\\circ - 180^\\circ = 132^\\circ$. Adding gives $492^\\circ$, which is not a bearing.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles"]
+      "tags": ["level-1", "fluency", "alternate angles"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "M",
+        "legs": [
+          {
+            "from": "M",
+            "to": "N",
+            "bearing": 312,
+            "distance": 5
+          }
+        ],
+        "north": ["M", "N"],
+        "angles": [
+          {
+            "at": "M",
+            "to": "N"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "N",
+        "to": "M"
+      }
     },
     {
       "ref": "k-x-over-b",

@@ -181,7 +181,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Fort A",
+        "legs": [
+          {
+            "from": "Fort A",
+            "to": "Fort B",
+            "bearing": 0,
+            "distance": 80,
+            "show_distance": true
+          },
+          {
+            "from": "Fort A",
+            "to": "Boat",
+            "bearing": 55,
+            "distance": 63.4454
+          }
+        ],
+        "north": ["Fort A", "Fort B"],
+        "angles": [
+          {
+            "at": "Fort A",
+            "to": "Boat"
+          },
+          {
+            "at": "Fort B",
+            "to": "Boat"
+          }
+        ],
+        "join": [["Fort B", "Boat"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 63.4454 km from the first place"
+      }
     },
     {
       "ref": "tb05-north-b",
@@ -205,7 +241,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Camp A",
+        "legs": [
+          {
+            "from": "Camp A",
+            "to": "Camp B",
+            "bearing": 0,
+            "distance": 18,
+            "show_distance": true
+          },
+          {
+            "from": "Camp A",
+            "to": "Jeep",
+            "bearing": 40,
+            "distance": 19.1841
+          }
+        ],
+        "north": ["Camp A", "Camp B"],
+        "angles": [
+          {
+            "at": "Camp A",
+            "to": "Jeep"
+          },
+          {
+            "at": "Camp B",
+            "to": "Jeep"
+          }
+        ],
+        "join": [["Camp B", "Jeep"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 19.1841 km from the first place"
+      }
     },
     {
       "ref": "tb06-north-c",
@@ -229,7 +301,44 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Tower A",
+        "legs": [
+          {
+            "from": "Tower A",
+            "to": "Tower B",
+            "bearing": 0,
+            "distance": 60,
+            "show_distance": true
+          },
+          {
+            "from": "Tower A",
+            "to": "Yacht",
+            "bearing": 300,
+            "distance": 60
+          }
+        ],
+        "north": ["Tower A", "Tower B"],
+        "angles": [
+          {
+            "at": "Tower A",
+            "to": "Yacht"
+          },
+          {
+            "at": "Tower B",
+            "to": "Yacht"
+          }
+        ],
+        "join": [["Tower B", "Yacht"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 60 km from the first place"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "tb07-east-a",
@@ -253,7 +362,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Port",
+        "legs": [
+          {
+            "from": "Port",
+            "to": "Rock",
+            "bearing": 90,
+            "distance": 90,
+            "show_distance": true
+          },
+          {
+            "from": "Port",
+            "to": "Ship",
+            "bearing": 40,
+            "distance": 76.3244
+          }
+        ],
+        "north": ["Port", "Rock"],
+        "angles": [
+          {
+            "at": "Port",
+            "to": "Ship"
+          },
+          {
+            "at": "Rock",
+            "to": "Ship"
+          }
+        ],
+        "join": [["Rock", "Ship"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 76.3244 km from the first place"
+      }
     },
     {
       "ref": "tb08-east-b",
@@ -277,7 +422,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Hut",
+        "legs": [
+          {
+            "from": "Hut",
+            "to": "Well",
+            "bearing": 90,
+            "distance": 14,
+            "show_distance": true
+          },
+          {
+            "from": "Hut",
+            "to": "Camel",
+            "bearing": 65,
+            "distance": 14.2737
+          }
+        ],
+        "north": ["Hut", "Well"],
+        "angles": [
+          {
+            "at": "Hut",
+            "to": "Camel"
+          },
+          {
+            "at": "Well",
+            "to": "Camel"
+          }
+        ],
+        "join": [["Well", "Camel"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 14.2737 km from the first place"
+      }
     },
     {
       "ref": "tb09-east-c",
@@ -301,7 +482,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Cafe",
+        "legs": [
+          {
+            "from": "Cafe",
+            "to": "Pier",
+            "bearing": 90,
+            "distance": 50,
+            "show_distance": true
+          },
+          {
+            "from": "Cafe",
+            "to": "Canoe",
+            "bearing": 130,
+            "distance": 41.1141
+          }
+        ],
+        "north": ["Cafe", "Pier"],
+        "angles": [
+          {
+            "at": "Cafe",
+            "to": "Canoe"
+          },
+          {
+            "at": "Pier",
+            "to": "Canoe"
+          }
+        ],
+        "join": [["Pier", "Canoe"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 41.1141 km from the first place"
+      }
     },
     {
       "ref": "tb10-other-a",
@@ -325,7 +542,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Port",
+        "legs": [
+          {
+            "from": "Port",
+            "to": "Island",
+            "bearing": 90,
+            "distance": 70,
+            "show_distance": true
+          },
+          {
+            "from": "Port",
+            "to": "Yacht",
+            "bearing": 35,
+            "distance": 45.167
+          }
+        ],
+        "north": ["Port", "Island"],
+        "angles": [
+          {
+            "at": "Port",
+            "to": "Yacht"
+          },
+          {
+            "at": "Island",
+            "to": "Yacht"
+          }
+        ],
+        "join": [["Island", "Yacht"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 45.167 km from the first place"
+      }
     },
     {
       "ref": "tb11-other-b",
@@ -349,7 +602,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Village",
+        "legs": [
+          {
+            "from": "Village",
+            "to": "Farm",
+            "bearing": 90,
+            "distance": 16,
+            "show_distance": true
+          },
+          {
+            "from": "Village",
+            "to": "Tractor",
+            "bearing": 125,
+            "distance": 15.5655
+          }
+        ],
+        "north": ["Village", "Farm"],
+        "angles": [
+          {
+            "at": "Village",
+            "to": "Tractor"
+          },
+          {
+            "at": "Farm",
+            "to": "Tractor"
+          }
+        ],
+        "join": [["Farm", "Tractor"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 15.5655 km from the first place"
+      }
     },
     {
       "ref": "tb12-other-c",
@@ -373,7 +662,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Fort A",
+        "legs": [
+          {
+            "from": "Fort A",
+            "to": "Fort B",
+            "bearing": 0,
+            "distance": 40,
+            "show_distance": true
+          },
+          {
+            "from": "Fort A",
+            "to": "Balloon",
+            "bearing": 70,
+            "distance": 20.3085
+          }
+        ],
+        "north": ["Fort A", "Fort B"],
+        "angles": [
+          {
+            "at": "Fort A",
+            "to": "Balloon"
+          },
+          {
+            "at": "Fort B",
+            "to": "Balloon"
+          }
+        ],
+        "join": [["Fort B", "Balloon"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 20.3085 km from the first place"
+      }
     },
     {
       "ref": "tb13-ratio-a",
@@ -397,7 +722,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Lighthouse A",
+        "legs": [
+          {
+            "from": "Lighthouse A",
+            "to": "Lighthouse B",
+            "bearing": 0,
+            "distance": 120,
+            "show_distance": true
+          },
+          {
+            "from": "Lighthouse A",
+            "to": "Ship",
+            "bearing": 60,
+            "distance": 132.7677
+          }
+        ],
+        "north": ["Lighthouse A", "Lighthouse B"],
+        "angles": [
+          {
+            "at": "Lighthouse A",
+            "to": "Ship"
+          },
+          {
+            "at": "Lighthouse B",
+            "to": "Ship"
+          }
+        ],
+        "join": [["Lighthouse B", "Ship"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 132.7677 km from the first place"
+      }
     },
     {
       "ref": "tb14-ratio-b",
@@ -421,7 +782,44 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Mast A",
+        "legs": [
+          {
+            "from": "Mast A",
+            "to": "Mast B",
+            "bearing": 90,
+            "distance": 45,
+            "show_distance": true
+          },
+          {
+            "from": "Mast A",
+            "to": "Plane",
+            "bearing": 50,
+            "distance": 45
+          }
+        ],
+        "north": ["Mast A", "Mast B"],
+        "angles": [
+          {
+            "at": "Mast A",
+            "to": "Plane"
+          },
+          {
+            "at": "Mast B",
+            "to": "Plane"
+          }
+        ],
+        "join": [["Mast B", "Plane"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 45 km from the first place"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "tb15-ratio-c",
@@ -445,7 +843,43 @@
         "scale drawings",
         "bearings",
         "draw and measure"
-      ]
+      ],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Harbour",
+        "legs": [
+          {
+            "from": "Harbour",
+            "to": "Buoy",
+            "bearing": 90,
+            "distance": 60,
+            "show_distance": true
+          },
+          {
+            "from": "Harbour",
+            "to": "Ferry",
+            "bearing": 25,
+            "distance": 30.1146
+          }
+        ],
+        "north": ["Harbour", "Buoy"],
+        "angles": [
+          {
+            "at": "Harbour",
+            "to": "Ferry"
+          },
+          {
+            "at": "Buoy",
+            "to": "Ferry"
+          }
+        ],
+        "join": [["Buoy", "Ferry"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 30.1146 km from the first place"
+      }
     },
     {
       "ref": "tb16-corner-a",
@@ -748,7 +1182,43 @@
       "solution_md": "From the pier the line on $075^\\circ$ points up and to the right. From the reef the line on $330^\\circ$ also points up, so the lines cross **north** of the joining line.\n\nThe line from the reef is the steeper one, so the crossing point is closer to that side. A scale drawing with $20$ km drawn as $10$ cm gives about $9$ cm from the pier and $2.7$ cm from the reef: it is **nearer to the reef**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings"]
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Pier",
+        "legs": [
+          {
+            "from": "Pier",
+            "to": "Reef",
+            "bearing": 90,
+            "distance": 20,
+            "show_distance": true
+          },
+          {
+            "from": "Pier",
+            "to": "Boat",
+            "bearing": 75,
+            "distance": 17.9315
+          }
+        ],
+        "north": ["Pier", "Reef"],
+        "angles": [
+          {
+            "at": "Pier",
+            "to": "Boat"
+          },
+          {
+            "at": "Reef",
+            "to": "Boat"
+          }
+        ],
+        "join": [["Reef", "Boat"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 17.9315 km from the first place"
+      }
     },
     {
       "ref": "tb29-side-b",
@@ -778,7 +1248,43 @@
       "solution_md": "From the beach the line on $150^\\circ$ points down and to the right. From the rock the line on $240^\\circ$ also points down, so the lines cross **south** of the joining line.\n\nThe line from the beach is the steeper one, so the crossing point is closer to that side. A scale drawing with $30$ km drawn as $10$ cm gives about $5$ cm from the beach and $8.7$ cm from the rock: it is **nearer to the beach**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings"]
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Beach",
+        "legs": [
+          {
+            "from": "Beach",
+            "to": "Rock",
+            "bearing": 90,
+            "distance": 30,
+            "show_distance": true
+          },
+          {
+            "from": "Beach",
+            "to": "Boat",
+            "bearing": 150,
+            "distance": 15
+          }
+        ],
+        "north": ["Beach", "Rock"],
+        "angles": [
+          {
+            "at": "Beach",
+            "to": "Boat"
+          },
+          {
+            "at": "Rock",
+            "to": "Boat"
+          }
+        ],
+        "join": [["Rock", "Boat"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 15 km from the first place"
+      }
     },
     {
       "ref": "tb30-side-c",
@@ -808,7 +1314,43 @@
       "solution_md": "From the port the line on $025^\\circ$ points up and to the right. From the island the line on $305^\\circ$ also points up, so the lines cross **north** of the joining line.\n\nThe line from the port is the steeper one, so the crossing point is closer to that side. A scale drawing with $40$ km drawn as $10$ cm gives about $5.8$ cm from the port and $9.2$ cm from the island: it is **nearer to the port**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings"]
+      "tags": ["level-2", "reasoning", "two bearings", "scale drawings", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Port",
+        "legs": [
+          {
+            "from": "Port",
+            "to": "Island",
+            "bearing": 90,
+            "distance": 40,
+            "show_distance": true
+          },
+          {
+            "from": "Port",
+            "to": "Boat",
+            "bearing": 25,
+            "distance": 23.297
+          }
+        ],
+        "north": ["Port", "Island"],
+        "angles": [
+          {
+            "at": "Port",
+            "to": "Boat"
+          },
+          {
+            "at": "Island",
+            "to": "Boat"
+          }
+        ],
+        "join": [["Island", "Boat"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 23.297 km from the first place"
+      }
     },
     {
       "ref": "x13-tb-meet-a",

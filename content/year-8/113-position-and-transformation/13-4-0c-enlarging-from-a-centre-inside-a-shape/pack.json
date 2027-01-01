@@ -53,7 +53,40 @@
       "solution_md": "Count from the centre $(2, 2)$ to each vertex: $(1, 1)$ is $1$ left and $1$ down, $(6, 1)$ is $4$ right and $1$ down, $(7, 5)$ is $5$ right and $3$ up, $(1, 4)$ is $1$ left and $2$ up.\n\nThe closest is **$(1, 1)$**. Its counts are the smallest, so they are the easiest to multiply. Any vertex would work, but a short count leaves less room for a slip.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [6, 1],
+              [7, 5],
+              [1, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [2, 2],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "count from the centre"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "ei10-closest-b",
@@ -83,7 +116,40 @@
       "solution_md": "Count from the centre $(7, 4)$ to each vertex: $(2, 0)$ is $5$ left and $4$ down, $(8, 0)$ is $1$ right and $4$ down, $(8, 5)$ is $1$ right and $1$ up, $(3, 6)$ is $4$ left and $2$ up.\n\nThe closest is **$(8, 5)$**. Its counts are the smallest, so they are the easiest to multiply. Any vertex would work, but a short count leaves less room for a slip.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 0],
+              [8, 0],
+              [8, 5],
+              [3, 6]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [7, 4],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "count from the centre"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "ei11-closest-c",
@@ -113,7 +179,40 @@
       "solution_md": "Count from the centre $(5, 5)$ to each vertex: $(0, 2)$ is $5$ left and $3$ down, $(7, 1)$ is $2$ right and $4$ down, $(6, 6)$ is $1$ right and $1$ up, $(1, 7)$ is $4$ left and $2$ up.\n\nThe closest is **$(6, 6)$**. Its counts are the smallest, so they are the easiest to multiply. Any vertex would work, but a short count leaves less room for a slip.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "centre inside", "enlargement"]
+      "tags": ["level-1", "fluency", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [0, 2],
+              [7, 1],
+              [6, 6],
+              [1, 7]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [5, 5],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "count from the centre"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "ei06-count-a",
@@ -164,7 +263,40 @@
       "solution_md": "Count from the centre $(3, 3)$ to $(6, 4)$: $3$ right and $1$ up. Multiply by $2$: $6$ right and $2$ up.\n\nCount that from the centre: **$(9, 5)$**. Multiplying the coordinates gives $(12, 8)$, which does not use the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 10,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [5, 1],
+              [6, 4],
+              [3, 6],
+              [1, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [3, 3],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (-1,-1) (7,-1) (9,5) (3,9) (-1,5)"
+      }
     },
     {
       "ref": "ei01-vertex-b",
@@ -176,7 +308,39 @@
       "solution_md": "Count from the centre $(4, 3)$ to $(3, 6)$: $1$ left and $3$ up. Multiply by $2$: $2$ left and $6$ up.\n\nCount that from the centre: **$(2, 9)$**. Multiplying the coordinates gives $(6, 12)$, which does not use the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 13,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 2],
+              [8, 2],
+              [6, 6],
+              [3, 6]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [4, 3],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (0,1) (12,1) (8,9) (2,9)"
+      }
     },
     {
       "ref": "ei02-vertex-c",
@@ -188,7 +352,39 @@
       "solution_md": "Count from the centre $(5, 4)$ to $(5, 1)$: $3$ down. Multiply by $3$: $9$ down.\n\nCount that from the centre: **$(5, -5)$**. Multiplying the coordinates gives $(15, 3)$, which does not use the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": -6,
+          "max": 17,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [5, 1],
+              [7, 4],
+              [5, 8],
+              [3, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [5, 4],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (5,-5) (11,4) (5,16) (-1,4)"
+      }
     },
     {
       "ref": "de03-inside-square",
@@ -200,7 +396,39 @@
       "solution_md": "From the centre $(5, 5)$ to $(6, 6)$ is $1$ right and $1$ up. Times $3$: $3$ right and $3$ up.\n\nCount that from the centre: **$(8, 8)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(18, 18)$, which treats the centre as $(0, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [4, 4],
+              [6, 4],
+              [6, 6],
+              [4, 6]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [5, 5],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (2,2) (8,2) (8,8) (2,8)"
+      }
     },
     {
       "ref": "de04-inside-rectangle",
@@ -212,7 +440,39 @@
       "solution_md": "From the centre $(4, 3)$ to $(8, 5)$ is $4$ right and $2$ up. Times $2$: $8$ right and $4$ up.\n\nCount that from the centre: **$(12, 7)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(16, 10)$, which treats the centre as $(0, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 13,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [8, 1],
+              [8, 5],
+              [2, 5]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [4, 3],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (0,-1) (12,-1) (12,7) (0,7)"
+      }
     },
     {
       "ref": "de05-inside-triangle",
@@ -224,7 +484,38 @@
       "solution_md": "From the centre $(4, 3)$ to $(7, 2)$ is $3$ right and $1$ down. Times $2$: $6$ right and $2$ down.\n\nCount that from the centre: **$(10, 1)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(14, 4)$, which treats the centre as $(0, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 11,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [3, 2],
+              [7, 2],
+              [3, 6]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [4, 3],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (2,1) (10,1) (2,9)"
+      }
     },
     {
       "ref": "ei18-side-a",
@@ -293,7 +584,39 @@
       "solution_md": "From the centre, $(3, 3)$ is $1$ left and $1$ down. Times $2$: $2$ left and $2$ down, which is $(2, 2)$. The other vertices are found in the same way: **$(2, 2)$, $(6, 2)$, $(6, 6)$, $(2, 6)$**.\n\nCheck: every side of the image is $2$ times as long as the matching side, and the image goes all the way round the shape. A shape of the right size in the wrong place does not use the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "draw"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "draw"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [3, 3],
+              [5, 3],
+              [5, 5],
+              [3, 5]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [4, 4],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (2,2) (6,2) (6,6) (2,6)"
+      }
     },
     {
       "ref": "ei13-whole-b",
@@ -323,7 +646,39 @@
       "solution_md": "From the centre, $(2, 3)$ is $1$ left and $1$ down. Times $3$: $3$ left and $3$ down, which is $(0, 1)$. The other vertices are found in the same way: **$(0, 1)$, $(12, 1)$, $(12, 7)$, $(0, 7)$**.\n\nCheck: every side of the image is $3$ times as long as the matching side, and the image goes all the way round the shape. A shape of the right size in the wrong place does not use the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "draw"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "draw"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 13,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 3],
+              [6, 3],
+              [6, 5],
+              [2, 5]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [3, 4],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (0,1) (12,1) (12,7) (0,7)"
+      }
     },
     {
       "ref": "ei14-whole-c",
@@ -353,7 +708,38 @@
       "solution_md": "From the centre, $(1, 1)$ is $1$ left and $1$ down. Times $2$: $2$ left and $2$ down, which is $(0, 0)$. The other vertices are found in the same way: **$(0, 0)$, $(6, 0)$, $(0, 6)$**.\n\nCheck: every side of the image is $2$ times as long as the matching side, and the image goes all the way round the shape. A shape of the right size in the wrong place does not use the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "draw"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "draw"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [4, 1],
+              [1, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [2, 2],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (0,0) (6,0) (0,6)"
+      }
     },
     {
       "ref": "ei03-negative-a",
@@ -365,7 +751,39 @@
       "solution_md": "Count from the centre $(0, 1)$ to $(-2, -1)$: $2$ left and $2$ down. Multiply by $3$: $6$ left and $6$ down.\n\nCount that from the centre: **$(-6, -5)$**. Multiplying the coordinates gives $(-6, -3)$, which does not use the centre.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -7,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -6,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-2, -1],
+              [2, -1],
+              [2, 3],
+              [-2, 3]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [0, 1],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (-6,-5) (6,-5) (6,7) (-6,7)"
+      }
     },
     {
       "ref": "ei04-negative-b",
@@ -377,7 +795,38 @@
       "solution_md": "Count from the centre $(-1, 1)$ to $(-4, 0)$: $3$ left and $1$ down. Multiply by $2$: $6$ left and $2$ down.\n\nCount that from the centre: **$(-7, -1)$**. Multiplying the coordinates gives $(-8, 0)$, which does not use the centre.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -8,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-4, 0],
+              [1, 0],
+              [-1, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [-1, 1],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (-7,-1) (3,-1) (-1,7)"
+      }
     },
     {
       "ref": "ei05-negative-c",
@@ -389,7 +838,39 @@
       "solution_md": "Count from the centre $(-1, -1)$ to $(1, 0)$: $2$ right and $1$ up. Multiply by $4$: $8$ right and $4$ up.\n\nCount that from the centre: **$(7, 3)$**. Multiplying the coordinates gives $(4, 0)$, which does not use the centre.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -10,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -6,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-3, -2],
+              [1, -2],
+              [1, 0],
+              [-3, 0]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [-1, -1],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (-9,-5) (7,-5) (7,3) (-9,3)"
+      }
     },
     {
       "ref": "ei15-place-a",
@@ -419,7 +900,39 @@
       "solution_md": "Size: a side of the square is $2$ and a side of the image is $6$. It should be $2 \\times 3 = 6$.\n\nPlace: from the centre, $(3, 3)$ is $1$ left and $1$ down, so its image is $(1, 1)$. In the drawing it is $(3, 3)$.\n\nSo the image is **the right size but in the wrong place**. The correct vertices are $(1, 1)$, $(7, 1)$, $(7, 7)$, $(1, 7)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [3, 3],
+              [5, 3],
+              [5, 5],
+              [3, 5]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [4, 4],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (1,1) (7,1) (7,7) (1,7)"
+      }
     },
     {
       "ref": "ei16-place-b",
@@ -449,7 +962,39 @@
       "solution_md": "Size: a side of the square is $4$ and a side of the image is $8$. It should be $4 \\times 2 = 8$.\n\nPlace: from the centre, $(2, 2)$ is $1$ left and $1$ down, so its image is $(1, 1)$. In the drawing it is $(1, 1)$.\n\nSo **the image is correct**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 2],
+              [6, 2],
+              [6, 6],
+              [2, 6]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [3, 3],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (1,1) (9,1) (9,9) (1,9)"
+      }
     },
     {
       "ref": "ei17-place-c",
@@ -479,7 +1024,40 @@
       "solution_md": "Size: a side of the square is $2$ and a side of the image is $6$. It should be $2 \\times 4 = 8$.\n\nPlace: from the centre, $(4, 1)$ is $1$ left and $1$ down, so its image is $(1, -2)$. In the drawing it is $(2, -1)$.\n\nSo the image is **the wrong size**. The correct vertices are $(1, -2)$, $(9, -2)$, $(9, 6)$, $(1, 6)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [4, 1],
+              [6, 1],
+              [6, 3],
+              [4, 3]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [5, 2],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (1,-2) (9,-2) (9,6) (1,6)"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "e21-origin-shortcut",
@@ -509,7 +1087,38 @@
       "solution_md": "Double the moves from the centre $(1, 1)$, not the coordinates. $(1, 2)$ is $0$ right and $1$ up, so its image is $0$ right and $2$ up: $(1, 3)$. $(3, 2)$ is $2$ right and $1$ up, so $(1, 1) + (4, 2) = (5, 3)$. $(1, 4)$ is $3$ up, so $(1, 7)$. Aya's shortcut works only when the centre is $(0, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "centre of enlargement"]
+      "tags": ["level-2", "find the mistake", "centre of enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 2],
+              [3, 2],
+              [1, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [1, 1],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "counted from the centre (1, 1)"
+      }
     },
     {
       "ref": "de13-mistake-a",
@@ -539,7 +1148,32 @@
       "solution_md": "Multiplying the coordinates works only when the centre is $(0, 0)$. Here, $(3, 6)$ is $1$ right and $2$ up from $(2, 4)$; times $2$ is $2$ right and $4$ up.\n\nSo Omar is wrong and the image is **$(4, 8)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "enlargement", "centre of enlargement"]
+      "tags": ["level-2", "find the mistake", "enlargement", "centre of enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 6]
+          },
+          {
+            "at": [2, 4],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "counted from the centre"
+      }
     },
     {
       "ref": "de14-mistake-b",
@@ -569,7 +1203,32 @@
       "solution_md": "Multiplying the coordinates works only when the centre is $(0, 0)$. Here, $(3, 1)$ is $1$ right and $1$ down from $(2, 2)$; times $3$ is $3$ right and $3$ down.\n\nSo Nadeen is wrong and the image is **$(5, -1)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "enlargement", "centre of enlargement"]
+      "tags": ["level-2", "find the mistake", "enlargement", "centre of enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 1]
+          },
+          {
+            "at": [2, 2],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "counted from the centre"
+      }
     },
     {
       "ref": "ei21-surround-a",
@@ -761,7 +1420,39 @@
       "solution_md": "From the centre $(3, 3)$ to $(4, 2)$ is $1$ right and $1$ down. Times $4$: $4$ right and $4$ down.\n\nCount that from the centre: **$(7, -1)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(16, 8)$, which treats the centre as $(0, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 2],
+              [4, 2],
+              [4, 4],
+              [2, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [3, 3],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (-1,-1) (7,-1) (7,7) (-1,7)"
+      }
     },
     {
       "ref": "x13-de-inside-b",
@@ -773,7 +1464,39 @@
       "solution_md": "From the centre $(3, 5)$ to $(1, 3)$ is $2$ left and $2$ down. Times $2$: $4$ left and $4$ down.\n\nCount that from the centre: **$(-1, 1)$**. The image surrounds the centre, so its vertices are further out on every side. Multiplying the coordinates of the vertex gives $(2, 6)$, which treats the centre as $(0, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "centre of enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 3],
+              [7, 3],
+              [7, 7],
+              [1, 7]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [3, 5],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (-1,1) (11,1) (11,9) (-1,9)"
+      }
     },
     {
       "ref": "x13-ei-vertex-a",
@@ -785,7 +1508,39 @@
       "solution_md": "Count from the centre $(4, 2)$ to $(3, 4)$: $1$ left and $2$ up. Multiply by $3$: $3$ left and $6$ up.\n\nCount that from the centre: **$(1, 8)$**. Multiplying the coordinates gives $(9, 12)$, which does not use the centre.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 17,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 9,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [6, 1],
+              [8, 4],
+              [3, 4]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [4, 2],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (-5,-1) (10,-1) (16,8) (1,8)"
+      }
     },
     {
       "ref": "x13-ei-vertex-b",
@@ -797,7 +1552,39 @@
       "solution_md": "Count from the centre $(4, 4)$ to $(2, 3)$: $2$ left and $1$ down. Multiply by $2$: $4$ left and $2$ down.\n\nCount that from the centre: **$(0, 2)$**. Multiplying the coordinates gives $(4, 6)$, which does not use the centre.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [4, 1],
+              [6, 3],
+              [4, 7],
+              [2, 3]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [4, 4],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (4,-2) (8,2) (4,10) (0,2)"
+      }
     },
     {
       "ref": "x13-ei-place-a",
@@ -827,7 +1614,39 @@
       "solution_md": "Size: a side of the square is $2$ and a side of the image is $4$. It should be $2 \\times 2 = 4$.\n\nPlace: from the centre, $(2, 3)$ is $1$ left and $1$ down, so its image is $(1, 2)$. In the drawing it is $(2, 3)$.\n\nSo the image is **the right size but in the wrong place**. The correct vertices are $(1, 2)$, $(5, 2)$, $(5, 6)$, $(1, 6)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 3],
+              [4, 3],
+              [4, 5],
+              [2, 5]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [3, 4],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (1,2) (5,2) (5,6) (1,6)"
+      }
     },
     {
       "ref": "x13-ei-place-b",
@@ -857,7 +1676,39 @@
       "solution_md": "Size: a side of the square is $4$ and a side of the image is $8$. It should be $4 \\times 2 = 8$.\n\nPlace: from the centre, $(1, 1)$ is $3$ left and $3$ down, so its image is $(-2, -2)$. In the drawing it is $(1, 1)$.\n\nSo the image is **the right size but in the wrong place**. The correct vertices are $(-2, -2)$, $(6, -2)$, $(6, 6)$, $(-2, 6)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"]
+      "tags": ["level-2", "reasoning", "centre inside", "enlargement", "find the mistake"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [5, 1],
+              [5, 5],
+              [1, 5]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [4, 4],
+            "name": "centre"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image has vertices (-2,-2) (6,-2) (6,6) (-2,6)"
+      }
     },
     {
       "ref": "fg11-complete",
@@ -881,6 +1732,31 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(11, 7)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [5, 4],
+            "name": "centre"
+          },
+          {
+            "at": [7, 5]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (11, 7)"
       }
     },
     {
@@ -893,6 +1769,31 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(7, 4)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 2],
+            "name": "centre"
+          },
+          {
+            "at": [5, 3]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (7, 4)"
       }
     },
     {
@@ -905,6 +1806,31 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(1, 12)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 13,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [4, 6],
+            "name": "centre"
+          },
+          {
+            "at": [3, 8]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (1, 12)"
       }
     },
     {
@@ -917,6 +1843,31 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(5, -2)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [7, 4],
+            "name": "centre"
+          },
+          {
+            "at": [6, 1]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (5, -2)"
       }
     }
   ],

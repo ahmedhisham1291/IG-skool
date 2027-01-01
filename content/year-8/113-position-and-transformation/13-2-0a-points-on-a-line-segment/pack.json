@@ -35,7 +35,41 @@
       "solution_md": "The line is horizontal, so every point on it has $y$-coordinate $5$.\n\nAcross: from $3$ to $15$ is $12$, and $\\frac{1}{3} \\times 12 = 4$, so $3 + 4 = 7$.\n\nThe point is **$(7, 5)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "horizontal", "line segments", "coordinates", "fractions"]
+      "tags": ["level-1", "fluency", "horizontal", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 16,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 6,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [3, 5],
+            "name": "G"
+          },
+          {
+            "at": [15, 5],
+            "name": "H"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [3, 5],
+              [15, 5]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls02-level-b",
@@ -47,7 +81,41 @@
       "solution_md": "The line is vertical, so every point on it has $x$-coordinate $2$.\n\nUp: from $1$ to $13$ is $12$, and $\\frac{1}{4} \\times 12 = 3$, so $1 + 3 = 4$.\n\nThe point is **$(2, 4)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "vertical", "line segments", "coordinates", "fractions"]
+      "tags": ["level-1", "fluency", "vertical", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [2, 1],
+            "name": "P"
+          },
+          {
+            "at": [2, 13],
+            "name": "Q"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [2, 1],
+              [2, 13]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls03-level-c",
@@ -59,7 +127,41 @@
       "solution_md": "The line is horizontal, so every point on it has $y$-coordinate $3$.\n\nAcross: from $1$ to $16$ is $15$, and $\\frac{1}{5} \\times 15 = 3$, so $1 + 3 = 4$.\n\nThe point is **$(4, 3)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "horizontal", "line segments", "coordinates", "fractions"]
+      "tags": ["level-1", "fluency", "horizontal", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 18,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [1, 3],
+            "name": "R"
+          },
+          {
+            "at": [16, 3],
+            "name": "S"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [1, 3],
+              [16, 3]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls04-origin-a",
@@ -71,7 +173,48 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{4}$ of the difference in each.\n\nAcross: $\\frac{1}{4} \\times 24 = 6$. Up: $\\frac{1}{4} \\times 8 = 2$.\n\nThe point is **$(6, 2)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
+      "tags": [
+        "level-1",
+        "fluency",
+        "from the origin",
+        "line segments",
+        "coordinates",
+        "fractions"
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 26,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 10,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [24, 8],
+            "name": "M"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [24, 8]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls05-origin-b",
@@ -83,7 +226,48 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{3}$ of the difference in each.\n\nAcross: $\\frac{1}{3} \\times 6 = 2$. Up: $\\frac{1}{3} \\times 21 = 7$.\n\nThe point is **$(2, 7)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
+      "tags": [
+        "level-1",
+        "fluency",
+        "from the origin",
+        "line segments",
+        "coordinates",
+        "fractions"
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 8,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 22,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [6, 21],
+            "name": "N"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [6, 21]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls06-origin-c",
@@ -95,7 +279,48 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{5}$ of the difference in each.\n\nAcross: $\\frac{1}{5} \\times 10 = 2$. Up: $\\frac{1}{5} \\times 25 = 5$.\n\nThe point is **$(2, 5)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
+      "tags": [
+        "level-1",
+        "fluency",
+        "from the origin",
+        "line segments",
+        "coordinates",
+        "fractions"
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 15,
+          "step": 5
+        },
+        "y": {
+          "min": 0,
+          "max": 30,
+          "step": 5
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [10, 25],
+            "name": "K"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 25]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls07-origin-part-a",
@@ -107,7 +332,48 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{3}{4}$ of the difference in each.\n\nAcross: $\\frac{3}{4} \\times 20 = 15$. Up: $\\frac{3}{4} \\times 8 = 6$.\n\nThe point is **$(15, 6)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
+      "tags": [
+        "level-2",
+        "fluency",
+        "from the origin",
+        "line segments",
+        "coordinates",
+        "fractions"
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 22,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 10,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [20, 8],
+            "name": "P"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 8]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls08-origin-part-b",
@@ -119,7 +385,48 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{2}{3}$ of the difference in each.\n\nAcross: $\\frac{2}{3} \\times 12 = 8$. Up: $\\frac{2}{3} \\times 21 = 14$.\n\nThe point is **$(8, 14)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
+      "tags": [
+        "level-2",
+        "fluency",
+        "from the origin",
+        "line segments",
+        "coordinates",
+        "fractions"
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 14,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 22,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [12, 21],
+            "name": "Q"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [12, 21]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls09-origin-part-c",
@@ -131,7 +438,48 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{3}{5}$ of the difference in each.\n\nAcross: $\\frac{3}{5} \\times 15 = 9$. Up: $\\frac{3}{5} \\times 10 = 6$.\n\nThe point is **$(9, 6)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
+      "tags": [
+        "level-2",
+        "fluency",
+        "from the origin",
+        "line segments",
+        "coordinates",
+        "fractions"
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 16,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [15, 10],
+            "name": "R"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [15, 10]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls22-spaced-a",
@@ -169,7 +517,41 @@
         "line segments",
         "coordinates",
         "fractions"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [18, 12],
+            "name": "N"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [18, 12]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls24-spaced-c",
@@ -188,7 +570,41 @@
         "line segments",
         "coordinates",
         "fractions"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 26,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 18,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [24, 16],
+            "name": "V"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [24, 16]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls27-later-a",
@@ -200,7 +616,41 @@
       "solution_md": "$A$ is $1$ step from $O$, $B$ is $2$ steps and $C$ is $3$ steps. $F$ is letter number $6$, so it is $6$ steps from $O$.\n\nEach step is $3$ across and $2$ up: $6 \\times 3 = 18$ and $6 \\times 2 = 12$. So $F$ is **$(18, 12)$**. Adding $6$ to the coordinates of $A$ is wrong: every step is $3$ across and $2$ up, not $1$ and $1$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [3, 2],
+            "name": "A"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [3, 2]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls28-later-b",
@@ -212,7 +662,41 @@
       "solution_md": "$A$ is $1$ step from $O$, $B$ is $2$ steps and $C$ is $3$ steps. $I$ is letter number $9$, so it is $9$ steps from $O$.\n\nEach step is $1$ across and $4$ up: $9 \\times 1 = 9$ and $9 \\times 4 = 36$. So $I$ is **$(9, 36)$**. Adding $9$ to the coordinates of $A$ is wrong: every step is $1$ across and $4$ up, not $1$ and $1$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 2,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [1, 4],
+            "name": "A"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [1, 4]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls29-later-c",
@@ -224,7 +708,41 @@
       "solution_md": "$A$ is $1$ step from $O$, $B$ is $2$ steps and $C$ is $3$ steps. $L$ is letter number $12$, so it is $12$ steps from $O$.\n\nEach step is $5$ across and $3$ up: $12 \\times 5 = 60$ and $12 \\times 3 = 36$. So $L$ is **$(60, 36)$**. Adding $12$ to the coordinates of $A$ is wrong: every step is $5$ across and $3$ up, not $1$ and $1$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [5, 3],
+            "name": "A"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 3]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls36-nth-a",
@@ -244,7 +762,39 @@
         "nth term",
         "line segment",
         "coordinates"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 13,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [4, 3]
+          },
+          {
+            "at": [8, 6]
+          },
+          {
+            "at": [12, 9]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "equally spaced points"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "ls37-nth-b",
@@ -264,7 +814,39 @@
         "nth term",
         "line segment",
         "coordinates"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 16,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [2, 5]
+          },
+          {
+            "at": [4, 10]
+          },
+          {
+            "at": [6, 15]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "equally spaced points"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "ls38-nth-c",
@@ -284,7 +866,39 @@
         "nth term",
         "line segment",
         "coordinates"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 22,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [7, 2]
+          },
+          {
+            "at": [14, 4]
+          },
+          {
+            "at": [21, 6]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "equally spaced points"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "ls39-claim-a",
@@ -404,7 +1018,41 @@
       "solution_md": "$(2, 3)$ is only how far across and up the point is from $A$. Add it to $A$: $(3 + 2, 1 + 3) = (5, 4)$.\n\nSo Yassir is wrong; the point is **$(5, 4)$**. A quick check: the point must lie between $A$ and $B$, and $(2, 3)$ does not.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 11,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 1],
+            "name": "A"
+          },
+          {
+            "at": [9, 10],
+            "name": "B"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [3, 1],
+              [9, 10]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls17-mistake-b",
@@ -434,7 +1082,41 @@
       "solution_md": "$(2, 3)$ is only how far across and up the point is from $A$. Add it to $A$: $(2 + 2, 4 + 3) = (4, 7)$.\n\nSo Rehab is wrong; the point is **$(4, 7)$**. A quick check: the point must lie between $A$ and $B$, and $(2, 3)$ does not.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 18,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [2, 4],
+            "name": "A"
+          },
+          {
+            "at": [10, 16],
+            "name": "B"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [2, 4],
+              [10, 16]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls18-mistake-c",
@@ -464,7 +1146,41 @@
       "solution_md": "$(2, 1)$ is only how far across and up the point is from $A$. Add it to $A$: $(5 + 2, 2 + 1) = (7, 3)$.\n\nSo Youssef is wrong; the point is **$(7, 3)$**. A quick check: the point must lie between $A$ and $B$, and $(2, 1)$ does not.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "find the mistake", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 16,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 8,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [5, 2],
+            "name": "A"
+          },
+          {
+            "at": [15, 7],
+            "name": "B"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [5, 2],
+              [15, 7]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls10-start-a",
@@ -476,7 +1192,41 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{4}$ of the difference in each.\n\nAcross: from $3$ to $15$ is $15 - 3 = 12$, and $\\frac{1}{4} \\times 12 = 3$, so $3 + 3 = 6$.\n\nUp: from $2$ to $10$ is $10 - 2 = 8$, and $\\frac{1}{4} \\times 8 = 2$, so $2 + 2 = 4$.\n\nThe point is **$(6, 4)$**. Leaving out the start gives $(3, 2)$: that is only the move from $A$, not the point.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 16,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [3, 2],
+            "name": "A"
+          },
+          {
+            "at": [15, 10],
+            "name": "B"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [3, 2],
+              [15, 10]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls11-start-b",
@@ -488,7 +1238,41 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{3}$ of the difference in each.\n\nAcross: from $4$ to $13$ is $13 - 4 = 9$, and $\\frac{1}{3} \\times 9 = 3$, so $4 + 3 = 7$.\n\nUp: from $1$ to $7$ is $7 - 1 = 6$, and $\\frac{1}{3} \\times 6 = 2$, so $1 + 2 = 3$.\n\nThe point is **$(7, 3)$**. Leaving out the start gives $(3, 2)$: that is only the move from $C$, not the point.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 14,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 8,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [4, 1],
+            "name": "C"
+          },
+          {
+            "at": [13, 7],
+            "name": "D"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [4, 1],
+              [13, 7]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls12-start-c",
@@ -500,7 +1284,41 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{5}$ of the difference in each.\n\nAcross: from $1$ to $11$ is $11 - 1 = 10$, and $\\frac{1}{5} \\times 10 = 2$, so $1 + 2 = 3$.\n\nUp: from $6$ to $21$ is $21 - 6 = 15$, and $\\frac{1}{5} \\times 15 = 3$, so $6 + 3 = 9$.\n\nThe point is **$(3, 9)$**. Leaving out the start gives $(2, 3)$: that is only the move from $E$, not the point.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 22,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [1, 6],
+            "name": "E"
+          },
+          {
+            "at": [11, 21],
+            "name": "F"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [1, 6],
+              [11, 21]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls13-start-part-a",
@@ -512,7 +1330,41 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{3}{4}$ of the difference in each.\n\nAcross: from $3$ to $15$ is $15 - 3 = 12$, and $\\frac{3}{4} \\times 12 = 9$, so $3 + 9 = 12$.\n\nUp: from $2$ to $18$ is $18 - 2 = 16$, and $\\frac{3}{4} \\times 16 = 12$, so $2 + 12 = 14$.\n\nThe point is **$(12, 14)$**. Leaving out the start gives $(9, 12)$: that is only the move from $G$, not the point.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 16,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [3, 2],
+            "name": "G"
+          },
+          {
+            "at": [15, 18],
+            "name": "H"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [3, 2],
+              [15, 18]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls25-start-part-d",
@@ -524,7 +1376,41 @@
       "solution_md": "Difference in $x$-coordinates: $11 - 2 = 9$, and $\\frac{2}{3} \\times 9 = 6$. Difference in $y$-coordinates: $7 - 1 = 6$, and $\\frac{2}{3} \\times 6 = 4$.\n\nAdd these to the start, $J$: $2 + 6 = 8$ and $1 + 4 = 5$.\n\nThe point is **$(8, 5)$**. $(6, 4)$ is only how far across and up it is from $J$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "multi-step", "line segment", "coordinates"]
+      "tags": ["level-2", "reasoning", "multi-step", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, 1],
+            "name": "J"
+          },
+          {
+            "at": [11, 7],
+            "name": "K"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [2, 1],
+              [11, 7]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls26-start-part-e",
@@ -536,7 +1422,41 @@
       "solution_md": "Difference in $x$-coordinates: $16 - 1 = 15$, and $\\frac{2}{5} \\times 15 = 6$. Difference in $y$-coordinates: $13 - 3 = 10$, and $\\frac{2}{5} \\times 10 = 4$.\n\nAdd these to the start, $U$: $1 + 6 = 7$ and $3 + 4 = 7$.\n\nThe point is **$(7, 7)$**. $(6, 4)$ is only how far across and up it is from $U$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "multi-step", "line segment", "coordinates"]
+      "tags": ["level-2", "reasoning", "multi-step", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 18,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [1, 3],
+            "name": "U"
+          },
+          {
+            "at": [16, 13],
+            "name": "V"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [1, 3],
+              [16, 13]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls30-ratio-a",
@@ -605,7 +1525,41 @@
       "solution_md": "From $P$ to $U$ there are $5$ equal steps. Each step is $10 \\div 5 = 2$ across and $15 \\div 5 = 3$ up.\n\nCount from $(6, 2)$: $Q$ $(8, 5)$, $R$ $(10, 8)$, $S$ $(12, 11)$, $T$ $(14, 14)$, $U$ $(16, 17)$. So the point is **$T$**, at $(14, 14)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 18,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 18,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [6, 2],
+            "name": "P"
+          },
+          {
+            "at": [16, 17],
+            "name": "U"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [6, 2],
+              [16, 17]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls34-same-b",
@@ -635,7 +1589,41 @@
       "solution_md": "From $A$ to $G$ there are $6$ equal steps. Each step is $18 \\div 6 = 3$ across and $12 \\div 6 = 2$ up.\n\nCount from $(1, 5)$: $B$ $(4, 7)$, $C$ $(7, 9)$, $D$ $(10, 11)$, $E$ $(13, 13)$, $F$ $(16, 15)$, $G$ $(19, 17)$. So the point is **$E$**, at $(13, 13)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"]
+      "tags": ["level-2", "reasoning", "equally spaced", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 18,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [1, 5],
+            "name": "A"
+          },
+          {
+            "at": [19, 17],
+            "name": "G"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [1, 5],
+              [19, 17]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "ls35-same-c",
@@ -678,7 +1666,51 @@
       "solution_md": "$E$ is the midpoint of $BD$, so $E$ is $(4, 4)$.\n\nAlong $AC$ the difference in $x$-coordinates is $9 - 1 = 8$. From $A$ to $E$ it is $4 - 1 = 3$.\n\nSo $E$ is $\\frac{3}{8}$ of the way: **$\\frac{3}{8}$**. The diagonals of a kite cross at the midpoint of one diagonal only, so the answer is not $\\frac{1}{2}$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "kite", "line segment", "coordinates"]
+      "tags": ["level-3", "problem solving", "kite", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 1],
+            "name": "A"
+          },
+          {
+            "at": [3, 5],
+            "name": "B"
+          },
+          {
+            "at": [9, 9],
+            "name": "C"
+          },
+          {
+            "at": [5, 3],
+            "name": "D"
+          }
+        ],
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 5],
+              [9, 9],
+              [5, 3]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the kite of the question"
+      }
     },
     {
       "ref": "ls43-kite-b",
@@ -691,7 +1723,51 @@
       "solution_md": "$E$ is the midpoint of $BD$, so $E$ is $(4, 4)$.\n\nAlong $AC$ the difference in $x$-coordinates is $11 - 1 = 10$. From $A$ to $E$ it is $4 - 1 = 3$.\n\nSo $E$ is $\\frac{3}{10}$ of the way: **$\\frac{3}{10}$**. The diagonals of a kite cross at the midpoint of one diagonal only, so the answer is not $\\frac{1}{2}$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "kite", "line segment", "coordinates"]
+      "tags": ["level-3", "problem solving", "kite", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 4],
+            "name": "A"
+          },
+          {
+            "at": [4, 7],
+            "name": "B"
+          },
+          {
+            "at": [11, 4],
+            "name": "C"
+          },
+          {
+            "at": [4, 1],
+            "name": "D"
+          }
+        ],
+        "shapes": [
+          {
+            "points": [
+              [1, 4],
+              [4, 7],
+              [11, 4],
+              [4, 1]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the kite of the question"
+      }
     },
     {
       "ref": "ls44-kite-c",
@@ -704,7 +1780,51 @@
       "solution_md": "$E$ is the midpoint of $BD$, so $E$ is $(5, 10)$.\n\nAlong $AC$ the difference in $y$-coordinates is $13 - 1 = 12$. From $A$ to $E$ it is $10 - 1 = 9$.\n\nSo $E$ is $\\frac{9}{12}$ of the way: **$\\frac{3}{4}$**. The diagonals of a kite cross at the midpoint of one diagonal only, so the answer is not $\\frac{1}{2}$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "kite", "line segment", "coordinates"]
+      "tags": ["level-3", "problem solving", "kite", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 14,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [5, 1],
+            "name": "A"
+          },
+          {
+            "at": [2, 10],
+            "name": "B"
+          },
+          {
+            "at": [5, 13],
+            "name": "C"
+          },
+          {
+            "at": [8, 10],
+            "name": "D"
+          }
+        ],
+        "shapes": [
+          {
+            "points": [
+              [5, 1],
+              [2, 10],
+              [5, 13],
+              [8, 10]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the kite of the question"
+      }
     },
     {
       "ref": "x13-ls-origin-a",
@@ -728,7 +1848,48 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{3}$ of the difference in each.\n\nAcross: $\\frac{1}{3} \\times 18 = 6$. Up: $\\frac{1}{3} \\times 6 = 2$.\n\nThe point is **$(6, 2)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "from the origin", "line segments", "coordinates", "fractions"]
+      "tags": [
+        "level-1",
+        "fluency",
+        "from the origin",
+        "line segments",
+        "coordinates",
+        "fractions"
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 8,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "O"
+          },
+          {
+            "at": [18, 6],
+            "name": "W"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [18, 6]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "x13-ls-start-a",
@@ -740,7 +1901,41 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{5}$ of the difference in each.\n\nAcross: from $4$ to $14$ is $14 - 4 = 10$, and $\\frac{1}{5} \\times 10 = 2$, so $4 + 2 = 6$.\n\nUp: from $3$ to $18$ is $18 - 3 = 15$, and $\\frac{1}{5} \\times 15 = 3$, so $3 + 3 = 6$.\n\nThe point is **$(6, 6)$**. Leaving out the start gives $(2, 3)$: that is only the move from $J$, not the point.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 16,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [4, 3],
+            "name": "J"
+          },
+          {
+            "at": [14, 18],
+            "name": "K"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [4, 3],
+              [14, 18]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "x13-ls-start-b",
@@ -752,7 +1947,41 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{1}{4}$ of the difference in each.\n\nAcross: from $5$ to $13$ is $13 - 5 = 8$, and $\\frac{1}{4} \\times 8 = 2$, so $5 + 2 = 7$.\n\nUp: from $1$ to $9$ is $9 - 1 = 8$, and $\\frac{1}{4} \\times 8 = 2$, so $1 + 2 = 3$.\n\nThe point is **$(7, 3)$**. Leaving out the start gives $(2, 2)$: that is only the move from $S$, not the point.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 14,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 10,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [5, 1],
+            "name": "S"
+          },
+          {
+            "at": [13, 9],
+            "name": "T"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [5, 1],
+              [13, 9]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "x13-ls-part-a",
@@ -764,7 +1993,41 @@
       "solution_md": "Work out the $x$-coordinate and the $y$-coordinate separately. Take $\\frac{2}{3}$ of the difference in each.\n\nAcross: from $1$ to $13$ is $13 - 1 = 12$, and $\\frac{2}{3} \\times 12 = 8$, so $1 + 8 = 9$.\n\nUp: from $6$ to $15$ is $15 - 6 = 9$, and $\\frac{2}{3} \\times 9 = 6$, so $6 + 6 = 12$.\n\nThe point is **$(9, 12)$**. Leaving out the start gives $(8, 6)$: that is only the move from $P$, not the point.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"]
+      "tags": ["level-2", "multi-step", "any start", "line segments", "coordinates", "fractions"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 14,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [1, 6],
+            "name": "P"
+          },
+          {
+            "at": [13, 15],
+            "name": "Q"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [1, 6],
+              [13, 15]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "x13-ls-part-c",
@@ -776,7 +2039,41 @@
       "solution_md": "Difference in $x$-coordinates: $12 - 2 = 10$, and $\\frac{3}{5} \\times 10 = 6$. Difference in $y$-coordinates: $18 - 3 = 15$, and $\\frac{3}{5} \\times 15 = 9$.\n\nAdd these to the start, $X$: $2 + 6 = 8$ and $3 + 9 = 12$.\n\nThe point is **$(8, 12)$**. $(6, 9)$ is only how far across and up it is from $X$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "multi-step", "line segment", "coordinates"]
+      "tags": ["level-2", "reasoning", "multi-step", "line segment", "coordinates"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 14,
+          "step": 2
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2
+        },
+        "points": [
+          {
+            "at": [2, 3],
+            "name": "X"
+          },
+          {
+            "at": [12, 18],
+            "name": "Y"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [2, 3],
+              [12, 18]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line segment of the question"
+      }
     },
     {
       "ref": "x13-ls-ratio-a",
