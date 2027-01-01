@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Ordering fractions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Ordering fractions<small>Level 8, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with fractions mixed -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The same denominator, then compare',
+          intro:
+            'Change the fractions to one denominator. Then compare the tops. With a minus the order turns round.',
+          words: [
+            ['Common denominator', 'a number that every denominator divides'],
+            ['Same bottom', 'the greater top is greater'],
+            ['Same top', 'the one with the smaller bottom is greater'],
+            ['Negative', 'further from 0 is smaller'],
+          ],
+          rank: [
+            {
+              q: 'Tap the numbers from the smallest to the greatest.',
+              cards: [
+                [2, 3],
+                [5, 6],
+                [3, 4],
+                [7, 12],
+              ],
+              over: 12,
+              ends: [0, 1],
+              ok: 'Over 12: 7, 8, 9, 10.',
+            },
+            {
+              q: 'Now with a minus. Start with the smallest one.',
+              cards: [
+                [-1, 2],
+                [-3, 5],
+                [-2, 5],
+                [-7, 10],
+              ],
+              over: 10,
+              ends: [-1, 0],
+              ok: 'Over 10: −7, −6, −5, −4. The smallest one is furthest from 0.',
+            },
+            {
+              q: 'Both sides of 0.',
+              cards: [
+                [1, 4],
+                [-3, 4],
+                [1, 3],
+                [-5, 6],
+              ],
+              over: 12,
+              ends: [-1, 1],
+              ok: 'First the negative ones, then the positive ones.',
+            },
+          ],
+          work: [
+            {
+              q: 'Compare [[3/4]] and [[7/10]]. Change both to twentieths.',
+              parts: ['[[3/4]] = ', 15, ' twentieths\n[[7/10]] = ', 14, ' twentieths'],
+              why: [
+                [[3, 7], 'Multiply the tops too.'],
+                [[14, 15], 'It is the other way round.'],
+                [[19, 17], 'Multiply top and bottom, do not add.'],
+              ],
+              hint: '4 × 5 = 20 and 10 × 2 = 20.',
+              ok: '15 is more than 14, so [[3/4]] is greater.',
+            },
+            {
+              q: 'Compare −[[4/5]] and −[[5/6]]. Change both to thirtieths.',
+              parts: ['−[[4/5]] = −', 24, ' thirtieths\n−[[5/6]] = −', 25, ' thirtieths'],
+              why: [
+                [[25, 24], 'It is the other way round.'],
+                [[4, 5], 'Multiply the tops too.'],
+              ],
+              hint: '5 × 6 = 30 and 6 × 5 = 30.',
+              ok: '−25 is less than −24, so −[[5/6]] is the smaller one.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which one is the greatest?',
+              cols: 2,
+              options: ['[[5/7]]', '[[5/8]]', '[[5/9]]', '[[5/12]]'],
+              a: 0,
+              why: [
+                '',
+                'Eighths are smaller than sevenths.',
+                'Ninths are smaller than sevenths.',
+                'Twelfths are the smallest parts here.',
+              ],
+              hint: 'There are 5 parts each time. Which parts are the largest?',
+              ok: 'The same top: the smallest bottom wins.',
+            },
+            {
+              q: 'Which one is the smallest?',
+              cols: 2,
+              options: ['[[4/9]]', '[[1/2]]', '[[1/3]]', '[[7/18]]'],
+              a: 2,
+              why: [
+                '[[4/9]] = [[8/18]].',
+                '[[1/2]] = [[9/18]].',
+                '',
+                '[[1/3]] = [[6/18]], and 6 is less than 7.',
+              ],
+              hint: 'Change all of them to eighteenths.',
+              ok: 'Over 18: 6, 7, 8, 9.',
+            },
+            {
+              q: 'Which one is smaller, −[[1/4]] or −[[2/9]]?',
+              cols: 3,
+              options: ['−[[2/9]]', 'They are equal', '−[[1/4]]'],
+              a: 2,
+              why: ['−[[8/36]] is nearer to 0 than −[[9/36]].', 'Change both to 36ths.', ''],
+              hint: '−[[9/36]] and −[[8/36]].',
+              ok: '−9 is less than −8.',
+            },
+            {
+              q: 'Tap every fraction that is greater than [[1/2]].',
+              cols: 3,
+              options: ['[[5/9]]', '[[4/9]]', '[[7/13]]', '[[3/7]]', '[[6/11]]', '[[8/17]]'],
+              a: ['[[5/9]]', '[[7/13]]', '[[6/11]]'],
+              why: {
+                '[[4/9]]': 'Half of 9 is 4.5.',
+                '[[3/7]]': 'Half of 7 is 3.5.',
+                '[[8/17]]': 'Half of 17 is 8.5.',
+              },
+              hint: 'Is the top more than half of the bottom?',
+              ok: 'You do not need a common denominator for this.',
+            },
+            {
+              q: 'Find the smallest common denominator of [[4/9]] and [[7/15]].',
+              parts: [45, ''],
+              why: [
+                [[135], 'It works, but there is a smaller one.'],
+                [[24], '9 does not go into 24.'],
+                [[3], 'That is a common factor. You need a common multiple.'],
+              ],
+              hint: '15, 30, 45 … Which one divides by 9?',
+              ok: '[[20/45]] and [[21/45]]: now you can compare.',
+            },
+            {
+              q: 'Which list goes from the smallest to the greatest?',
+              options: [
+                '−[[3/5]], −[[2/3]], [[1/6]], [[1/5]]',
+                '−[[2/3]], −[[3/5]], [[1/6]], [[1/5]]',
+                '−[[2/3]], −[[3/5]], [[1/5]], [[1/6]]',
+                '[[1/6]], [[1/5]], −[[3/5]], −[[2/3]]',
+              ],
+              a: 1,
+              why: [
+                '−[[10/15]] is less than −[[9/15]].',
+                '',
+                '[[1/5]] is more than [[1/6]].',
+                'Negative numbers come first.',
+              ],
+              hint: 'Two negative ones, then two positive ones.',
+              ok: 'Over 30: −20, −18, 5, 6.',
+            },
+            {
+              q: 'Which fraction lies between [[1/2]] and [[3/4]]?',
+              cols: 2,
+              options: ['[[2/5]]', '[[4/5]]', '[[7/8]]', '[[5/8]]'],
+              a: 3,
+              why: [
+                '[[2/5]] = 0.4 is less than a half.',
+                '[[4/5]] = 0.8 is more than 0.75.',
+                '[[7/8]] is more than [[6/8]].',
+                '',
+              ],
+              hint: '[[4/8]] and [[6/8]].',
+              ok: '[[5/8]] is exactly in the middle.',
+            },
+            {
+              q: 'How far is each one from 1? Use it to find the greatest one.',
+              cols: 2,
+              options: ['[[9/10]]', '[[11/12]]', '[[7/8]]', '[[5/6]]'],
+              a: 1,
+              why: [
+                '[[1/10]] is missing. That is more than [[1/12]].',
+                '',
+                '[[1/8]] is missing.',
+                '[[1/6]] is missing: that is the most.',
+              ],
+              hint: 'The smallest missing part wins.',
+              ok: 'Only [[1/12]] is missing.',
+            },
+            {
+              q: 'Which one is the smallest?',
+              cols: 3,
+              options: ['−1[[1/3]]', '−[[5/4]]', '−1.2'],
+              a: 0,
+              why: ['', '−[[5/4]] = −1.25.', '−1.2 is nearer to 0 than −1.25.'],
+              hint: 'Write all of them as decimals.',
+              ok: '−1.333… is furthest from 0.',
+            },
+            {
+              q: '[[?/24]] lies between [[5/8]] and [[3/4]]. Find the two whole numbers that fit on top.',
+              parts: [16, ' and ', 17],
+              any: true,
+              why: [
+                [[15, 18], 'These two are equal to [[5/8]] and [[3/4]], not between them.'],
+                [[6, 7], 'Change [[5/8]] and [[3/4]] to 24ths first.'],
+              ],
+              hint: '[[15/24]] and [[18/24]].',
+              ok: 'Between 15 and 18.',
+            },
+          ],
+          end: 'You can put fractions in order.',
+          how: [
+            'For every question',
+            'Find a common denominator.',
+            'Change every fraction.',
+            'Compare the tops. Look at the minus!',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Mixed.pictures,
+            steps: [
+              Mixed.rankStep(
+                {
+                  id: 'rank',
+                  tab: 'Order',
+                  how: [
+                    'What to look for',
+                    'Change all to the same denominator.',
+                    'Smallest: furthest to the left.',
+                    'With a minus, the larger part is smaller.',
+                  ],
+                },
+                DATA.rank,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Multiply top and bottom by the same number.',
+                  'Same bottom: compare the tops.',
+                  '−25 is less than −24.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

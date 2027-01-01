@@ -73,7 +73,7 @@ var Samples = (function () {
               return {
                 t:
                   'Question ' + (i + 1) + ': ' + a[0] + '\n' + got + ' of ' + a[1].length + ' data',
-                cls: 'word' + (got === a[1].length ? ' ok' : ''),
+                cls: 'word' + (got === a[1].length ? ' good' : ''),
               };
             }),
             1,

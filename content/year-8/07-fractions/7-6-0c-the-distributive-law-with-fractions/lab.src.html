@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The distributive law with fractions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          The distributive law with fractions<small>Level 8, Chapter 7</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with fractions mixed -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Multiply once, not twice',
+          intro:
+            'The same fraction stands in both products? Take it out, add the other numbers, and multiply only once.',
+          words: [
+            ['Common factor', 'a number that is in every part'],
+            ['Take it out', '*a* × *b* + *a* × *c* = *a* × (*b* + *c*)'],
+            ['Minus stays minus', '*a* × *b* − *a* × *c* = *a* × (*b* − *c*)'],
+            ['A hidden 1', '[[2/7]] = [[2/7]] × 1'],
+          ],
+          way: [
+            {
+              q: '[[3/8]] × 9 + [[3/8]] × 7. Go both ways.',
+              ways: [
+                ['One by one', ['[[27/8]] + [[21/8]]', '[[48/8]]', '6']],
+                ['Take the fraction out', ['[[3/8]] × (9 + 7)', '[[3/8]] × 16', '6']],
+              ],
+              best: 1,
+              no: 'Look at the numbers on the way: 27, 21 and 48. The other way has only 16.',
+              ok: '9 + 7 = 16, and 16 ÷ 8 is easy.',
+            },
+            {
+              q: '[[4/7]] × 23 − [[4/7]] × 9. Go both ways.',
+              ways: [
+                ['One by one', ['[[92/7]] − [[36/7]]', '[[56/7]]', '8']],
+                ['Take the fraction out', ['[[4/7]] × (23 − 9)', '[[4/7]] × 14', '8']],
+              ],
+              best: 1,
+              no: '4 × 23 and 4 × 9 are more work than 23 − 9.',
+              ok: 'The minus stays in the bracket.',
+            },
+          ],
+          order: [
+            {
+              q: 'Go line by line.',
+              lines: [
+                {
+                  eq: '[[5/9]] × 11 + [[5/9]] × 7',
+                  tiles: [
+                    ['[[5/9]] × 11 × 7', 'The + goes into the bracket.'],
+                    ['[[5/9]] × (11 + 7)', ''],
+                    ['[[10/18]] × (11 + 7)', 'The factor stays as it is: [[5/9]].'],
+                  ],
+                },
+                {
+                  eq: '[[5/9]] × (11 + 7)',
+                  tiles: [
+                    ['[[5/9]] × 18', ''],
+                    ['[[55/9]] + 7', 'The bracket comes first.'],
+                    ['[[5/9]] × 77', 'Add 11 and 7.'],
+                  ],
+                },
+                {
+                  eq: '[[5/9]] × 18',
+                  tiles: [
+                    ['[[90/162]]', 'Multiply only the top by 18.'],
+                    ['5 × 2', ''],
+                  ],
+                },
+              ],
+              end: '10',
+              ok: '18 ÷ 9 = 2, then × 5.',
+            },
+            {
+              q: 'Here the fraction stands second.',
+              lines: [
+                {
+                  eq: '6 × [[7/10]] + 14 × [[7/10]]',
+                  tiles: [
+                    ['(6 + 14) × [[7/10]]', ''],
+                    ['(6 + 14) × [[14/20]]', 'The factor stays as it is: [[7/10]].'],
+                    ['6 × 14 × [[7/10]]', 'The + goes into the bracket.'],
+                  ],
+                },
+                {
+                  eq: '(6 + 14) × [[7/10]]',
+                  tiles: [
+                    ['84 × [[7/10]]', 'Add 6 and 14.'],
+                    ['20 × [[7/10]]', ''],
+                  ],
+                },
+              ],
+              end: '14',
+              ok: 'The place of the common factor does not matter.',
+            },
+          ],
+          work: [
+            {
+              q: 'Take out [[2/3]].',
+              eq: '[[2/3]] × 17 + [[2/3]] × 4',
+              parts: ['17 + 4 = ', 21, '\nAnswer: ', 14],
+              why: [
+                [[21, 42], '21 × 2 = 42. Divide by 3 too.'],
+                [[21, 28], 'The [[2/3]] comes only once.'],
+              ],
+              hint: '21 ÷ 3 = 7, then × 2.',
+              ok: '[[2/3]] × 21.',
+            },
+            {
+              q: 'Take out [[5/8]].',
+              eq: '[[5/8]] × 29 − [[5/8]] × 13',
+              parts: ['29 − 13 = ', 16, '\nAnswer: ', 10],
+              why: [[[16, 80], '16 × 5 = 80. Divide by 8 too.']],
+              hint: '16 ÷ 8 = 2, then × 5.',
+              ok: '[[5/8]] × 16.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work it out.',
+              eq: '[[1/6]] × 13 + [[1/6]] × 5',
+              parts: [3, ''],
+              why: [
+                [[18], 'And now [[1/6]] of it.'],
+                [[6], 'The [[1/6]] comes only once.'],
+              ],
+              hint: '13 + 5 = 18.',
+              ok: '18 ÷ 6.',
+            },
+            {
+              q: 'Which number can you take out?',
+              eq: '7 × [[3/4]] + 7 × 5',
+              cols: 3,
+              options: ['[[3/4]]', '7', '5'],
+              a: 1,
+              why: ['It is only in the first product.', '', 'It is only in the second product.'],
+              hint: 'Which number is in both products?',
+              ok: '7 × ([[3/4]] + 5).',
+            },
+            {
+              q: 'Work it out.',
+              eq: '[[3/5]] × 22 − [[3/5]] × 7',
+              parts: [9, ''],
+              why: [
+                [[17.4], 'The minus stays a minus: 22 − 7.'],
+                [[45], '15 × 3 = 45. Divide by 5 too.'],
+                [[15], 'And now [[3/5]] of it.'],
+              ],
+              hint: '22 − 7 = 15.',
+              ok: '[[3/5]] × 15.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '8 × [[4/9]] + 10 × [[4/9]]',
+              parts: [8, ''],
+              why: [
+                [[16], 'The [[4/9]] comes only once.'],
+                [[72], '18 × 4 = 72. Divide by 9 too.'],
+                [[18], 'And now [[4/9]] of it.'],
+              ],
+              hint: '8 + 10 = 18.',
+              ok: '18 × [[4/9]].',
+            },
+            {
+              q: 'Which one is equal to this?',
+              eq: '[[2/7]] × 6 + [[2/7]]',
+              options: [
+                '[[2/7]] × (6 + 1)',
+                '[[2/7]] × 6',
+                '[[2/7]] × (6 + [[2/7]])',
+                '[[4/7]] × 6',
+              ],
+              a: 0,
+              why: [
+                '',
+                'One more [[2/7]] is missing.',
+                'Divide every part by [[2/7]]: the second part gives 1.',
+                'Only one more [[2/7]] is added.',
+              ],
+              hint: '[[2/7]] = [[2/7]] × 1.',
+              ok: 'Six of them and one more: seven.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '[[7/12]] × 25 − [[7/12]]',
+              parts: [14, ''],
+              why: [
+                [[25], 'Take away [[7/12]], not the whole product.'],
+                [[168], '24 × 7 = 168. Divide by 12 too.'],
+                [[24], 'And now [[7/12]] of it.'],
+              ],
+              hint: '25 of them, take one away.',
+              ok: '[[7/12]] × 24.',
+            },
+            {
+              q: 'Here the whole number is the common factor.',
+              eq: '5 × [[3/8]] + 5 × [[5/8]]',
+              parts: [5, ''],
+              why: [
+                [[10], 'The 5 comes only once.'],
+                [[2.5], 'Never add the bottoms: [[3/8]] + [[5/8]] = [[8/8]].'],
+              ],
+              hint: '[[3/8]] + [[5/8]] = 1.',
+              ok: '5 × 1.',
+            },
+            {
+              q: 'Three parts work the same way.',
+              eq: '[[2/11]] × 4 + [[2/11]] × 15 + [[2/11]] × 3',
+              parts: [4, ''],
+              why: [
+                [[12], 'The [[2/11]] comes only once.'],
+                [[44], '22 × 2 = 44. Divide by 11 too.'],
+                [[22], 'And now [[2/11]] of it.'],
+              ],
+              hint: '4 + 15 + 3 = 22.',
+              ok: '[[2/11]] × 22.',
+            },
+            {
+              q: 'Sometimes the other way is easier. Multiply both by 12.',
+              eq: '12 × ([[3/4]] + [[1/6]])',
+              parts: ['12 × [[3/4]] = ', 9, '\nAnswer: ', 11],
+              why: [
+                [[9, 2], 'That is only 12 × [[1/6]]. Add both.'],
+                [[9, 15], '12 × [[1/6]] is 2, not 6.'],
+              ],
+              hint: '9 + 2.',
+              ok: 'So you need no common denominator.',
+            },
+            {
+              q: 'Where can you not take out the same number?',
+              options: [
+                '[[3/4]] × 9 + [[3/4]] × 7',
+                '9 × [[3/4]] + 5 × 9',
+                '[[3/4]] × 9 + [[4/3]] × 7',
+                '[[4/3]] × 7 − 7 × [[3/4]]',
+              ],
+              a: 2,
+              why: ['You can take out [[3/4]].', 'You can take out 9.', '', 'You can take out 7.'],
+              hint: 'Look for a number that stands in both products.',
+              ok: '[[3/4]] and [[4/3]] are different numbers.',
+            },
+          ],
+          end: 'You can take out a common factor.',
+          how: [
+            'For every question',
+            'Which number is in every product?',
+            'Put the others in a bracket.',
+            'Bracket first, then multiply once.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Mixed.pictures,
+            steps: [
+              Fractions.wayStep(
+                {
+                  id: 'way',
+                  tab: 'Two ways',
+                  how: [
+                    'What to look for',
+                    'Both ways give the same answer.',
+                    'Which one has the smaller numbers?',
+                    'How often do you multiply?',
+                  ],
+                },
+                DATA.way,
+              ),
+              Fractions.orderStep(
+                {
+                  id: 'order',
+                  tab: 'Line by line',
+                  how: [
+                    'What to look for',
+                    'The common factor comes out once.',
+                    '+ and − stay in the bracket.',
+                    'Divide first when you can.',
+                  ],
+                },
+                DATA.order,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '[[2/3]] × 21: 21 ÷ 3, then × 2.',
+                  'The common factor comes only once.',
+                  'Minus stays minus.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

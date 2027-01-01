@@ -12,3 +12,5 @@ One-topic lesson L8-7.6a (docs/adr/0112): Add or subtract fractions quickly with
 
 W310: `x08` to `x14` are chapter exam questions on the section's strategies a, b and d (book pp. 165
 to 169). Strategy c, an integer divided by a fraction, still has no lesson.
+
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Cut both bars alike". Steps: Cut, Line by line, Work out; then ten practice questions of every type of our topic list, with the special cases. Our own numbers and words.

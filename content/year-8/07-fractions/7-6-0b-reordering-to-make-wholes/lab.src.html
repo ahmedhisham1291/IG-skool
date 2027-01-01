@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Reordering to make wholes lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Reordering to make wholes<small>Level 8, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with fractions mixed -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Look for wholes first',
+          intro:
+            'You may add and multiply in any order. So put numbers together that make a whole.',
+          words: [
+            ['Any order', 'for + and for ×'],
+            ['The sign moves too', '− belongs to the number after it'],
+            ['A good pair', '[[3/7]] and [[4/7]] make 1'],
+            ['A good product', '[[2/9]] × 18 = 4'],
+          ],
+          whole: [
+            {
+              q: 'Find the pairs.',
+              op: '+',
+              cards: [
+                ['+', 3, 7],
+                ['+', 5, 6],
+                ['+', 4, 7],
+                ['+', 1, 6],
+              ],
+              ok: '1 + 1 = 2.',
+            },
+            {
+              q: 'Take the sign with the number.',
+              op: '+',
+              cards: [
+                ['+', 5, 4],
+                ['−', 2, 3],
+                ['+', 3, 4],
+                ['−', 1, 3],
+              ],
+              ok: '2 − 1 = 1.',
+            },
+            {
+              q: 'One number stays alone.',
+              op: '+',
+              cards: [
+                ['+', 5, 8],
+                ['+', 2, 3],
+                ['+', 3, 8],
+              ],
+              ok: '1 + [[2/3]] = 1[[2/3]].',
+            },
+            {
+              q: 'It works for a product too.',
+              op: '×',
+              cards: [
+                ['+', 2, 9],
+                ['+', 7, 1],
+                ['+', 18, 1],
+                ['+', 3, 7],
+              ],
+              ok: '4 × 3 = 12.',
+            },
+          ],
+          order: [
+            {
+              q: 'Now with mixed numbers.',
+              lines: [
+                {
+                  eq: '3[[1/5]] + 2[[3/4]] + 1[[4/5]]',
+                  tiles: [
+                    [
+                      '(3[[1/5]] + 2[[3/4]]) + 1[[4/5]]',
+                      'It is right, but not easy: fifths and quarters do not make a whole.',
+                    ],
+                    ['(3[[1/5]] + 1[[4/5]]) + 2[[3/4]]', ''],
+                    ['3[[1/5]] + 3[[7/9]]', 'Never add tops and bottoms.'],
+                  ],
+                },
+                {
+                  eq: '(3[[1/5]] + 1[[4/5]]) + 2[[3/4]]',
+                  tiles: [
+                    ['4 + 2[[3/4]]', '[[1/5]] + [[4/5]] makes one more whole.'],
+                    ['5 + 2[[3/4]]', ''],
+                    ['4[[5/10]] + 2[[3/4]]', 'Never add the bottoms.'],
+                  ],
+                },
+              ],
+              end: '7[[3/4]]',
+              ok: '3 + 1 and one more from the fifths.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the pair, then add the rest.',
+              eq: '[[4/11]] + [[3/8]] + [[7/11]]',
+              parts: ['The pair makes ', 1, '\nSum: ', 1, 3, { v: 8, low: 1 }],
+              why: [
+                [[1, 0, 14, 30], 'Never add tops and bottoms.'],
+                [[11, 11, 3, 8], '[[4/11]] + [[7/11]] = [[11/11]].'],
+              ],
+              hint: '[[4/11]] + [[7/11]] = [[11/11]].',
+              ok: '1 + [[3/8]].',
+            },
+            {
+              q: 'Take the sign with the number.',
+              eq: '[[6/7]] − [[2/5]] + [[1/7]]',
+              parts: ['The pair makes ', 1, '\nAnswer: ', 3, { v: 5, low: 1 }],
+              why: [
+                [[1, 7, 5], 'The [[2/5]] is taken away.'],
+                [[1, 2, 5], '1 − [[2/5]] = [[5/5]] − [[2/5]].'],
+              ],
+              hint: '[[6/7]] + [[1/7]] − [[2/5]].',
+              ok: '1 − [[2/5]].',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work it out.',
+              eq: '[[3/5]] + [[1/6]] + [[2/5]]',
+              parts: [1, 1, { v: 6, low: 1 }],
+              why: [
+                [[1, 1, 5], 'The sixth stays a sixth.'],
+                [[0, 5, 6], 'Add the [[1/6]], do not subtract it.'],
+              ],
+              hint: '[[3/5]] and [[2/5]] are a pair.',
+              ok: '1 + [[1/6]].',
+            },
+            {
+              q: 'Work it out.',
+              eq: '[[5/12]] + [[3/10]] + [[7/12]] + [[7/10]]',
+              parts: [2, ''],
+              why: [
+                [[1], 'There are two pairs.'],
+                [[0.5], 'Never add tops and bottoms.'],
+              ],
+              hint: 'Twelfths with twelfths, tenths with tenths.',
+              ok: '1 + 1.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '[[4/13]] × 9 × 13',
+              parts: [36, ''],
+              why: [
+                [[468], '9 × 13 × 4 = 468. Divide by 13 too.'],
+                [[13], 'The pair makes 4. Multiply it by 9, do not add.'],
+                [[4], 'And the 9?'],
+              ],
+              hint: '[[4/13]] × 13 = 4.',
+              ok: '4 × 9.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '[[8/9]] − [[3/4]] + [[1/9]]',
+              parts: [1, { v: 4, low: 1 }],
+              why: [
+                [[1, 36], 'The [[1/9]] is added, not taken away.'],
+                [[7, 4], 'The [[3/4]] is taken away.'],
+              ],
+              hint: '[[8/9]] + [[1/9]] − [[3/4]].',
+              ok: '1 − [[3/4]].',
+            },
+            {
+              q: 'Which one is equal to this?',
+              eq: '[[5/6]] − [[1/4]] + [[1/6]]',
+              options: [
+                '[[5/6]] + [[1/4]] − [[1/6]]',
+                '[[5/6]] + [[1/6]] − [[1/4]]',
+                '[[5/6]] − ([[1/4]] + [[1/6]])',
+                '[[1/4]] − [[5/6]] + [[1/6]]',
+              ],
+              a: 1,
+              why: [
+                'The signs are with the wrong numbers.',
+                '',
+                'With the bracket, the [[1/6]] is taken away too.',
+                'Now the [[5/6]] is taken away.',
+              ],
+              hint: 'Each number takes its own sign along.',
+              ok: '+[[1/6]] moved, and its + moved too.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '1[[3/7]] + [[2/3]] + 2[[4/7]]',
+              parts: [4, 2, { v: 3, low: 1 }],
+              why: [
+                [[3, 2, 3], '[[3/7]] + [[4/7]] makes one more whole.'],
+                [[3, 9, 17], 'Never add tops and bottoms.'],
+              ],
+              hint: '1[[3/7]] + 2[[4/7]] = 4.',
+              ok: '4 + [[2/3]].',
+            },
+            {
+              q: 'Work it out.',
+              eq: '[[3/4]] × 11 × 8',
+              parts: [66, ''],
+              why: [
+                [[264], '3 × 11 × 8 = 264. Divide by 4 too.'],
+                [[17], 'The pair makes 6. Multiply it by 11, do not add.'],
+                [[88], 'And the [[3/4]]?'],
+              ],
+              hint: '[[3/4]] × 8 = 6.',
+              ok: '6 × 11.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '[[7/5]] − [[1/6]] + [[3/5]] − [[5/6]]',
+              parts: [1, ''],
+              why: [
+                [[3], 'The sixths are taken away.'],
+                [[2], 'And the sixths? Together they make 1.'],
+              ],
+              hint: '[[7/5]] + [[3/5]] = 2. And the sixths?',
+              ok: '2 − 1.',
+            },
+            {
+              q: 'Which sentence is true?',
+              options: [
+                '6 ÷ [[2/3]] = [[2/3]] ÷ 6',
+                '6 − [[2/3]] = [[2/3]] − 6',
+                'You can change the order in every calculation',
+                '6 × [[2/3]] = [[2/3]] × 6',
+              ],
+              a: 3,
+              why: [
+                '9 is not [[1/9]].',
+                'The right side is negative.',
+                'Not when you subtract or divide.',
+                '',
+              ],
+              hint: 'Work out both sides.',
+              ok: 'Only for + and for × you may swap.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '[[1/4]] + [[2/9]] + [[3/4]] + [[5/9]] + [[2/9]]',
+              parts: [2, ''],
+              why: [
+                [[1], 'The quarters make 1, and the ninths too.'],
+                [[3], 'The three ninths make only 1 together.'],
+              ],
+              hint: 'Three of the numbers are ninths: 2 + 5 + 2.',
+              ok: 'Sometimes three numbers make the whole.',
+            },
+          ],
+          end: 'You can reorder to make wholes.',
+          how: [
+            'For every question',
+            'Look for the same denominators.',
+            'Put them together, with their signs.',
+            'Then do the rest.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Mixed.pictures,
+            steps: [
+              Mixed.wholeStep(
+                {
+                  id: 'whole',
+                  tab: 'Pairs',
+                  how: [
+                    'What to look for',
+                    'The same denominator is a good sign.',
+                    'The sign before a number belongs to it.',
+                    'In a product: a fraction and a multiple of its bottom.',
+                  ],
+                },
+                DATA.whole,
+              ),
+              Fractions.orderStep(
+                {
+                  id: 'order',
+                  tab: 'Line by line',
+                  how: [
+                    'What to look for',
+                    'Wholes and fractions apart.',
+                    'Do the fractions make one more whole?',
+                    'Add it to the wholes.',
+                  ],
+                },
+                DATA.order,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '[[11/11]] = 1.',
+                  '1 − [[2/5]] = [[3/5]].',
+                  'First the pair, then the rest.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
