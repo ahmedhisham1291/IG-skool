@@ -269,42 +269,266 @@
       "answer_key": {
         "correct": "a"
       }
+    },
+    {
+      "ref": "own-1-1-4-0b-k1-1",
+      "stem_md": "Write $5^{3} \\times 5^{4}$ as a single power.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The base is the same, so add the indices.\n\n$3 + 4 = 7$, and the base stays $5$.\n\nThe answer is **$5^{7}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5^7"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k1-2",
+      "stem_md": "Write $9^{2} \\times 9^{6}$ as a single power.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The base is the same, so add the indices.\n\n$2 + 6 = 8$, and the base stays $9$.\n\nThe answer is **$9^{8}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9^8"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k1-3",
+      "stem_md": "Write $11^{5} \\times 11$ as a single power.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The base is the same, so add the indices. A number with no index has the index $1$.\n\n$5 + 1 = 6$, and the base stays $11$.\n\nThe answer is **$11^{6}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["11^6"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k1-4",
+      "stem_md": "Write $4^{7} \\times 4^{2}$ as a single power.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The base is the same, so add the indices.\n\n$7 + 2 = 9$, and the base stays $4$.\n\nThe answer is **$4^{9}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4^9"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k2-1",
+      "stem_md": "$6^{2} \\times 6^{n} = 6^{7}$\n\nWork out the value of $n$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When powers of the same number are multiplied, the indices are added.\n\nSo $2 + n = 7$, and $n = 7 - 2$.\n\nThe answer is **$5$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k2-2",
+      "stem_md": "$8^{4} \\times 8^{n} = 8^{9}$\n\nWork out the value of $n$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When powers of the same number are multiplied, the indices are added.\n\nSo $4 + n = 9$, and $n = 9 - 4$.\n\nThe answer is **$5$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k2-3",
+      "stem_md": "$3^{5} \\times 3^{n} = 3^{11}$\n\nWork out the value of $n$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When powers of the same number are multiplied, the indices are added.\n\nSo $5 + n = 11$, and $n = 11 - 5$.\n\nThe answer is **$6$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k2-4",
+      "stem_md": "$12 \\times 12^{n} = 12^{6}$\n\nWork out the value of $n$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When powers of the same number are multiplied, the indices are added.\n\nSo $1 + n = 6$, and $n = 6 - 1$.\n\nThe answer is **$5$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k3-1",
+      "stem_md": "Write $(2^{3})^{4}$ as a single power.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The power means $2^{3}$ multiplied by itself, $4$ times.\n\nAdding $3$ again and again, $4$ times, is $3 \\times 4 = 12$.\n\nThe answer is **$2^{12}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2^12"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k3-2",
+      "stem_md": "Write $(7^{2})^{5}$ as a single power.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The power means $7^{2}$ multiplied by itself, $5$ times.\n\nAdding $2$ again and again, $5$ times, is $2 \\times 5 = 10$.\n\nThe answer is **$7^{10}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7^10"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k3-3",
+      "stem_md": "Write $(10^{6})^{2}$ as a single power.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The power means $10^{6}$ multiplied by itself, $2$ times.\n\nAdding $6$ again and again, $2$ times, is $6 \\times 2 = 12$.\n\nThe answer is **$10^{12}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["10^12"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0b-k3-4",
+      "stem_md": "Write $(3^{4})^{3}$ as a single power.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The power means $3^{4}$ multiplied by itself, $3$ times.\n\nAdding $4$ again and again, $3$ times, is $4 \\times 3 = 12$.\n\nThe answer is **$3^{12}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3^12"],
+        "form": "power"
+      }
     }
   ],
   "quiz": {
     "title": "Multiplying powers: quiz",
     "questions": [
       {
-        "ref": "q05-multiply-numbers",
-        "marks": 1
+        "ref": "own-1-1-4-0b-k1-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q12-missing-index-mult",
-        "marks": 2
+        "ref": "own-1-1-4-0b-k1-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q23-find-mistake-bases",
-        "marks": 1
+        "ref": "own-1-1-4-0b-k2-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q41-power-of-power-letter",
-        "marks": 1
+        "ref": "own-1-1-4-0b-k2-2",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "bank-t252-1",
-        "marks": 1
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "bank-t252-2",
-        "marks": 1
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "bank-t252-3",
-        "marks": 1
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "bank-t252-4",
-        "marks": 1
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "q05-multiply-numbers",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-1-1-4-0b-k1-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "q23-find-mistake-bases",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-4-0b-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "q41-power-of-power-letter",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-4-0b-k1-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-4-0b-k3-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-4-0b-k3-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-4-0b-k3-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-4-0b-k3-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "q12-missing-index-mult",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-1-1-4-0b-k2-3",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

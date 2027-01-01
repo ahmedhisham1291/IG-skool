@@ -388,68 +388,276 @@
       "answer_key": {
         "correct": "b"
       }
+    },
+    {
+      "ref": "own-110-10-2-0b-k1-1",
+      "stem_md": "A curve has the equation $y = x^2 + 3$. The point $(-4, k)$ is on the curve.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = -4$ into the equation, and square before anything else.\n\n$(-4)^2 = 16$. Then add $3$.\n\nThe answer is **$19$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k1-2",
+      "stem_md": "A curve has the equation $y = x^2 - 5$. The point $(3, k)$ is on the curve.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 3$ into the equation, and square before anything else.\n\n$3^2 = 9$. Then subtract $5$.\n\nThe answer is **$4$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k1-3",
+      "stem_md": "A curve has the equation $y = 2x^2 + 1$. The point $(-3, k)$ is on the curve.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = -3$ into the equation, and square before anything else.\n\n$(-3)^2 = 9$, and $2 \\times 9 = 18$. Then add $1$.\n\nThe answer is **$19$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k1-4",
+      "stem_md": "A curve has the equation $y = -x^2 + 10$. The point $(-2, k)$ is on the curve.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = -2$ into the equation, and square before anything else.\n\n$(-2)^2 = 4$, and $-1 \\times 4 = -4$. Then add $10$.\n\nThe answer is **$6$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k2-1",
+      "stem_md": "What does the graph of $y = x^2$ look like?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Make a small table: for $x = -2, -1, 0, 1, 2$ the values are $4, 1, 0, 1, 4$.\n\nThey fall to zero and rise again, on both sides in the same way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A curve with its highest point at $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A circle round $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A curve with its lowest point at $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A straight line through $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k2-2",
+      "stem_md": "How do you get the graph of $y = x^2 + 3$ from the graph of $y = x^2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the values for the same $x$.\n\nEvery $y$ is $3$ greater than before.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Move it down by $3$"
+        },
+        {
+          "id": "b",
+          "text_md": "Move it up by $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Move it right by $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "Make it three times as steep"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k2-3",
+      "stem_md": "Why must the points of $y = x^2$ be joined with a smooth curve, not with straight lines?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Take a value between two points, such as $x = 1.5$: $y = 2.25$.\n\nThe straight line from $(1, 1)$ to $(2, 4)$ would give $2.5$ there.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The steepness changes all the time"
+        },
+        {
+          "id": "b",
+          "text_md": "The points are on a circle"
+        },
+        {
+          "id": "c",
+          "text_md": "A curve is easier to draw"
+        },
+        {
+          "id": "d",
+          "text_md": "The points are too far apart"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k2-4",
+      "stem_md": "Which point is on the curve $y = x^2 - 4$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the first number in the place of $x$, and see whether you get the second.\n\n$(-3)^2 = 9$, and $9 - 4 = 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(3, 2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-3, 5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-3, -13)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0, 4)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Plotting curves: quiz",
     "questions": [
       {
-        "ref": "bank-t165-3",
+        "ref": "own-110-10-2-0b-k1-1",
         "marks": 1,
         "slot": 1
       },
       {
-        "ref": "bank-t165-4",
+        "ref": "own-110-10-2-0b-k1-2",
         "marks": 1,
         "slot": 1
       },
       {
-        "ref": "pg15-join-curve",
+        "ref": "own-110-10-2-0b-k2-1",
         "marks": 1,
         "slot": 2
       },
       {
-        "ref": "pg16-lowest-point",
+        "ref": "own-110-10-2-0b-k2-2",
         "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "pg18-two-x-values",
-        "marks": 1,
-        "slot": 4
+        "slot": 2
       },
       {
         "ref": "bank-t165-1",
         "marks": 1,
-        "slot": 5
+        "slot": 3
       },
       {
         "ref": "bank-t165-2",
         "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t165-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t165-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "pg15-join-curve",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-110-10-2-0b-k1-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "pg16-lowest-point",
+        "marks": 1,
         "slot": 6
       },
       {
-        "ref": "bank-t164-3",
-        "marks": 2,
+        "ref": "own-110-10-2-0b-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "pg18-two-x-values",
+        "marks": 1,
         "slot": 7
       },
       {
-        "ref": "bank-t164-4",
-        "marks": 2,
+        "ref": "own-110-10-2-0b-k1-3",
+        "marks": 1,
         "slot": 7
-      },
-      {
-        "ref": "pg14-curve-table",
-        "marks": 2,
-        "slot": 8
       },
       {
         "ref": "bank-t164-1",
         "marks": 2,
-        "slot": 9
+        "slot": 8
       },
       {
         "ref": "bank-t164-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t164-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t164-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pg14-curve-table",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-110-10-2-0b-k2-3",
         "marks": 2,
         "slot": 10
       }

@@ -59,3 +59,26 @@ export function share(kinds, shown) {
   );
   return of.flatMap((k, i) => fill(k, n[i]));
 }
+
+/**
+ * A question alone in its slot comes back on every try. So an added question joins it from a slot
+ * that has three or more, and counts for as many marks there; the nearest marks first.
+ */
+export function withCompany(slots, mayMove) {
+  const out = slots.map((slot) => [...slot]);
+  if (out.every((slot) => slot.length === 1)) return out;
+  for (const lone of out.filter((slot) => slot.length === 1)) {
+    const { marks } = lone[0];
+    const donors = out
+      .filter((slot) => slot.length > 2 && slot.some((q) => mayMove(q.ref)))
+      .sort(
+        (a, b) =>
+          Math.abs(a[0].marks - marks) - Math.abs(b[0].marks - marks) || b.length - a.length,
+      );
+    if (donors.length === 0) continue;
+    const at = donors[0].findLastIndex((q) => mayMove(q.ref));
+    const [moved] = donors[0].splice(at, 1);
+    lone.push({ ...moved, marks });
+  }
+  return out;
+}

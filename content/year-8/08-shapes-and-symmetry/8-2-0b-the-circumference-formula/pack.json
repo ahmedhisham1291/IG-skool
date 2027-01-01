@@ -417,54 +417,348 @@
       "marks": 2,
       "calculator": true,
       "tags": ["level-3", "problem solving", "multi-step", "area", "circumference"]
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-1",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 7 = 21.98$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21.98,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [3.5, 3.5],
+            "radius": 3.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*7 = 21.98"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-2",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 12 = 37.68$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37.68,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [6, 6],
+            "radius": 6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*12 = 37.68"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-3",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 4.5 = 14.13$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14.13,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [2.25, 2.25],
+            "radius": 2.25
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*4.5 = 14.13"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-4",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 20 = 62.8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 62.8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [10, 10],
+            "radius": 10
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*20 = 62.8"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k2-1",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The radius is given, so double it first to get the diameter: $2 \\times 6 = 12$.\n\nThen multiply by $\\pi$: $3.14 \\times 12 = 37.68$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37.68,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [6, 6],
+            "radius": 6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*2*6 = 37.68"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k2-2",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The radius is given, so double it first to get the diameter: $2 \\times 3.5 = 7$.\n\nThen multiply by $\\pi$: $3.14 \\times 7 = 21.98$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21.98,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [3.5, 3.5],
+            "radius": 3.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*2*3.5 = 21.98"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k2-3",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The radius is given, so double it first to get the diameter: $2 \\times 11 = 22$.\n\nThen multiply by $\\pi$: $3.14 \\times 22 = 69.08$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 69.08,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [11, 11],
+            "radius": 11
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*2*11 = 69.08"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k2-4",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The radius is given, so double it first to get the diameter: $2 \\times 8 = 16$.\n\nThen multiply by $\\pi$: $3.14 \\times 16 = 50.24$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50.24,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [8, 8],
+            "radius": 8
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*2*8 = 50.24"
+      }
     }
   ],
   "quiz": {
     "title": "The circumference formula: quiz",
     "questions": [
       {
+        "ref": "own-8-8-2-0b-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-8-8-2-0b-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-8-8-2-0b-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
         "ref": "c05-c-from-d-314",
         "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "q01-circumference-radius",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "c06-c-exact-d",
-        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "s02-circumference-metres",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "c07-c-exact-r",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "c12-mistake-radius",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "e17-radius-from-exact",
-        "marks": 1,
-        "slot": 5
       },
       {
         "ref": "s02-exact-21",
         "marks": 1,
-        "slot": 6
+        "slot": 2
+      },
+      {
+        "ref": "c06-c-exact-d",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "s06-two-small-circles",
         "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "c07-c-exact-r",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "q01-circumference-radius",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "c12-mistake-radius",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "s02-circumference-metres",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "e17-radius-from-exact",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-8-8-2-0b-k1-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-8-8-2-0b-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-8-8-2-0b-k2-2",
+        "marks": 2,
         "slot": 7
       },
       {
@@ -483,7 +777,17 @@
         "slot": 9
       },
       {
+        "ref": "own-8-8-2-0b-k2-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
         "ref": "s07-wheel-turns",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "own-8-8-2-0b-k2-3",
         "marks": 3,
         "slot": 10
       }

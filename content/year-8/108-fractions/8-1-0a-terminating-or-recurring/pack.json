@@ -419,73 +419,353 @@
         "value": 9,
         "units": ["values"]
       }
+    },
+    {
+      "ref": "own-108-8-1-0a-k1-1",
+      "stem_md": "All four fractions are in their simplest form. Which one is equal to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the prime factors of each denominator. The decimal ends only when they are all $2$ or $5$.\n\n$40 = 2^3 \\times 5$. The other denominators have another prime factor, such as $3$, $7$ or $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{7}{40}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{5}{24}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{2}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{4}{15}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0a-k1-2",
+      "stem_md": "All four fractions are in their simplest form. Which one is equal to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the prime factors of each denominator. The decimal ends only when they are all $2$ or $5$.\n\n$50 = 2 \\times 5^2$. The other denominators have another prime factor, such as $3$, $7$ or $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{8}{21}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{11}{50}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{18}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{30}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0a-k1-3",
+      "stem_md": "All four fractions are in their simplest form. Which one is equal to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the prime factors of each denominator. The decimal ends only when they are all $2$ or $5$.\n\n$16 = 2^4$. The other denominators have another prime factor, such as $3$, $7$ or $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{9}{16}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{7}{12}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{11}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0a-k1-4",
+      "stem_md": "All four fractions are in their simplest form. Which one is equal to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the prime factors of each denominator. The decimal ends only when they are all $2$ or $5$.\n\n$80 = 2^4 \\times 5$. The other denominators have another prime factor, such as $3$, $7$ or $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{13}{80}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{10}{27}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{14}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{11}{60}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0a-k2-1",
+      "stem_md": "Reem says: \"The denominator of $\\frac{9}{30}$ has a factor $3$, so it is a recurring decimal.\" What did she forget?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The test works only for a fraction in its simplest form.\n\n$\\frac{9}{30} = \\frac{3}{10}$, and $10 = 2 \\times 5$, so the decimal ends: $0.3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "That $30$ has a factor $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "To simplify the fraction first"
+        },
+        {
+          "id": "c",
+          "text_md": "Nothing, she is right"
+        },
+        {
+          "id": "d",
+          "text_md": "To divide $30$ by $9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0a-k2-2",
+      "stem_md": "$\\frac{n}{12}$ is a terminating decimal, and $n$ is a whole number. What must be true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$12 = 2^2 \\times 3$. The factor $3$ makes the decimal recur, unless it is cancelled.\n\nSo the numerator must also have a factor $3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n$ is a multiple of $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n$ is a multiple of $5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n$ is a multiple of $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n$ is a prime number"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0a-k2-3",
+      "stem_md": "Which of these fractions is a recurring decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Simplify each one first. $35 = 5 \\times 7$, so the $7$ must cancel for the decimal to end.\n\n$14$, $7$ and $21$ are multiples of $7$, but $10$ is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{10}{35}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{21}{35}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{14}{35}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{35}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0a-k2-4",
+      "stem_md": "The denominator of a fraction in its simplest form is $2^3 \\times 5^2$. What can you say about its decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The only prime factors are $2$ and $5$.\n\nSuch a denominator can be made into a power of $10$, so the decimal ends, whatever stands on top.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It recurs"
+        },
+        {
+          "id": "b",
+          "text_md": "You must know the numerator"
+        },
+        {
+          "id": "c",
+          "text_md": "It terminates"
+        },
+        {
+          "id": "d",
+          "text_md": "It is greater than $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "Terminating or recurring: quiz",
     "questions": [
       {
-        "ref": "bank-t214-3",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t214-4",
-        "marks": 1,
-        "slot": 1
-      },
-      {
         "ref": "bank-t215-1",
         "marks": 1,
-        "slot": 2
+        "slot": 1
       },
       {
         "ref": "bank-t215-2",
         "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-108-8-1-0a-k1-1",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "bank-t215-3",
+        "ref": "own-108-8-1-0a-k1-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-108-8-1-0a-k2-1",
         "marks": 1,
         "slot": 3
       },
       {
-        "ref": "bank-t215-4",
+        "ref": "own-108-8-1-0a-k2-2",
         "marks": 1,
         "slot": 3
       },
       {
-        "ref": "p08-which-terminates",
+        "ref": "own-108-8-1-0a-k2-3",
         "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "p09-claim-three-fifteenths",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "s02-which-terminates",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "p17-minutes-fraction",
-        "marks": 1,
-        "slot": 7
+        "slot": 3
       },
       {
         "ref": "bank-t214-1",
         "marks": 1,
-        "slot": 8
+        "slot": 4
       },
       {
         "ref": "bank-t214-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t214-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t214-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "p08-which-terminates",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t215-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "p09-claim-three-fifteenths",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-108-8-1-0a-k1-4",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "s02-which-terminates",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-108-8-1-0a-k2-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "p17-minutes-fraction",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t215-3",
         "marks": 1,
         "slot": 9
       },
       {
         "ref": "s07-thirty-seconds",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-108-8-1-0a-k1-3",
         "marks": 2,
         "slot": 10
       }

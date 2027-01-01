@@ -4,7 +4,593 @@
   "lesson": {
     "title": "A function as an equation",
     "summary": "Write a function machine as an equation.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "own-109-9-3-0b-k1-1",
+      "stem_md": "A function machine squares the input $x$ and then adds $4$.\n\nWrite the function as an equation. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the steps in order. To square $x$ gives it the power $2$.\n\nThe second step works on this result, so add $4$ after it.\n\nThe answer is **$x^{2} + 4$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+4"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["square", "+ 4"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^2 + 4"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-2",
+      "stem_md": "A function machine cubes the input $x$ and then subtracts $7$.\n\nWrite the function as an equation. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the steps in order. To cube $x$ gives it the power $3$.\n\nThe second step works on this result, so subtract $7$ after it.\n\nThe answer is **$x^{3} - 7$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^3-7"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["cube", "− 7"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^3 - 7"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-3",
+      "stem_md": "A function machine squares the input $x$ and then subtracts $9$.\n\nWrite the function as an equation. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the steps in order. To square $x$ gives it the power $2$.\n\nThe second step works on this result, so subtract $9$ after it.\n\nThe answer is **$x^{2} - 9$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2-9"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["square", "− 9"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^2 - 9"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-4",
+      "stem_md": "A function machine cubes the input $x$ and then adds $2$.\n\nWrite the function as an equation. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the steps in order. To cube $x$ gives it the power $3$.\n\nThe second step works on this result, so add $2$ after it.\n\nThe answer is **$x^{3} + 2$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^3+2"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["cube", "+ 2"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^3 + 2"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-1",
+      "stem_md": "A function machine multiplies by $3$, then squares. Which equation shows it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in their order, and ask what each step works on.\n\nThe square works on the whole of $3x$, so a bracket is needed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3(x + 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = (3x)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 9x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-2",
+      "stem_md": "A function machine squares, then multiplies by $3$. Which equation shows it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in their order, and ask what each step works on.\n\nOnly $x$ is squared. The $3$ comes after that, so no bracket is needed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 6x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = (x + 3)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = (3x)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3x^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-3",
+      "stem_md": "A function machine adds $5$, then cubes. Which equation shows it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in their order, and ask what each step works on.\n\nThe cube works on the whole of $x + 5$, so a bracket is needed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x + 125$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = (x + 5)^3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3(x + 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x^3 + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-4",
+      "stem_md": "A function machine cubes, then adds $5$. Which equation shows it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in their order, and ask what each step works on.\n\nOnly $x$ is cubed. The $5$ is added after that.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = (x + 5)^3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x^3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^3 + 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3x + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-1",
+      "stem_md": "A function is $y = 2x^2 + 3$. Work out $y$ when $x = 4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the input first, then multiply, then add.\n\n$4^2 = 16$, and $2 \\times 16 = 32$. Then add $3$.\n\nThe answer is **$35$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-2",
+      "stem_md": "A function is $y = 5x^2 + 2$. Work out $y$ when $x = -2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the input first, then multiply, then add.\n\n$(-2)^2 = 4$, and $5 \\times 4 = 20$. Then add $2$.\n\nThe answer is **$22$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-3",
+      "stem_md": "A function is $y = 3x^2 + 4$. Work out $y$ when $x = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the input first, then multiply, then add.\n\n$1^2 = 1$, and $3 \\times 1 = 3$. Then add $4$.\n\nThe answer is **$7$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-4",
+      "stem_md": "A function is $y = 10x^2 + 1$. Work out $y$ when $x = -6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the input first, then multiply, then add.\n\n$(-6)^2 = 36$, and $10 \\times 36 = 360$. Then add $1$.\n\nThe answer is **$361$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 361
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-1",
+      "stem_md": "The equation of a function has the form $y = ax^2 + c$.\n\nUse the table to find the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the squares of the inputs beside the outputs: $1$, $9$, $16$ and $3$, $19$, $33$.\n\nSee what must be done to each square to get the output. The same steps must work for all three.\n\nThe answer is **$2x^{2} + 1$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "1", "3", "4"],
+          ["y", "3", "19", "33"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*4^2 + 1 = 33"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-2",
+      "stem_md": "The equation of a function has the form $y = x^2 + c$.\n\nUse the table to find the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the squares of the inputs beside the outputs: $0$, $9$, $36$ and $5$, $14$, $41$.\n\nSee what must be done to each square to get the output. The same steps must work for all three.\n\nThe answer is **$x^{2} + 5$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+5"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "0", "3", "6"],
+          ["y", "5", "14", "41"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1*6^2 + 5 = 41"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-3",
+      "stem_md": "The equation of a function has the form $y = ax^2$.\n\nUse the table to find the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the squares of the inputs beside the outputs: $4$, $16$, $25$ and $12$, $48$, $75$.\n\nSee what must be done to each square to get the output. The same steps must work for all three.\n\nThe answer is **$3x^{2}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3x^2"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "2", "4", "5"],
+          ["y", "12", "48", "75"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*5^2 + 0 = 75"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-4",
+      "stem_md": "The equation of a function has the form $y = x^2 + c$.\n\nUse the table to find the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the squares of the inputs beside the outputs: $4$, $9$, $49$ and $0$, $5$, $45$.\n\nSee what must be done to each square to get the output. The same steps must work for all three.\n\nThe answer is **$x^{2} - 4$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2-4"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "2", "3", "7"],
+          ["y", "0", "5", "45"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1*7^2 + -4 = 45"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-1",
+      "stem_md": "Which two inputs give the same output for $y = x^2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Squaring a negative number gives a positive one.\n\nSo a number and its negative have the same square.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$ and $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0$ and $1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-1$ and $-2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-3$ and $3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-2",
+      "stem_md": "For which function can $y$ be negative?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A square is never negative, whatever the input is.\n\nA negative number multiplied three times stays negative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x^3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x^2 + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = (x + 1)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-3",
+      "stem_md": "What is the inverse of $y = x^3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The function multiplies $x$ three times: $x \\times x \\times x$.\n\nThe inverse must find the number whose cube is $y$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = \\dfrac{y}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = \\sqrt{y}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 3y$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = \\sqrt[3]{y}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-4",
+      "stem_md": "$y = (2x)^2$. Which function is the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write out the square: $2x \\times 2x$.\n\nMultiply the numbers and the letters apart.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x + 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 2x^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 4x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4x^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "A function as an equation: practice",
+    "questions": [
+      {
+        "ref": "own-109-9-3-0b-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-109-9-3-0b-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-109-9-3-0b-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-109-9-3-0b-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-109-9-3-0b-k2-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-109-9-3-0b-k2-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-109-9-3-0b-k2-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-109-9-3-0b-k2-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-109-9-3-0b-k3-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-109-9-3-0b-k3-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-109-9-3-0b-k3-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-109-9-3-0b-k3-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-109-9-3-0b-k5-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-109-9-3-0b-k5-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-109-9-3-0b-k5-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-109-9-3-0b-k5-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-109-9-3-0b-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-109-9-3-0b-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-109-9-3-0b-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-109-9-3-0b-k4-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

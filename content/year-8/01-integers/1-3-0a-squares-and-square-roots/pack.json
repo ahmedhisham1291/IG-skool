@@ -497,6 +497,58 @@
         "value": -16,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-1-1-3-0a-k1-1",
+      "stem_md": "Solve $x^2 = 64$. Write both answers, the positive one first, with a comma between them.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that gives $64$ when it is squared. Then remember its negative: a negative times a negative is positive.\n\n$8^2 = 64$ and $(-8)^2 = 64$.\n\nThe answer is **$8,\\; -8$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8, -8"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0a-k1-2",
+      "stem_md": "Solve $x^2 = 121$. Write both answers, the positive one first, with a comma between them.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that gives $121$ when it is squared. Then remember its negative: a negative times a negative is positive.\n\n$11^2 = 121$ and $(-11)^2 = 121$.\n\nThe answer is **$11,\\; -11$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["11, -11"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0a-k1-3",
+      "stem_md": "Solve $x^2 = 169$. Write both answers, the positive one first, with a comma between them.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that gives $169$ when it is squared. Then remember its negative: a negative times a negative is positive.\n\n$13^2 = 169$ and $(-13)^2 = 169$.\n\nThe answer is **$13,\\; -13$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["13, -13"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0a-k1-4",
+      "stem_md": "Solve $x^2 = 225$. Write both answers, the positive one first, with a comma between them.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that gives $225$ when it is squared. Then remember its negative: a negative times a negative is positive.\n\n$15^2 = 225$ and $(-15)^2 = 225$.\n\nThe answer is **$15,\\; -15$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["15, -15"],
+        "form": "number"
+      }
     }
   ],
   "quiz": {
@@ -513,62 +565,77 @@
         "slot": 1
       },
       {
-        "ref": "sq-neg-6",
+        "ref": "own-1-1-3-0a-k1-1",
         "marks": 1,
         "slot": 2
       },
       {
-        "ref": "mistake-sqrt-neg",
+        "ref": "own-1-1-3-0a-k1-2",
         "marks": 1,
         "slot": 2
+      },
+      {
+        "ref": "own-1-1-3-0a-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sq-neg-6",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sqrt-of-square",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "sqrt-144",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
-        "ref": "sq-17",
+        "ref": "mistake-sqrt-neg",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "roots-of-169",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
-        "ref": "true-statement-squares",
+        "ref": "sq-17",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "no-real-root",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
-        "ref": "bank-t006-4",
+        "ref": "true-statement-squares",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "minus-7-sq",
         "marks": 1,
-        "slot": 6
+        "slot": 7
       },
       {
-        "ref": "bank-t006-3",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "root-of-sum",
+        "ref": "bank-t006-4",
         "marks": 1,
         "slot": 7
       },
       {
-        "ref": "sqrt-of-square",
+        "ref": "root-of-sum",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-3-0a-k1-4",
         "marks": 1,
         "slot": 8
       },
@@ -584,6 +651,11 @@
       },
       {
         "ref": "courtyard-tiles",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t006-3",
         "marks": 3,
         "slot": 10
       }

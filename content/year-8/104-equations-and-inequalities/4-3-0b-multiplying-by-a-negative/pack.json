@@ -271,50 +271,344 @@
         "accepted": ["x>=-6", "-6<=x"],
         "form": "number"
       }
+    },
+    {
+      "ref": "own-104-4-3-0b-k1-1",
+      "stem_md": "Solve $-3x > 21$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide both sides by $-3$. When you divide an inequality by a negative number, its sign turns round.\n\n$21 \\div (-3) = -7$.\n\nThe answer is **$x < -7$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<-7"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k1-2",
+      "stem_md": "Solve $-5x < 40$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide both sides by $-5$. When you divide an inequality by a negative number, its sign turns round.\n\n$40 \\div (-5) = -8$.\n\nThe answer is **$x > -8$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>-8"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k1-3",
+      "stem_md": "Solve $-2x > -18$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide both sides by $-2$. When you divide an inequality by a negative number, its sign turns round.\n\n$-18 \\div (-2) = 9$.\n\nThe answer is **$x < 9$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<9"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k1-4",
+      "stem_md": "Solve $-4x < -28$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide both sides by $-4$. When you divide an inequality by a negative number, its sign turns round.\n\n$-28 \\div (-4) = 7$.\n\nThe answer is **$x > 7$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>7"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-1",
+      "stem_md": "Rami solves $-x > 6$ and writes $x > -6$. What is his mistake?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test a value: $x = 0$ fits his answer, but $-0 > 6$ is false.\n\nMultiplying by $-1$ turns the sign round, so $x < -6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He must add $6$ to both sides"
+        },
+        {
+          "id": "b",
+          "text_md": "He made no mistake"
+        },
+        {
+          "id": "c",
+          "text_md": "He did not turn the sign round"
+        },
+        {
+          "id": "d",
+          "text_md": "He must write $x > 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-2",
+      "stem_md": "$2 < 7$ is true. What is true after both sides are multiplied by $-1$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find both numbers on a number line.\n\n$-2$ is to the right of $-7$, so it is the greater one. The order turns round.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 > 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2 > -7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2 = -7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-2 < -7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-3",
+      "stem_md": "Which step turns the sign of an inequality round?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Adding or subtracting only moves both numbers along the line, and the order stays.\n\nMultiplying or dividing by a negative number flips the line.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Dividing both sides by $-4$"
+        },
+        {
+          "id": "b",
+          "text_md": "Adding $-4$ to both sides"
+        },
+        {
+          "id": "c",
+          "text_md": "Subtracting $4$ from both sides"
+        },
+        {
+          "id": "d",
+          "text_md": "Dividing both sides by $4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-4",
+      "stem_md": "Which value of $x$ makes $5 - x > 8$ true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Solve it: $-x > 3$, so $x < -3$, because the sign turns round.\n\n$-3$ itself does not fit, because $5 + 3 = 8$ is not greater than $8$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-1",
+      "stem_md": "Solve $10 - 3x > 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $10$ from both sides: $-3x > -9$.\n\nThen divide by $-3$. It is negative, so turn the sign round.\n\nThe answer is **$x < 3$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<3"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-2",
+      "stem_md": "Solve $7 - 2x > 15$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $7$ from both sides: $-2x > 8$.\n\nThen divide by $-2$. It is negative, so turn the sign round.\n\nThe answer is **$x < -4$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<-4"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-3",
+      "stem_md": "Solve $4 - 5x > 29$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $4$ from both sides: $-5x > 25$.\n\nThen divide by $-5$. It is negative, so turn the sign round.\n\nThe answer is **$x < -5$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<-5"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-4",
+      "stem_md": "Solve $9 - 4x > -7$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $9$ from both sides: $-4x > -16$.\n\nThen divide by $-4$. It is negative, so turn the sign round.\n\nThe answer is **$x < 4$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<4"],
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Multiplying by a negative: quiz",
     "questions": [
       {
+        "ref": "own-104-4-3-0b-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-104-4-3-0b-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-104-4-3-0b-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-104-4-3-0b-k2-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-104-4-3-0b-k2-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-104-4-3-0b-k2-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
         "ref": "iq10-divide-negative",
-        "marks": 1
-      },
-      {
-        "ref": "iq13-your-turn",
-        "marks": 2
-      },
-      {
-        "ref": "iq14-find-mistake",
-        "marks": 1
-      },
-      {
-        "ref": "is06-both-sides-negative",
-        "marks": 2
-      },
-      {
-        "ref": "is15-number-on-left",
-        "marks": 1
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "is16-two-methods",
-        "marks": 1
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "iq14-find-mistake",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-104-4-3-0b-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "is15-number-on-left",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-104-4-3-0b-k2-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-104-4-3-0b-k3-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-104-4-3-0b-k3-2",
+        "marks": 2,
+        "slot": 6
       },
       {
         "ref": "bank-t155-1",
-        "marks": 2
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "bank-t155-2",
-        "marks": 2
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "bank-t155-3",
-        "marks": 2
+        "marks": 2,
+        "slot": 8
       },
       {
         "ref": "bank-t155-4",
-        "marks": 2
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "iq13-your-turn",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-104-4-3-0b-k3-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "is06-both-sides-negative",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-104-4-3-0b-k3-3",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

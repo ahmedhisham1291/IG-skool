@@ -106,19 +106,521 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "writing functions", "context"]
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-1",
+      "stem_md": "Hiring a ladder costs a fixed $30$ pounds and $15$ pounds for each day. The cost for $n$ days is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that grows is $15$ pounds for each day, so it is $15$ times $n$.\n\nThe fixed part is paid once, so add $30$.\n\nThe answer is **$15n + 30$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["15n+30"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-2",
+      "stem_md": "Hiring a boat costs a fixed $120$ pounds and $75$ pounds for each hour. The cost for $h$ hours is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that grows is $75$ pounds for each hour, so it is $75$ times $h$.\n\nThe fixed part is paid once, so add $120$.\n\nThe answer is **$75h + 120$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["75h+120"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-3",
+      "stem_md": "Hiring a tent costs a fixed $90$ pounds and $60$ pounds for each night. The cost for $n$ nights is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that grows is $60$ pounds for each night, so it is $60$ times $n$.\n\nThe fixed part is paid once, so add $90$.\n\nThe answer is **$60n + 90$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["60n+90"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k1-4",
+      "stem_md": "Hiring a hall costs a fixed $200$ pounds and $50$ pounds for each hour. The cost for $t$ hours is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that grows is $50$ pounds for each hour, so it is $50$ times $t$.\n\nThe fixed part is paid once, so add $200$.\n\nThe answer is **$50t + 200$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["50t+200"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-1",
+      "stem_md": "A tank begins with $90$ litres of water. It loses $6$ each hour. After $h$ hours it has $y$ left.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In $h$ hours it loses $6$ times $h$.\n\nTake that away from the start, $90$.\n\nThe answer is **$90 - 6h$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["90-6h"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-2",
+      "stem_md": "A phone begins with $100$ percent of its battery. It loses $8$ each hour. After $t$ hours it has $y$ left.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In $t$ hours it loses $8$ times $t$.\n\nTake that away from the start, $100$.\n\nThe answer is **$100 - 8t$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["100-8t"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-3",
+      "stem_md": "A candle begins with $24$ cm of wax. It loses $3$ each hour. After $h$ hours it has $y$ left.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In $h$ hours it loses $3$ times $h$.\n\nTake that away from the start, $24$.\n\nThe answer is **$24 - 3h$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["24-3h"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k2-4",
+      "stem_md": "A car begins with $52$ litres of fuel. It loses $4$ each hour. After $t$ hours it has $y$ left.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In $t$ hours it loses $4$ times $t$.\n\nTake that away from the start, $52$.\n\nThe answer is **$52 - 4t$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["52-4t"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-1",
+      "stem_md": "Which story fits the function $y = 25x + 40$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the number that stands alone and at the number in front of $x$.\n\n$40$ does not depend on $x$, so it is paid once. $25$ is multiplied by $x$, so it is paid for each hour.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A plumber asks for $25$ pounds to come and $40$ pounds for each hour"
+        },
+        {
+          "id": "b",
+          "text_md": "A plumber asks for $40$ pounds to come and $25$ pounds for each hour"
+        },
+        {
+          "id": "c",
+          "text_md": "A plumber asks for $65$ pounds for each hour"
+        },
+        {
+          "id": "d",
+          "text_md": "A plumber has $40$ pounds and spends $25$ pounds each hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-2",
+      "stem_md": "Which story fits the function $y = 60 - 5x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the number that stands alone and at the number in front of $x$.\n\n$60$ is the value at the start. The minus sign means that $y$ goes down, by $5$ for each minute.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A bath holds $55$ litres and loses $1$ litre each minute"
+        },
+        {
+          "id": "b",
+          "text_md": "A bath holds $60$ litres and loses $5$ litres each minute"
+        },
+        {
+          "id": "c",
+          "text_md": "A bath holds $60$ litres and gains $5$ litres each minute"
+        },
+        {
+          "id": "d",
+          "text_md": "A bath holds $5$ litres and gains $60$ litres each minute"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-3",
+      "stem_md": "Which story fits the function $y = 12x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the number that stands alone and at the number in front of $x$.\n\nNo number is added, so there is no fixed part. $12$ is paid for each one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Each ticket costs $12$ pounds and nothing else is paid"
+        },
+        {
+          "id": "b",
+          "text_md": "Each ticket costs $x$ pounds and there is a fee of $12$ pounds"
+        },
+        {
+          "id": "c",
+          "text_md": "A ticket costs $1$ pound and there is a fee of $12$ pounds"
+        },
+        {
+          "id": "d",
+          "text_md": "There are $12$ tickets and each costs $1$ pound"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k3-4",
+      "stem_md": "Which story fits the function $y = 3x + 8$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the number that stands alone and at the number in front of $x$.\n\nFor $x = 0$ the value is $8$, so that is the height at the start. It goes up by $3$ each time.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A plant is $11$ cm high and does not grow"
+        },
+        {
+          "id": "b",
+          "text_md": "A plant is $3$ cm high and grows $8$ cm each week"
+        },
+        {
+          "id": "c",
+          "text_md": "A plant is $8$ cm high and shrinks by $3$ cm each week"
+        },
+        {
+          "id": "d",
+          "text_md": "A plant is $8$ cm high and grows $3$ cm each week"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-1",
+      "stem_md": "Hoda's grandmother is 4 times as old as Hoda, plus $6$ years. Write a function for the grandmother's age, and use it.\n\nHow old is her grandmother when Hoda is $12$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "With Hoda's age $w$, the function is $g = 4w + 6$.\n\nPut $w = 12$: $4 \\times 12 + 6 = 54$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["years", "years old"]
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-2",
+      "stem_md": "Hoda's grandmother is 5 times as old as Hoda, plus $5$ years. Write a function for the grandmother's age, and use it.\n\nHow old is her grandmother when Hoda is $12$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "With Hoda's age $w$, the function is $g = 5w + 5$.\n\nPut $w = 12$: $5 \\times 12 + 5 = 65$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 65,
+        "units": ["years", "years old"]
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-3",
+      "stem_md": "Hoda's grandmother is 6 times as old as Hoda, minus $4$ years. Write a function for the grandmother's age, and use it.\n\nHow old is her grandmother when Hoda is $10$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "With Hoda's age $w$, the function is $g = 6w - 4$.\n\nPut $w = 10$: $6 \\times 10 - 4 = 56$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["years", "years old"]
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k4-4",
+      "stem_md": "Hoda's grandmother is 3 times as old as Hoda, plus $12$ years. Write a function for the grandmother's age, and use it.\n\nHow old is her grandmother when Hoda is $17$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "With Hoda's age $w$, the function is $g = 3w + 12$.\n\nPut $w = 17$: $3 \\times 17 + 12 = 63$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "units": ["years", "years old"]
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-1",
+      "stem_md": "Each cinema ticket costs $80$ pounds, and there is one booking fee of $4$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 5 tickets: $80 \\times 5 + 4 = 404$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 80(t + 4)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 80t + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 84t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 4t + 80$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-2",
+      "stem_md": "Each cinema ticket costs $150$ pounds, and there is one booking fee of $10$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 3 tickets: $150 \\times 3 + 10 = 460$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 150(t + 10)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 150t + 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 160t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 10t + 150$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-3",
+      "stem_md": "Each cinema ticket costs $60$ pounds, and there is one booking fee of $20$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 4 tickets: $60 \\times 4 + 20 = 260$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 20t + 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 60t + 20$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 80t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 60(t + 20)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-1-0a-k5-4",
+      "stem_md": "Each cinema ticket costs $300$ pounds, and there is one booking fee of $25$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 2 tickets: $300 \\times 2 + 25 = 625$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 25t + 300$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 300(t + 25)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 325t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 300t + 25$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Writing a function: quiz",
     "questions": [
       {
-        "ref": "fn58-swimming-cost"
+        "ref": "own-11-11-1-0a-k3-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn59-write-the-function"
+        "ref": "own-11-11-1-0a-k3-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn64-perimeter-function"
+        "ref": "own-11-11-1-0a-k3-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-11-11-1-0a-k5-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-11-11-1-0a-k5-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-11-11-1-0a-k5-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-11-11-1-0a-k5-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-11-11-1-0a-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-11-11-1-0a-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-11-11-1-0a-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-11-11-1-0a-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-11-11-1-0a-k2-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-11-11-1-0a-k2-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-11-11-1-0a-k2-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-11-11-1-0a-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "fn58-swimming-cost",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-11-11-1-0a-k3-4",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-11-11-1-0a-k4-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-11-11-1-0a-k4-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fn59-write-the-function",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-11-11-1-0a-k4-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fn64-perimeter-function",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-11-11-1-0a-k4-3",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

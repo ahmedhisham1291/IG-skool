@@ -126,19 +126,513 @@
       "marks": 2,
       "calculator": false,
       "tags": ["factors multiples primes", "primes", "fluency", "level-2"]
+    },
+    {
+      "ref": "own-1-1-1-0c-k1-1",
+      "stem_md": "Which number is prime?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A prime number has exactly two factors, $1$ and itself. Test each one with $2$, $3$, $5$ and $7$.\n\n$51 = 3 \\times 17$, $57 = 3 \\times 19$ and $63 = 3^2 \\times 7$. None of the four small primes divides $61$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$51$"
+        },
+        {
+          "id": "b",
+          "text_md": "$61$"
+        },
+        {
+          "id": "c",
+          "text_md": "$63$"
+        },
+        {
+          "id": "d",
+          "text_md": "$57$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k1-2",
+      "stem_md": "Which number is prime?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A prime number has exactly two factors, $1$ and itself. Test each one with $2$, $3$, $5$ and $7$.\n\n$81 = 3^4$, $87 = 3 \\times 29$ and $91 = 7 \\times 13$. None of the four small primes divides $83$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$87$"
+        },
+        {
+          "id": "b",
+          "text_md": "$91$"
+        },
+        {
+          "id": "c",
+          "text_md": "$81$"
+        },
+        {
+          "id": "d",
+          "text_md": "$83$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k1-3",
+      "stem_md": "Which number is prime?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A prime number has exactly two factors, $1$ and itself. Test each one with $2$, $3$, $5$ and $7$.\n\n$93 = 3 \\times 31$, $99 = 3^2 \\times 11$ and $95 = 5 \\times 19$. None of the four small primes divides $97$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$93$"
+        },
+        {
+          "id": "b",
+          "text_md": "$99$"
+        },
+        {
+          "id": "c",
+          "text_md": "$95$"
+        },
+        {
+          "id": "d",
+          "text_md": "$97$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k1-4",
+      "stem_md": "Which number is prime?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A prime number has exactly two factors, $1$ and itself. Test each one with $2$, $3$, $5$ and $7$.\n\n$69 = 3 \\times 23$, $77 = 7 \\times 11$ and $75 = 3 \\times 5^2$. None of the four small primes divides $71$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$75$"
+        },
+        {
+          "id": "b",
+          "text_md": "$69$"
+        },
+        {
+          "id": "c",
+          "text_md": "$77$"
+        },
+        {
+          "id": "d",
+          "text_md": "$71$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k2-1",
+      "stem_md": "What is the smallest prime number greater than $24$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test the numbers after $24$ one at a time. An even number above $2$ is never prime.\n\n$29$ is the first one that no smaller prime divides.\n\nThe answer is **$29$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 29
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k2-2",
+      "stem_md": "What is the smallest prime number greater than $32$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test the numbers after $32$ one at a time. An even number above $2$ is never prime.\n\n$37$ is the first one that no smaller prime divides.\n\nThe answer is **$37$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k2-3",
+      "stem_md": "What is the smallest prime number greater than $48$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test the numbers after $48$ one at a time. An even number above $2$ is never prime.\n\n$53$ is the first one that no smaller prime divides.\n\nThe answer is **$53$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 53
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k2-4",
+      "stem_md": "What is the smallest prime number greater than $62$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test the numbers after $62$ one at a time. An even number above $2$ is never prime.\n\n$67$ is the first one that no smaller prime divides.\n\nThe answer is **$67$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 67
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k3-1",
+      "stem_md": "How many prime numbers are there between $20$ and $30$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $23$, $29$.\n\nThe answer is **$2$** primes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["primes", "prime numbers", "numbers"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k3-2",
+      "stem_md": "How many prime numbers are there between $30$ and $40$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $31$, $37$.\n\nThe answer is **$2$** primes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["primes", "prime numbers", "numbers"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k3-3",
+      "stem_md": "How many prime numbers are there between $40$ and $50$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $41$, $43$, $47$.\n\nThe answer is **$3$** primes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["primes", "prime numbers", "numbers"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k3-4",
+      "stem_md": "How many prime numbers are there between $60$ and $80$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $61$, $67$, $71$, $73$, $79$.\n\nThe answer is **$5$** primes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["primes", "prime numbers", "numbers"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-1",
+      "stem_md": "The product of two prime numbers is $21$. What are the two numbers? Write the smaller one first, with a comma between them.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide $21$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $3$: $21 \\div 3 = 7$, and $7$ is prime too.\n\nThe answer is **$3,\\; 7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3, 7"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-2",
+      "stem_md": "The product of two prime numbers is $55$. What are the two numbers? Write the smaller one first, with a comma between them.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide $55$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $5$: $55 \\div 5 = 11$, and $11$ is prime too.\n\nThe answer is **$5,\\; 11$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5, 11"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-3",
+      "stem_md": "The product of two prime numbers is $39$. What are the two numbers? Write the smaller one first, with a comma between them.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide $39$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $3$: $39 \\div 3 = 13$, and $13$ is prime too.\n\nThe answer is **$3,\\; 13$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3, 13"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-4",
+      "stem_md": "The product of two prime numbers is $77$. What are the two numbers? Write the smaller one first, with a comma between them.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide $77$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $7$: $77 \\div 7 = 11$, and $11$ is prime too.\n\nThe answer is **$7,\\; 11$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7, 11"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k5-1",
+      "stem_md": "Why is $1$ not a prime number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count the factors. A prime number has exactly two different factors.\n\nThe only factor of $1$ is $1$, so it has one factor and is not prime.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is too small"
+        },
+        {
+          "id": "b",
+          "text_md": "It has only one factor"
+        },
+        {
+          "id": "c",
+          "text_md": "It is an odd number"
+        },
+        {
+          "id": "d",
+          "text_md": "It has no factors"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k5-2",
+      "stem_md": "Which statement about prime numbers is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for an example that breaks each sentence.\n\n$2$ is prime and even, so not all primes are odd. $9 = 3 \\times 3$ is odd but not prime. Every other even number divides by $2$, so $2$ is the only even prime.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9$ is a prime number"
+        },
+        {
+          "id": "b",
+          "text_md": "All prime numbers are odd"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$ is the only even prime number"
+        },
+        {
+          "id": "d",
+          "text_md": "All odd numbers are prime"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k5-3",
+      "stem_md": "Omar says: \"$91$ is prime because it is not in the $2$, $3$ or $5$ times table.\" What did he miss?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "He must test every prime up to the square root of $91$, which is a little more than $9$. So $7$ is still missing.\n\n$91 \\div 7 = 13$ exactly, so $91$ has more than two factors.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$91 = 7 \\times 13$"
+        },
+        {
+          "id": "b",
+          "text_md": "Nothing, $91$ is prime"
+        },
+        {
+          "id": "c",
+          "text_md": "$91 = 9 \\times 11$"
+        },
+        {
+          "id": "d",
+          "text_md": "$91$ is an even number"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k5-4",
+      "stem_md": "Two different prime numbers are multiplied. How many factors does the answer have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try an example: $3 \\times 5 = 15$.\n\nThe factors of $15$ are $1$, $3$, $5$ and $15$. It is the same for any two different primes: $1$, each prime, and the product.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "Prime numbers: quiz",
     "questions": [
       {
-        "ref": "fmp-01-which-prime"
+        "ref": "own-1-1-1-0c-k1-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fmp-27-why-one"
+        "ref": "own-1-1-1-0c-k1-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fmp-30-counterexample"
+        "ref": "own-1-1-1-0c-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-1-1-1-0c-k2-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0c-k2-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0c-k2-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0c-k5-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-1-1-1-0c-k5-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-1-1-1-0c-k5-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "fmp-01-which-prime",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-1-1-1-0c-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "fmp-27-why-one",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-1-1-1-0c-k2-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fmp-30-counterexample",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-1-0c-k5-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-1-0c-k3-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-1-0c-k3-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-1-0c-k3-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-1-0c-k3-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-1-0c-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-1-0c-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-1-0c-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-1-1-1-0c-k4-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

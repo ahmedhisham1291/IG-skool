@@ -394,50 +394,440 @@
       "figure_check": {
         "by_eye": "180 / 4 = 45"
       }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-1",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $180$ km after $3$ hours.\n\n$180 \\div 3 = 60$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [3, 180]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180/3 = 60"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-2",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $150$ km after $2$ hours.\n\n$150 \\div 2 = 75$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [2, 150]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "150/2 = 75"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-3",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $200$ km after $4$ hours.\n\n$200 \\div 4 = 50$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [4, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "200/4 = 50"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-4",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $200$ km after $2.5$ hours.\n\n$200 \\div 2.5 = 80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [2.5, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "200/2.5 = 80"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-1",
+      "stem_md": "On a distance-time graph, a cyclist goes $4$ km in $20$ minutes at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The speed is asked for one hour, so find how far the cyclist goes in $60$ minutes.\n\n$60 \\div 20 = 3$, so the distance is $4 \\times 3 = 12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["km/h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-2",
+      "stem_md": "On a distance-time graph, a cyclist goes $9$ km in $30$ minutes at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The speed is asked for one hour, so find how far the cyclist goes in $60$ minutes.\n\n$60 \\div 30 = 2$, so the distance is $9 \\times 2 = 18$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["km/h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-3",
+      "stem_md": "On a distance-time graph, a cyclist goes $3$ km in $15$ minutes at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The speed is asked for one hour, so find how far the cyclist goes in $60$ minutes.\n\n$60 \\div 15 = 4$, so the distance is $3 \\times 4 = 12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["km/h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k2-4",
+      "stem_md": "On a distance-time graph, a cyclist goes $2.5$ km in $10$ minutes at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The speed is asked for one hour, so find how far the cyclist goes in $60$ minutes.\n\n$60 \\div 10 = 6$, so the distance is $2.5 \\times 6 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["km/h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-1",
+      "stem_md": "Two runners start together. On the distance-time graph, the line of Adel is above the line of Bassem. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Pick one time and compare the two heights.\n\nThe higher line shows a longer distance at the same time.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Adel is faster"
+        },
+        {
+          "id": "b",
+          "text_md": "Adel started later"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same speed"
+        },
+        {
+          "id": "d",
+          "text_md": "Bassem is faster"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-2",
+      "stem_md": "What is the speed while a distance-time graph is flat?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a flat part the time goes on, but the distance stays the same.\n\nNo distance is covered, so the speed is zero.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ km/h"
+        },
+        {
+          "id": "b",
+          "text_md": "You cannot know"
+        },
+        {
+          "id": "c",
+          "text_md": "It is steady but not zero"
+        },
+        {
+          "id": "d",
+          "text_md": "$0$ km/h"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-3",
+      "stem_md": "A line on a distance-time graph goes from $(0, 0)$ to $(5, 40)$, with seconds across and metres up. What is the speed?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide the distance by the time: metres by seconds.\n\n$40 \\div 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.125$ m/s"
+        },
+        {
+          "id": "b",
+          "text_md": "$45$ m/s"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$ m/s"
+        },
+        {
+          "id": "d",
+          "text_md": "$200$ m/s"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-4",
+      "stem_md": "Two lines on a distance-time graph cross. What happens at that moment?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "At the crossing, both lines have the same time and the same height.\n\nThe height is the distance. The speeds are different, because one line is steeper.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both people are at home"
+        },
+        {
+          "id": "b",
+          "text_md": "The two people are at the same distance"
+        },
+        {
+          "id": "c",
+          "text_md": "The two people have the same speed"
+        },
+        {
+          "id": "d",
+          "text_md": "Both people stop"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Speed from a distance-time graph: quiz",
     "questions": [
       {
-        "ref": "ig03-speed-kmh",
+        "ref": "own-11-11-4-0b-k1-1",
         "marks": 1,
         "slot": 1
       },
       {
-        "ref": "ig04-steeper-faster",
+        "ref": "own-11-11-4-0b-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-11-11-4-0b-k3-1",
         "marks": 1,
         "slot": 2
       },
       {
-        "ref": "ig11-price-per-pen",
+        "ref": "own-11-11-4-0b-k3-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-11-11-4-0b-k3-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "ig03-speed-kmh",
         "marks": 1,
         "slot": 3
       },
       {
-        "ref": "bank-t172-3",
-        "marks": 2,
+        "ref": "own-11-11-4-0b-k1-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ig04-steeper-faster",
+        "marks": 1,
         "slot": 4
       },
       {
-        "ref": "bank-t172-4",
-        "marks": 2,
+        "ref": "own-11-11-4-0b-k3-4",
+        "marks": 1,
         "slot": 4
       },
       {
-        "ref": "ig09-return-speed",
-        "marks": 2,
+        "ref": "ig11-price-per-pen",
+        "marks": 1,
         "slot": 5
       },
       {
-        "ref": "ig27-return-kmh",
+        "ref": "own-11-11-4-0b-k1-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t172-1",
         "marks": 2,
         "slot": 6
       },
       {
-        "ref": "ig43-speed-spare",
+        "ref": "bank-t172-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t172-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-11-11-4-0b-k2-1",
         "marks": 2,
         "slot": 7
+      },
+      {
+        "ref": "own-11-11-4-0b-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-11-11-4-0b-k2-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ig09-return-speed",
+        "marks": 2,
+        "slot": 8
       },
       {
         "ref": "ig53-candle-rate",
@@ -445,12 +835,22 @@
         "slot": 8
       },
       {
-        "ref": "bank-t172-1",
+        "ref": "ig27-return-kmh",
         "marks": 2,
         "slot": 9
       },
       {
-        "ref": "bank-t172-2",
+        "ref": "bank-t172-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ig43-speed-spare",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-11-11-4-0b-k2-4",
         "marks": 2,
         "slot": 10
       }

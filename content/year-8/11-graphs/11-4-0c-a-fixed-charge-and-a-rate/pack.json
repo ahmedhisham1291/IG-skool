@@ -254,68 +254,388 @@
       "answer_key": {
         "value": 8
       }
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-1",
+      "stem_md": "The graph shows the cost of hiring a drill.\n\nWhat is the cost for each day, without the fixed charge?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The graph begins at $20$ pounds: that is the fixed charge. The cost for each day is the steepness of the line.\n\nSee how much it rises from one day to the next: from $20$ to $30$.\n\nThe answer is **$10$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Days"
+        },
+        "y": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Cost (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 20],
+              [6, 80]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "30 - 20 = 10"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-2",
+      "stem_md": "The graph shows the cost of hiring a drill.\n\nWhat is the cost for each day, without the fixed charge?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The graph begins at $50$ pounds: that is the fixed charge. The cost for each day is the steepness of the line.\n\nSee how much it rises from one day to the next: from $50$ to $75$.\n\nThe answer is **$25$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Days"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 25,
+          "label": "Cost (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 50],
+              [6, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "75 - 50 = 25"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-3",
+      "stem_md": "The graph shows the cost of hiring a drill.\n\nWhat is the cost for each day, without the fixed charge?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The graph begins at $30$ pounds: that is the fixed charge. The cost for each day is the steepness of the line.\n\nSee how much it rises from one day to the next: from $30$ to $45$.\n\nThe answer is **$15$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Days"
+        },
+        "y": {
+          "min": 0,
+          "max": 120,
+          "step": 15,
+          "label": "Cost (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 30],
+              [6, 120]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "45 - 30 = 15"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k1-4",
+      "stem_md": "The graph shows the cost of hiring a drill.\n\nWhat is the cost for each day, without the fixed charge?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The graph begins at $100$ pounds: that is the fixed charge. The cost for each day is the steepness of the line.\n\nSee how much it rises from one day to the next: from $100$ to $150$.\n\nThe answer is **$50$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Days"
+        },
+        "y": {
+          "min": 0,
+          "max": 300,
+          "step": 50,
+          "label": "Cost (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 100],
+              [4, 300]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "150 - 100 = 50"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-1",
+      "stem_md": "The cost of a repair is $y = 15x + 40$, where $x$ is the number of hours and $y$ is in pounds. What does $40$ tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 0$: then $y = 40$.\n\nSo this amount is paid even for no hours at all. The cost of each hour is the number in front of $x$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The charge before any work begins"
+        },
+        {
+          "id": "b",
+          "text_md": "The cost of the first hour"
+        },
+        {
+          "id": "c",
+          "text_md": "The greatest cost"
+        },
+        {
+          "id": "d",
+          "text_md": "The cost of each hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-2",
+      "stem_md": "The cost of a repair is $y = 30x + 25$, where $x$ is the number of hours and $y$ is in pounds. What does $25$ tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 0$: then $y = 25$.\n\nSo this amount is paid even for no hours at all. The cost of each hour is the number in front of $x$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The greatest cost"
+        },
+        {
+          "id": "b",
+          "text_md": "The cost of each hour"
+        },
+        {
+          "id": "c",
+          "text_md": "The charge before any work begins"
+        },
+        {
+          "id": "d",
+          "text_md": "The cost of the first hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-3",
+      "stem_md": "The cost of a repair is $y = 20x + 60$, where $x$ is the number of hours and $y$ is in pounds. What does $60$ tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 0$: then $y = 60$.\n\nSo this amount is paid even for no hours at all. The cost of each hour is the number in front of $x$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The greatest cost"
+        },
+        {
+          "id": "b",
+          "text_md": "The charge before any work begins"
+        },
+        {
+          "id": "c",
+          "text_md": "The cost of the first hour"
+        },
+        {
+          "id": "d",
+          "text_md": "The cost of each hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0c-k2-4",
+      "stem_md": "The cost of a repair is $y = 45x + 10$, where $x$ is the number of hours and $y$ is in pounds. What does $10$ tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 0$: then $y = 10$.\n\nSo this amount is paid even for no hours at all. The cost of each hour is the number in front of $x$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The charge before any work begins"
+        },
+        {
+          "id": "b",
+          "text_md": "The greatest cost"
+        },
+        {
+          "id": "c",
+          "text_md": "The cost of the first hour"
+        },
+        {
+          "id": "d",
+          "text_md": "The cost of each hour"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "A fixed charge and a rate: quiz",
     "questions": [
       {
-        "ref": "ig05-c-to-f",
+        "ref": "own-11-11-4-0c-k1-1",
         "marks": 1,
         "slot": 1
       },
       {
-        "ref": "ig47-charge-per-km",
+        "ref": "own-11-11-4-0c-k1-2",
         "marks": 1,
         "slot": 1
       },
       {
-        "ref": "ig06-kg-to-lb",
+        "ref": "own-11-11-4-0c-k2-1",
         "marks": 1,
         "slot": 2
       },
       {
-        "ref": "ig25-inch-cm",
+        "ref": "own-11-11-4-0c-k2-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "ig05-c-to-f",
         "marks": 1,
         "slot": 3
       },
       {
-        "ref": "ig41-not-through-zero",
+        "ref": "ig47-charge-per-km",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ig06-kg-to-lb",
         "marks": 1,
         "slot": 4
       },
       {
-        "ref": "ig46-fixed-charge-read",
+        "ref": "own-11-11-4-0c-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ig25-inch-cm",
         "marks": 1,
         "slot": 5
       },
       {
-        "ref": "bank-t080-3",
-        "marks": 2,
+        "ref": "own-11-11-4-0c-k2-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ig41-not-through-zero",
+        "marks": 1,
         "slot": 6
       },
       {
-        "ref": "bank-t080-4",
-        "marks": 2,
+        "ref": "own-11-11-4-0c-k1-3",
+        "marks": 1,
         "slot": 6
       },
       {
-        "ref": "ig49-equation-origin",
-        "marks": 2,
+        "ref": "ig46-fixed-charge-read",
+        "marks": 1,
         "slot": 7
       },
       {
-        "ref": "ig57-exchange-rate",
-        "marks": 2,
-        "slot": 8
+        "ref": "own-11-11-4-0c-k2-3",
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "bank-t080-1",
         "marks": 2,
-        "slot": 9
+        "slot": 8
       },
       {
         "ref": "bank-t080-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ig49-equation-origin",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t080-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ig57-exchange-rate",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t080-3",
         "marks": 2,
         "slot": 10
       }

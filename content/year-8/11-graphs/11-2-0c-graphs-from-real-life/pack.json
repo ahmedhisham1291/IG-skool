@@ -578,73 +578,248 @@
       "figure_check": {
         "by_eye": "16 + 10/50*110 = 38"
       }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-1",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $20$ tokens are worth $160$ pounds.\n\nSo $1$ token is worth $160 \\div 20 = 8$ pounds. Multiply by $3$.\n\nThe answer is **$24$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 4,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 160,
+          "step": 40,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 160]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "160/20*3 = 24"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-2",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $15$ tokens are worth $90$ pounds.\n\nSo $1$ token is worth $90 \\div 15 = 6$ pounds. Multiply by $3$.\n\nThe answer is **$18$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 15,
+          "step": 3,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 90,
+          "step": 10,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [15, 90]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "90/15*3 = 18"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-3",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $25$ tokens are worth $200$ pounds.\n\nSo $1$ token is worth $200 \\div 25 = 8$ pounds. Multiply by $3$.\n\nThe answer is **$24$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 50,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [25, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "200/25*3 = 24"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-4",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $10$ tokens are worth $45$ pounds.\n\nSo $1$ token is worth $45 \\div 10 = 4.5$ pounds. Multiply by $3$.\n\nThe answer is **$13.5$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13.5,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 2,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 45,
+          "step": 5,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 45]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "45/10*3 = 13.5"
+      }
     }
   ],
   "quiz": {
     "title": "Graphs from real life: quiz",
     "questions": [
       {
+        "ref": "own-11-11-2-0c-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-11-11-2-0c-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-11-11-2-0c-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
         "ref": "pg10-cost-rule",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "pg12-sensible-range",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "pg11-conversion",
         "marks": 1,
         "slot": 2
       },
       {
-        "ref": "bank-t381-1",
-        "marks": 2,
+        "ref": "pg12-sensible-range",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "pg11-conversion",
+        "marks": 1,
         "slot": 3
       },
       {
-        "ref": "bank-t381-2",
-        "marks": 2,
+        "ref": "own-11-11-2-0c-k1-4",
+        "marks": 1,
         "slot": 3
-      },
-      {
-        "ref": "bank-t174-1",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t174-2",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t174-3",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t174-4",
-        "marks": 2,
-        "slot": 5
       },
       {
         "ref": "bank-t380-1",
         "marks": 2,
-        "slot": 6
+        "slot": 4
       },
       {
         "ref": "bank-t380-2",
         "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t381-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t381-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t381-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t174-1",
+        "marks": 2,
         "slot": 6
       },
       {
-        "ref": "bank-t380-3",
+        "ref": "bank-t174-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t174-3",
         "marks": 2,
         "slot": 7
       },
       {
-        "ref": "bank-t380-4",
+        "ref": "bank-t174-4",
         "marks": 2,
         "slot": 7
       },
@@ -654,7 +829,7 @@
         "slot": 8
       },
       {
-        "ref": "bank-t381-4",
+        "ref": "bank-t380-4",
         "marks": 2,
         "slot": 8
       },
@@ -664,12 +839,17 @@
         "slot": 9
       },
       {
-        "ref": "bank-t381-3",
+        "ref": "bank-t381-4",
         "marks": 2,
         "slot": 9
       },
       {
         "ref": "sp05-hire-backwards",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t380-3",
         "marks": 2,
         "slot": 10
       }

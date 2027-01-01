@@ -118,42 +118,278 @@
         "value": 900,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-1-1-1-0f-k1-1",
+      "stem_md": "Work out the lowest common multiple of $8$ and $12$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "List the multiples of the bigger number until one is also a multiple of the smaller.\n\nOr use primes: $8 = 2^3$ and $12 = 2^2 \\times 3$. Take the highest power of each prime: $2^3 \\times 3 = 24$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k1-2",
+      "stem_md": "Work out the lowest common multiple of $10$ and $15$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "List the multiples of the bigger number until one is also a multiple of the smaller.\n\nOr use primes: $10 = 2 \\times 5$ and $15 = 3 \\times 5$. Take the highest power of each prime: $2 \\times 3 \\times 5 = 30$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k1-3",
+      "stem_md": "Work out the lowest common multiple of $9$ and $12$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "List the multiples of the bigger number until one is also a multiple of the smaller.\n\nOr use primes: $9 = 3^2$ and $12 = 2^2 \\times 3$. Take the highest power of each prime: $2^2 \\times 3^2 = 36$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k1-4",
+      "stem_md": "Work out the lowest common multiple of $14$ and $21$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "List the multiples of the bigger number until one is also a multiple of the smaller.\n\nOr use primes: $14 = 2 \\times 7$ and $21 = 3 \\times 7$. Take the highest power of each prime: $2 \\times 3 \\times 7 = 42$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k2-1",
+      "stem_md": "Two numbers have a highest common factor of $6$ and a lowest common multiple of $72$. One of the numbers is $18$. What is the other number?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "For two numbers, the HCF times the LCM equals the product of the numbers.\n\n$6 \\times 72 = 432$, and $432 \\div 18 = 24$.\n\nCheck: the HCF of $18$ and $24$ is $6$.\n\nThe answer is **$24$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k2-2",
+      "stem_md": "Two numbers have a highest common factor of $4$ and a lowest common multiple of $60$. One of the numbers is $20$. What is the other number?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "For two numbers, the HCF times the LCM equals the product of the numbers.\n\n$4 \\times 60 = 240$, and $240 \\div 20 = 12$.\n\nCheck: the HCF of $20$ and $12$ is $4$.\n\nThe answer is **$12$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k2-3",
+      "stem_md": "Two numbers have a highest common factor of $5$ and a lowest common multiple of $75$. One of the numbers is $15$. What is the other number?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "For two numbers, the HCF times the LCM equals the product of the numbers.\n\n$5 \\times 75 = 375$, and $375 \\div 15 = 25$.\n\nCheck: the HCF of $15$ and $25$ is $5$.\n\nThe answer is **$25$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k2-4",
+      "stem_md": "Two numbers have a highest common factor of $6$ and a lowest common multiple of $90$. One of the numbers is $18$. What is the other number?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "For two numbers, the HCF times the LCM equals the product of the numbers.\n\n$6 \\times 90 = 540$, and $540 \\div 18 = 30$.\n\nCheck: the HCF of $18$ and $30$ is $6$.\n\nThe answer is **$30$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k3-1",
+      "stem_md": "A red light flashes every $8$ seconds and a green light every $10$ seconds. They flash together now. How many seconds later do they flash together for the third time after now?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "They flash together at every common multiple of $8$ and $10$. The lowest one is $40$.\n\nAfter now, the times are $40$, $80$, $120$ and so on, so multiply: $40 \\times 3 = 120$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 120,
+        "units": ["s", "seconds"],
+        "unit_asked": true,
+        "comparatives": ["later"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k3-2",
+      "stem_md": "A red light flashes every $6$ seconds and a green light every $9$ seconds. They flash together now. How many seconds later do they flash together for the fourth time after now?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "They flash together at every common multiple of $6$ and $9$. The lowest one is $18$.\n\nAfter now, the times are $18$, $36$, $54$ and so on, so multiply: $18 \\times 4 = 72$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["s", "seconds"],
+        "unit_asked": true,
+        "comparatives": ["later"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k3-3",
+      "stem_md": "A red light flashes every $12$ seconds and a green light every $15$ seconds. They flash together now. How many seconds later do they flash together for the third time after now?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "They flash together at every common multiple of $12$ and $15$. The lowest one is $60$.\n\nAfter now, the times are $60$, $120$, $180$ and so on, so multiply: $60 \\times 3 = 180$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 180,
+        "units": ["s", "seconds"],
+        "unit_asked": true,
+        "comparatives": ["later"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0f-k3-4",
+      "stem_md": "A red light flashes every $10$ seconds and a green light every $25$ seconds. They flash together now. How many seconds later do they flash together for the third time after now?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "They flash together at every common multiple of $10$ and $25$. The lowest one is $50$.\n\nAfter now, the times are $50$, $100$, $150$ and so on, so multiply: $50 \\times 3 = 150$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["s", "seconds"],
+        "unit_asked": true,
+        "comparatives": ["later"],
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Lowest common multiple: practice",
     "questions": [
       {
+        "ref": "own-1-1-1-0f-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-1-1-1-0f-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-1-1-1-0f-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0f-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
         "ref": "bank-t002-1",
-        "marks": 2
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "bank-t002-2",
-        "marks": 2
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "bank-t002-3",
-        "marks": 2
+        "marks": 2,
+        "slot": 4
       },
       {
         "ref": "bank-t002-4",
-        "marks": 2
+        "marks": 2,
+        "slot": 4
       },
       {
         "ref": "bank-t246-1",
-        "marks": 2
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "bank-t246-2",
-        "marks": 2
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "bank-t246-3",
-        "marks": 2
+        "marks": 2,
+        "slot": 6
       },
       {
         "ref": "bank-t246-4",
-        "marks": 2
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-1-0f-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-1-0f-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-1-0f-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-1-0f-k2-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-1-0f-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-1-0f-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-1-0f-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-1-1-1-0f-k3-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

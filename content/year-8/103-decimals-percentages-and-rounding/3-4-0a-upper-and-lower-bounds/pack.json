@@ -294,79 +294,209 @@
         "units": ["cm^2"],
         "form": "number"
       }
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-1",
+      "stem_md": "A number $n$ is $7.4$ when it is rounded to $1$ decimal place. Which inequality shows all its possible values?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go half a step down and half a step up. One step is $0.1$, so half of it is $0.05$.\n\nThe lower bound itself rounds up to $7.4$, so it is allowed. The upper bound rounds up to the next number, so it is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7.3 \\le n < 7.5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$7.35 < n \\le 7.45$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7.35 \\le n < 7.45$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7.4 \\le n < 7.45$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-2",
+      "stem_md": "A number $n$ is $0.86$ when it is rounded to $2$ decimal places. Which inequality shows all its possible values?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go half a step down and half a step up. One step is $0.01$, so half of it is $0.005$.\n\nThe lower bound itself rounds up to $0.86$, so it is allowed. The upper bound rounds up to the next number, so it is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.85 \\le n < 0.87$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.86 \\le n < 0.865$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.855 < n \\le 0.865$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.855 \\le n < 0.865$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-3",
+      "stem_md": "A number $n$ is $20.5$ when it is rounded to $1$ decimal place. Which inequality shows all its possible values?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go half a step down and half a step up. One step is $0.1$, so half of it is $0.05$.\n\nThe lower bound itself rounds up to $20.5$, so it is allowed. The upper bound rounds up to the next number, so it is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20.4 \\le n < 20.6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20.45 < n \\le 20.55$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20.45 \\le n < 20.55$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20.5 \\le n < 20.55$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-4",
+      "stem_md": "A number $n$ is $3.08$ when it is rounded to $2$ decimal places. Which inequality shows all its possible values?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go half a step down and half a step up. One step is $0.01$, so half of it is $0.005$.\n\nThe lower bound itself rounds up to $3.08$, so it is allowed. The upper bound rounds up to the next number, so it is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.075 \\le n < 3.085$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3.075 < n \\le 3.085$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.07 \\le n < 3.09$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.08 \\le n < 3.085$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Upper and lower bounds: practice",
     "questions": [
       {
-        "ref": "bank-t147-3",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t147-4",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t148-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t148-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t148-3",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t148-4",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t149-1",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t149-2",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t149-3",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t149-4",
-        "marks": 1,
-        "slot": 5
-      },
-      {
         "ref": "bank-t147-1",
         "marks": 1,
-        "slot": 6
+        "slot": 1
       },
       {
         "ref": "bank-t147-2",
         "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t147-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t147-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t148-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t148-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t148-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t148-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t149-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t149-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t149-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t149-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-103-3-4-0a-k1-1",
+        "marks": 1,
         "slot": 7
       },
       {
-        "ref": "bank-t150-3",
-        "marks": 3,
+        "ref": "own-103-3-4-0a-k1-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-103-3-4-0a-k1-3",
+        "marks": 1,
         "slot": 8
       },
       {
-        "ref": "bank-t150-4",
-        "marks": 3,
+        "ref": "own-103-3-4-0a-k1-4",
+        "marks": 1,
         "slot": 8
       },
       {
@@ -376,6 +506,16 @@
       },
       {
         "ref": "bank-t150-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t150-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t150-4",
         "marks": 3,
         "slot": 10
       }

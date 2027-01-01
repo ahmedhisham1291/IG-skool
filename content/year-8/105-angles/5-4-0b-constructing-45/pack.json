@@ -4,7 +4,577 @@
   "lesson": {
     "title": "Constructing 45°",
     "summary": "Construct an angle of 45° with compasses.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "own-105-5-4-0b-k1-1",
+      "stem_md": "How do you construct an angle of $45^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bisecting gives half of an angle.\n\nSo look for the angle that is $2 \\times 45$ degrees.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Construct $60^\\circ$ and take away a quarter"
+        },
+        {
+          "id": "b",
+          "text_md": "Construct $30^\\circ$ and bisect it"
+        },
+        {
+          "id": "c",
+          "text_md": "Construct $90^\\circ$ and bisect it"
+        },
+        {
+          "id": "d",
+          "text_md": "Construct $60^\\circ$ and bisect it"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-2",
+      "stem_md": "You want a right angle at the point $P$ on a line. What is the first step with compasses?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A right angle at $P$ is the perpendicular bisector of a segment that has $P$ in its middle.\n\nSo first make such a segment: two points equally far from $P$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw an equilateral triangle at $P$"
+        },
+        {
+          "id": "b",
+          "text_md": "Cut the line on both sides of $P$ with the same radius"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw an arc from each end of the line"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure the middle of the line"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-3",
+      "stem_md": "After you cut the line at two points $A$ and $B$, equally far from $P$, what is next?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "You need a second point that is equally far from $A$ and $B$.\n\nThe arcs cross above $P$ only when their radius is more than $PA$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "An arc with a smaller radius from $P$"
+        },
+        {
+          "id": "b",
+          "text_md": "Arcs with a greater radius from $A$ and from $B$"
+        },
+        {
+          "id": "c",
+          "text_md": "A line from $A$ to $B$"
+        },
+        {
+          "id": "d",
+          "text_md": "Arcs with the same radius from $P$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-4",
+      "stem_md": "An angle of $45^\\circ$ is bisected. What size is each part?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To bisect is to cut into two equal parts.\n\nDivide $45$ by $2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$25^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$22.5^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-1",
+      "stem_md": "An angle of $45^\\circ$ and an angle of $60^\\circ$ are constructed next to each other, with one arm in common.\n\nWhat is the size of the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles do not overlap, so add their sizes.\n\n$45 + 60 = 105$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 105,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-2",
+      "stem_md": "An angle of $45^\\circ$ and an angle of $90^\\circ$ are constructed next to each other, with one arm in common.\n\nWhat is the size of the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles do not overlap, so add their sizes.\n\n$45 + 90 = 135$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 135,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-3",
+      "stem_md": "An angle of $45^\\circ$ and an angle of $30^\\circ$ are constructed next to each other, with one arm in common.\n\nWhat is the size of the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles do not overlap, so add their sizes.\n\n$45 + 30 = 75$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-4",
+      "stem_md": "An angle of $45^\\circ$ and an angle of $45^\\circ$ are constructed next to each other, with one arm in common.\n\nWhat is the size of the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles do not overlap, so add their sizes.\n\n$45 + 45 = 90$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-1",
+      "stem_md": "A right-angled triangle has an angle of $45^\\circ$. What do you know about its sides?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the third angle: $180 - 90 - 45 = 45$.\n\nTwo equal angles have equal sides opposite them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "All three sides are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "The hypotenuse is twice the shortest side"
+        },
+        {
+          "id": "c",
+          "text_md": "All three sides are different"
+        },
+        {
+          "id": "d",
+          "text_md": "The two shorter sides are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-2",
+      "stem_md": "A square is cut along a diagonal. Which angles does each triangle have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The diagonal is a line of symmetry of the square, so it bisects two of its right angles.\n\nThe other right angle stays whole.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$45^\\circ$, $60^\\circ$ and $75^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$60^\\circ$, $60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$45^\\circ$, $45^\\circ$ and $90^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$30^\\circ$, $60^\\circ$ and $90^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-3",
+      "stem_md": "Which construction gives $135^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Angles next to each other are added.\n\nLook for two that make $135$. You can also leave $45^\\circ$ free on a straight line.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$90^\\circ$ and then $45^\\circ$ next to it"
+        },
+        {
+          "id": "b",
+          "text_md": "$90^\\circ$ and then $60^\\circ$ next to it"
+        },
+        {
+          "id": "c",
+          "text_md": "$90^\\circ$ and then $30^\\circ$ next to it"
+        },
+        {
+          "id": "d",
+          "text_md": "$60^\\circ$ and then $60^\\circ$ next to it"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-4",
+      "stem_md": "Which construction gives $75^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Angles next to each other are added.\n\n$30^\\circ$ is half of $60^\\circ$, and $45^\\circ$ is half of $90^\\circ$, so both can be made with compasses.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$90^\\circ$ bisected"
+        },
+        {
+          "id": "b",
+          "text_md": "$45^\\circ$ and then $45^\\circ$ next to it"
+        },
+        {
+          "id": "c",
+          "text_md": "$60^\\circ$ and then $30^\\circ$ next to it"
+        },
+        {
+          "id": "d",
+          "text_md": "$45^\\circ$ and then $30^\\circ$ next to it"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-1",
+      "stem_md": "Angles of $45^\\circ$ and $90^\\circ$ are constructed next to each other on a straight line.\n\nHow many degrees are left on the line?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles on a straight line add up to $180^\\circ$.\n\n$45 + 90 = 135$\n\n$180 - 135 = 45$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-2",
+      "stem_md": "Angles of $60^\\circ$ and $45^\\circ$ are constructed next to each other on a straight line.\n\nHow many degrees are left on the line?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles on a straight line add up to $180^\\circ$.\n\n$60 + 45 = 105$\n\n$180 - 105 = 75$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-3",
+      "stem_md": "Angles of $90^\\circ$ and $45^\\circ$ are constructed next to each other round a point.\n\nHow many degrees are left round the point?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles round a point add up to $360^\\circ$.\n\n$90 + 45 = 135$\n\n$360 - 135 = 225$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 225,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-4",
+      "stem_md": "Angles of $30^\\circ$ and $45^\\circ$ are constructed next to each other on a straight line.\n\nHow many degrees are left on the line?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles on a straight line add up to $180^\\circ$.\n\n$30 + 45 = 75$\n\n$180 - 75 = 105$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 105,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-1",
+      "stem_md": "In a construction, why do you leave the arcs on the drawing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A drawing with a protractor and one with compasses can look the same.\n\nThe arcs are the working: they show that only equal lengths were used.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They make the angle greater"
+        },
+        {
+          "id": "b",
+          "text_md": "They show how the angle was made"
+        },
+        {
+          "id": "c",
+          "text_md": "They measure the angle"
+        },
+        {
+          "id": "d",
+          "text_md": "They are the arms of the angle"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-2",
+      "stem_md": "Ziad bisects a right angle, but his two parts are $40^\\circ$ and $50^\\circ$. What went wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bisector goes through a point that is equally far from the two cuts on the arms.\n\nThis needs the same radius from both cuts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "His last two arcs had different radii"
+        },
+        {
+          "id": "b",
+          "text_md": "His first arc was too big"
+        },
+        {
+          "id": "c",
+          "text_md": "A right angle cannot be bisected"
+        },
+        {
+          "id": "d",
+          "text_md": "His ruler was too short"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-3",
+      "stem_md": "How can you check a constructed angle of $45^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The size of an angle does not depend on how long its arms are.\n\nSo use the tool that measures angles.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Measure it with a protractor"
+        },
+        {
+          "id": "b",
+          "text_md": "Measure the radius of the arcs"
+        },
+        {
+          "id": "c",
+          "text_md": "Measure its arms with a ruler"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw it again with a greater radius"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-4",
+      "stem_md": "How many angles of $45^\\circ$ fit round a point?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles round a point add up to $360^\\circ$.\n\nDivide $360$ by $45$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$12$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Constructing 45°: practice",
+    "questions": [
+      {
+        "ref": "own-105-5-4-0b-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-105-5-4-0b-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-105-5-4-0b-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-105-5-4-0b-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-105-5-4-0b-k2-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-105-5-4-0b-k2-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-105-5-4-0b-k2-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-105-5-4-0b-k2-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-105-5-4-0b-k3-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-105-5-4-0b-k3-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-105-5-4-0b-k3-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-105-5-4-0b-k3-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-105-5-4-0b-k5-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-105-5-4-0b-k5-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-105-5-4-0b-k5-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-105-5-4-0b-k5-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-105-5-4-0b-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-105-5-4-0b-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-105-5-4-0b-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-105-5-4-0b-k4-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

@@ -356,6 +356,62 @@
         "form": "number",
         "allow_fraction": true
       }
+    },
+    {
+      "ref": "own-104-4-1-0b-k1-1",
+      "stem_md": "Solve $\\dfrac{5x + 3}{4} = 7$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The whole top is divided by $4$, so multiply both sides by $4$: $5x + 3 = 28$.\n\nThen $5x = 25$, and divide by $5$.\n\nThe answer is **$5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-1-0b-k1-2",
+      "stem_md": "Solve $\\dfrac{2x + 9}{5} = 3$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The whole top is divided by $5$, so multiply both sides by $5$: $2x + 9 = 15$.\n\nThen $2x = 6$, and divide by $2$.\n\nThe answer is **$3$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-1-0b-k1-3",
+      "stem_md": "Solve $\\dfrac{3x - 6}{2} = 9$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The whole top is divided by $2$, so multiply both sides by $2$: $3x - 6 = 18$.\n\nThen $3x = 24$, and divide by $3$.\n\nThe answer is **$8$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-1-0b-k1-4",
+      "stem_md": "Solve $\\dfrac{4x - 1}{7} = 5$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The whole top is divided by $7$, so multiply both sides by $7$: $4x - 1 = 35$.\n\nThen $4x = 36$, and divide by $4$.\n\nThe answer is **$9$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "allow_fraction": true,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
@@ -377,7 +433,7 @@
         "slot": 2
       },
       {
-        "ref": "eq39-fraction-coefficient",
+        "ref": "eq33-spare-numerator",
         "marks": 1,
         "slot": 2
       },
@@ -387,7 +443,7 @@
         "slot": 3
       },
       {
-        "ref": "bank-t151-4",
+        "ref": "eq39-fraction-coefficient",
         "marks": 1,
         "slot": 3
       },
@@ -397,13 +453,18 @@
         "slot": 4
       },
       {
-        "ref": "bank-t151-3",
+        "ref": "bank-t151-4",
         "marks": 1,
         "slot": 4
       },
       {
-        "ref": "eq33-spare-numerator",
-        "marks": 1,
+        "ref": "own-104-4-1-0b-k1-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-104-4-1-0b-k1-2",
+        "marks": 2,
         "slot": 5
       },
       {
@@ -412,7 +473,7 @@
         "slot": 6
       },
       {
-        "ref": "eq43-fraction-answer",
+        "ref": "own-104-4-1-0b-k1-4",
         "marks": 2,
         "slot": 6
       },
@@ -422,13 +483,18 @@
         "slot": 7
       },
       {
-        "ref": "bank-t152-3",
-        "marks": 3,
+        "ref": "own-104-4-1-0b-k1-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "eq43-fraction-answer",
+        "marks": 2,
         "slot": 8
       },
       {
-        "ref": "bank-t152-4",
-        "marks": 3,
+        "ref": "bank-t151-3",
+        "marks": 2,
         "slot": 8
       },
       {
@@ -438,6 +504,16 @@
       },
       {
         "ref": "bank-t152-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t152-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t152-4",
         "marks": 3,
         "slot": 10
       }

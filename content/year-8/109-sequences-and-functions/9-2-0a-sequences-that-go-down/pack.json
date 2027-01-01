@@ -313,30 +313,208 @@
         "value": -3.2,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-1",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$17, \\; 14, \\; 11, \\; 8$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $3$ each time, so the expression has $-3n$.\n\nFor $n = 1$ that is $-3$, and the first term is $17$. So add $20$.\n\nThe answer is **$20 - 3n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["20-3n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-2",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$11, \\; 7, \\; 3, \\; -1$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $4$ each time, so the expression has $-4n$.\n\nFor $n = 1$ that is $-4$, and the first term is $11$. So add $15$.\n\nThe answer is **$15 - 4n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["15-4n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-3",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$27, \\; 22, \\; 17, \\; 12$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $5$ each time, so the expression has $-5n$.\n\nFor $n = 1$ that is $-5$, and the first term is $27$. So add $32$.\n\nThe answer is **$32 - 5n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["32-5n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-4",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$7, \\; 5, \\; 3, \\; 1$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $2$ each time, so the expression has $-2n$.\n\nFor $n = 1$ that is $-2$, and the first term is $7$. So add $9$.\n\nThe answer is **$9 - 2n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9-2n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-1",
+      "stem_md": "The $n$th term of a sequence is $50 - 4n$. Work out term number $9$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $9$ in the place of $n$, and multiply before you subtract.\n\n$4 \\times 9 = 36$, and $50 - 36 = 14$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-2",
+      "stem_md": "The $n$th term of a sequence is $18 - 5n$. Work out term number $6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $6$ in the place of $n$, and multiply before you subtract.\n\n$5 \\times 6 = 30$, and $18 - 30 = -12$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -12
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-3",
+      "stem_md": "The $n$th term of a sequence is $100 - 7n$. Work out term number $12$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $12$ in the place of $n$, and multiply before you subtract.\n\n$7 \\times 12 = 84$, and $100 - 84 = 16$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-4",
+      "stem_md": "The $n$th term of a sequence is $6 - 1.5n$. Work out term number $8$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $8$ in the place of $n$, and multiply before you subtract.\n\n$1.5 \\times 8 = 12$, and $6 - 12 = -6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-1",
+      "stem_md": "The $n$th term of a sequence is $40 - 3n$.\n\nWhat is the position of the first negative term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A term is negative when $3n$ is greater than $40$.\n\n$40 \\div 3$ is a little more than $13$, so $n$ must be at least $14$.\n\nCheck: $40 - 3 \\times 14 = -2$.\n\nThe answer is **$14$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-2",
+      "stem_md": "The $n$th term of a sequence is $55 - 6n$.\n\nWhat is the position of the first negative term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A term is negative when $6n$ is greater than $55$.\n\n$55 \\div 6$ is a little more than $9$, so $n$ must be at least $10$.\n\nCheck: $55 - 6 \\times 10 = -5$.\n\nThe answer is **$10$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-3",
+      "stem_md": "The $n$th term of a sequence is $71 - 8n$.\n\nWhat is the position of the first negative term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A term is negative when $8n$ is greater than $71$.\n\n$71 \\div 8$ is a little more than $8$, so $n$ must be at least $9$.\n\nCheck: $71 - 8 \\times 9 = -1$.\n\nThe answer is **$9$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-4",
+      "stem_md": "The $n$th term of a sequence is $29 - 4n$.\n\nWhat is the position of the first negative term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A term is negative when $4n$ is greater than $29$.\n\n$29 \\div 4$ is a little more than $7$, so $n$ must be at least $8$.\n\nCheck: $29 - 4 \\times 8 = -3$.\n\nThe answer is **$8$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
     }
   ],
   "quiz": {
     "title": "Sequences that go down: quiz",
     "questions": [
       {
-        "ref": "q08-decreasing-term",
+        "ref": "own-109-9-2-0a-k2-1",
         "marks": 1,
         "slot": 1
       },
       {
-        "ref": "q14-quarter-n-term",
+        "ref": "own-109-9-2-0a-k2-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "q08-decreasing-term",
         "marks": 1,
         "slot": 2
       },
       {
-        "ref": "q15-decimal-nth-term",
+        "ref": "q16-which-goes-down",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "q14-quarter-n-term",
         "marks": 1,
         "slot": 3
       },
       {
-        "ref": "q16-which-goes-down",
+        "ref": "own-109-9-2-0a-k2-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "q15-decimal-nth-term",
         "marks": 1,
         "slot": 4
+      },
+      {
+        "ref": "own-109-9-2-0a-k2-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t302-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t302-2",
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "bank-t302-3",
@@ -344,32 +522,62 @@
         "slot": 5
       },
       {
-        "ref": "bank-t302-4",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "q09-decreasing-nth-term",
+        "ref": "own-109-9-2-0a-k1-1",
         "marks": 2,
         "slot": 6
       },
       {
-        "ref": "s03-which-term-down",
+        "ref": "own-109-9-2-0a-k1-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-109-9-2-0a-k1-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-109-9-2-0a-k3-1",
         "marks": 2,
         "slot": 7
       },
       {
-        "ref": "s07-half-down",
+        "ref": "own-109-9-2-0a-k3-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-109-9-2-0a-k3-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "q09-decreasing-nth-term",
         "marks": 2,
         "slot": 8
       },
       {
-        "ref": "bank-t302-1",
+        "ref": "bank-t302-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "s03-which-term-down",
         "marks": 2,
         "slot": 9
       },
       {
-        "ref": "bank-t302-2",
+        "ref": "own-109-9-2-0a-k1-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s07-half-down",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-109-9-2-0a-k3-4",
         "marks": 2,
         "slot": 10
       }

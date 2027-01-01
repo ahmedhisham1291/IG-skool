@@ -220,50 +220,388 @@
         "measure": "pattern_term",
         "at": 25
       }
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-1",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $12$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first shape needs $3$ matchsticks. Each new shape shares one side, so it adds only $2$.\n\nSo Pattern $n$ has $2 \\times n + 1$ matchsticks: $2 \\times 12 + 1 = 25$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["matchsticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 12
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-2",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $18$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first shape needs $4$ matchsticks. Each new shape shares one side, so it adds only $3$.\n\nSo Pattern $n$ has $3 \\times n + 1$ matchsticks: $3 \\times 18 + 1 = 55$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55,
+        "units": ["matchsticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 4,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 18
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-3",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $9$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first shape needs $6$ matchsticks. Each new shape shares one side, so it adds only $5$.\n\nSo Pattern $n$ has $5 \\times n + 1$ matchsticks: $5 \\times 9 + 1 = 46$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["matchsticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 6,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 9
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k1-4",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $25$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first shape needs $4$ matchsticks. Each new shape shares one side, so it adds only $3$.\n\nSo Pattern $n$ has $3 \\times n + 1$ matchsticks: $3 \\times 25 + 1 = 76$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 76,
+        "units": ["matchsticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 4,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 25
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-1",
+      "stem_md": "A sequence begins $5, \\; 8, \\; 11, \\; 14$\n\nWhich position-to-term rule does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms go up in steps of $3$, so the rule has $3 \\times$ position number.\n\nCheck with position $1$: $3 \\times 1 = 3$, but the first term is $5$. So add $2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add $3$ to the position number"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply the position number by $5$, then add $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the position number by $3$, then add $5$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply the position number by $3$, then add $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-2",
+      "stem_md": "A sequence begins $7, \\; 11, \\; 15, \\; 19$\n\nWhich position-to-term rule does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms go up in steps of $4$, so the rule has $4 \\times$ position number.\n\nCheck with position $1$: $4 \\times 1 = 4$, but the first term is $7$. So add $3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply the position number by $7$, then add $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply the position number by $4$, then add $7$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the position number by $4$, then add $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "Add $4$ to the position number"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-3",
+      "stem_md": "A sequence begins $6, \\; 8, \\; 10, \\; 12$\n\nWhich position-to-term rule does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms go up in steps of $2$, so the rule has $2 \\times$ position number.\n\nCheck with position $1$: $2 \\times 1 = 2$, but the first term is $6$. So add $4$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add $2$ to the position number"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply the position number by $2$, then add $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the position number by $2$, then add $6$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply the position number by $6$, then add $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k2-4",
+      "stem_md": "A sequence begins $6, \\; 11, \\; 16, \\; 21$\n\nWhich position-to-term rule does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms go up in steps of $5$, so the rule has $5 \\times$ position number.\n\nCheck with position $1$: $5 \\times 1 = 5$, but the first term is $6$. So add $1$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply the position number by $5$, then add $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "Add $5$ to the position number"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the position number by $5$, then add $1$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply the position number by $6$, then add $5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-1",
+      "stem_md": "Pattern $1$ has $7$ tiles, Pattern $2$ has $11$ tiles and Pattern $3$ has $15$ tiles. The patterns go on in the same way.\n\nWhich pattern has $43$ tiles? Give its number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each pattern has $4$ tiles more than the one before, and the rule is $4 \\times$ pattern number $+ 3$.\n\nSo $4 \\times n + 3 = 43$. Subtract $3$, then divide by $4$.\n\nThe answer is **$10$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-2",
+      "stem_md": "Pattern $1$ has $7$ tiles, Pattern $2$ has $12$ tiles and Pattern $3$ has $17$ tiles. The patterns go on in the same way.\n\nWhich pattern has $62$ tiles? Give its number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each pattern has $5$ tiles more than the one before, and the rule is $5 \\times$ pattern number $+ 2$.\n\nSo $5 \\times n + 2 = 62$. Subtract $2$, then divide by $5$.\n\nThe answer is **$12$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-3",
+      "stem_md": "Pattern $1$ has $10$ tiles, Pattern $2$ has $13$ tiles and Pattern $3$ has $16$ tiles. The patterns go on in the same way.\n\nWhich pattern has $40$ tiles? Give its number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each pattern has $3$ tiles more than the one before, and the rule is $3 \\times$ pattern number $+ 7$.\n\nSo $3 \\times n + 7 = 40$. Subtract $7$, then divide by $3$.\n\nThe answer is **$11$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "own-9-9-2-0a-k3-4",
+      "stem_md": "Pattern $1$ has $7$ tiles, Pattern $2$ has $13$ tiles and Pattern $3$ has $19$ tiles. The patterns go on in the same way.\n\nWhich pattern has $55$ tiles? Give its number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each pattern has $6$ tiles more than the one before, and the rule is $6 \\times$ pattern number $+ 1$.\n\nSo $6 \\times n + 1 = 55$. Subtract $1$, then divide by $6$.\n\nThe answer is **$9$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
     }
   ],
   "quiz": {
     "title": "Sequences from patterns: quiz",
     "questions": [
       {
+        "ref": "own-9-9-2-0a-k2-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-9-9-2-0a-k2-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
         "ref": "gs-05-matchstick-triangles",
-        "marks": 1
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-9-9-2-0a-k2-4",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "gs-08-triangular-sixth",
-        "marks": 1
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "gs-24-dot-crosses",
-        "marks": 2
-      },
-      {
-        "ref": "gs-25-which-pattern",
-        "marks": 2
-      },
-      {
-        "ref": "gs-30-triangular-overtake",
-        "marks": 3
-      },
-      {
-        "ref": "gs-35-which-square-pattern",
-        "marks": 2
+        "ref": "own-9-9-2-0a-k2-3",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "bank-t272-1",
-        "marks": 2
+        "marks": 2,
+        "slot": 4
       },
       {
         "ref": "bank-t272-2",
-        "marks": 2
+        "marks": 2,
+        "slot": 4
       },
       {
-        "ref": "bank-t272-3",
-        "marks": 2
+        "ref": "own-9-9-2-0a-k1-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-9-9-2-0a-k1-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-9-9-2-0a-k1-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-9-9-2-0a-k3-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-9-9-2-0a-k3-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-9-9-2-0a-k3-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "gs-24-dot-crosses",
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "bank-t272-4",
-        "marks": 2
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "gs-25-which-pattern",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-9-9-2-0a-k1-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "gs-35-which-square-pattern",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-9-9-2-0a-k3-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "gs-30-triangular-overtake",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t272-3",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

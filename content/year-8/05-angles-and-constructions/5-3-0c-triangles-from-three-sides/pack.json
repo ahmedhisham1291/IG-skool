@@ -4,7 +4,585 @@
   "lesson": {
     "title": "Triangles from three sides",
     "summary": "Construct a triangle when you know its three sides.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "own-5-5-3-0c-k1-1",
+      "stem_md": "Which three lengths can be the sides of a triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two shorter sides together must be longer than the longest side. If not, the arcs never meet.\n\n$5 + 6 = 11$, which is more than $9$. In the others the two shorter sides are too short, or only just reach.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$ cm, $9$ cm, $15$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$ cm, $6$ cm, $11$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$ cm, $6$ cm, $13$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$5$ cm, $6$ cm, $9$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k1-2",
+      "stem_md": "Which three lengths can be the sides of a triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two shorter sides together must be longer than the longest side. If not, the arcs never meet.\n\n$4 + 7 = 11$, which is more than $8$. In the others the two shorter sides are too short, or only just reach.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ cm, $7$ cm, $11$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ cm, $7$ cm, $13$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$ cm, $7$ cm, $8$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ cm, $8$ cm, $13$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k1-3",
+      "stem_md": "Which three lengths can be the sides of a triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two shorter sides together must be longer than the longest side. If not, the arcs never meet.\n\n$6 + 6 = 12$, which is more than $10$. In the others the two shorter sides are too short, or only just reach.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$ cm, $6$ cm, $10$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ cm, $6$ cm, $12$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ cm, $6$ cm, $14$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$ cm, $10$ cm, $17$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k1-4",
+      "stem_md": "Which three lengths can be the sides of a triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two shorter sides together must be longer than the longest side. If not, the arcs never meet.\n\n$3 + 8 = 11$, which is more than $9$. In the others the two shorter sides are too short, or only just reach.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ cm, $9$ cm, $13$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ cm, $8$ cm, $13$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$ cm, $8$ cm, $9$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$3$ cm, $8$ cm, $11$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k2-1",
+      "stem_md": "You want to draw a triangle with sides of $9$ cm, $7$ cm and $5$ cm. You draw the $9$ cm side first. What is next?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The third corner is $7$ cm from one end and $5$ cm from the other.\n\nAll the points at a fixed distance from an end lie on an arc. So two arcs find the corner: it is where they cross.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Measure an angle of $60^\\circ$ at one end"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw arcs of $9$ cm from both ends"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw an arc of $7$ cm from one end and an arc of $5$ cm from the other"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw a line of $7$ cm at right angles"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k2-2",
+      "stem_md": "Why are compasses better than a ruler alone for drawing a triangle from its three sides?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With a ruler alone you would have to guess the direction of the two sides.\n\nThe two arcs cross at the one point that fits both lengths.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The sides must be curved"
+        },
+        {
+          "id": "b",
+          "text_md": "An arc shows all points at the right distance"
+        },
+        {
+          "id": "c",
+          "text_md": "A ruler cannot measure centimetres"
+        },
+        {
+          "id": "d",
+          "text_md": "Compasses measure the angles"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k2-3",
+      "stem_md": "Dina draws a triangle from its three sides. Omar draws one from the same three lengths. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Three side lengths fix a triangle completely. It can only be turned or flipped.\n\nSo the angles of both drawings are equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two triangles have the same angles"
+        },
+        {
+          "id": "b",
+          "text_md": "The angles can be different"
+        },
+        {
+          "id": "c",
+          "text_md": "Only the longest side is the same"
+        },
+        {
+          "id": "d",
+          "text_md": "One triangle is always bigger"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k2-4",
+      "stem_md": "The sides of a triangle are all $8$ cm long. What size is each of its angles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Equal sides have equal angles opposite them, so all three angles are equal.\n\nThey add up to $180^\\circ$, so divide by $3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$90^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$60^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$80^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$45^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k3-1",
+      "stem_md": "Two sides of a triangle are $7$ cm and $4$ cm long. The third side is a whole number of centimetres.\n\nWhat is the greatest length, in cm, that the third side can have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The third side must be shorter than the other two together, or the triangle does not close.\n\n$7 + 4 = 11$, so take the greatest whole number that is less than $11$.\n\nThe answer is **$10$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k3-2",
+      "stem_md": "Two sides of a triangle are $9$ cm and $5$ cm long. The third side is a whole number of centimetres.\n\nWhat is the greatest length, in cm, that the third side can have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The third side must be shorter than the other two together, or the triangle does not close.\n\n$9 + 5 = 14$, so take the greatest whole number that is less than $14$.\n\nThe answer is **$13$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k3-3",
+      "stem_md": "Two sides of a triangle are $6$ cm and $10$ cm long. The third side is a whole number of centimetres.\n\nWhat is the greatest length, in cm, that the third side can have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The third side must be shorter than the other two together, or the triangle does not close.\n\n$6 + 10 = 16$, so take the greatest whole number that is less than $16$.\n\nThe answer is **$15$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k3-4",
+      "stem_md": "Two sides of a triangle are $12$ cm and $8$ cm long. The third side is a whole number of centimetres.\n\nWhat is the greatest length, in cm, that the third side can have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The third side must be shorter than the other two together, or the triangle does not close.\n\n$12 + 8 = 20$, so take the greatest whole number that is less than $20$.\n\nThe answer is **$19$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k4-1",
+      "stem_md": "Two sides of a triangle are $11$ cm and $6$ cm long. The third side is a whole number of centimetres.\n\nWhat is the smallest length, in cm, that the third side can have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The third side and the $6$ cm side together must be longer than $11$ cm.\n\n$11 - 6 = 5$, so the third side must be more than $5$ cm.\n\nThe answer is **$6$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k4-2",
+      "stem_md": "Two sides of a triangle are $9$ cm and $4$ cm long. The third side is a whole number of centimetres.\n\nWhat is the smallest length, in cm, that the third side can have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The third side and the $4$ cm side together must be longer than $9$ cm.\n\n$9 - 4 = 5$, so the third side must be more than $5$ cm.\n\nThe answer is **$6$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k4-3",
+      "stem_md": "Two sides of a triangle are $13$ cm and $7$ cm long. The third side is a whole number of centimetres.\n\nWhat is the smallest length, in cm, that the third side can have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The third side and the $7$ cm side together must be longer than $13$ cm.\n\n$13 - 7 = 6$, so the third side must be more than $6$ cm.\n\nThe answer is **$7$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k4-4",
+      "stem_md": "Two sides of a triangle are $10$ cm and $3$ cm long. The third side is a whole number of centimetres.\n\nWhat is the smallest length, in cm, that the third side can have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The third side and the $3$ cm side together must be longer than $10$ cm.\n\n$10 - 3 = 7$, so the third side must be more than $7$ cm.\n\nThe answer is **$8$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k5-1",
+      "stem_md": "A triangle has sides of $6$ cm, $8$ cm and $10$ cm. Where is its greatest angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In every triangle the greatest angle is opposite the longest side.\n\nThe longest side here is $10$ cm.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Between the $8$ cm and $10$ cm sides"
+        },
+        {
+          "id": "b",
+          "text_md": "Opposite the $8$ cm side"
+        },
+        {
+          "id": "c",
+          "text_md": "Opposite the $10$ cm side"
+        },
+        {
+          "id": "d",
+          "text_md": "Opposite the $6$ cm side"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k5-2",
+      "stem_md": "A triangle has sides of $5$ cm, $5$ cm and $7$ cm. What do you know about its angles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Equal sides have equal angles opposite them.\n\nTwo sides are $5$ cm, so two angles are equal. The third side is different, so the third angle is too.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One of them is $60^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "Two of them are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "All of them are different"
+        },
+        {
+          "id": "d",
+          "text_md": "All of them are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k5-3",
+      "stem_md": "Mazen tries to draw a triangle with sides of $3$ cm, $4$ cm and $9$ cm. What happens?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two shorter sides: $3 + 4 = 7$.\n\nThat is less than $9$, so the arcs from the two ends do not reach each other.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He gets a right-angled triangle"
+        },
+        {
+          "id": "b",
+          "text_md": "He gets two different triangles"
+        },
+        {
+          "id": "c",
+          "text_md": "The two arcs never cross"
+        },
+        {
+          "id": "d",
+          "text_md": "The arcs cross on the $9$ cm side"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k5-4",
+      "stem_md": "The perimeter of a triangle is $20$ cm. Two sides are $9$ cm and $5$ cm. Can you draw it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the third side first: $20 - 9 - 5 = 6$.\n\nThen test the two shorter sides: $5 + 6 = 11$, which is more than $9$. Three sides are enough for a drawing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, the third side is $14$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "No, you need an angle as well"
+        },
+        {
+          "id": "c",
+          "text_md": "No, the third side is $6$ cm and that is too short"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, the third side is $6$ cm and $5 + 6$ is more than $9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Triangles from three sides: practice",
+    "questions": [
+      {
+        "ref": "own-5-5-3-0c-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-3-0c-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-3-0c-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-3-0c-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-3-0c-k2-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-3-0c-k2-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-3-0c-k2-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-3-0c-k2-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-3-0c-k5-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-5-5-3-0c-k5-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-5-5-3-0c-k5-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-5-5-3-0c-k5-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-5-5-3-0c-k3-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-5-5-3-0c-k3-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-5-5-3-0c-k3-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-5-5-3-0c-k3-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-5-5-3-0c-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-3-0c-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-3-0c-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-5-5-3-0c-k4-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

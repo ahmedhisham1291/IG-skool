@@ -126,6 +126,370 @@
       "answer_key": {
         "correct": "b"
       }
+    },
+    {
+      "ref": "own-112-12-2-0a-k1-1",
+      "stem_md": "A coin is flipped and a die is rolled. Are the two results independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two events are independent when the result of one does not change the probability of the other.\n\nThe coin does not change the die.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, the first does not change the second"
+        },
+        {
+          "id": "b",
+          "text_md": "No, the first changes the second"
+        },
+        {
+          "id": "c",
+          "text_md": "No, because they cannot both happen"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because they happen at different times"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k1-2",
+      "stem_md": "Two balls are taken from a bag, one after the other, and the first is not put back. Are the two results independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two events are independent when the result of one does not change the probability of the other.\n\nAfter the first ball the bag holds other balls than before.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, the first does not change the second"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because they happen at different times"
+        },
+        {
+          "id": "c",
+          "text_md": "No, because they cannot both happen"
+        },
+        {
+          "id": "d",
+          "text_md": "No, the first changes the second"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k1-3",
+      "stem_md": "A card is taken, looked at and put back. Then a second card is taken. Are the two results independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two events are independent when the result of one does not change the probability of the other.\n\nThe card is put back, so the pack is the same as before.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, the first changes the second"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because they cannot both happen"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because they happen at different times"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, the first does not change the second"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k1-4",
+      "stem_md": "Two students are chosen from a class, one after the other. Are the two results independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two events are independent when the result of one does not change the probability of the other.\n\nThe first student cannot be chosen again, so the chances of the others change.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, the first changes the second"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, the first does not change the second"
+        },
+        {
+          "id": "c",
+          "text_md": "No, because they cannot both happen"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because they happen at different times"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k2-1",
+      "stem_md": "A bag holds $4$ red and $6$ blue balls. Farah takes a red ball and puts it back. Then she takes a ball again.\n\nWork out the probability that the second ball is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first ball is put back, so the bag is the same as before. The two results are independent.\n\nThere are $4$ red balls out of $10$.\n\nThe answer is **$\\frac{2}{5}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k2-2",
+      "stem_md": "A bag holds $3$ red and $5$ blue balls. Farah takes a red ball and puts it back. Then she takes a ball again.\n\nWork out the probability that the second ball is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first ball is put back, so the bag is the same as before. The two results are independent.\n\nThere are $3$ red balls out of $8$.\n\nThe answer is **$\\frac{3}{8}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.375,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k2-3",
+      "stem_md": "A bag holds $7$ red and $2$ blue balls. Farah takes a red ball and puts it back. Then she takes a ball again.\n\nWork out the probability that the second ball is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first ball is put back, so the bag is the same as before. The two results are independent.\n\nThere are $7$ red balls out of $9$.\n\nThe answer is **$\\frac{7}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.7777777777777778,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k2-4",
+      "stem_md": "A bag holds $5$ red and $8$ blue balls. Farah takes a red ball and puts it back. Then she takes a ball again.\n\nWork out the probability that the second ball is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first ball is put back, so the bag is the same as before. The two results are independent.\n\nThere are $5$ red balls out of $13$.\n\nThe answer is **$\\frac{5}{13}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.38461538461538464,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k3-1",
+      "stem_md": "A fair coin shows heads five times in a row. What is the probability of heads on the next flip?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coin does not remember the flips before.\n\nEach flip is independent of the others.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Less than $\\frac{1}{2}$"
+        },
+        {
+          "id": "b",
+          "text_md": "More than $\\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{2}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k3-2",
+      "stem_md": "Two events cannot happen together, and each of them is possible. Are they independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether one result changes the chance of the other.\n\nWhen the first happens, the probability of the second falls to $0$. That is a change.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, when one happens the other is impossible"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, they have nothing in common"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, they never meet"
+        },
+        {
+          "id": "d",
+          "text_md": "You need their probabilities"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k3-3",
+      "stem_md": "The probability of rain today is $0.3$. When it rains today, the probability of rain tomorrow is $0.6$, otherwise it is $0.2$. Are the two days independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the chance for tomorrow in the two cases.\n\nIt is $0.6$ in one and $0.2$ in the other.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because both can have rain"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because $0.3 \\times 2 = 0.6$"
+        },
+        {
+          "id": "c",
+          "text_md": "No, rain today changes the chance for tomorrow"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, they are different days"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k3-4",
+      "stem_md": "Which two events are independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for the pair in which one does not change the other.\n\nRain makes the street wet, a missed bus makes you late, and no red ball is left after the last one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It rains, and the street is wet"
+        },
+        {
+          "id": "b",
+          "text_md": "You roll a six, and it is a Monday"
+        },
+        {
+          "id": "c",
+          "text_md": "You miss the bus, and you are late"
+        },
+        {
+          "id": "d",
+          "text_md": "You draw the last red ball, and you draw another red ball"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k4-1",
+      "stem_md": "A box holds $5$ dates and $6$ figs. Adel takes a date and eats it. Then he takes another fruit without looking.\n\nWork out the probability that it is a date too. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first date is gone, so the results are not independent: there is one date fewer and one fruit fewer.\n\nNow there are $4$ dates out of $10$ pieces of fruit.\n\nThe answer is **$\\frac{2}{5}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k4-2",
+      "stem_md": "A box holds $4$ dates and $4$ figs. Adel takes a date and eats it. Then he takes another fruit without looking.\n\nWork out the probability that it is a date too. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first date is gone, so the results are not independent: there is one date fewer and one fruit fewer.\n\nNow there are $3$ dates out of $7$ pieces of fruit.\n\nThe answer is **$\\frac{3}{7}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.42857142857142855,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k4-3",
+      "stem_md": "A box holds $8$ dates and $3$ figs. Adel takes a date and eats it. Then he takes another fruit without looking.\n\nWork out the probability that it is a date too. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first date is gone, so the results are not independent: there is one date fewer and one fruit fewer.\n\nNow there are $7$ dates out of $10$ pieces of fruit.\n\nThe answer is **$\\frac{7}{10}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.7,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k4-4",
+      "stem_md": "A box holds $6$ dates and $9$ figs. Adel takes a date and eats it. Then he takes another fruit without looking.\n\nWork out the probability that it is a date too. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first date is gone, so the results are not independent: there is one date fewer and one fruit fewer.\n\nNow there are $5$ dates out of $14$ pieces of fruit.\n\nThe answer is **$\\frac{5}{14}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.35714285714285715,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
     }
   ],
   "quiz": {
@@ -133,19 +497,103 @@
     "questions": [
       {
         "ref": "bank-t232-1",
-        "marks": 1
+        "marks": 1,
+        "slot": 1
       },
       {
         "ref": "bank-t232-2",
-        "marks": 1
+        "marks": 1,
+        "slot": 1
       },
       {
         "ref": "bank-t232-3",
-        "marks": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "bank-t232-4",
-        "marks": 1
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-112-12-2-0a-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-112-12-2-0a-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-112-12-2-0a-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-112-12-2-0a-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-112-12-2-0a-k2-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-112-12-2-0a-k2-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-112-12-2-0a-k2-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-112-12-2-0a-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-112-12-2-0a-k3-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-112-12-2-0a-k3-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-112-12-2-0a-k3-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-112-12-2-0a-k3-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-112-12-2-0a-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-112-12-2-0a-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-112-12-2-0a-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-112-12-2-0a-k4-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

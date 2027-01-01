@@ -170,42 +170,334 @@
         }
       },
       "figure_reads_answer": true
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-1",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$7, \\; 11, \\; 15, \\; 19$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go up by $4$ each time, so begin with $4n$.\n\nFor $n = 1$, $4n$ is $4$, but the first term is $7$. So add $3$.\n\nThe answer is **$4n + 3$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4n+3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-2",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$1, \\; 7, \\; 13, \\; 19$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go up by $6$ each time, so begin with $6n$.\n\nFor $n = 1$, $6n$ is $6$, but the first term is $1$. So subtract $5$.\n\nThe answer is **$6n - 5$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6n-5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-3",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$11, \\; 14, \\; 17, \\; 20$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go up by $3$ each time, so begin with $3n$.\n\nFor $n = 1$, $3n$ is $3$, but the first term is $11$. So add $8$.\n\nThe answer is **$3n + 8$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n+8"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k1-4",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$5, \\; 12, \\; 19, \\; 26$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go up by $7$ each time, so begin with $7n$.\n\nFor $n = 1$, $7n$ is $7$, but the first term is $5$. So subtract $2$.\n\nThe answer is **$7n - 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7n-2"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-1",
+      "stem_md": "A sequence begins $-15, \\; -10, \\; -5, \\; 0$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between two terms next to each other. Take care with the negative ones: from $-15$ to $-10$ is $+5$.\n\nSo begin with $5n$. For $n = 1$ that is $5$, and the first term is $-15$, so subtract $20$.\n\nThe answer is **$5n - 20$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5n-20"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-2",
+      "stem_md": "A sequence begins $-11, \\; -7, \\; -3, \\; 1$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between two terms next to each other. Take care with the negative ones: from $-11$ to $-7$ is $+4$.\n\nSo begin with $4n$. For $n = 1$ that is $4$, and the first term is $-11$, so subtract $15$.\n\nThe answer is **$4n - 15$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4n-15"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-3",
+      "stem_md": "A sequence begins $-22, \\; -14, \\; -6, \\; 2$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between two terms next to each other. Take care with the negative ones: from $-22$ to $-14$ is $+8$.\n\nSo begin with $8n$. For $n = 1$ that is $8$, and the first term is $-22$, so subtract $30$.\n\nThe answer is **$8n - 30$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8n-30"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k2-4",
+      "stem_md": "A sequence begins $-8, \\; -5, \\; -2, \\; 1$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between two terms next to each other. Take care with the negative ones: from $-8$ to $-5$ is $+3$.\n\nSo begin with $3n$. For $n = 1$ that is $3$, and the first term is $-8$, so subtract $11$.\n\nThe answer is **$3n - 11$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n-11"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-1",
+      "stem_md": "The first term of a sequence is $11$, and each term is $9$ more than the one before. What is its $n$th term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number that is added each time stands in front of $n$.\n\nThen find what is missing at $n = 1$: $9 \\times 1 = 9$, and the first term is $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2n + 9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9n + 11$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9n + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11n + 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-2",
+      "stem_md": "The first term of a sequence is $11$, and each term is $6$ more than the one before. What is its $n$th term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number that is added each time stands in front of $n$.\n\nThen find what is missing at $n = 1$: $6 \\times 1 = 6$, and the first term is $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5n + 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6n + 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6n + 11$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11n + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-3",
+      "stem_md": "The first term of a sequence is $13$, and each term is $4$ more than the one before. What is its $n$th term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number that is added each time stands in front of $n$.\n\nThen find what is missing at $n = 1$: $4 \\times 1 = 4$, and the first term is $13$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4n + 13$"
+        },
+        {
+          "id": "b",
+          "text_md": "$13n + 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4n + 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9n + 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-3-0b-k3-4",
+      "stem_md": "The first term of a sequence is $11$, and each term is $8$ more than the one before. What is its $n$th term?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number that is added each time stands in front of $n$.\n\nThen find what is missing at $n = 1$: $8 \\times 1 = 8$, and the first term is $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8n + 11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3n + 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8n + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11n + 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "Finding the nth term: practice",
     "questions": [
       {
+        "ref": "own-9-9-3-0b-k3-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-9-9-3-0b-k3-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-9-9-3-0b-k3-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-9-9-3-0b-k3-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
         "ref": "bank-t057-1",
-        "marks": 2
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "bank-t057-2",
-        "marks": 2
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "bank-t057-3",
-        "marks": 2
+        "marks": 2,
+        "slot": 4
       },
       {
         "ref": "bank-t057-4",
-        "marks": 2
+        "marks": 2,
+        "slot": 4
       },
       {
         "ref": "bank-t273-1",
-        "marks": 2
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "bank-t273-2",
-        "marks": 2
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "bank-t273-3",
-        "marks": 2
+        "marks": 2,
+        "slot": 6
       },
       {
         "ref": "bank-t273-4",
-        "marks": 2
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-9-9-3-0b-k1-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-9-9-3-0b-k1-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-9-9-3-0b-k1-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-9-9-3-0b-k1-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-9-9-3-0b-k2-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-9-9-3-0b-k2-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-9-9-3-0b-k2-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-9-9-3-0b-k2-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

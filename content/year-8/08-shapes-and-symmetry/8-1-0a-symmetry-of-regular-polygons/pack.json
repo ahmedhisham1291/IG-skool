@@ -307,6 +307,110 @@
       "answer_key": {
         "value": 15
       }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-1",
+      "stem_md": "How many lines of symmetry does a regular polygon with $9$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$9$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-2",
+      "stem_md": "How many lines of symmetry does a regular polygon with $12$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$12$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-3",
+      "stem_md": "How many lines of symmetry does a regular polygon with $15$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$15$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-4",
+      "stem_md": "How many lines of symmetry does a regular polygon with $20$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$20$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k2-1",
+      "stem_md": "A regular polygon with $8$ sides is turned about its centre until it looks the same again for the first time.\n\nThrough how many degrees is it turned?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Its order of rotational symmetry is equal to its number of sides, so it looks the same $8$ times in a whole turn.\n\nThe turns are equal: $360 \\div 8 = 45$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k2-2",
+      "stem_md": "A regular polygon with $9$ sides is turned about its centre until it looks the same again for the first time.\n\nThrough how many degrees is it turned?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Its order of rotational symmetry is equal to its number of sides, so it looks the same $9$ times in a whole turn.\n\nThe turns are equal: $360 \\div 9 = 40$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k2-3",
+      "stem_md": "A regular polygon with $10$ sides is turned about its centre until it looks the same again for the first time.\n\nThrough how many degrees is it turned?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Its order of rotational symmetry is equal to its number of sides, so it looks the same $10$ times in a whole turn.\n\nThe turns are equal: $360 \\div 10 = 36$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k2-4",
+      "stem_md": "A regular polygon with $12$ sides is turned about its centre until it looks the same again for the first time.\n\nThrough how many degrees is it turned?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Its order of rotational symmetry is equal to its number of sides, so it looks the same $12$ times in a whole turn.\n\nThe turns are equal: $360 \\div 12 = 30$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
     }
   ],
   "quiz": {
@@ -323,57 +427,97 @@
         "slot": 1
       },
       {
+        "ref": "own-8-8-1-0a-k1-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-8-8-1-0a-k1-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-8-8-1-0a-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
         "ref": "q04-square-lines",
         "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t052-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "q05-parallelogram-order",
-        "marks": 1,
         "slot": 3
-      },
-      {
-        "ref": "bank-t052-3",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "q09-octagon-order",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "q13-hexagon-lines",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "e20-coords-order",
-        "marks": 1,
-        "slot": 6
       },
       {
         "ref": "s02-rhombus-lines",
         "marks": 1,
-        "slot": 7
+        "slot": 3
+      },
+      {
+        "ref": "q05-parallelogram-order",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "s05-twelve-lines",
         "marks": 1,
-        "slot": 8
+        "slot": 4
+      },
+      {
+        "ref": "q09-octagon-order",
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "s06-parallelogram-claim",
         "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "q13-hexagon-lines",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t052-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "e20-coords-order",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-8-8-1-0a-k1-4",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-8-8-1-0a-k2-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-8-8-1-0a-k2-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-8-8-1-0a-k2-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-8-8-1-0a-k2-4",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "s07-trapezium-vertex",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t052-3",
         "marks": 3,
         "slot": 10
       }

@@ -620,6 +620,58 @@
       "answer_key": {
         "correct": "d"
       }
+    },
+    {
+      "ref": "own-2-2-6-0b-k1-1",
+      "stem_md": "$-3 < n \\le 4$ and $n$ is an integer.\n\nHow many values can $n$ have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "List the integers between the two ends. An end counts only when its sign has a line under it.\n\nThey are $-2$, $-1$, $0$, $1$, $2$, $3$, $4$.\n\nThe answer is **$7$** values.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "own-2-2-6-0b-k1-2",
+      "stem_md": "$6 \\le n < 11$ and $n$ is an integer.\n\nHow many values can $n$ have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "List the integers between the two ends. An end counts only when its sign has a line under it.\n\nThey are $6$, $7$, $8$, $9$, $10$.\n\nThe answer is **$5$** values.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "own-2-2-6-0b-k1-3",
+      "stem_md": "$-8 < n < -2$ and $n$ is an integer.\n\nHow many values can $n$ have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "List the integers between the two ends. An end counts only when its sign has a line under it.\n\nThey are $-7$, $-6$, $-5$, $-4$, $-3$.\n\nThe answer is **$5$** values.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "own-2-2-6-0b-k1-4",
+      "stem_md": "$12 \\le n \\le 19$ and $n$ is an integer.\n\nHow many values can $n$ have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "List the integers between the two ends. An end counts only when its sign has a line under it.\n\nThey are $12$, $13$, $14$, $15$, $16$, $17$, $18$, $19$.\n\nThe answer is **$8$** values.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["values"]
+      }
     }
   ],
   "quiz": {
@@ -646,62 +698,82 @@
         "slot": 2
       },
       {
-        "ref": "iq03-list-integers",
+        "ref": "own-2-2-6-0b-k1-1",
         "marks": 1,
         "slot": 3
       },
       {
-        "ref": "bank-t261-4",
+        "ref": "own-2-2-6-0b-k1-2",
         "marks": 1,
         "slot": 3
+      },
+      {
+        "ref": "iq03-list-integers",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "is11-turned-round",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "iq19-largest-integer",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
-        "ref": "bank-t262-4",
+        "ref": "bank-t261-4",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "iq09-which-two-sided",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
-        "ref": "bank-t261-3",
+        "ref": "bank-t262-4",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "iq21-decimal-ends",
         "marks": 1,
-        "slot": 6
+        "slot": 7
       },
       {
-        "ref": "bank-t262-3",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "iq22-same-meaning",
+        "ref": "own-2-2-6-0b-k1-4",
         "marks": 1,
         "slot": 7
       },
       {
-        "ref": "iq24-find-the-mistake",
+        "ref": "iq22-same-meaning",
         "marks": 1,
         "slot": 8
       },
       {
-        "ref": "is08-largest-negative",
+        "ref": "bank-t261-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "iq24-find-the-mistake",
         "marks": 1,
         "slot": 9
       },
       {
-        "ref": "is11-turned-round",
+        "ref": "bank-t262-3",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "is08-largest-negative",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "own-2-2-6-0b-k1-3",
         "marks": 1,
         "slot": 10
       }

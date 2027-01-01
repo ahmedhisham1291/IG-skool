@@ -236,28 +236,396 @@
       "marks": 1,
       "calculator": false,
       "tags": ["constructions", "angle bisector", "why it works", "level-3", "find the mistake"]
+    },
+    {
+      "ref": "own-5-5-3-0b-k1-1",
+      "stem_md": "An angle of $74^\\circ$ is bisected. What is the size of each part?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To bisect is to cut into two equal parts.\n\n$74 \\div 2 = 37$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k1-2",
+      "stem_md": "An angle of $126^\\circ$ is bisected. What is the size of each part?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To bisect is to cut into two equal parts.\n\n$126 \\div 2 = 63$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k1-3",
+      "stem_md": "An angle of $58^\\circ$ is bisected. What is the size of each part?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To bisect is to cut into two equal parts.\n\n$58 \\div 2 = 29$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 29,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k1-4",
+      "stem_md": "An angle of $95^\\circ$ is bisected. What is the size of each part?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To bisect is to cut into two equal parts.\n\n$95 \\div 2 = 47.5$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 47.5,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k2-1",
+      "stem_md": "An angle is bisected. Then one of the two parts is bisected again. The smallest angle is now $18^\\circ$.\n\nWork out the size of the first angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. Bisecting halves an angle, so undo it by doubling.\n\n$18 \\times 2 = 36$ and $36 \\times 2 = 72$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k2-2",
+      "stem_md": "An angle is bisected. Then one of the two parts is bisected again. The smallest angle is now $23^\\circ$.\n\nWork out the size of the first angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. Bisecting halves an angle, so undo it by doubling.\n\n$23 \\times 2 = 46$ and $46 \\times 2 = 92$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 92,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k2-3",
+      "stem_md": "An angle is bisected. Then one of the two parts is bisected again. The smallest angle is now $34^\\circ$.\n\nWork out the size of the first angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. Bisecting halves an angle, so undo it by doubling.\n\n$34 \\times 2 = 68$ and $68 \\times 2 = 136$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 136,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k2-4",
+      "stem_md": "An angle is bisected. Then one of the two parts is bisected again. The smallest angle is now $41^\\circ$.\n\nWork out the size of the first angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. Bisecting halves an angle, so undo it by doubling.\n\n$41 \\times 2 = 82$ and $82 \\times 2 = 164$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 164,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k3-1",
+      "stem_md": "What is the first step when you bisect an angle with compasses?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bisector is built from two points that are equally far from the corner, one on each arm.\n\nAn arc with its centre at the corner gives both of them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw a line between the ends of the arms"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw an arc from the end of each arm"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw an arc from the corner that cuts both arms"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure the angle and divide it by $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k3-2",
+      "stem_md": "Hana cut both arms of an angle with an arc. What is the next step?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bisector needs one more point, equally far from the two cuts.\n\nArcs with the same radius from both cuts meet at such a point. Then join it to the corner.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Measure from the corner to the cuts"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw a bigger arc from the corner"
+        },
+        {
+          "id": "c",
+          "text_md": "Join the two cuts with a line"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw two arcs with equal radius from the two cuts"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k3-3",
+      "stem_md": "$P$ is a point on the bisector of an angle. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bisector is the line of symmetry of the angle: fold along it, and one arm falls on the other.\n\nSo the distances to the two arms are equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$P$ is on one of the arms"
+        },
+        {
+          "id": "b",
+          "text_md": "$P$ is the corner of the angle"
+        },
+        {
+          "id": "c",
+          "text_md": "$P$ is equally far from the corner and an arm"
+        },
+        {
+          "id": "d",
+          "text_md": "$P$ is equally far from the two arms"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k3-4",
+      "stem_md": "Which angle can you make by bisecting a right angle once?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A right angle is $90^\\circ$, and bisecting cuts it into two equal parts.\n\n$90 \\div 2 = 45$. Bisecting once more would give $22.5^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$22.5^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$45^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$60^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k4-1",
+      "stem_md": "A triangle has angles of $70^\\circ$ and $50^\\circ$. The third angle is bisected.\n\nWork out the size of each part of it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the third angle. The angles of a triangle add up to $180^\\circ$.\n\n$180 - 70 - 50 = 60$.\n\nThen halve it.\n\nThe answer is **$30^\\circ$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k4-2",
+      "stem_md": "A triangle has angles of $64^\\circ$ and $88^\\circ$. The third angle is bisected.\n\nWork out the size of each part of it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the third angle. The angles of a triangle add up to $180^\\circ$.\n\n$180 - 64 - 88 = 28$.\n\nThen halve it.\n\nThe answer is **$14^\\circ$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k4-3",
+      "stem_md": "A triangle has angles of $56^\\circ$ and $72^\\circ$. The third angle is bisected.\n\nWork out the size of each part of it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the third angle. The angles of a triangle add up to $180^\\circ$.\n\n$180 - 56 - 72 = 52$.\n\nThen halve it.\n\nThe answer is **$26^\\circ$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k4-4",
+      "stem_md": "A triangle has angles of $80^\\circ$ and $44^\\circ$. The third angle is bisected.\n\nWork out the size of each part of it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the third angle. The angles of a triangle add up to $180^\\circ$.\n\n$180 - 80 - 44 = 56$.\n\nThen halve it.\n\nThe answer is **$28^\\circ$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
+        "units": ["°", "degrees"]
+      }
     }
   ],
   "quiz": {
     "title": "The angle bisector: quiz",
     "questions": [
       {
-        "ref": "c03-bisect-84"
+        "ref": "own-5-5-3-0b-k1-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "c06-first-step-angle"
+        "ref": "own-5-5-3-0b-k1-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "c12-kite-or-rhombus"
+        "ref": "own-5-5-3-0b-k3-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s01-bisect-47"
+        "ref": "own-5-5-3-0b-k3-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s02-same-from-arms"
+        "ref": "own-5-5-3-0b-k3-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s03-vertical-segment"
+        "ref": "c03-bisect-84",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "s02-same-from-arms",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "c06-first-step-angle",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-3-0b-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "c12-kite-or-rhombus",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-5-5-3-0b-k3-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "s01-bisect-47",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-5-5-3-0b-k1-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-5-5-3-0b-k4-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-5-5-3-0b-k4-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-5-5-3-0b-k4-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-5-5-3-0b-k2-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-5-5-3-0b-k2-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-5-5-3-0b-k2-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-3-0b-k2-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s03-vertical-segment",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-5-5-3-0b-k4-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

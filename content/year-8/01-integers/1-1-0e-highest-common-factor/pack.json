@@ -251,50 +251,320 @@
         "value": 180,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-1-1-1-0e-k1-1",
+      "stem_md": "Work out the highest common factor of $24$ and $36$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write both numbers as products of primes, and take the primes they share.\n\n$24 = 2^3 \\times 3$ and $36 = 2^2 \\times 3^2$.\n\nThe shared part is $2^2 \\times 3$, which is $12$.\n\nThe answer is **$12$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k1-2",
+      "stem_md": "Work out the highest common factor of $40$ and $60$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write both numbers as products of primes, and take the primes they share.\n\n$40 = 2^3 \\times 5$ and $60 = 2^2 \\times 3 \\times 5$.\n\nThe shared part is $2^2 \\times 5$, which is $20$.\n\nThe answer is **$20$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k1-3",
+      "stem_md": "Work out the highest common factor of $28$ and $70$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write both numbers as products of primes, and take the primes they share.\n\n$28 = 2^2 \\times 7$ and $70 = 2 \\times 5 \\times 7$.\n\nThe shared part is $2 \\times 7$, which is $14$.\n\nThe answer is **$14$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k1-4",
+      "stem_md": "Work out the highest common factor of $45$ and $75$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write both numbers as products of primes, and take the primes they share.\n\n$45 = 3^2 \\times 5$ and $75 = 3 \\times 5^2$.\n\nThe shared part is $3 \\times 5$, which is $15$.\n\nThe answer is **$15$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k2-1",
+      "stem_md": "Hana divides $18$ and $48$ by their highest common factor. Which two numbers does she get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the biggest number that divides both.\n\nThe highest common factor of $18$ and $48$ is $6$.\n\n$18 \\div 6 = 3$ and $48 \\div 6 = 8$. These two share no factor but $1$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$ and $3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$12$ and $42$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ and $16$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3$ and $8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k2-2",
+      "stem_md": "Hana divides $32$ and $56$ by their highest common factor. Which two numbers does she get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the biggest number that divides both.\n\nThe highest common factor of $32$ and $56$ is $8$.\n\n$32 \\div 8 = 4$ and $56 \\div 8 = 7$. These two share no factor but $1$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ and $7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$ and $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$16$ and $28$"
+        },
+        {
+          "id": "d",
+          "text_md": "$24$ and $48$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k2-3",
+      "stem_md": "Hana divides $27$ and $63$ by their highest common factor. Which two numbers does she get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the biggest number that divides both.\n\nThe highest common factor of $27$ and $63$ is $9$.\n\n$27 \\div 9 = 3$ and $63 \\div 9 = 7$. These two share no factor but $1$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9$ and $3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$18$ and $54$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$ and $7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9$ and $21$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k2-4",
+      "stem_md": "Hana divides $30$ and $105$ by their highest common factor. Which two numbers does she get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the biggest number that divides both.\n\nThe highest common factor of $30$ and $105$ is $15$.\n\n$30 \\div 15 = 2$ and $105 \\div 15 = 7$. These two share no factor but $1$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15$ and $90$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15$ and $2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$ and $7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$ and $35$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k3-1",
+      "stem_md": "Salma has $48$ pens and $60$ pencils. She makes bags that are all the same and uses everything. What is the greatest number of bags she can make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The number of bags must divide both $48$ and $60$, and it must be as big as possible. So find the highest common factor.\n\n$48 = 2^4 \\times 3$ and $60 = 2^2 \\times 3 \\times 5$, and they share $2^2 \\times 3$.\n\nThat gives $12$ bags.\n\nThe answer is **$12$** bags.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["bags"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k3-2",
+      "stem_md": "Salma has $54$ dates and $72$ figs. She makes bags that are all the same and uses everything. What is the greatest number of bags she can make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The number of bags must divide both $54$ and $72$, and it must be as big as possible. So find the highest common factor.\n\n$54 = 2 \\times 3^3$ and $72 = 2^3 \\times 3^2$, and they share $2 \\times 3^2$.\n\nThat gives $18$ bags.\n\nThe answer is **$18$** bags.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["bags"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k3-3",
+      "stem_md": "Salma has $42$ red beads and $70$ blue beads. She makes bags that are all the same and uses everything. What is the greatest number of bags she can make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The number of bags must divide both $42$ and $70$, and it must be as big as possible. So find the highest common factor.\n\n$42 = 2 \\times 3 \\times 7$ and $70 = 2 \\times 5 \\times 7$, and they share $2 \\times 7$.\n\nThat gives $14$ bags.\n\nThe answer is **$14$** bags.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["bags"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k3-4",
+      "stem_md": "Salma has $80$ stickers and $64$ cards. She makes bags that are all the same and uses everything. What is the greatest number of bags she can make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The number of bags must divide both $80$ and $64$, and it must be as big as possible. So find the highest common factor.\n\n$80 = 2^4 \\times 5$ and $64 = 2^6$, and they share $2^4$.\n\nThat gives $16$ bags.\n\nThe answer is **$16$** bags.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["bags"]
+      }
     }
   ],
   "quiz": {
     "title": "Highest common factor: quiz",
     "questions": [
       {
-        "ref": "fmp-26-which-method",
+        "ref": "own-1-1-1-0e-k2-1",
         "marks": 1,
         "slot": 1
       },
       {
-        "ref": "bank-t245-3",
-        "marks": 2,
+        "ref": "own-1-1-1-0e-k2-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-1-1-1-0e-k2-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-1-1-1-0e-k1-1",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "bank-t245-4",
-        "marks": 2,
+        "ref": "own-1-1-1-0e-k1-2",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "fmp-08-hcf-48-180",
-        "marks": 2,
+        "ref": "own-1-1-1-0e-k1-3",
+        "marks": 1,
         "slot": 3
       },
       {
-        "ref": "fmp-14-gift-bags",
-        "marks": 2,
+        "ref": "own-1-1-1-0e-k1-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "fmp-26-which-method",
+        "marks": 1,
         "slot": 4
       },
       {
-        "ref": "bank-t001-1",
+        "ref": "own-1-1-1-0e-k2-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t245-1",
         "marks": 2,
         "slot": 5
       },
       {
-        "ref": "bank-t001-2",
+        "ref": "bank-t245-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t245-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-1-1-1-0e-k3-1",
         "marks": 2,
         "slot": 6
       },
       {
-        "ref": "bank-t001-3",
+        "ref": "own-1-1-1-0e-k3-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-1-0e-k3-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t001-1",
         "marks": 2,
         "slot": 7
+      },
+      {
+        "ref": "bank-t001-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t001-3",
+        "marks": 2,
+        "slot": 8
       },
       {
         "ref": "bank-t001-4",
@@ -302,12 +572,22 @@
         "slot": 8
       },
       {
-        "ref": "bank-t245-1",
+        "ref": "fmp-08-hcf-48-180",
         "marks": 2,
         "slot": 9
       },
       {
-        "ref": "bank-t245-2",
+        "ref": "bank-t245-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fmp-14-gift-bags",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-1-1-1-0e-k3-4",
         "marks": 2,
         "slot": 10
       }

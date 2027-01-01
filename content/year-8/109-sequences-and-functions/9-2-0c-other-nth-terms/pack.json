@@ -591,48 +591,111 @@
         "accepted": ["n^3+5"],
         "form": "formula"
       }
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-1",
+      "stem_md": "The $n$th term of a sequence is $n^3 + 1$. Work out term number $3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $3$ in the place of $n$. The cube is $3 \\times 3 \\times 3 = 27$, not $3 \\times 3$.\n\nThen add $1$.\n\nThe answer is **$28$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28
+      }
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-2",
+      "stem_md": "The $n$th term of a sequence is $n^3 - 4$. Work out term number $2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $2$ in the place of $n$. The cube is $2 \\times 2 \\times 2 = 8$, not $2 \\times 3$.\n\nThen subtract $4$.\n\nThe answer is **$4$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-3",
+      "stem_md": "The $n$th term of a sequence is $n^3 + 10$. Work out term number $4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $4$ in the place of $n$. The cube is $4 \\times 4 \\times 4 = 64$, not $4 \\times 3$.\n\nThen add $10$.\n\nThe answer is **$74$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 74
+      }
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-4",
+      "stem_md": "The $n$th term of a sequence is $n^3$. Work out term number $5$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $5$ in the place of $n$. The cube is $5 \\times 5 \\times 5 = 125$, not $5 \\times 3$.\n\nThe answer is **$125$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 125
+      }
     }
   ],
   "quiz": {
     "title": "Other nth terms: quiz",
     "questions": [
       {
-        "ref": "bank-t303-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t303-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t304-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t304-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
         "ref": "bank-t157-1",
         "marks": 1,
-        "slot": 3
+        "slot": 1
       },
       {
         "ref": "bank-t157-2",
         "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t303-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t303-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t303-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t304-1",
+        "marks": 1,
         "slot": 3
       },
       {
-        "ref": "bank-t157-3",
+        "ref": "bank-t304-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t304-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-109-9-2-0c-k1-1",
         "marks": 1,
         "slot": 4
       },
       {
-        "ref": "bank-t157-4",
+        "ref": "own-109-9-2-0c-k1-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-109-9-2-0c-k1-3",
         "marks": 1,
         "slot": 4
       },
@@ -642,7 +705,7 @@
         "slot": 5
       },
       {
-        "ref": "bank-t303-4",
+        "ref": "bank-t157-4",
         "marks": 1,
         "slot": 5
       },
@@ -652,7 +715,7 @@
         "slot": 6
       },
       {
-        "ref": "bank-t304-4",
+        "ref": "bank-t303-4",
         "marks": 1,
         "slot": 6
       },
@@ -662,7 +725,7 @@
         "slot": 7
       },
       {
-        "ref": "bank-t303-3",
+        "ref": "bank-t304-4",
         "marks": 1,
         "slot": 7
       },
@@ -672,12 +735,17 @@
         "slot": 8
       },
       {
-        "ref": "bank-t304-3",
+        "ref": "own-109-9-2-0c-k1-4",
         "marks": 1,
         "slot": 8
       },
       {
         "ref": "s11-n-over-three",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t157-3",
         "marks": 1,
         "slot": 9
       },

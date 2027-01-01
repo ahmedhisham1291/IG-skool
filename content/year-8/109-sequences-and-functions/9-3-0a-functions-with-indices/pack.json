@@ -404,6 +404,54 @@
         "value": 98,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-1",
+      "stem_md": "A function is $y = x^2 + 7$. The input $x$ is positive, and the output is $32$.\n\nWork out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps from the end: first subtract $7$.\n\n$32 - 7 = 25$.\n\nThen undo the square: take the positive square root of $25$.\n\nThe answer is **$5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-2",
+      "stem_md": "A function is $y = x^2 - 2$. The input $x$ is positive, and the output is $7$.\n\nWork out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps from the end: first add $2$.\n\n$7 + 2 = 9$.\n\nThen undo the square: take the positive square root of $9$.\n\nThe answer is **$3$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-3",
+      "stem_md": "A function is $y = x^2 + 4$. The input $x$ is positive, and the output is $40$.\n\nWork out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps from the end: first subtract $4$.\n\n$40 - 4 = 36$.\n\nThen undo the square: take the positive square root of $36$.\n\nThe answer is **$6$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-4",
+      "stem_md": "A function is $y = x^2 - 9$. The input $x$ is positive, and the output is $7$.\n\nWork out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps from the end: first add $9$.\n\n$7 + 9 = 16$.\n\nThen undo the square: take the positive square root of $16$.\n\nThe answer is **$4$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
     }
   ],
   "quiz": {
@@ -417,15 +465,30 @@
       {
         "ref": "fn14-square-table",
         "marks": 1,
-        "slot": 2
+        "slot": 1
       },
       {
         "ref": "bank-t305-1",
         "marks": 2,
-        "slot": 3
+        "slot": 2
       },
       {
         "ref": "bank-t305-2",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "own-109-9-3-0a-k1-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "own-109-9-3-0a-k1-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "own-109-9-3-0a-k1-3",
         "marks": 2,
         "slot": 3
       },
@@ -485,12 +548,17 @@
         "slot": 9
       },
       {
-        "ref": "bank-t305-3",
+        "ref": "own-109-9-3-0a-k1-4",
         "marks": 2,
         "slot": 9
       },
       {
         "ref": "fn67-square-plus-or-minus",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t305-3",
         "marks": 2,
         "slot": 10
       }

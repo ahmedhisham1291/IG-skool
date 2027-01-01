@@ -138,19 +138,769 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "distance-time graphs", "24-hour clock"]
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-1",
+      "stem_md": "The graph shows a walk from home to a shop and back.\n\nFor how many minutes is the distance from home not changing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance does not change where the graph is flat.\n\nThe flat part begins at $10$ minutes and ends at $25$ minutes. Subtract.\n\nThe answer is **$15$** minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 2],
+              [25, 2],
+              [40, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-2",
+      "stem_md": "The graph shows a walk from home to a shop and back.\n\nFor how many minutes is the distance from home not changing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance does not change where the graph is flat.\n\nThe flat part begins at $20$ minutes and ends at $30$ minutes. Subtract.\n\nThe answer is **$10$** minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 3],
+              [30, 3],
+              [45, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-3",
+      "stem_md": "The graph shows a walk from home to a shop and back.\n\nFor how many minutes is the distance from home not changing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance does not change where the graph is flat.\n\nThe flat part begins at $15$ minutes and ends at $35$ minutes. Subtract.\n\nThe answer is **$20$** minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [15, 4],
+              [35, 4],
+              [50, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k1-4",
+      "stem_md": "The graph shows a walk from home to a shop and back.\n\nFor how many minutes is the distance from home not changing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance does not change where the graph is flat.\n\nThe flat part begins at $5$ minutes and ends at $20$ minutes. Subtract.\n\nThe answer is **$15$** minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 1],
+              [20, 1],
+              [35, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-1",
+      "stem_md": "The graph shows a bike ride from home. There is one stop on the way.\n\nHow far is the ride after the stop, in km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The stop is the flat part, from $10$ to $20$ minutes, at $2$ km from home.\n\nThe ride ends at $5$ km. The part after the stop is the difference.\n\nThe answer is **$3$** km.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["km"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 2],
+              [20, 2],
+              [30, 5]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 - 2 = 3"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-2",
+      "stem_md": "The graph shows a bike ride from home. There is one stop on the way.\n\nHow far is the ride after the stop, in km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The stop is the flat part, from $15$ to $25$ minutes, at $3$ km from home.\n\nThe ride ends at $4$ km. The part after the stop is the difference.\n\nThe answer is **$1$** km.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
+        "units": ["km"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [15, 3],
+              [25, 3],
+              [40, 4]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4 - 3 = 1"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-3",
+      "stem_md": "The graph shows a bike ride from home. There is one stop on the way.\n\nHow far is the ride after the stop, in km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The stop is the flat part, from $10$ to $30$ minutes, at $1$ km from home.\n\nThe ride ends at $5$ km. The part after the stop is the difference.\n\nThe answer is **$4$** km.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["km"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 1],
+              [30, 1],
+              [45, 5]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 - 1 = 4"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k2-4",
+      "stem_md": "The graph shows a bike ride from home. There is one stop on the way.\n\nHow far is the ride after the stop, in km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The stop is the flat part, from $20$ to $30$ minutes, at $2$ km from home.\n\nThe ride ends at $6$ km. The part after the stop is the difference.\n\nThe answer is **$4$** km.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["km"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 6,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 2],
+              [30, 2],
+              [50, 6]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 - 2 = 4"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-1",
+      "stem_md": "On a graph of distance from home against time, one part goes down to zero. What does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height of the graph is the distance from home, not the height of the road.\n\nWhen the distance becomes smaller, the person comes nearer to home.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Going back home"
+        },
+        {
+          "id": "b",
+          "text_md": "Going down a hill"
+        },
+        {
+          "id": "c",
+          "text_md": "Standing still"
+        },
+        {
+          "id": "d",
+          "text_md": "Going faster and faster"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-2",
+      "stem_md": "A graph shows the water in a bath. First it goes up, then it is flat, then it goes down. What is the flat part?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height of the graph is the amount of water.\n\nFlat means that the amount does not change. At the flat part it is not zero.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The bath is empty"
+        },
+        {
+          "id": "b",
+          "text_md": "The tap is off and no water leaves"
+        },
+        {
+          "id": "c",
+          "text_md": "Water runs in"
+        },
+        {
+          "id": "d",
+          "text_md": "Water runs out"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-3",
+      "stem_md": "On a distance-time graph, the second part is steeper than the first. What does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Steep means that the distance changes a lot in a short time.\n\nThat is a greater speed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The second part was slower"
+        },
+        {
+          "id": "b",
+          "text_md": "The road went up"
+        },
+        {
+          "id": "c",
+          "text_md": "The second part was faster"
+        },
+        {
+          "id": "d",
+          "text_md": "The second part was longer"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k3-4",
+      "stem_md": "A graph shows a phone battery. It falls slowly for $3$ hours, then quickly for $1$ hour, then it rises. When was the phone charged?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the charge in the battery.\n\nIt gets more charge only where the graph goes up.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "In the last part"
+        },
+        {
+          "id": "b",
+          "text_md": "In the first part"
+        },
+        {
+          "id": "c",
+          "text_md": "Never"
+        },
+        {
+          "id": "d",
+          "text_md": "In the second part"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-1",
+      "stem_md": "Ziad walks to school. He takes $20$ minutes to go to a shop, stays there for $10$ minutes, and then walks for $30$ minutes more. He leaves home at $07{:}00$.\n\nHow many minutes after $07{:}00$ does the last part of his distance-time graph begin?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "His graph has three parts: a rising one, a flat one and a rising one.\n\nThe last one begins when the first two are over: $20 + 10 = 30$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-2",
+      "stem_md": "Ziad walks to school. He takes $30$ minutes to go to a shop, stays there for $15$ minutes, and then walks for $50$ minutes more. He leaves home at $07{:}00$.\n\nHow many minutes after $07{:}00$ does the last part of his distance-time graph begin?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "His graph has three parts: a rising one, a flat one and a rising one.\n\nThe last one begins when the first two are over: $30 + 15 = 45$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-3",
+      "stem_md": "Ziad walks to school. He takes $15$ minutes to go to a shop, stays there for $20$ minutes, and then walks for $25$ minutes more. He leaves home at $07{:}00$.\n\nHow many minutes after $07{:}00$ does the last part of his distance-time graph begin?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "His graph has three parts: a rising one, a flat one and a rising one.\n\nThe last one begins when the first two are over: $15 + 20 = 35$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k4-4",
+      "stem_md": "Ziad walks to school. He takes $10$ minutes to go to a shop, stays there for $5$ minutes, and then walks for $40$ minutes more. He leaves home at $07{:}00$.\n\nHow many minutes after $07{:}00$ does the last part of his distance-time graph begin?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "His graph has three parts: a rising one, a flat one and a rising one.\n\nThe last one begins when the first two are over: $10 + 5 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-1",
+      "stem_md": "A graph of height against time has three parts: up, flat, down. Which story fits?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the graph from left to right, one part at a time.\n\nUp means that the height grows, flat means that nothing changes, and down means that it gets smaller.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A lift waits, goes up, and waits again"
+        },
+        {
+          "id": "b",
+          "text_md": "A lift goes up, waits, and comes down"
+        },
+        {
+          "id": "c",
+          "text_md": "A lift goes down, waits, and goes up"
+        },
+        {
+          "id": "d",
+          "text_md": "A lift goes up twice without a stop"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-2",
+      "stem_md": "A tank is filled quickly, then slowly, and then it stays full. What does its graph look like?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height of the graph is the amount of water.\n\nQuick filling is a steep part, slow filling a less steep part. When nothing changes, the graph is flat.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Less steep up, steep up, flat"
+        },
+        {
+          "id": "b",
+          "text_md": "Steep up, flat, steep down"
+        },
+        {
+          "id": "c",
+          "text_md": "Steep up, less steep up, flat"
+        },
+        {
+          "id": "d",
+          "text_md": "Flat, steep up, less steep up"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-3",
+      "stem_md": "How many parts does the distance-time graph of this trip have? Drive for an hour, stop for lunch, drive on faster, stop at the sea.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A new part begins each time the speed changes.\n\nCount them: driving, lunch, faster driving, the stop at the end.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0a-k5-4",
+      "stem_md": "Two straight parts of a distance-time graph have the same steepness. What is the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The steepness says how much the distance changes in each unit of time.\n\nThat is the speed. One part can still be longer than the other.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The speed"
+        },
+        {
+          "id": "b",
+          "text_md": "The time"
+        },
+        {
+          "id": "c",
+          "text_md": "The distance"
+        },
+        {
+          "id": "d",
+          "text_md": "The place"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Graphs with several parts: quiz",
     "questions": [
       {
-        "ref": "ig01-stop-length"
+        "ref": "own-11-11-4-0a-k1-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "ig02-flat-part"
+        "ref": "own-11-11-4-0a-k1-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "ig40-stop-spare"
+        "ref": "own-11-11-4-0a-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-11-11-4-0a-k3-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-11-11-4-0a-k3-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-11-11-4-0a-k3-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-11-11-4-0a-k5-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-11-11-4-0a-k5-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-11-11-4-0a-k5-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ig01-stop-length",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-11-11-4-0a-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ig02-flat-part",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-11-11-4-0a-k3-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ig40-stop-spare",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-11-11-4-0a-k5-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-11-11-4-0a-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-11-11-4-0a-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-11-11-4-0a-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-11-11-4-0a-k2-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-11-11-4-0a-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-11-11-4-0a-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-11-11-4-0a-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-11-11-4-0a-k4-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

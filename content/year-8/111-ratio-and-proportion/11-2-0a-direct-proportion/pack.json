@@ -66,26 +66,406 @@
         "unit_asked": true,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-111-11-2-0a-k1-1",
+      "stem_md": "$4$ notebooks cost $60$ pounds. How many pounds do $7$ of them cost?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The cost grows in the same way as the number: this is direct proportion. Find the cost of one first.\n\n$60 \\div 4 = 15$ for one, and then multiply by $7$.\n\nThe answer is **$105$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 105,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k1-2",
+      "stem_md": "$6$ notebooks cost $150$ pounds. How many pounds do $10$ of them cost?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The cost grows in the same way as the number: this is direct proportion. Find the cost of one first.\n\n$150 \\div 6 = 25$ for one, and then multiply by $10$.\n\nThe answer is **$250$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 250,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k1-3",
+      "stem_md": "$5$ notebooks cost $35$ pounds. How many pounds do $12$ of them cost?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The cost grows in the same way as the number: this is direct proportion. Find the cost of one first.\n\n$35 \\div 5 = 7$ for one, and then multiply by $12$.\n\nThe answer is **$84$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 84,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k1-4",
+      "stem_md": "$8$ notebooks cost $200$ pounds. How many pounds do $3$ of them cost?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The cost grows in the same way as the number: this is direct proportion. Find the cost of one first.\n\n$200 \\div 8 = 25$ for one, and then multiply by $3$.\n\nThe answer is **$75$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k2-1",
+      "stem_md": "Which two quantities are in direct proportion?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In direct proportion, twice as much of one gives twice as much of the other.\n\nTest each pair with \"twice as many\".",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of workers and the time for a job"
+        },
+        {
+          "id": "b",
+          "text_md": "The speed of a car and the time of a trip"
+        },
+        {
+          "id": "c",
+          "text_md": "The number of equal coins and their total mass"
+        },
+        {
+          "id": "d",
+          "text_md": "The age of a child and its height"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k2-2",
+      "stem_md": "$y$ is directly proportional to $x$. What happens to $y$ when $x$ is multiplied by $3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The ratio between the two never changes.\n\nSo whatever you multiply one by, you must multiply the other by too.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is divided by $3$"
+        },
+        {
+          "id": "b",
+          "text_md": "It goes up by $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "It is multiplied by $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "It stays the same"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k2-3",
+      "stem_md": "What does the graph of two quantities in direct proportion look like?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For nothing of the first there is nothing of the second, so the graph starts at zero.\n\nEqual steps in one give equal steps in the other.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A straight line through $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A straight line that starts above $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A flat line"
+        },
+        {
+          "id": "d",
+          "text_md": "A curve that goes down"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k2-4",
+      "stem_md": "A taxi costs $10$ pounds to start and $4$ pounds for each kilometre. Is the cost in direct proportion to the distance?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare $5$ km and $10$ km: $30$ pounds and $50$ pounds.\n\nThe distance doubled, but the cost did not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because it grows by $4$ each time"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because $10$ is greater than $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because the graph is a straight line"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because of the fixed $10$ pounds"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k3-1",
+      "stem_md": "A recipe for $4$ people needs $250$ g of rice. How many grams of rice are needed for $10$ people?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the amount for one person: $250 \\div 4 = 62.5$.\n\nThen multiply by $10$. Check: more people need more rice.\n\nThe answer is **$625$** g.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 625,
+        "units": ["g", "grams"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k3-2",
+      "stem_md": "A recipe for $6$ people needs $300$ g of rice. How many grams of rice are needed for $15$ people?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the amount for one person: $300 \\div 6 = 50$.\n\nThen multiply by $15$. Check: more people need more rice.\n\nThe answer is **$750$** g.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 750,
+        "units": ["g", "grams"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k3-3",
+      "stem_md": "A recipe for $3$ people needs $180$ g of rice. How many grams of rice are needed for $8$ people?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the amount for one person: $180 \\div 3 = 60$.\n\nThen multiply by $8$. Check: more people need more rice.\n\nThe answer is **$480$** g.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 480,
+        "units": ["g", "grams"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k3-4",
+      "stem_md": "A recipe for $7$ people needs $420$ g of rice. How many grams of rice are needed for $9$ people?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the amount for one person: $420 \\div 7 = 60$.\n\nThen multiply by $9$. Check: more people need more rice.\n\nThe answer is **$540$** g.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 540,
+        "units": ["g", "grams"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-1",
+      "stem_md": "A car uses $12$ litres of fuel for $90$ km. How many litres does it use for $30$ km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $12 \\div 90$ litres, so for $30$ km it uses $12 \\times 30 \\div 90$.\n\nThe answer is **$4$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["litres", "l"],
+        "form": "number",
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-2",
+      "stem_md": "A car uses $15$ litres of fuel for $240$ km. How many litres does it use for $64$ km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $15 \\div 240$ litres, so for $64$ km it uses $15 \\times 64 \\div 240$.\n\nThe answer is **$4$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["litres", "l"],
+        "form": "number",
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-3",
+      "stem_md": "A car uses $8$ litres of fuel for $100$ km. How many litres does it use for $75$ km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $8 \\div 100$ litres, so for $75$ km it uses $8 \\times 75 \\div 100$.\n\nThe answer is **$6$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["litres", "l"],
+        "form": "number",
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-4",
+      "stem_md": "A car uses $25$ litres of fuel for $400$ km. How many litres does it use for $112$ km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $25 \\div 400$ litres, so for $112$ km it uses $25 \\times 112 \\div 400$.\n\nThe answer is **$7$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["litres", "l"],
+        "form": "number",
+        "unit_asked": true
+      }
     }
   ],
   "quiz": {
     "title": "Direct proportion: practice",
     "questions": [
       {
+        "ref": "own-111-11-2-0a-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-111-11-2-0a-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-111-11-2-0a-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-111-11-2-0a-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-111-11-2-0a-k2-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-111-11-2-0a-k2-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-111-11-2-0a-k2-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-111-11-2-0a-k2-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
         "ref": "bank-t228-1",
-        "marks": 2
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "bank-t228-2",
-        "marks": 2
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "bank-t228-3",
-        "marks": 2
+        "marks": 2,
+        "slot": 6
       },
       {
         "ref": "bank-t228-4",
-        "marks": 2
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-111-11-2-0a-k3-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-111-11-2-0a-k3-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-111-11-2-0a-k3-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-111-11-2-0a-k3-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-111-11-2-0a-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-111-11-2-0a-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-111-11-2-0a-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-111-11-2-0a-k4-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

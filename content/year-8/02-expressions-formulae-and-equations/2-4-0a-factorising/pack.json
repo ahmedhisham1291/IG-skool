@@ -238,6 +238,110 @@
       "answer_key": {
         "correct": "b"
       }
+    },
+    {
+      "ref": "own-2-2-4-0a-k1-1",
+      "stem_md": "Factorise $5x + 15$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the highest number that divides both terms: $5$. Write it in front of a bracket.\n\nDivide each term by $5$ to find what stays inside. Expand to check.\n\nThe answer is **$5(x + 3)$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5(x+3)"],
+        "form": "factorised"
+      }
+    },
+    {
+      "ref": "own-2-2-4-0a-k1-2",
+      "stem_md": "Factorise $7n - 14$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the highest number that divides both terms: $7$. Write it in front of a bracket.\n\nDivide each term by $7$ to find what stays inside. Expand to check.\n\nThe answer is **$7(n - 2)$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7(n-2)"],
+        "form": "factorised"
+      }
+    },
+    {
+      "ref": "own-2-2-4-0a-k1-3",
+      "stem_md": "Factorise $4y + 36$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the highest number that divides both terms: $4$. Write it in front of a bracket.\n\nDivide each term by $4$ to find what stays inside. Expand to check.\n\nThe answer is **$4(y + 9)$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4(y+9)"],
+        "form": "factorised"
+      }
+    },
+    {
+      "ref": "own-2-2-4-0a-k1-4",
+      "stem_md": "Factorise $3k - 24$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the highest number that divides both terms: $3$. Write it in front of a bracket.\n\nDivide each term by $3$ to find what stays inside. Expand to check.\n\nThe answer is **$3(k - 8)$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3(k-8)"],
+        "form": "factorised"
+      }
+    },
+    {
+      "ref": "own-2-2-4-0a-k2-1",
+      "stem_md": "Factorise $15x^2 + 20x$ fully.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the numbers and at the letters. The highest common factor of $15$ and $20$ is $5$, and both terms hold $x$.\n\nSo $5x$ goes in front. Divide each term by it: $3x$ and $4$.\n\nThe answer is **$5x(3x + 4)$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5x(3x+4)"],
+        "form": "factorised"
+      }
+    },
+    {
+      "ref": "own-2-2-4-0a-k2-2",
+      "stem_md": "Factorise $12m^2 + 18m$ fully.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the numbers and at the letters. The highest common factor of $12$ and $18$ is $6$, and both terms hold $m$.\n\nSo $6m$ goes in front. Divide each term by it: $2m$ and $3$.\n\nThe answer is **$6m(2m + 3)$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6m(2m+3)"],
+        "form": "factorised"
+      }
+    },
+    {
+      "ref": "own-2-2-4-0a-k2-3",
+      "stem_md": "Factorise $14y^2 + 21y$ fully.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the numbers and at the letters. The highest common factor of $14$ and $21$ is $7$, and both terms hold $y$.\n\nSo $7y$ goes in front. Divide each term by it: $2y$ and $3$.\n\nThe answer is **$7y(2y + 3)$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7y(2y+3)"],
+        "form": "factorised"
+      }
+    },
+    {
+      "ref": "own-2-2-4-0a-k2-4",
+      "stem_md": "Factorise $24t^2 + 16t$ fully.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the numbers and at the letters. The highest common factor of $24$ and $16$ is $8$, and both terms hold $t$.\n\nSo $8t$ goes in front. Divide each term by it: $3t$ and $2$.\n\nThe answer is **$8t(3t + 2)$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8t(3t+2)"],
+        "form": "factorised"
+      }
     }
   ],
   "quiz": {
@@ -251,55 +355,95 @@
       {
         "ref": "bank-t259-2",
         "marks": 1,
-        "slot": 2
+        "slot": 1
       },
       {
         "ref": "bank-t259-3",
         "marks": 1,
-        "slot": 3
+        "slot": 2
       },
       {
         "ref": "bank-t259-4",
         "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-2-2-4-0a-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-2-2-4-0a-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-2-2-4-0a-k1-3",
+        "marks": 1,
         "slot": 4
       },
       {
-        "ref": "bank-t258-1",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t258-2",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t258-3",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t258-4",
-        "marks": 2,
-        "slot": 6
+        "ref": "own-2-2-4-0a-k1-4",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "bank-t014-1",
         "marks": 2,
-        "slot": 7
+        "slot": 5
       },
       {
         "ref": "bank-t014-2",
         "marks": 2,
-        "slot": 8
+        "slot": 5
       },
       {
         "ref": "bank-t014-3",
         "marks": 2,
-        "slot": 9
+        "slot": 6
       },
       {
         "ref": "bank-t014-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t258-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t258-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t258-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t258-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-2-2-4-0a-k2-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-2-2-4-0a-k2-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-2-2-4-0a-k2-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-2-2-4-0a-k2-4",
         "marks": 2,
         "slot": 10
       }

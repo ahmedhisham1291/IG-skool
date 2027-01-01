@@ -914,6 +914,126 @@
         "decimal_places": 3,
         "form": "decimal"
       }
+    },
+    {
+      "ref": "own-7-7-1-0b-k1-1",
+      "stem_md": "Which decimal is equal to $\\frac{5}{11}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide: $5 \\div 11 = 0.4545...$\n\nSee which digits repeat. The dots go over the first and the last digit of the part that repeats, and only there.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{4}\\dot{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.4\\dot{5}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{5}\\dot{4}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.45$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0b-k1-2",
+      "stem_md": "Which decimal is equal to $\\frac{7}{9}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide: $7 \\div 9 = 0.777...$\n\nSee which digits repeat. The dots go over the first and the last digit of the part that repeats, and only there.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.\\dot{7}\\dot{9}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0b-k1-3",
+      "stem_md": "Which decimal is equal to $\\frac{5}{12}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide: $5 \\div 12 = 0.41666...$\n\nSee which digits repeat. The dots go over the first and the last digit of the part that repeats, and only there.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.4\\dot{1}\\dot{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.416$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{4}1\\dot{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.41\\dot{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0b-k1-4",
+      "stem_md": "Which decimal is equal to $\\frac{4}{15}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide: $4 \\div 15 = 0.2666...$\n\nSee which digits repeat. The dots go over the first and the last digit of the part that repeats, and only there.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.2\\dot{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.\\dot{2}6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{2}\\dot{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.26$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
@@ -930,67 +1050,87 @@
         "slot": 1
       },
       {
-        "ref": "p04-which-recurs",
+        "ref": "bank-t050-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-7-7-1-0b-k1-1",
         "marks": 1,
         "slot": 2
       },
       {
-        "ref": "r02-seven-thirtieths-dots",
+        "ref": "own-7-7-1-0b-k1-2",
         "marks": 1,
         "slot": 2
+      },
+      {
+        "ref": "own-7-7-1-0b-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-7-7-1-0b-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "p04-which-recurs",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "r01-two-elevenths-dots",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "p05-dot-two-digits",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
-        "ref": "r03-improper-sixths-dots",
+        "ref": "r02-seven-thirtieths-dots",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "p06-dot-meaning",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
-        "ref": "r04-hour-and-twenty",
+        "ref": "r03-improper-sixths-dots",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "p10-compare-four-recurring",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
-        "ref": "r05-remainder-comes-back",
+        "ref": "r04-hour-and-twenty",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "s05-order-list",
         "marks": 1,
-        "slot": 6
+        "slot": 7
       },
       {
-        "ref": "bank-t050-4",
+        "ref": "r05-remainder-comes-back",
         "marks": 1,
-        "slot": 6
+        "slot": 7
       },
       {
         "ref": "p16-calculator-last-digit",
         "marks": 1,
-        "slot": 7
+        "slot": 8
       },
       {
-        "ref": "bank-t050-3",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "r01-two-elevenths-dots",
+        "ref": "bank-t050-4",
         "marks": 1,
         "slot": 8
       },

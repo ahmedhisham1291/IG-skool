@@ -279,31 +279,461 @@
       },
       "solution_md": "First differences: $6$, $12$. The next first difference is $12 + 6 = 18$, so the next term is $23 + 18 = 41$. $35$ adds $12$ again, as if the sequence were linear.",
       "tags": ["sequences", "nth term", "level-2", "reasoning", "differences"]
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-1",
+      "stem_md": "A sequence begins $6, \\; 11, \\; 18, \\; 27$\n\nWhat is its second difference?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the differences of the terms: $5$, $7$, $9$.\n\nThen find the differences of these numbers. They are all equal.\n\nThe answer is **$2$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-2",
+      "stem_md": "A sequence begins $3, \\; 9, \\; 19, \\; 33$\n\nWhat is its second difference?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the differences of the terms: $6$, $10$, $14$.\n\nThen find the differences of these numbers. They are all equal.\n\nThe answer is **$4$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-3",
+      "stem_md": "A sequence begins $6, \\; 14, \\; 28, \\; 48$\n\nWhat is its second difference?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the differences of the terms: $8$, $14$, $20$.\n\nThen find the differences of these numbers. They are all equal.\n\nThe answer is **$6$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-4",
+      "stem_md": "A sequence begins $4, \\; 12, \\; 22, \\; 34$\n\nWhat is its second difference?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the differences of the terms: $8$, $10$, $12$.\n\nThen find the differences of these numbers. They are all equal.\n\nThe answer is **$2$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-1",
+      "stem_md": "What kind of sequence is $5, \\; 9, \\; 15, \\; 23, \\; 33$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the first differences: $4$, $6$, $8$, $10$.\n\nWhen they are equal, the sequence is linear. When they are not, look at the second differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Linear, because the first differences are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Linear, because the second differences are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Neither, because the first differences are not equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Quadratic, because the second differences are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-2",
+      "stem_md": "What kind of sequence is $9, \\; 16, \\; 23, \\; 30, \\; 37$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the first differences: $7$, $7$, $7$, $7$.\n\nWhen they are equal, the sequence is linear. When they are not, look at the second differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Quadratic, because the second differences are all $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither, because there are no squares"
+        },
+        {
+          "id": "c",
+          "text_md": "Quadratic, because the terms change"
+        },
+        {
+          "id": "d",
+          "text_md": "Linear, because the first differences are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-3",
+      "stem_md": "What kind of sequence is $6, \\; 11, \\; 20, \\; 33, \\; 50$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the first differences: $5$, $9$, $13$, $17$.\n\nWhen they are equal, the sequence is linear. When they are not, look at the second differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Quadratic, because the second differences are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither, because the first differences are not equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Linear, because the second differences are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Linear, because the first differences are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-4",
+      "stem_md": "What kind of sequence is $27, \\; 24, \\; 21, \\; 18, \\; 15$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the first differences: $-3$, $-3$, $-3$, $-3$.\n\nWhen they are equal, the sequence is linear. When they are not, look at the second differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Linear, because the first differences are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither, because there are no squares"
+        },
+        {
+          "id": "c",
+          "text_md": "Quadratic, because the second differences are all $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "Quadratic, because the terms change"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-1",
+      "stem_md": "The second differences of this sequence are equal.\n\n$5, \\; 11, \\; 19, \\; 29$\n\nWork out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first differences are $6$, $8$, $10$, and they go up by $2$ each time.\n\nSo the next one is $10 + 2 = 12$. Add it to the last term, $29$.\n\nThe answer is **$41$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-2",
+      "stem_md": "The second differences of this sequence are equal.\n\n$3, \\; 10, \\; 21, \\; 36$\n\nWork out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first differences are $7$, $11$, $15$, and they go up by $4$ each time.\n\nSo the next one is $15 + 4 = 19$. Add it to the last term, $36$.\n\nThe answer is **$55$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-3",
+      "stem_md": "The second differences of this sequence are equal.\n\n$7, \\; 8, \\; 11, \\; 16$\n\nWork out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first differences are $1$, $3$, $5$, and they go up by $2$ each time.\n\nSo the next one is $5 + 2 = 7$. Add it to the last term, $16$.\n\nThe answer is **$23$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 23
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-4",
+      "stem_md": "The second differences of this sequence are equal.\n\n$4, \\; 15, \\; 32, \\; 55$\n\nWork out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first differences are $11$, $17$, $23$, and they go up by $6$ each time.\n\nSo the next one is $23 + 6 = 29$. Add it to the last term, $55$.\n\nThe answer is **$84$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 84
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-1",
+      "stem_md": "The second differences of a sequence are all $0$. What do you know?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Second differences of $0$ mean that the first differences do not change.\n\nA sequence with equal first differences goes up or down in equal steps.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The sequence is quadratic"
+        },
+        {
+          "id": "b",
+          "text_md": "All the terms are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "The sequence is linear"
+        },
+        {
+          "id": "d",
+          "text_md": "All the terms are $0$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-2",
+      "stem_md": "What are the second differences of the sequence with $n$th term $n^2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the terms: $1$, $4$, $9$, $16$.\n\nThe first differences are $3$, $5$, $7$. See by how much they grow.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-3",
+      "stem_md": "Which sequence has the same second difference as $n^2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Adding $10$ moves every term up by the same amount, so the differences do not change.\n\nDoubling the terms doubles all the differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n^3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2n^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n^2 + 10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-4",
+      "stem_md": "The first three differences of a sequence are $4$, $7$ and $10$. What is the next difference, when the second difference stays the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The differences themselves go up in equal steps.\n\n$7 - 4 = 3$ and $10 - 7 = 3$, so add $3$ again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$13$"
+        },
+        {
+          "id": "c",
+          "text_md": "$14$"
+        },
+        {
+          "id": "d",
+          "text_md": "$17$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Second differences: quiz",
     "questions": [
       {
-        "ref": "q11-n-squared-plus-one"
+        "ref": "own-109-9-2-0b-k1-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q12-two-n-squared"
+        "ref": "own-109-9-2-0b-k1-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q21-first-differences"
+        "ref": "own-109-9-2-0b-k1-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q22-second-difference"
+        "ref": "own-109-9-2-0b-k2-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q25-which-quadratic"
+        "ref": "own-109-9-2-0b-k2-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q26-find-square-plus"
+        "ref": "own-109-9-2-0b-k2-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q28-cannot-be"
+        "ref": "own-109-9-2-0b-k4-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-109-9-2-0b-k4-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-109-9-2-0b-k4-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "q11-n-squared-plus-one",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "q26-find-square-plus",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "q12-two-n-squared",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "q28-cannot-be",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "q21-first-differences",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-109-9-2-0b-k1-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "q22-second-difference",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-109-9-2-0b-k2-4",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "q25-which-quadratic",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-109-9-2-0b-k4-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-109-9-2-0b-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-109-9-2-0b-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-109-9-2-0b-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-109-9-2-0b-k3-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

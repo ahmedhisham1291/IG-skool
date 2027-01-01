@@ -274,88 +274,164 @@
         "decimal_places": 1,
         "units": ["cm"]
       }
+    },
+    {
+      "ref": "own-8-8-2-0c-k1-1",
+      "stem_md": "The circumference of a circle is $31.4$ cm. Work out its diameter, in cm. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The circumference is $\\pi$ times the diameter, so undo the multiplication.\n\n$31.4 \\div 3.14 = 10$. Half of this would be the radius.\n\nThe answer is **$10$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-8-8-2-0c-k1-2",
+      "stem_md": "The circumference of a circle is $62.8$ cm. Work out its diameter, in cm. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The circumference is $\\pi$ times the diameter, so undo the multiplication.\n\n$62.8 \\div 3.14 = 20$. Half of this would be the radius.\n\nThe answer is **$20$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-8-8-2-0c-k1-3",
+      "stem_md": "The circumference of a circle is $47.1$ cm. Work out its diameter, in cm. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The circumference is $\\pi$ times the diameter, so undo the multiplication.\n\n$47.1 \\div 3.14 = 15$. Half of this would be the radius.\n\nThe answer is **$15$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-8-8-2-0c-k1-4",
+      "stem_md": "The circumference of a circle is $15.7$ cm. Work out its diameter, in cm. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The circumference is $\\pi$ times the diameter, so undo the multiplication.\n\n$15.7 \\div 3.14 = 5$. Half of this would be the radius.\n\nThe answer is **$5$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"],
+        "unit_asked": true
+      }
     }
   ],
   "quiz": {
     "title": "Diameter from circumference: quiz",
     "questions": [
       {
+        "ref": "own-8-8-2-0c-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-8-8-2-0c-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-8-8-2-0c-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-8-8-2-0c-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
         "ref": "bank-t054-1",
         "marks": 2,
-        "slot": 1
+        "slot": 3
       },
       {
         "ref": "bank-t054-2",
         "marks": 2,
-        "slot": 1
+        "slot": 3
       },
       {
         "ref": "c10-backwards-d-314",
-        "marks": 2,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t054-4",
-        "marks": 2,
-        "slot": 2
-      },
-      {
-        "ref": "e08-backwards-d",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t054-3",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "s04-backwards-radius-314",
         "marks": 2,
         "slot": 4
       },
       {
         "ref": "s08-ring-mm",
         "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "e08-backwards-d",
+        "marks": 2,
         "slot": 5
       },
       {
-        "ref": "bank-t055-3",
-        "marks": 3,
+        "ref": "bank-t054-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "s04-backwards-radius-314",
+        "marks": 2,
         "slot": 6
       },
       {
-        "ref": "bank-t055-4",
-        "marks": 3,
+        "ref": "bank-t054-3",
+        "marks": 2,
         "slot": 6
-      },
-      {
-        "ref": "bank-t320-1",
-        "marks": 3,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t320-2",
-        "marks": 3,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t320-3",
-        "marks": 3,
-        "slot": 8
-      },
-      {
-        "ref": "bank-t320-4",
-        "marks": 3,
-        "slot": 8
       },
       {
         "ref": "bank-t055-1",
         "marks": 3,
-        "slot": 9
+        "slot": 7
       },
       {
         "ref": "bank-t055-2",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t055-3",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t055-4",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t320-1",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t320-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t320-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t320-4",
         "marks": 3,
         "slot": 10
       }

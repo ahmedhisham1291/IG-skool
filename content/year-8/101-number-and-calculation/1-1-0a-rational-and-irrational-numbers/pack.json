@@ -230,68 +230,348 @@
         "value": 7,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-101-1-1-0a-k1-1",
+      "stem_md": "Which of these numbers is rational?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rational number can be written as a fraction of two integers. A root is rational only when the number under it is a perfect square.\n\n$81 = 9^2$, but $80$ and $8$ are not perfect squares.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\pi$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt{81}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt{80}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k1-2",
+      "stem_md": "Which of these numbers is irrational?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An irrational number has a decimal that never ends and never repeats.\n\n$\\sqrt{49} = 7$. A recurring decimal is a fraction. $50$ is not a perfect square.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.\\dot{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-\\frac{5}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{49}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt{50}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k1-3",
+      "stem_md": "Which of these numbers is rational?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A cube root is rational when the number under it is a perfect cube.\n\n$3^3 = 27$. But $27$ is not a perfect square, and $9$ is not a perfect cube.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt[3]{27}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt[3]{9}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2\\pi$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt{27}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k1-4",
+      "stem_md": "Which of these numbers is irrational?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Adding a whole number to an irrational number leaves it irrational.\n\n$\\sqrt{16} = 4$ and $\\sqrt{9} = 3$ are whole, but $10$ is not a perfect square.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{9} - 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1.37$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{16} + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt{10} + 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k2-1",
+      "stem_md": "Karim says: \"$0.\\dot{3}$ never ends, so it is irrational.\" Is he right?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Never ending is not enough: the digits must also never repeat.\n\nHere they repeat, and $1 \\div 3 = 0.333\\ldots$",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, it is equal to $\\frac{1}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "No, it is equal to $0.3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, every decimal that never ends is irrational"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, it cannot be written exactly"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k2-2",
+      "stem_md": "$x$ is irrational. What can you say about $x + 2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Suppose that $x + 2$ were a fraction. Then $x$ would be that fraction minus $2$, and that is a fraction too.\n\nThis cannot be, because $x$ is irrational.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It can be either"
+        },
+        {
+          "id": "b",
+          "text_md": "It is a whole number"
+        },
+        {
+          "id": "c",
+          "text_md": "It is rational"
+        },
+        {
+          "id": "d",
+          "text_md": "It is irrational"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k2-3",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for an example that breaks each sentence: $\\frac{1}{2}$, $\\sqrt{4}$ and $0.5$.\n\nAn integer $n$ can be written as $\\frac{n}{1}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every root is irrational"
+        },
+        {
+          "id": "b",
+          "text_md": "Every integer is rational"
+        },
+        {
+          "id": "c",
+          "text_md": "Every rational number is an integer"
+        },
+        {
+          "id": "d",
+          "text_md": "Every decimal is irrational"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k2-4",
+      "stem_md": "The side of a square is irrational. Which area can the square have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The side is the square root of the area.\n\n$9$, $25$ and $1$ are perfect squares, so their roots are whole.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ cm²"
+        },
+        {
+          "id": "b",
+          "text_md": "$25$ cm²"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$ cm²"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ cm²"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Rational and irrational numbers: practice",
     "questions": [
       {
-        "ref": "bank-t105-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t105-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t105-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t105-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
         "ref": "bank-t101-1",
         "marks": 1,
-        "slot": 3
+        "slot": 1
       },
       {
         "ref": "bank-t101-2",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
         "ref": "bank-t101-3",
         "marks": 1,
-        "slot": 5
+        "slot": 2
       },
       {
         "ref": "bank-t101-4",
         "marks": 1,
-        "slot": 6
+        "slot": 2
       },
       {
         "ref": "bank-t104-1",
         "marks": 1,
-        "slot": 7
+        "slot": 3
       },
       {
         "ref": "bank-t104-2",
         "marks": 1,
-        "slot": 8
+        "slot": 3
       },
       {
         "ref": "bank-t104-3",
         "marks": 1,
-        "slot": 9
+        "slot": 4
       },
       {
         "ref": "bank-t104-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t105-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t105-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t105-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t105-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-101-1-1-0a-k1-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-101-1-1-0a-k1-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-101-1-1-0a-k1-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-1-0a-k1-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-1-0a-k2-1",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "own-101-1-1-0a-k2-2",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "own-101-1-1-0a-k2-3",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "own-101-1-1-0a-k2-4",
         "marks": 1,
         "slot": 10
       }

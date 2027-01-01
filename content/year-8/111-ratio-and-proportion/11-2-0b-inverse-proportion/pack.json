@@ -242,88 +242,228 @@
         "unit_asked": true,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-111-11-2-0b-k1-1",
+      "stem_md": "$6$ taps fill a pool in $10$ hours. How long do $12$ of these taps need?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Twice as many taps bring twice as much water each hour.\n\nSo they need half of the time: this is inverse proportion.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20$ hours"
+        },
+        {
+          "id": "b",
+          "text_md": "$16$ hours"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$ hours"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$ hours"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0b-k1-2",
+      "stem_md": "Which two quantities are in inverse proportion?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In inverse proportion, twice as much of one gives half as much of the other.\n\nTest each pair with \"twice as much\".",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The speed of a train and the time for the same trip"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of pens and their cost"
+        },
+        {
+          "id": "c",
+          "text_md": "The hours of work and the pay"
+        },
+        {
+          "id": "d",
+          "text_md": "The side of a square and its perimeter"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0b-k1-3",
+      "stem_md": "$x$ and $y$ are in inverse proportion. $x$ is divided by $4$. What happens to $y$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The product $x \\times y$ never changes.\n\nWhen one factor becomes four times smaller, the other must become four times greater.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is multiplied by $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "It stays the same"
+        },
+        {
+          "id": "c",
+          "text_md": "It goes down by $4$"
+        },
+        {
+          "id": "d",
+          "text_md": "It is divided by $4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0b-k1-4",
+      "stem_md": "Food lasts $8$ horses for $15$ days. Which calculation gives the days for $10$ horses?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find how long the food lasts one horse: eight times as long, $8 \\times 15$ days.\n\nThen share these days among $10$ horses.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10 \\times 15 \\div 8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8 \\times 15 \\div 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$15 \\div 10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8 \\times 10 \\div 15$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Inverse proportion: practice",
     "questions": [
       {
-        "ref": "bank-t225-3",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t225-4",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t226-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t226-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t226-3",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t226-4",
-        "marks": 1,
-        "slot": 3
-      },
-      {
         "ref": "bank-t225-1",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
         "ref": "bank-t225-2",
         "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t225-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t225-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t226-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t226-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t226-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t226-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-111-11-2-0b-k1-1",
+        "marks": 1,
         "slot": 5
       },
       {
-        "ref": "bank-t227-3",
-        "marks": 2,
+        "ref": "own-111-11-2-0b-k1-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-111-11-2-0b-k1-3",
+        "marks": 1,
         "slot": 6
       },
       {
-        "ref": "bank-t227-4",
-        "marks": 2,
+        "ref": "own-111-11-2-0b-k1-4",
+        "marks": 1,
         "slot": 6
-      },
-      {
-        "ref": "bank-t307-1",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t307-2",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t307-3",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "bank-t307-4",
-        "marks": 2,
-        "slot": 8
       },
       {
         "ref": "bank-t227-1",
         "marks": 2,
-        "slot": 9
+        "slot": 7
       },
       {
         "ref": "bank-t227-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t227-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t227-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t307-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t307-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t307-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t307-4",
         "marks": 2,
         "slot": 10
       }

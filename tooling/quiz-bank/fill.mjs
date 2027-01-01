@@ -12,11 +12,13 @@ import { lessonPackSchema } from '../../packages/shared/src/lesson-pack/pack.ts'
 import { groupSlots } from '../../packages/shared/src/pools/slots.ts';
 import { POOL_RULES, poolReport } from '../../packages/shared/src/pools/rules.ts';
 import { bankTemplates, lessonOf, question } from '../exam-bank/build.mjs';
-import { share } from './slots.mjs';
+import { share, withCompany } from './slots.mjs';
 import { SKILLS } from './skills.mjs';
+import { quizTemplates } from './template.mjs';
 
 const CONTENT = path.resolve(import.meta.dirname, '..', '..', 'content');
-export const isBank = (ref) => /^bank-t\d{3}-\d+$/.test(ref);
+/** A question that this tool wrote: of the exams' bank, or of the quizzes' own. */
+export const isBank = (ref) => /^(bank-t\d{3}|own-\d+-[\d-]+[a-z]-k\d+)-\d+$/.test(ref);
 
 /** The bank's questions for each lesson key, one list per template. */
 export async function bankKinds() {
@@ -24,6 +26,11 @@ export async function bankKinds() {
   for (const t of await bankTemplates()) {
     const key = lessonOf(t);
     const kind = t.values.map((_, i) => question(t, i, `bank-${t.id}-${i + 1}`));
+    byLesson.set(key, [...(byLesson.get(key) ?? []), kind]);
+  }
+  for (const t of await quizTemplates()) {
+    const key = lessonOf(t);
+    const kind = t.values.map((_, i) => question(t, i, `${t.id}-${i + 1}`));
     byLesson.set(key, [...(byLesson.get(key) ?? []), kind]);
   }
   return byLesson;
@@ -36,13 +43,15 @@ function withSkillKeys(pack) {
     new Set(problems.filter((p) => p.includes(words)).map((p) => p.split(':')[0]));
   const number = asked('add "form": "number"');
   const unit = asked('add "unit_asked": true');
+  const units = asked('and "units_strict"');
   const strict = pack.questions.some((q) => q.answer_key.units_strict === true);
   const questions = pack.questions.map((q) => {
     if (!isBank(q.ref)) return q;
     const answer_key = {
       ...q.answer_key,
       ...(number.has(q.ref) ? { form: 'number' } : {}),
-      ...(unit.has(q.ref) ? { unit_asked: true, units_strict: strict } : {}),
+      ...(unit.has(q.ref) ? { unit_asked: true } : {}),
+      ...(units.has(q.ref) ? { units_strict: strict } : {}),
     };
     return { ...q, answer_key };
   });
@@ -62,8 +71,14 @@ export function filled(pack, key, kinds) {
       slot: i.slot ?? null,
     })),
   ).map((slot) => slot.map((i) => ({ ref: i.id, marks: i.marks })));
+  const choices = new Set(added.filter((q) => q.type === 'mcq').map((q) => q.ref));
   const all = [...ownKinds, ...kinds.map((k) => k.map((q) => ({ ref: q.ref, marks: q.marks })))];
-  const slots = share(all, POOL_RULES.quiz.shown);
+  // A typed question moves rather than a choice, which is worth one mark (docs/LESSON_RULES.md).
+  const typed = withCompany(
+    share(all, POOL_RULES.quiz.shown),
+    (ref) => isBank(ref) && !choices.has(ref),
+  );
+  const slots = withCompany(typed, isBank);
   const pooled = slots.some((s) => s.length > 1);
   const { coming_soon: soon, ...rest } = pack.lesson;
   const lesson = added.length > 0 || soon !== true ? rest : pack.lesson;

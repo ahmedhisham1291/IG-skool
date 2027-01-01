@@ -62,26 +62,482 @@
         "units": ["values"],
         "form": "number"
       }
+    },
+    {
+      "ref": "own-104-4-3-0c-k1-1",
+      "stem_md": "Solve $6 < 3x < 21$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are three parts, and each step is done to all three.\n\nDivide every part by $3$: $6 \\div 3 = 2$ and $21 \\div 3 = 7$.\n\nThe answer is **$2 < x < 7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2<x<7"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k1-2",
+      "stem_md": "Solve $-10 < 5x < 35$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are three parts, and each step is done to all three.\n\nDivide every part by $5$: $-10 \\div 5 = -2$ and $35 \\div 5 = 7$.\n\nThe answer is **$-2 < x < 7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-2<x<7"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k1-3",
+      "stem_md": "Solve $-8 < 2x < 14$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are three parts, and each step is done to all three.\n\nDivide every part by $2$: $-8 \\div 2 = -4$ and $14 \\div 2 = 7$.\n\nThe answer is **$-4 < x < 7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-4<x<7"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k1-4",
+      "stem_md": "Solve $12 < 4x < 32$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are three parts, and each step is done to all three.\n\nDivide every part by $4$: $12 \\div 4 = 3$ and $32 \\div 4 = 8$.\n\nThe answer is **$3 < x < 8$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3<x<8"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k2-1",
+      "stem_md": "Solve $-1 < 2x + 3 < 13$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First subtract $3$ in all three parts: $-4 < 2x < 10$.\n\nThen divide all three parts by $2$.\n\nThe answer is **$-2 < x < 5$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-2<x<5"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k2-2",
+      "stem_md": "Solve $2 < 3x - 1 < 17$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First add $1$ in all three parts: $3 < 3x < 18$.\n\nThen divide all three parts by $3$.\n\nThe answer is **$1 < x < 6$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["1<x<6"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k2-3",
+      "stem_md": "Solve $-7 < 4x + 5 < 13$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First subtract $5$ in all three parts: $-12 < 4x < 8$.\n\nThen divide all three parts by $4$.\n\nThe answer is **$-3 < x < 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-3<x<2"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k2-4",
+      "stem_md": "Solve $3 < 5x - 2 < 18$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First add $2$ in all three parts: $5 < 5x < 20$.\n\nThen divide all three parts by $5$.\n\nThe answer is **$1 < x < 4$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["1<x<4"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-1",
+      "stem_md": "The number line shows the solution of an inequality. Which inequality is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the picture first. A filled circle means that the end is allowed, an empty one that it is not.\n\nIt shows $x$ between $-2$ and $3$. Multiply every part by $2$ to get $2x$ in the middle, and keep the signs.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -2,
+              "included": false
+            },
+            "to": {
+              "at": 3,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x from -2 to 3, so 2x from -4 to 6"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-4 < 2x \\le 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2 < 2x \\le 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4 \\le 2x < 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-4 < 2x < 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-2",
+      "stem_md": "The number line shows the solution of an inequality. Which inequality is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the picture first. A filled circle means that the end is allowed, an empty one that it is not.\n\nIt shows $x$ between $-4$ and $1$. Multiply every part by $2$ to get $2x$ in the middle, and keep the signs.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -4,
+              "included": true
+            },
+            "to": {
+              "at": 1,
+              "included": false
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x from -4 to 1, so 2x from -8 to 2"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-8 < 2x \\le 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-8 \\le 2x \\le 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4 \\le 2x < 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-8 \\le 2x < 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-3",
+      "stem_md": "The number line shows the solution of an inequality. Which inequality is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the picture first. A filled circle means that the end is allowed, an empty one that it is not.\n\nIt shows $x$ between $0$ and $5$. Multiply every part by $2$ to get $2x$ in the middle, and keep the signs.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": 0,
+              "included": true
+            },
+            "to": {
+              "at": 5,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x from 0 to 5, so 2x from 0 to 10"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0 \\le 2x < 10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0 \\le 2x \\le 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0 \\le 2x \\le 10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0 < 2x < 10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-4",
+      "stem_md": "The number line shows the solution of an inequality. Which inequality is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the picture first. A filled circle means that the end is allowed, an empty one that it is not.\n\nIt shows $x$ between $-3$ and $2$. Multiply every part by $2$ to get $2x$ in the middle, and keep the signs.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -3,
+              "included": false
+            },
+            "to": {
+              "at": 2,
+              "included": false
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x from -3 to 2, so 2x from -6 to 4"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-6 < 2x < 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-6 \\le 2x \\le 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-6 < 2x \\le 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-3 < 2x < 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k4-1",
+      "stem_md": "$n$ is an integer and $7 < 3n < 25$.\n\nWork out the greatest possible value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide all three parts by $3$. The upper end is $25 \\div 3 = 8.33$.\n\n$n$ must be less than this and must be an integer. So take the last integer before it.\n\nThe answer is **$8$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k4-2",
+      "stem_md": "$n$ is an integer and $-6 < 4n < 30$.\n\nWork out the greatest possible value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide all three parts by $4$. The upper end is $30 \\div 4 = 7.5$.\n\n$n$ must be less than this and must be an integer. So take the last integer before it.\n\nThe answer is **$7$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k4-3",
+      "stem_md": "$n$ is an integer and $-5 < 2n < 9$.\n\nWork out the greatest possible value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide all three parts by $2$. The upper end is $9 \\div 2 = 4.5$.\n\n$n$ must be less than this and must be an integer. So take the last integer before it.\n\nThe answer is **$4$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0c-k4-4",
+      "stem_md": "$n$ is an integer and $8 < 5n < 41$.\n\nWork out the greatest possible value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide all three parts by $5$. The upper end is $41 \\div 5 = 8.2$.\n\n$n$ must be less than this and must be an integer. So take the last integer before it.\n\nThe answer is **$8$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Solving two-sided inequalities: practice",
     "questions": [
       {
+        "ref": "own-104-4-3-0c-k3-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-104-4-3-0c-k3-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-104-4-3-0c-k3-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-104-4-3-0c-k3-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
         "ref": "bank-t298-1",
-        "marks": 2
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "bank-t298-2",
-        "marks": 2
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "bank-t298-3",
-        "marks": 2
+        "marks": 2,
+        "slot": 4
       },
       {
         "ref": "bank-t298-4",
-        "marks": 2
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-104-4-3-0c-k1-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-104-4-3-0c-k1-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-104-4-3-0c-k1-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-104-4-3-0c-k1-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-104-4-3-0c-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-104-4-3-0c-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-104-4-3-0c-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-104-4-3-0c-k2-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-104-4-3-0c-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-104-4-3-0c-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-104-4-3-0c-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-104-4-3-0c-k4-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

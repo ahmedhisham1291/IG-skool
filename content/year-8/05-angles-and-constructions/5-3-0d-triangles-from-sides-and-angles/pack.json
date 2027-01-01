@@ -117,7 +117,10 @@
       "ref": "s05-how-many",
       "type": "numeric",
       "stem_md": "Nadia constructs triangles with two sides $6$ cm and $8$ cm. The third side is a whole number of centimetres. How many different lengths can the third side have?",
-      "answer_key": { "value": 11, "units": ["lengths"] },
+      "answer_key": {
+        "value": 11,
+        "units": ["lengths"]
+      },
       "solution_md": "The third side must be less than $6 + 8 = 14$ cm. Also $6$ plus the third side must be more than $8$, so it must be more than $2$ cm. The whole numbers from $3$ to $13$ are $13 - 3 + 1 = 11$ lengths.",
       "marks": 3,
       "calculator": false,
@@ -292,31 +295,473 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "triangles", "constructions"]
+    },
+    {
+      "ref": "own-5-5-3-0d-k1-1",
+      "stem_md": "Which facts are enough to draw exactly one triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask each time: can the triangle still change?\n\nWith two sides and the angle between them, the third side is fixed. Three angles fix the shape but not the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two sides only"
+        },
+        {
+          "id": "b",
+          "text_md": "Two sides and the angle between them"
+        },
+        {
+          "id": "c",
+          "text_md": "One side and one angle"
+        },
+        {
+          "id": "d",
+          "text_md": "Three angles"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k1-2",
+      "stem_md": "You know two angles of a triangle and the side between them. What do you draw first?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start with the part that has a length. Then there is a place for each angle.\n\nDraw the side, then one angle at each of its ends. The third corner is where the two arms cross.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The side"
+        },
+        {
+          "id": "b",
+          "text_md": "The smaller angle"
+        },
+        {
+          "id": "c",
+          "text_md": "An arc of a circle"
+        },
+        {
+          "id": "d",
+          "text_md": "The third angle"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k1-3",
+      "stem_md": "Salma wants to draw a triangle with angles of $95^\\circ$ and $88^\\circ$ at the ends of a side. Why is it impossible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The three angles of a triangle add up to $180^\\circ$.\n\n$95 + 88 = 183$, so nothing is left for the third angle. The two arms move apart and never meet.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two angles are more than $180^\\circ$ together"
+        },
+        {
+          "id": "b",
+          "text_md": "No angle can be more than $90^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "She needs compasses"
+        },
+        {
+          "id": "d",
+          "text_md": "The side is too short"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k1-4",
+      "stem_md": "Two triangles have angles of $50^\\circ$, $60^\\circ$ and $70^\\circ$. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Equal angles give the same shape.\n\nOne triangle can still be an enlargement of the other, because no length is given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They cannot both exist"
+        },
+        {
+          "id": "b",
+          "text_md": "They have the same shape but can have different sizes"
+        },
+        {
+          "id": "c",
+          "text_md": "They must have the same area"
+        },
+        {
+          "id": "d",
+          "text_md": "They must have the same sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k2-1",
+      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $48^\\circ$ and $65^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 48 - 65 = 67$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 67,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k2-2",
+      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $72^\\circ$ and $39^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 72 - 39 = 69$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 69,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k2-3",
+      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $85^\\circ$ and $50^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 85 - 50 = 45$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k2-4",
+      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $104^\\circ$ and $31^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 104 - 31 = 45$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k3-1",
+      "stem_md": "Triangle $ABC$ has $AB = 6$ cm, $AC = 7$ cm and angle $A = 40^\\circ$. In which order do you draw it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
+        },
+        {
+          "id": "b",
+          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
+        },
+        {
+          "id": "c",
+          "text_md": "$AC$, then an arc of $6$ cm from $C$, then $AB$"
+        },
+        {
+          "id": "d",
+          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k3-2",
+      "stem_md": "Triangle $ABC$ has $AB = 9$ cm, $AC = 5$ cm and angle $A = 65^\\circ$. In which order do you draw it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
+        },
+        {
+          "id": "b",
+          "text_md": "$AC$, then an arc of $9$ cm from $C$, then $AB$"
+        },
+        {
+          "id": "c",
+          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
+        },
+        {
+          "id": "d",
+          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k3-3",
+      "stem_md": "Triangle $ABC$ has $AB = 8$ cm, $AC = 4$ cm and angle $A = 110^\\circ$. In which order do you draw it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
+        },
+        {
+          "id": "b",
+          "text_md": "$AC$, then an arc of $8$ cm from $C$, then $AB$"
+        },
+        {
+          "id": "c",
+          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
+        },
+        {
+          "id": "d",
+          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k3-4",
+      "stem_md": "Triangle $ABC$ has $AB = 7$ cm, $AC = 10$ cm and angle $A = 55^\\circ$. In which order do you draw it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
+        },
+        {
+          "id": "b",
+          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
+        },
+        {
+          "id": "c",
+          "text_md": "$AC$, then an arc of $7$ cm from $C$, then $AB$"
+        },
+        {
+          "id": "d",
+          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k4-1",
+      "stem_md": "A triangle has sides of $6$ cm and $11$ cm. The third side is a whole number of centimetres.\n\nWhat is the shortest it can be?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two shorter sides together must be longer than the longest side, or the arcs do not meet.\n\n$11 - 6 = 5$, so a third side of $5$ cm only just reaches and makes a flat line. The third side must be longer than that.\n\nThe next whole number is the shortest length.\n\nThe answer is **$6$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k4-2",
+      "stem_md": "A triangle has sides of $5$ cm and $12$ cm. The third side is a whole number of centimetres.\n\nWhat is the shortest it can be?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two shorter sides together must be longer than the longest side, or the arcs do not meet.\n\n$12 - 5 = 7$, so a third side of $7$ cm only just reaches and makes a flat line. The third side must be longer than that.\n\nThe next whole number is the shortest length.\n\nThe answer is **$8$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k4-3",
+      "stem_md": "A triangle has sides of $7$ cm and $10$ cm. The third side is a whole number of centimetres.\n\nWhat is the shortest it can be?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two shorter sides together must be longer than the longest side, or the arcs do not meet.\n\n$10 - 7 = 3$, so a third side of $3$ cm only just reaches and makes a flat line. The third side must be longer than that.\n\nThe next whole number is the shortest length.\n\nThe answer is **$4$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k4-4",
+      "stem_md": "A triangle has sides of $4$ cm and $13$ cm. The third side is a whole number of centimetres.\n\nWhat is the shortest it can be?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two shorter sides together must be longer than the longest side, or the arcs do not meet.\n\n$13 - 4 = 9$, so a third side of $9$ cm only just reaches and makes a flat line. The third side must be longer than that.\n\nThe next whole number is the shortest length.\n\nThe answer is **$10$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"],
+        "unit_asked": true
+      }
     }
   ],
   "quiz": {
     "title": "Triangles from sides and angles: quiz",
     "questions": [
       {
-        "ref": "c08-which-triangle"
+        "ref": "own-5-5-3-0d-k1-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "c09-arc-radius"
+        "ref": "own-5-5-3-0d-k1-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "c14-arcs-miss"
+        "ref": "own-5-5-3-0d-k1-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "s04-isosceles-arcs"
+        "ref": "own-5-5-3-0d-k2-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s05-how-many"
+        "ref": "own-5-5-3-0d-k2-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "c15-asa-third-angle"
+        "ref": "own-5-5-3-0d-k2-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "c16-sas-equal-sides"
+        "ref": "own-5-5-3-0d-k3-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-3-0d-k3-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-3-0d-k3-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "c08-which-triangle",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "c16-sas-equal-sides",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "c09-arc-radius",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-5-5-3-0d-k1-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "c14-arcs-miss",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-5-5-3-0d-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "c15-asa-third-angle",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-5-5-3-0d-k3-4",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-5-5-3-0d-k4-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-5-5-3-0d-k4-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "s04-isosceles-arcs",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-3-0d-k4-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s05-how-many",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "own-5-5-3-0d-k4-3",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

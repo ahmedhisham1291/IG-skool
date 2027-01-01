@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { build } from '../exam-bank/build.mjs';
 import { bankKinds, filled, isBank, lessonPacks, missing } from './fill.mjs';
-import { share } from './slots.mjs';
+import { share, withCompany } from './slots.mjs';
 
 const kind = (name, marks, n) =>
   Array.from({ length: n }, (_, i) => ({ ref: `${name}-${i + 1}`, marks }));
@@ -25,6 +25,40 @@ test('a quiz shows 10 questions, or all it has', () => {
   }
   assert.equal(share([kind('a', 1, 4), kind('b', 2, 3)], 10).length, 7);
   assert.equal(share([kind('a', 1, 4), kind('b', 2, 8)], 10).length, 10);
+});
+
+test('a question alone in its slot gets an added one beside it, for the same marks', () => {
+  const old = [{ ref: 'old-1', marks: 3 }];
+  const slots = withCompany([old, kind('bank-t001', 1, 4)], isBank);
+  assert.deepEqual(
+    slots.map((slot) => slot.map((q) => q.marks)),
+    [
+      [3, 3],
+      [1, 1, 1],
+    ],
+  );
+  assert.deepEqual(slots[0][0], old[0]);
+  assert.deepEqual(withCompany([old, kind('mine', 1, 4)], isBank)[0], old);
+});
+
+test('every lesson that kids can have holds 20 questions or more, and shows 10', () => {
+  // Year 7 has no written lessons yet.
+  for (const { key, pack } of packs.filter((p) => p.key.startsWith('year-8/'))) {
+    if (pack.lesson.withdrawn || pack.lesson.kind === 'recap') continue;
+    const items = pack.quiz?.questions ?? [];
+    assert.ok(items.length >= 20, `${key}: ${items.length} questions`);
+    assert.equal(new Set(items.map((i) => i.slot)).size, 10, key);
+  }
+});
+
+test('no question of a quiz is the same as another one of its lesson', () => {
+  for (const { key, pack } of packs.filter((p) => bank.has(p.key))) {
+    const inQuiz = new Set(pack.quiz.questions.map((i) => i.ref));
+    const asked = pack.questions
+      .filter((q) => inQuiz.has(q.ref))
+      .map((q) => JSON.stringify([q.stem_md, q.figure, q.options, q.image]));
+    assert.equal(new Set(asked).size, asked.length, key);
+  }
 });
 
 test('adding the bank keeps the old questions, and adding it twice changes nothing', () => {

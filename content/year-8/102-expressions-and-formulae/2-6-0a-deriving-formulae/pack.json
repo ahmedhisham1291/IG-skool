@@ -4,7 +4,445 @@
   "lesson": {
     "title": "Deriving formulae",
     "summary": "Write your own formula for a situation.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "own-102-2-6-0a-k1-1",
+      "stem_md": "$N$ is the number of hours in $d$ days.\n\nDerive a formula for $N$. Type only what $N$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Begin with one: in $1$ of the days there are $24$ hours.\n\nIn $2$ there are $2 \\times 24$, and so in $d$ there are $d$ times as many.\n\nThe answer is **$24d$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["24d"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k1-2",
+      "stem_md": "$N$ is the number of seconds in $m$ minutes.\n\nDerive a formula for $N$. Type only what $N$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Begin with one: in $1$ of the minutes there are $60$ seconds.\n\nIn $2$ there are $2 \\times 60$, and so in $m$ there are $m$ times as many.\n\nThe answer is **$60m$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["60m"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k1-3",
+      "stem_md": "$N$ is the number of grams in $k$ kilograms.\n\nDerive a formula for $N$. Type only what $N$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Begin with one: in $1$ of the kilograms there are $1\\,000$ grams.\n\nIn $2$ there are $2 \\times 1\\,000$, and so in $k$ there are $k$ times as many.\n\nThe answer is **$1000k$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["1000k"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k1-4",
+      "stem_md": "$N$ is the number of days in $w$ weeks.\n\nDerive a formula for $N$. Type only what $N$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Begin with one: in $1$ of the weeks there are $7$ days.\n\nIn $2$ there are $2 \\times 7$, and so in $w$ there are $w$ times as many.\n\nThe answer is **$7w$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7w"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-1",
+      "stem_md": "A rectangle is $a$ cm long and $b$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go round the rectangle and add the four sides: $a + b + a + b$.\n\nThen collect the equal letters.\n\nThe answer is **$2a + 2b$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2a+2b"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-2",
+      "stem_md": "A rectangle is $p$ cm long and $q$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go round the rectangle and add the four sides: $p + q + p + q$.\n\nThen collect the equal letters.\n\nThe answer is **$2p + 2q$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2p+2q"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-3",
+      "stem_md": "A rectangle is $m$ cm long and $n$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go round the rectangle and add the four sides: $m + n + m + n$.\n\nThen collect the equal letters.\n\nThe answer is **$2m + 2n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2m+2n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-4",
+      "stem_md": "A rectangle is $x$ cm long and $y$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go round the rectangle and add the four sides: $x + y + x + y$.\n\nThen collect the equal letters.\n\nThe answer is **$2x + 2y$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x+2y"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-1",
+      "stem_md": "Each pen costs $8$ pounds and each ruler costs $15$ pounds. Dina buys $x$ pens and $y$ rulers.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the pens that is $8$ times $x$, and for the rulers $15$ times $y$. Add the two.\n\nThe answer is **$8x + 15y$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8x+15y"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-2",
+      "stem_md": "Each apple costs $5$ pounds and each melon costs $30$ pounds. Dina buys $a$ apples and $m$ melons.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the apples that is $5$ times $a$, and for the melons $30$ times $m$. Add the two.\n\nThe answer is **$5a + 30m$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5a+30m"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-3",
+      "stem_md": "Each book costs $90$ pounds and each pencil costs $6$ pounds. Dina buys $b$ books and $p$ pencils.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the books that is $90$ times $b$, and for the pencils $6$ times $p$. Add the two.\n\nThe answer is **$90b + 6p$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["90b+6p"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-4",
+      "stem_md": "Each cup costs $25$ pounds and each plate costs $40$ pounds. Dina buys $c$ cups and $p$ plates.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the cups that is $25$ times $c$, and for the plates $40$ times $p$. Add the two.\n\nThe answer is **$25c + 40p$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["25c+40p"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-1",
+      "stem_md": "Hala is paid $T = 60h + 40$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $340$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $40$, then divide by $60$.\n\n$340 - 40 = 300$, and $300 \\div 60 = 5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-2",
+      "stem_md": "Hala is paid $T = 100h + 80$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $380$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $80$, then divide by $100$.\n\n$380 - 80 = 300$, and $300 \\div 100 = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-3",
+      "stem_md": "Hala is paid $T = 40h + 50$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $410$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $50$, then divide by $40$.\n\n$410 - 50 = 360$, and $360 \\div 40 = 9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-4",
+      "stem_md": "Hala is paid $T = 70h + 60$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $200$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $60$, then divide by $70$.\n\n$200 - 60 = 140$, and $140 \\div 70 = 2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k5-1",
+      "stem_md": "A taxi costs $12$ pounds to start and $5$ pounds for each kilometre. Which formula gives the cost, $C$, of $k$ kilometres?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The start is paid once, so it is a number alone.\n\nThe $5$ pounds are paid $k$ times.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$C = 12 + 5k$"
+        },
+        {
+          "id": "b",
+          "text_md": "$C = 12(5 + k)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$C = 5 + 12k$"
+        },
+        {
+          "id": "d",
+          "text_md": "$C = 17k$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k5-2",
+      "stem_md": "A square has sides of $s$ cm. It is cut into two equal rectangles. Which formula gives the area, $A$, of one rectangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area of the whole square is $s \\times s$.\n\nEach rectangle is half of it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$A = 2s$"
+        },
+        {
+          "id": "b",
+          "text_md": "$A = 2s^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$A = \\dfrac{s}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$A = \\dfrac{s^2}{2}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k5-3",
+      "stem_md": "$n$ friends share a bill of $B$ pounds equally, and each adds a tip of $3$ pounds. Which formula gives what one friend pays, $P$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First share the bill: $B$ divided by $n$.\n\nThe tip is added by each friend after the sharing, so it is not divided.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$P = \\dfrac{B + 3}{n}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$P = \\dfrac{B}{n} + 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$P = Bn + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$P = \\dfrac{n}{B} + 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k5-4",
+      "stem_md": "An aunt is $4$ years older than twice Omar's age. Omar is $w$ years old. Which formula gives the aunt's age, $a$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Twice Omar's age is $2w$.\n\n\"$4$ years older\" adds $4$ after the doubling, so no bracket is needed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a = 2(w + 4)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$a = \\dfrac{w}{2} + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$a = 2w + 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$a = 4w + 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Deriving formulae: practice",
+    "questions": [
+      {
+        "ref": "own-102-2-6-0a-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-102-2-6-0a-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-102-2-6-0a-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-102-2-6-0a-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-102-2-6-0a-k5-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-102-2-6-0a-k5-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-102-2-6-0a-k5-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-6-0a-k5-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-6-0a-k2-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-102-2-6-0a-k2-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-102-2-6-0a-k2-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-102-2-6-0a-k2-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-102-2-6-0a-k3-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-102-2-6-0a-k3-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-102-2-6-0a-k3-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-102-2-6-0a-k3-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-102-2-6-0a-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-102-2-6-0a-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-102-2-6-0a-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-102-2-6-0a-k4-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

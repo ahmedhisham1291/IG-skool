@@ -4,7 +4,501 @@
   "lesson": {
     "title": "Multiples",
     "summary": "List the multiples of a number and test whether a number is one.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "own-1-1-1-0b-k1-1",
+      "stem_md": "What is multiple number 6 of $7$? The first multiple is $7$ itself.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The multiples of $7$ are $7 \\times 1$, $7 \\times 2$, $7 \\times 3$ and so on.\n\nMultiple number 6 is $7 \\times 6 = 42$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k1-2",
+      "stem_md": "What is multiple number 4 of $12$? The first multiple is $12$ itself.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The multiples of $12$ are $12 \\times 1$, $12 \\times 2$, $12 \\times 3$ and so on.\n\nMultiple number 4 is $12 \\times 4 = 48$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k1-3",
+      "stem_md": "What is multiple number 5 of $15$? The first multiple is $15$ itself.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The multiples of $15$ are $15 \\times 1$, $15 \\times 2$, $15 \\times 3$ and so on.\n\nMultiple number 5 is $15 \\times 5 = 75$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k1-4",
+      "stem_md": "What is multiple number 8 of $9$? The first multiple is $9$ itself.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The multiples of $9$ are $9 \\times 1$, $9 \\times 2$, $9 \\times 3$ and so on.\n\nMultiple number 8 is $9 \\times 8 = 72$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k2-1",
+      "stem_md": "What is the largest multiple of $8$ that is less than $50$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count up in steps of $8$ until you pass $50$.\n\n$8 \\times 6 = 48$, and the next multiple, $56$, is not less than $50$.\n\nThe answer is **$48$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k2-2",
+      "stem_md": "What is the largest multiple of $7$ that is less than $60$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count up in steps of $7$ until you pass $60$.\n\n$7 \\times 8 = 56$, and the next multiple, $63$, is not less than $60$.\n\nThe answer is **$56$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k2-3",
+      "stem_md": "What is the largest multiple of $12$ that is less than $100$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count up in steps of $12$ until you pass $100$.\n\n$12 \\times 8 = 96$, and the next multiple, $108$, is not less than $100$.\n\nThe answer is **$96$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k2-4",
+      "stem_md": "What is the largest multiple of $9$ that is less than $70$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count up in steps of $9$ until you pass $70$.\n\n$9 \\times 7 = 63$, and the next multiple, $72$, is not less than $70$.\n\nThe answer is **$63$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k3-1",
+      "stem_md": "Which number is a multiple of $6$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A multiple of $6$ divides by $6$ with nothing left over.\n\n$84 \\div 6 = 14$ exactly. The others leave a remainder.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$84$"
+        },
+        {
+          "id": "b",
+          "text_md": "$92$"
+        },
+        {
+          "id": "c",
+          "text_md": "$76$"
+        },
+        {
+          "id": "d",
+          "text_md": "$64$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k3-2",
+      "stem_md": "Which number is a multiple of $8$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A multiple of $8$ divides by $8$ with nothing left over.\n\n$96 \\div 8 = 12$ exactly. The others leave a remainder.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$84$"
+        },
+        {
+          "id": "b",
+          "text_md": "$108$"
+        },
+        {
+          "id": "c",
+          "text_md": "$96$"
+        },
+        {
+          "id": "d",
+          "text_md": "$92$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k3-3",
+      "stem_md": "Which number is a multiple of $7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A multiple of $7$ divides by $7$ with nothing left over.\n\n$91 \\div 7 = 13$ exactly. The others leave a remainder.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$91$"
+        },
+        {
+          "id": "b",
+          "text_md": "$82$"
+        },
+        {
+          "id": "c",
+          "text_md": "$87$"
+        },
+        {
+          "id": "d",
+          "text_md": "$93$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k3-4",
+      "stem_md": "Which number is a multiple of $9$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A multiple of $9$ divides by $9$ with nothing left over.\n\n$126 \\div 9 = 14$ exactly. The others leave a remainder.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$126$"
+        },
+        {
+          "id": "b",
+          "text_md": "$119$"
+        },
+        {
+          "id": "c",
+          "text_md": "$136$"
+        },
+        {
+          "id": "d",
+          "text_md": "$124$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k4-1",
+      "stem_md": "How many numbers from $1$ to $40$ are multiples of both $4$ and $6$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A number that is a multiple of both is a multiple of their lowest common multiple, $12$.\n\nThe multiples of $12$ up to $40$ are $12$, $24$, $36$.\n\nThe answer is **$3$** numbers.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k4-2",
+      "stem_md": "How many numbers from $1$ to $100$ are multiples of both $6$ and $8$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A number that is a multiple of both is a multiple of their lowest common multiple, $24$.\n\nThe multiples of $24$ up to $100$ are $24$, $48$, $72$, $96$.\n\nThe answer is **$4$** numbers.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k4-3",
+      "stem_md": "How many numbers from $1$ to $50$ are multiples of both $5$ and $4$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A number that is a multiple of both is a multiple of their lowest common multiple, $20$.\n\nThe multiples of $20$ up to $50$ are $20$, $40$.\n\nThe answer is **$2$** numbers.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k4-4",
+      "stem_md": "How many numbers from $1$ to $110$ are multiples of both $3$ and $7$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A number that is a multiple of both is a multiple of their lowest common multiple, $21$.\n\nThe multiples of $21$ up to $110$ are $21$, $42$, $63$, $84$, $105$.\n\nThe answer is **$5$** numbers.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k5-1",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A multiple comes from multiplying, so it is at least as big as the number itself.\n\n$9 \\times 5 = 45$, so $45$ is a multiple of $9$, and $9$ is a factor of $45$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9$ is a multiple of $45$"
+        },
+        {
+          "id": "b",
+          "text_md": "$45$ is a multiple of $9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$45$ is a multiple of $7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$45$ is a factor of $9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k5-2",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each sentence with a few multiples.\n\n$6 = 3 \\times 2$, so every multiple of $6$ is a multiple of $3$. But $9$ is a multiple of $3$ and not of $6$, $10$ is a multiple of $5$, and $14$ is a multiple of $7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every multiple of $6$ is also a multiple of $3$"
+        },
+        {
+          "id": "b",
+          "text_md": "Every multiple of $3$ is also a multiple of $6$"
+        },
+        {
+          "id": "c",
+          "text_md": "Every multiple of $7$ is odd"
+        },
+        {
+          "id": "d",
+          "text_md": "Every multiple of $5$ ends in $5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k5-3",
+      "stem_md": "Two multiples of $8$ are added. What can you say about the total?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try some: $8 + 16 = 24$ and $8 + 32 = 40$.\n\nBoth parts are made of groups of $8$, so the total is also made of groups of $8$. It need not be a multiple of $16$: $24$ is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is always a multiple of $8$"
+        },
+        {
+          "id": "b",
+          "text_md": "It is always a multiple of $16$"
+        },
+        {
+          "id": "c",
+          "text_md": "It is never a multiple of $8$"
+        },
+        {
+          "id": "d",
+          "text_md": "It is always an odd number"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0b-k5-4",
+      "stem_md": "Which of these is a multiple of $2$, of $3$ and of $5$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A multiple of all three is a multiple of $2 \\times 3 \\times 5 = 30$.\n\n$30 \\times 3 = 90$. The others miss one: $45$ is odd, $50$ does not divide by $3$, and $36$ does not divide by $5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$45$"
+        },
+        {
+          "id": "b",
+          "text_md": "$90$"
+        },
+        {
+          "id": "c",
+          "text_md": "$36$"
+        },
+        {
+          "id": "d",
+          "text_md": "$50$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Multiples: practice",
+    "questions": [
+      {
+        "ref": "own-1-1-1-0b-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-1-1-1-0b-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-1-1-1-0b-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0b-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0b-k2-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-1-1-1-0b-k2-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-1-1-1-0b-k2-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-1-1-1-0b-k2-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-1-1-1-0b-k3-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-1-1-1-0b-k3-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-1-1-1-0b-k3-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-1-0b-k3-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-1-0b-k5-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-1-0b-k5-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-1-0b-k5-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-1-0b-k5-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-1-0b-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-1-0b-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-1-0b-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-1-1-1-0b-k4-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

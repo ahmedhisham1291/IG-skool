@@ -222,7 +222,8 @@ test('L9-1.3b promises what its quiz asks: powers of negative numbers', () => {
   for (const { ref } of pack.quiz.questions) {
     const q = pack.questions.find((x) => x.ref === ref);
     const text = [q.stem_md, ...(q.options ?? []).map((o) => o.text_md)].join(' ');
-    assert.match(text, /\(-\d+\)\^/, `${ref} raises a negative number to a power`);
+    // `-3^2` too: the trap beside `(-3)^2`.
+    assert.match(text, /\(-\d+\)\^|-\d+\^/, `${ref} raises a negative number to a power`);
   }
 });
 
@@ -242,7 +243,7 @@ test('L8-7.6a quiz holds its own topic; moved questions live in their lessons', 
   assert.ok(!quizRefs('L8-7.6a').includes('fe-q16-brackets-first'));
   assert.ok(quizRefs('L8-7.6b').includes('fe-e02-which-law'));
   const l74a = p.get('year-8/07-fractions/7-4-0a-multiplying-by-a-mixed-number');
-  const bank = l74a.questions.map((q) => q.ref).filter((ref) => !ref.startsWith('bank-'));
+  const bank = l74a.questions.map((q) => q.ref).filter((ref) => !/^(bank|own)-/.test(ref));
   // Section 7.4 multiplies an integer by a mixed number, so the products of two mixed numbers left.
   assert.deepEqual(bank, ['fe-q09-split-mixed', 'fe-s04-split-mixed', 'fe-e09-split-mixed']);
 });
