@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Plans and elevations lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Plans and elevations<small>Level 8, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles circles figures -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Three flat pictures of a solid',
+          intro:
+            'Look from above, from the front and from the side. Each time you see a flat shape.',
+          words: [
+            ['Plan', 'the view from above'],
+            ['Front elevation', 'the view from the front'],
+            ['Side elevation', 'the view from the side'],
+            ['In a view', 'you see only squares, not how far back they are'],
+          ],
+          view: [
+            {
+              q: 'Look from above.',
+              map: [
+                [1, 2, 1],
+                [0, 1, 0],
+              ],
+              view: 'plan',
+              ok: 'One square for each tower. The plan does not show how high it is.',
+            },
+            {
+              q: 'Look from the front.',
+              map: [
+                [3, 1],
+                [1, 2],
+              ],
+              view: 'front',
+              ok: 'For each column only the highest tower counts.',
+            },
+            {
+              q: 'Look from the right side.',
+              map: [
+                [1, 1, 1],
+                [2, 0, 0],
+              ],
+              view: 'side',
+              ok: 'The front is on your left now.',
+            },
+          ],
+          ask: [
+            {
+              q: 'What do you see?',
+              asks: [
+                {
+                  pic: ['tower', { kind: 'pyramid', n: 4 }],
+                  say: 'This pyramid from above:',
+                  cols: 1,
+                  tiles: [
+                    ['A triangle', 'That is the view from the front.'],
+                    ['A square with its two diagonals', ''],
+                    ['A square with nothing inside', 'You see the four sloping edges too.'],
+                  ],
+                },
+                {
+                  pic: ['tower', { kind: 'pyramid', n: 4 }],
+                  say: 'The same pyramid, straight from the front:',
+                  cols: 1,
+                  tiles: [
+                    ['A square', 'That is the base. You do not see it from the front.'],
+                    ['A triangle', ''],
+                    ['A pyramid', 'A view is flat.'],
+                  ],
+                },
+                {
+                  pic: ['tower', { kind: 'prism', n: 3 }],
+                  say: 'This prism from above:',
+                  cols: 1,
+                  tiles: [
+                    ['A triangle', ''],
+                    ['A rectangle', 'That is a view from the side.'],
+                    ['Two triangles', 'The lower one is hidden under the upper one.'],
+                  ],
+                },
+              ],
+              pic: ['tower', { kind: 'prism', n: 3 }],
+              ok: 'A view is always flat.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the sizes of two views.',
+              pic: ['box', { l: 7, w: 4, h: 5, unit: 'cm' }],
+              parts: [
+                'Front: 7 cm wide, ',
+                5,
+                ' cm high\nPlan: 7 cm wide, ',
+                4,
+                ' cm from front to back',
+              ],
+              why: [
+                [[4, 5], 'It is the other way round: the plan does not show the height.'],
+                [[5, 5], 'The plan does not show the height.'],
+              ],
+              hint: 'The height is 5 cm. You cannot see it from above.',
+              ok: 'Both views show the length of 7 cm.',
+            },
+            {
+              q: 'How many cubes are in this building? No cubes are hidden.',
+              pic: [
+                'cubes',
+                [
+                  [2, 1],
+                  [1, 1],
+                ],
+              ],
+              parts: ['Squares in the plan: ', 4, '\nCubes: ', 5],
+              why: [
+                [[4, 4], 'One tower is 2 cubes high.'],
+                [[5, 5], 'The plan shows one square for each tower.'],
+              ],
+              hint: 'Count the towers, then the cubes in each one.',
+              ok: '2 + 1 + 1 + 1.',
+            },
+          ],
+          practice: [
+            {
+              q: 'How large is the side elevation of this box?',
+              pic: ['box', { l: 9, w: 5, h: 6, unit: 'cm' }],
+              parts: ['Width: ', 5, ' cm\nHeight: ', 6, ' cm'],
+              why: [
+                [[9, 6], 'That is the front elevation.'],
+                [[9, 5], 'That is the plan.'],
+                [[6, 5], 'The height is 6 cm.'],
+              ],
+              hint: 'Look from the right.',
+              ok: 'You cannot see the 9 cm from the side.',
+            },
+            {
+              q: 'The plan is a circle, and the front elevation is a rectangle. What is it?',
+              cols: 2,
+              options: ['A cone', 'A cylinder', 'A sphere', 'A cube'],
+              a: 1,
+              why: [
+                'Its front elevation is a triangle.',
+                '',
+                'Its front elevation is a circle.',
+                'Its plan is a square.',
+              ],
+              hint: 'Think of a tin.',
+              ok: 'It stands on its round end.',
+            },
+            {
+              q: 'The front elevation is a triangle, and the plan is a circle with a point in the middle. What is it?',
+              cols: 2,
+              options: ['A cone', 'A pyramid', 'A cylinder', 'A prism'],
+              a: 0,
+              why: [
+                '',
+                'Its plan has straight sides.',
+                'Its front elevation is a rectangle.',
+                'It has no tip in the middle.',
+              ],
+              hint: 'Something round with a tip.',
+              ok: 'The point is the tip, seen from above.',
+            },
+            {
+              q: 'How many squares do you see in the front elevation? No cubes are hidden.',
+              pic: [
+                'cubes',
+                [
+                  [2, 3],
+                  [1, 0],
+                ],
+              ],
+              parts: [5, ' squares'],
+              why: [
+                [[6], 'That is the number of cubes. One stands behind another one.'],
+                [[3], 'That is the plan.'],
+                [[2], 'Count the height too.'],
+              ],
+              hint: 'Left column: 2. Right column: 3.',
+              ok: '2 + 3.',
+            },
+            {
+              q: 'The same building. How many squares does the plan have?',
+              pic: [
+                'cubes',
+                [
+                  [2, 3],
+                  [1, 0],
+                ],
+              ],
+              parts: [3, ' squares'],
+              why: [
+                [[6], 'From above you do not see how high a tower is.'],
+                [[5], 'That is the front elevation.'],
+              ],
+              hint: 'One square for each tower.',
+              ok: 'Three towers.',
+            },
+            {
+              q: 'Which solid looks the same from every side?',
+              cols: 2,
+              options: ['A cube', 'A cylinder', 'A sphere', 'A cone'],
+              a: 2,
+              why: [
+                'From a corner it does not look like a square.',
+                'From above it is a circle, from the side a rectangle.',
+                '',
+                'From above it is a circle, from the side a triangle.',
+              ],
+              hint: 'Think of a ball.',
+              ok: 'All its views are circles.',
+            },
+            {
+              q: 'These are the three views of one building. How many cubes does it have?',
+              pic: [
+                'views',
+                [
+                  [2, 1],
+                  [1, 0],
+                ],
+              ],
+              parts: [4, ' cubes'],
+              why: [
+                [[3], 'That is the number of towers. One is higher.'],
+                [[9], 'Each view shows some of the same cubes again.'],
+                [[5], 'Only one tower is 2 high: where the front and the side both show 2.'],
+              ],
+              hint: 'The plan shows 3 towers. Which one is 2 high?',
+              ok: '2 + 1 + 1.',
+            },
+            {
+              q: 'What is the plan of this prism?',
+              pic: ['tower', { kind: 'prism', n: 6 }],
+              cols: 2,
+              options: ['A rectangle', 'Six rectangles', 'A hexagon', 'A triangle'],
+              a: 2,
+              why: [
+                'That is the outline from the front.',
+                'These are its sides. You do not see them from above.',
+                '',
+                'Its base has six sides.',
+              ],
+              hint: 'Look straight down.',
+              ok: 'You see only the top.',
+            },
+            {
+              q: 'Find the area of the plan of this box.',
+              pic: ['box', { l: 8, w: 3, h: 4, unit: 'cm' }],
+              parts: [24, ' cm²'],
+              why: [
+                [[32], 'That is the front elevation.'],
+                [[12], 'That is the side elevation.'],
+                [[96], 'That is the volume.'],
+              ],
+              hint: 'The plan does not show the height.',
+              ok: '8 × 3.',
+            },
+            {
+              q: 'Which length do the plan and the front elevation both show?',
+              pic: ['box', { l: 6, w: 3, h: 4, unit: 'cm' }],
+              cols: 3,
+              options: ['3 cm', '6 cm', '4 cm'],
+              a: 1,
+              why: ['You do not see it from the front.', '', 'You do not see it from above.'],
+              hint: 'Which length goes from left to right?',
+              ok: 'So the two drawings must be equally wide.',
+            },
+          ],
+          end: 'You can draw and read the three views.',
+          how: [
+            'For every question',
+            'From where do you look?',
+            'Which two lengths can you see?',
+            'Draw it flat.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Figures.pictures,
+            steps: [
+              Figures.viewStep(
+                {
+                  id: 'view',
+                  tab: 'Draw',
+                  how: [
+                    'What to look for',
+                    'Stand in front of each row of cubes.',
+                    'Only the highest tower counts.',
+                    'Tap a square again to take it away.',
+                  ],
+                },
+                DATA.view,
+              ),
+              Figures.askStep(
+                {
+                  id: 'ask',
+                  tab: 'Look',
+                  how: [
+                    'What to look for',
+                    'A view is flat.',
+                    'Draw every edge that you can see.',
+                    'What is hidden is not drawn here.',
+                  ],
+                },
+                DATA.ask,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Plan: length and width.',
+                  'Front: length and height.',
+                  'Side: width and height.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Parts of a circle and pi lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Parts of a circle and pi<small>Level 8, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles circles figures -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A little more than three',
+          intro:
+            'Learn the names of the parts. Then roll a wheel: how many diameters does it roll?',
+          words: [
+            ['Radius', 'from the centre to the circle'],
+            ['Diameter', 'across through the centre: 2 × radius'],
+            ['Chord', 'joins two points of the circle'],
+            ['Arc', 'a part of the circumference'],
+            ['Circumference', 'once round the circle'],
+            ['π', 'circumference ÷ diameter, about 3.14'],
+          ],
+          names: [
+            {
+              q: 'What is the blue part called?',
+              name: 'Circle',
+              asks: [
+                {
+                  pic: ['ring', { show: 'radius' }],
+                  say: 'From the centre to the circle.',
+                  tiles: [
+                    ['Diameter', 'It goes only half of the way across.'],
+                    ['Radius', ''],
+                    ['Chord', 'A chord joins two points of the circle.'],
+                    ['Arc', 'An arc is curved.'],
+                  ],
+                },
+                {
+                  pic: ['ring', { show: 'chord' }],
+                  say: 'It joins two points, but not through the centre.',
+                  tiles: [
+                    ['Diameter', 'It does not go through the centre.'],
+                    ['Radius', 'It does not start at the centre.'],
+                    ['Chord', ''],
+                    ['Arc', 'An arc is curved.'],
+                  ],
+                },
+                {
+                  pic: ['ring', { show: 'arc' }],
+                  say: 'It is curved.',
+                  tiles: [
+                    ['Circumference', 'It goes only a part of the way round.'],
+                    ['Arc', ''],
+                    ['Chord', 'A chord is straight.'],
+                    ['Radius', 'A radius is straight.'],
+                  ],
+                },
+                {
+                  pic: ['ring', { show: 'diameter' }],
+                  say: 'It goes through the centre.',
+                  tiles: [
+                    ['Radius', 'It goes all the way across.'],
+                    ['Circumference', 'That is the way round.'],
+                    ['Arc', 'An arc is curved.'],
+                    ['Diameter', ''],
+                  ],
+                },
+                {
+                  pic: ['ring', { show: 'circumference' }],
+                  say: 'Once round.',
+                  tiles: [
+                    ['Arc', 'It is the whole circumference, not only a part.'],
+                    ['Diameter', 'That is the way across.'],
+                    ['Circumference', ''],
+                    ['Chord', 'A chord is straight.'],
+                  ],
+                },
+              ],
+              pic: ['ring', { show: 'centre' }],
+              ok: 'Radius, diameter and chord are straight. Arc and circumference are curved.',
+            },
+          ],
+          roll: [
+            {
+              q: 'Roll this wheel once round. The red line is the distance it rolls.',
+              d: 30,
+              ok: '3 diameters and a little more. The distance is the circumference.',
+            },
+            {
+              q: 'Now a bigger wheel. Will the last number change?',
+              d: 70,
+              ok: 'No! It is the same number for every circle. We call it π.',
+            },
+          ],
+          work: [
+            {
+              q: 'Double or halve?',
+              parts: ['*r* = 6.5 cm: *d* = ', 13, ' cm\n*d* = 37 cm: *r* = ', 18.5, ' cm'],
+              why: [
+                [[3.25, 74], 'It is the other way round: the diameter is the longer one.'],
+                [[13, 74], 'From the diameter to the radius: halve.'],
+              ],
+              hint: 'The diameter is two radii.',
+              ok: '*d* = 2*r* and *r* = *d* ÷ 2.',
+            },
+            {
+              q: 'Someone measures a round tray: once round 109.9 cm, across 35 cm. Divide.',
+              parts: ['109.9 ÷ 35 = ', 3.14],
+              why: [
+                [[0.32], 'Divide the way round by the way across.'],
+                [[74.9], 'Divide, do not subtract.'],
+              ],
+              hint: '35 × 3 = 105. What is left?',
+              ok: 'It is about π, as for every circle.',
+            },
+          ],
+          practice: [
+            {
+              q: 'What is the blue line called?',
+              pic: ['ring', { show: 'chord' }],
+              cols: 2,
+              options: ['Radius', 'Diameter', 'Chord', 'Arc'],
+              a: 2,
+              why: [
+                'It does not start at the centre.',
+                'It does not go through the centre.',
+                '',
+                'An arc is curved.',
+              ],
+              hint: 'Both ends are on the circle.',
+              ok: 'It joins two points of the circle.',
+            },
+            {
+              q: 'Find the diameter.',
+              pic: ['circle', { r: 4.5 }],
+              parts: [9, ' cm'],
+              why: [
+                [[2.25], 'Double it, do not halve it.'],
+                [[4.5], 'That is the radius.'],
+                [[8], '4.5 + 4.5 = 9.'],
+              ],
+              hint: '2 × 4.5.',
+              ok: 'Two radii make one diameter.',
+            },
+            {
+              q: 'Find the radius.',
+              pic: ['circle', { r: 11.5, d: true }],
+              parts: [11.5, ' cm'],
+              why: [
+                [[46], 'Halve it, do not double it.'],
+                [[23], 'That is the diameter.'],
+                [[12], 'Half of 23 is 11.5.'],
+              ],
+              hint: '23 ÷ 2.',
+              ok: 'The radius goes only to the centre.',
+            },
+            {
+              q: 'What is the longest chord of a circle?',
+              options: [
+                'The radius',
+                'The diameter',
+                'The circumference',
+                'There is no longest one',
+              ],
+              a: 1,
+              why: [
+                'A radius is no chord: one end is the centre.',
+                '',
+                'It is curved, so it is no chord.',
+                'Move a chord to the centre: it grows, then it gets shorter again.',
+              ],
+              hint: 'Where is the circle the widest?',
+              ok: 'It goes through the centre.',
+            },
+            {
+              q: 'What does π tell you?',
+              options: [
+                'How many radii fit round a circle',
+                'How long a circle is in cm',
+                'How many circles there are',
+                'How many diameters fit round a circle',
+              ],
+              a: 3,
+              why: [
+                'About 6.28 radii fit round it.',
+                'The length depends on the circle. π is the same for all.',
+                'π is a number for every circle.',
+                '',
+              ],
+              hint: 'Think of the wheel.',
+              ok: 'A little more than 3.',
+            },
+            {
+              q: 'Circle B has three times the diameter of circle A. What happens to circumference ÷ diameter?',
+              options: [
+                'It becomes three times as large',
+                'It stays the same',
+                'It becomes a third',
+                'It becomes 3',
+              ],
+              a: 1,
+              why: [
+                'The circumference becomes three times as large too.',
+                '',
+                'The circumference becomes three times as large too.',
+                'It is about 3.14 for every circle.',
+              ],
+              hint: 'Both numbers become three times as large.',
+              ok: 'That is why π has its own name.',
+            },
+            {
+              q: 'A round garden is 7 m across. About how long is the way round it?',
+              cols: 2,
+              options: ['22 m', '14 m', '10 m', '49 m'],
+              a: 0,
+              why: [
+                '',
+                'That is only 2 times.',
+                'The way round is more than 3 times the way across.',
+                'That is 7 times.',
+              ],
+              hint: 'A little more than 3 × 7.',
+              ok: '3 × 7 = 21, and a little more.',
+            },
+            {
+              q: 'Tap every true sentence.',
+              cols: 2,
+              options: [
+                'Every diameter is a chord',
+                'Every radius is a chord',
+                'All radii of a circle are equal',
+                'Every chord is a diameter',
+              ],
+              a: ['Every diameter is a chord', 'All radii of a circle are equal'],
+              why: {
+                'Every radius is a chord': 'One end of a radius is the centre, not the circle.',
+                'Every chord is a diameter': 'Only when it goes through the centre.',
+              },
+              hint: 'Where are the two ends of each line?',
+              ok: 'A diameter is a special chord.',
+            },
+            {
+              q: '*O* is the centre. The radius is 7 cm, and the chord *AB* is 7 cm too. What kind of triangle is *OAB*?',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], A: [7, 0], B: [3.5, 6.062] },
+                  shapes: ['OAB'],
+                  circles: [['O', 7]],
+                  names: 'OAB',
+                  dots: 'OAB',
+                  sides: [
+                    ['O', 'A', '7 cm'],
+                    ['A', 'B', '7 cm'],
+                  ],
+                },
+              ],
+              options: [
+                'It has exactly two equal sides',
+                'It has a right angle',
+                'It has three equal sides',
+                'All its sides are different',
+              ],
+              a: 2,
+              why: [
+                '*OB* is a radius too. Now count again.',
+                'All its angles are equal: 60°.',
+                '',
+                '*OA* and *OB* are both radii.',
+              ],
+              hint: 'How long is *OB*?',
+              ok: '*OA* = *OB* = *AB* = 7 cm.',
+            },
+            {
+              q: 'Two circles touch. Their radii are 5 cm and 3 cm. How far apart are the centres?',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], P: [8, 0] },
+                  circles: [
+                    ['O', 5],
+                    ['P', 3],
+                  ],
+                  lines: [['O', 'P', 'dash']],
+                  names: 'OP',
+                  dots: 'OP',
+                },
+              ],
+              parts: [8, ' cm'],
+              why: [
+                [[16], 'From centre to centre you need only the radii.'],
+                [[2], 'Add the radii, do not subtract.'],
+                [[4], 'Add the radii. You do not need half of it.'],
+              ],
+              hint: 'From *O* to the point where they touch, then on to *P*.',
+              ok: '5 + 3.',
+            },
+          ],
+          end: 'You know the parts of a circle, and π.',
+          how: [
+            'For every question',
+            'Does the line go through the centre?',
+            'Diameter: 2 radii.',
+            'Once round: a little more than 3 diameters.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Figures.pictures,
+            steps: [
+              Figures.askStep(
+                {
+                  id: 'names',
+                  tab: 'Names',
+                  how: [
+                    'What to look for',
+                    'Straight or curved?',
+                    'Through the centre?',
+                    'Where does it start and end?',
+                  ],
+                },
+                DATA.names,
+              ),
+              Figures.rollStep(
+                {
+                  id: 'roll',
+                  tab: 'Roll',
+                  how: [
+                    'What to look for',
+                    'The red line: the distance it rolls.',
+                    'Each gold box is one diameter.',
+                    'How many boxes after one full turn?',
+                  ],
+                },
+                DATA.roll,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '*d* = 2*r*.',
+                  '*r* = *d* ÷ 2.',
+                  'π = circumference ÷ diameter.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

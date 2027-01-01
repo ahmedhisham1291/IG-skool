@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Views to scale lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Views to scale<small>Level 8, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles circles figures -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A building on a small page',
+          intro:
+            'Choose one scale and use it for every length. Then the drawing has the right shape.',
+          words: [
+            ['Scale 1 cm to 2 m', 'each cm of the drawing is 2 m'],
+            ['To the drawing', 'divide by the scale'],
+            ['To real life', 'multiply by the scale'],
+            ['1 : 50', '1 cm is 50 cm, so 0.5 m'],
+          ],
+          scale: [
+            {
+              q: 'Draw the plan.',
+              box: { l: 8, w: 6, h: 4, unit: 'm' },
+              view: 'plan',
+              scale: 2,
+              start: [2, 1],
+              ok: '8 ÷ 2 = 4 and 6 ÷ 2 = 3.',
+            },
+            {
+              q: 'Draw the front elevation. You may use half centimetres.',
+              box: { l: 90, w: 60, h: 45, unit: 'cm' },
+              view: 'front',
+              scale: 30,
+              start: [1, 1],
+              ok: '90 ÷ 30 = 3 and 45 ÷ 30 = 1.5.',
+            },
+            {
+              q: 'Now the side elevation.',
+              box: { l: 16, w: 6, h: 14, unit: 'm' },
+              view: 'side',
+              scale: 4,
+              start: [3, 1],
+              ok: '6 ÷ 4 = 1.5 and 14 ÷ 4 = 3.5.',
+            },
+          ],
+          work: [
+            {
+              q: 'A plan has the scale 1 : 50. A room is 6 m long.',
+              parts: ['1 cm is ', 0.5, ' m\nIn the plan: ', 12, ' cm'],
+              why: [
+                [[50, 12], '1 cm is 50 cm. Write it in metres.'],
+                [[0.5, 3], 'Divide 6 by 0.5: how many halves are in 6?'],
+                [[5, 1.2], '50 cm are 0.5 m.'],
+              ],
+              hint: '6 m = 600 cm. Then ÷ 50.',
+              ok: '600 ÷ 50 = 12.',
+            },
+            {
+              q: 'On a drawing 1 cm stands for 4 m. A wall is 7.5 cm long in the drawing.',
+              parts: ['Real length: ', 30, ' m'],
+              why: [
+                [[1.875], 'From the drawing to real life: multiply.'],
+                [[11.5], 'Multiply, do not add.'],
+                [[28], 'Do not forget the half centimetre.'],
+              ],
+              hint: '7.5 × 4.',
+              ok: '28 m and 2 m more.',
+            },
+          ],
+          practice: [
+            {
+              q: '1 cm stands for 5 m. How long is a wall of 35 m in the drawing?',
+              parts: [7, ' cm'],
+              why: [
+                [[175], 'To the drawing: divide.'],
+                [[30], 'Divide, do not subtract.'],
+              ],
+              hint: '35 ÷ 5.',
+              ok: '7 × 5 = 35.',
+            },
+            {
+              q: '1 cm stands for 2 m. A door of a hall is 4.5 cm wide in the drawing. How wide is it really?',
+              parts: [9, ' m'],
+              why: [
+                [[2.25], 'To real life: multiply.'],
+                [[6.5], 'Multiply, do not add.'],
+              ],
+              hint: '4.5 × 2.',
+              ok: 'Each cm is 2 m, and half a cm is 1 m.',
+            },
+            {
+              q: 'The scale is 1 : 20. A table is 80 cm high. How high is it in the drawing?',
+              parts: [4, ' cm'],
+              why: [
+                [[1600], 'To the drawing: divide.'],
+                [[60], 'Divide, do not subtract.'],
+              ],
+              hint: '80 ÷ 20.',
+              ok: '1 cm is 20 cm.',
+            },
+            {
+              q: 'The scale is 1 : 200. A house is 7 cm long in the plan. How long is it really, in metres?',
+              parts: [14, ' m'],
+              why: [
+                [[1400], 'That is in centimetres.'],
+                [[140], '100 cm are 1 m.'],
+                [[0.035], 'To real life: multiply.'],
+              ],
+              hint: '7 × 200 = 1400 cm.',
+              ok: '1 cm is 2 m.',
+            },
+            {
+              q: 'You draw the plan. 1 cm stands for 2 m. How large is the rectangle?',
+              pic: ['box', { l: 10, w: 4, h: 6, unit: 'm' }],
+              parts: ['Left to right: ', 5, ' cm\nFront to back: ', 2, ' cm'],
+              why: [
+                [[5, 3], 'That is the front elevation.'],
+                [[10, 4], 'Divide by 2.'],
+                [[20, 8], 'Divide, do not multiply.'],
+              ],
+              hint: 'The plan shows 10 m and 4 m.',
+              ok: '10 ÷ 2 and 4 ÷ 2.',
+            },
+            {
+              q: 'You draw the front elevation. 1 cm stands for 3 m. How large is the rectangle?',
+              pic: ['box', { l: 15, w: 6, h: 9, unit: 'm' }],
+              parts: ['Width: ', 5, ' cm\nHeight: ', 3, ' cm'],
+              why: [
+                [[5, 2], 'That is the plan.'],
+                [[2, 3], 'That is the side elevation.'],
+                [[15, 9], 'Divide by 3.'],
+              ],
+              hint: 'The front shows 15 m and 9 m.',
+              ok: '15 ÷ 3 and 9 ÷ 3.',
+            },
+            {
+              q: 'A wall of 18 m is 6 cm long in the drawing. What is the scale?',
+              parts: ['1 cm stands for ', 3, ' m'],
+              why: [
+                [[12], 'Divide, do not subtract.'],
+                [[108], 'Divide, do not multiply.'],
+                [[0.33], 'It is the other way round: 18 ÷ 6.'],
+              ],
+              hint: '18 ÷ 6.',
+              ok: '6 × 3 = 18. As a ratio: 1 : 300.',
+            },
+            {
+              q: 'Ziad draws the length 1 cm to 2 m and the height 1 cm to 1 m. What is wrong?',
+              options: [
+                'The house looks too tall',
+                'The house looks too short',
+                'The drawing is too small',
+                'Nothing is wrong',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The height is drawn twice as long as it should be.',
+                'The size is not the problem.',
+                'Every length needs the same scale.',
+              ],
+              hint: 'Which lengths are drawn larger?',
+              ok: 'One scale for all lengths.',
+            },
+            {
+              q: 'The scale is 1 cm to 5 m. The plan is 4 cm by 3 cm, the front elevation 4 cm by 2 cm. Find the real sizes.',
+              parts: ['Length: ', 20, ' m\nWidth: ', 15, ' m\nHeight: ', 10, ' m'],
+              why: [
+                [[20, 10, 15], 'The plan shows the width, the front shows the height.'],
+                [[4, 3, 2], 'These are the lengths in the drawing. Multiply by 5.'],
+              ],
+              hint: 'The front shows the height: 2 cm.',
+              ok: '4 × 5, 3 × 5 and 2 × 5.',
+            },
+            {
+              q: 'A round tower is 14 m across. You draw its plan with the scale 1 : 400. How long is the radius of your circle?',
+              parts: [1.75, ' cm'],
+              why: [
+                [[3.5], 'That is the diameter.'],
+                [[7], 'That is the real radius in metres.'],
+                [[17.5], '7 m are 700 cm.'],
+              ],
+              hint: 'Radius 7 m = 700 cm. Then ÷ 400.',
+              ok: 'Set the compasses to 1.75 cm.',
+            },
+          ],
+          end: 'You can draw views to scale.',
+          how: [
+            'For every question',
+            'Which two lengths does the view show?',
+            'To the drawing: divide.',
+            'To real life: multiply.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Figures.pictures,
+            steps: [
+              Figures.scaleStep(
+                {
+                  id: 'scale',
+                  tab: 'Draw',
+                  how: [
+                    'What to look for',
+                    'Which two lengths can you see?',
+                    'Divide each one by the scale.',
+                    'Half centimetres are allowed.',
+                  ],
+                },
+                DATA.scale,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '1 m = 100 cm.',
+                  '1 : 50: 1 cm is 50 cm.',
+                  'Write both lengths in the same unit.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

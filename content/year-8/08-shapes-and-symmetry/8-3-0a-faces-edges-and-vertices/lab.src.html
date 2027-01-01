@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Faces, edges and vertices lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Faces, edges and vertices<small>Level 8, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles circles figures -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Faces, vertices, edges',
+          intro:
+            'Change the base and watch the three numbers. One rule is always true: F + V − E = 2.',
+          words: [
+            ['Face', 'a flat side'],
+            ['Edge', 'the line where two faces meet'],
+            ['Vertex', 'a corner; many: vertices'],
+            ['Prism, base with *n* sides', '*n* + 2 faces, 2*n* vertices, 3*n* edges'],
+            ['Pyramid, base with *n* sides', '*n* + 1 faces, *n* + 1 vertices, 2*n* edges'],
+          ],
+          grow: [
+            {
+              q: 'Make a prism with 21 edges.',
+              kind: 'prism',
+              n: 3,
+              want: ['E', 21],
+              ok: '7 at the bottom, 7 at the top, 7 between them.',
+            },
+            {
+              q: 'Make a pyramid with 7 vertices.',
+              kind: 'pyramid',
+              n: 4,
+              want: ['V', 7],
+              ok: '6 corners at the bottom, and the tip.',
+            },
+            {
+              q: 'Make a prism with 10 faces.',
+              kind: 'prism',
+              n: 5,
+              want: ['F', 10],
+              ok: '8 sides, the top and the bottom.',
+            },
+            {
+              q: 'Make a pyramid with 14 edges.',
+              kind: 'pyramid',
+              n: 4,
+              want: ['E', 14],
+              ok: '7 at the bottom, 7 up to the tip.',
+            },
+          ],
+          sort: [
+            {
+              q: 'What is it?',
+              groups: ['Face', 'Edge', 'Vertex', 'None of these'],
+              items: [
+                ['The line where two walls of a room meet', 1, 'Two faces meet in an edge.'],
+                ['The floor of the room', 0, 'It is flat: a face.'],
+                ['The tip of a pyramid', 2, 'It is a corner.'],
+                ['The round side of a tin', 3, 'It is curved. A face is flat.'],
+                ['The point where two walls meet the floor', 2, 'Three edges meet there.'],
+              ],
+              ok: 'Faces are flat, edges are lines, vertices are points.',
+            },
+          ],
+          work: [
+            {
+              q: 'Count. The dashed edges are at the back.',
+              pic: ['tower', { kind: 'pyramid', n: 5 }],
+              parts: ['Faces: ', 6, '\nVertices: ', 6, '\nEdges: ', 10],
+              why: [
+                [[5, 6, 10], 'Count the bottom too.'],
+                [[6, 5, 10], 'Count the tip too.'],
+                [[6, 6, 5], 'Count the edges that go up too.'],
+              ],
+              hint: '5 triangles and the base.',
+              ok: '6 + 6 − 10 = 2.',
+            },
+            {
+              q: 'A solid with flat faces has 9 faces and 14 vertices. How many edges does it have?',
+              parts: ['9 + 14 = ', 23, '\nE = ', 21],
+              why: [
+                [[23, 25], 'F + V is 2 more than E, not 2 less.'],
+                [[23, 23], 'F + V − E is 2, not 0.'],
+              ],
+              hint: '23 − E = 2.',
+              ok: '23 − 21 = 2. A prism on a base with 7 sides has these numbers.',
+            },
+          ],
+          practice: [
+            {
+              q: 'How many faces does this prism have?',
+              pic: ['tower', { kind: 'prism', n: 6 }],
+              parts: [8, ' faces'],
+              why: [
+                [[6], 'Count the top and the bottom too.'],
+                [[7], 'There is a top and a bottom.'],
+                [[12], 'That is the number of vertices.'],
+              ],
+              hint: '6 sides, the top and the bottom.',
+              ok: '6 + 2.',
+            },
+            {
+              q: 'How many vertices does this prism have?',
+              pic: ['tower', { kind: 'prism', n: 7 }],
+              parts: [14, ' vertices'],
+              why: [
+                [[7], 'Count the top and the bottom.'],
+                [[9], 'That is the number of faces.'],
+                [[21], 'That is the number of edges.'],
+              ],
+              hint: '7 at the top and 7 at the bottom.',
+              ok: '2 × 7.',
+            },
+            {
+              q: 'How many edges does this pyramid have?',
+              pic: ['tower', { kind: 'pyramid', n: 9 }],
+              parts: [18, ' edges'],
+              why: [
+                [[9], 'Count the edges that go up too.'],
+                [[10], 'That is the number of faces.'],
+              ],
+              hint: '9 round the base and 9 up to the tip.',
+              ok: '2 × 9.',
+            },
+            {
+              q: 'How many vertices does this pyramid have?',
+              pic: ['tower', { kind: 'pyramid', n: 8 }],
+              parts: [9, ' vertices'],
+              why: [
+                [[8], 'Count the tip too.'],
+                [[16], 'That is the number of edges.'],
+              ],
+              hint: 'The corners of the base, and the tip.',
+              ok: '8 + 1.',
+            },
+            {
+              q: 'A solid has 7 faces, 7 vertices and 12 edges. What is it?',
+              options: [
+                'A pyramid on a pentagon',
+                'A prism on a pentagon',
+                'A pyramid on a hexagon',
+                'A cube',
+              ],
+              a: 2,
+              why: ['It has 6 faces.', 'It has 10 vertices.', '', 'It has 6 faces.'],
+              hint: 'As many faces as vertices: a pyramid.',
+              ok: '6 + 1, 6 + 1 and 2 × 6.',
+            },
+            {
+              q: 'A solid with flat faces has 12 faces and 30 edges. How many vertices does it have?',
+              parts: [20, ' vertices'],
+              why: [
+                [[18], 'F + V − E is 2, not 0.'],
+                [[16], 'F + V is 2 more than E.'],
+                [[44], '12 + V − 30 = 2.'],
+              ],
+              hint: '12 + V = 32.',
+              ok: '12 + 20 − 30 = 2.',
+            },
+            {
+              q: 'Mona counts 6 faces, 7 vertices and 12 edges on a solid with flat faces. Can this be right?',
+              options: [
+                'Yes: all numbers are possible',
+                'No: 6 + 7 − 12 is 1',
+                'No: a solid needs 8 vertices',
+                'Yes: 12 is twice 6',
+              ],
+              a: 1,
+              why: [
+                'Use the rule to check.',
+                '',
+                'A pyramid can have 4 vertices.',
+                'This is not the rule.',
+              ],
+              hint: 'F + V − E must be 2.',
+              ok: 'Perhaps she missed one vertex: a box has 8.',
+            },
+            {
+              q: 'A prism has 24 edges. Find *n*, the number of sides of its base, and the number of faces.',
+              parts: ['*n* = ', 8, '\nFaces: ', 10],
+              why: [
+                [[12, 14], 'A prism has 3*n* edges, not 2*n*.'],
+                [[8, 8], 'Count the top and the bottom too.'],
+                [[8, 9], 'There is a top and a bottom.'],
+              ],
+              hint: '24 ÷ 3.',
+              ok: '8 + 2.',
+            },
+            {
+              q: 'Which solids always have as many faces as vertices?',
+              cols: 2,
+              options: ['Prisms', 'Cubes', 'No solids', 'Pyramids'],
+              a: 3,
+              why: [
+                'A prism has *n* + 2 and 2*n*.',
+                'A cube has 6 faces and 8 vertices.',
+                'Try a pyramid on a square: 5 and 5.',
+                '',
+              ],
+              hint: 'Count both for a pyramid.',
+              ok: 'Both are *n* + 1.',
+            },
+            {
+              q: 'A pyramid stands on a box. Count the faces and the edges of the whole solid.',
+              pic: ['tower', { kind: 'house', n: 4 }],
+              parts: ['Faces: ', 9, '\nEdges: ', 16],
+              why: [
+                [[10, 16], 'Where they touch, there is no face.'],
+                [[11, 20], 'Where they touch, there is no face, and the edges are shared.'],
+                [[9, 20], 'The four edges in the middle are shared.'],
+              ],
+              hint: '4 triangles, 4 walls and the floor.',
+              ok: '9 faces, 9 vertices, 16 edges: 9 + 9 − 16 = 2.',
+            },
+          ],
+          end: 'You can count faces, edges and vertices.',
+          how: [
+            'For every question',
+            'Count the top, the bottom and the sides.',
+            'Do not forget what is at the back.',
+            'Check: F + V − E = 2.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Figures.pictures,
+            steps: [
+              Figures.growStep(
+                {
+                  id: 'grow',
+                  tab: 'Build',
+                  how: [
+                    'What to look for',
+                    'Change the number of sides.',
+                    'How much does each number grow?',
+                    'The rule stays true.',
+                  ],
+                },
+                DATA.grow,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'sort',
+                  tab: 'Sort',
+                  how: [
+                    'What to look for',
+                    'Flat: a face.',
+                    'A line: an edge.',
+                    'A point: a vertex.',
+                  ],
+                },
+                DATA.sort,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Faces + vertices = edges + 2.',
+                  'Prism: 3 edges for each side of the base.',
+                  'Pyramid: 2 edges for each side.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

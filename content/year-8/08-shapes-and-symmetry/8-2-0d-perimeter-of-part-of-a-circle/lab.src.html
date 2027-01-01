@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Perimeter of part of a circle lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Perimeter of part of a circle<small>Level 8, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles circles figures -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Arc plus straight edges',
+          intro:
+            'Go once round the shape with your finger. Add every edge that you touch: the arc and the straight ones.',
+          words: [
+            ['Semicircle', 'half the circumference + the diameter'],
+            ['Quarter circle', 'a quarter of the circumference + two radii'],
+            ['Lines inside', 'do not count'],
+            ['5π + 10', 'stays like this: 10 has no π'],
+          ],
+          edge: [
+            {
+              q: 'Tap every edge of this semicircle.',
+              r: 5,
+              part: 0.5,
+              edges: [
+                ['x', 'The whole circumference', '10π', 'Only half of it is there.'],
+                ['arc', 'Half the circumference', '5π', 'on'],
+                ['y', 'The radius', '5', 'The straight edge goes all the way across.'],
+                ['d', 'The diameter', '10', 'on'],
+              ],
+              total: '5π + 10 cm',
+              ok: 'Do not forget the straight edge.',
+            },
+            {
+              q: 'Now a quarter of a circle.',
+              r: 6,
+              part: 0.25,
+              edges: [
+                ['r1', 'The bottom radius', '6', 'on'],
+                ['x', 'Half the circumference', '6π', 'A quarter of 12π is 3π.'],
+                ['r2', 'The other radius', '6', 'on'],
+                ['arc', 'A quarter of the circumference', '3π', 'on'],
+              ],
+              total: '3π + 12 cm',
+              ok: 'There are two straight edges.',
+            },
+            {
+              q: 'Three quarters of a circle.',
+              r: 2,
+              part: 0.75,
+              edges: [
+                ['arc', 'Three quarters of the circumference', '3π', 'on'],
+                ['x', 'A quarter of the circumference', 'π', 'That part is missing.'],
+                ['r1', 'The first radius', '2', 'on'],
+                ['r2', 'The second radius', '2', 'on'],
+              ],
+              total: '3π + 4 cm',
+              ok: '3 quarters of 4π are 3π.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the perimeter of the semicircle. Use π = 3.14.',
+              pic: ['circle', { r: 9, d: true, part: 0.5 }],
+              parts: ['Arc: ', 28.26, ' cm\nPerimeter: ', 46.26, ' cm'],
+              why: [
+                [[28.26, 28.26], 'That is only the arc. Add the straight edge.'],
+                [[56.52, 74.52], 'That is the whole circumference. Halve it.'],
+                [[28.26, 37.26], 'The straight edge is 18 cm, not 9 cm.'],
+              ],
+              hint: '3.14 × 18 ÷ 2, then + 18.',
+              ok: '28.26 + 18.',
+            },
+            {
+              q: 'Find the perimeter of the quarter circle. Use π = 3.14.',
+              pic: ['circle', { r: 14, part: 0.25 }],
+              parts: ['Arc: ', 21.98, ' cm\nPerimeter: ', 49.98, ' cm'],
+              why: [
+                [[21.98, 35.98], 'There are two radii.'],
+                [[43.96, 71.96], 'That is half of the circumference.'],
+                [[10.99, 38.99], 'The diameter is 28 cm.'],
+              ],
+              hint: '3.14 × 28 ÷ 4, then + 14 + 14.',
+              ok: '21.98 + 28.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write the perimeter in terms of π.',
+              pic: ['circle', { r: 11, part: 0.5 }],
+              parts: [11, 'π + ', 22, ' cm'],
+              why: [
+                [[22, 22], '22π is the whole circumference. Halve it.'],
+                [[11, 11], 'The straight edge is the diameter.'],
+                [[5.5, 22], 'That is a quarter of the circumference.'],
+              ],
+              hint: 'Half of 22π, and the diameter.',
+              ok: '11π + 22.',
+            },
+            {
+              q: 'Write the perimeter in terms of π.',
+              pic: ['circle', { r: 12, part: 0.25 }],
+              parts: [6, 'π + ', 24, ' cm'],
+              why: [
+                [[6, 12], 'There are two radii.'],
+                [[12, 24], 'That is half of the circumference.'],
+                [[3, 24], 'The diameter is 24 cm, so a quarter is 6π.'],
+              ],
+              hint: 'A quarter of 24π, and two radii.',
+              ok: '6π + 24.',
+            },
+            {
+              q: 'Find the perimeter. Use π = 3.14.',
+              pic: ['circle', { r: 3.5, d: true, part: 0.5 }],
+              parts: [17.99, ' cm'],
+              why: [
+                [[10.99], 'That is only the arc.'],
+                [[28.98], 'Halve the circumference first.'],
+                [[14.49], 'The straight edge is 7 cm.'],
+              ],
+              hint: '3.14 × 7 ÷ 2 = 10.99.',
+              ok: '10.99 + 7.',
+            },
+            {
+              q: 'Ali writes: "4π + 8 cm". What did he forget?',
+              pic: ['circle', { r: 8, part: 0.25 }],
+              options: ['The second radius', 'The arc', 'To halve the arc', 'Nothing'],
+              a: 0,
+              why: [
+                '',
+                'A quarter of 16π is 4π: it is there.',
+                'A quarter of 16π is 4π. That is right.',
+                'How many straight edges are there?',
+              ],
+              hint: 'Go round with your finger.',
+              ok: 'It must be 4π + 16 cm.',
+            },
+            {
+              q: 'Find the perimeter. Use π = 3.14.',
+              pic: ['circle', { r: 2, part: 0.25 }],
+              parts: [7.14, ' cm'],
+              why: [
+                [[3.14], 'That is only the arc.'],
+                [[5.14], 'There are two radii.'],
+                [[10.28], 'That is the perimeter of the semicircle.'],
+              ],
+              hint: '12.56 ÷ 4 = 3.14.',
+              ok: '3.14 + 4.',
+            },
+            {
+              q: 'A square has a half circle on two of its sides. Write the perimeter in terms of π.',
+              pic: [
+                'draw',
+                {
+                  pieces: [
+                    ['arc', 14, 7, 7, -90, 90, 'blue'],
+                    ['arc', 7, 14, 7, 0, 180, 'blue'],
+                    [
+                      'poly',
+                      [
+                        [0, 0],
+                        [14, 0],
+                        [14, 14],
+                        [0, 14],
+                      ],
+                      'blue',
+                    ],
+                  ],
+                  text: [[7, 0, '14 cm', 'deep', 0, 16]],
+                },
+              ],
+              parts: [28, ' + ', 14, 'π cm'],
+              why: [
+                [[56, 14], 'Two sides of the square are inside. They do not count.'],
+                [[28, 28], 'Two half circles make one whole circle.'],
+                [[28, 7], 'There are two half circles.'],
+              ],
+              hint: 'Two straight sides, and one whole circle.',
+              ok: 'Go round the outside only.',
+            },
+            {
+              q: 'A square has a half circle on each side. Write the perimeter in terms of π.',
+              pic: [
+                'draw',
+                {
+                  pieces: [
+                    ['arc', 10, 5, 5, -90, 90, 'green'],
+                    ['arc', 5, 10, 5, 0, 180, 'green'],
+                    ['arc', 0, 5, 5, 90, 270, 'green'],
+                    ['arc', 5, 0, 5, 180, 360, 'green'],
+                    [
+                      'poly',
+                      [
+                        [0, 0],
+                        [10, 0],
+                        [10, 10],
+                        [0, 10],
+                      ],
+                      'green',
+                    ],
+                  ],
+                  text: [[5, 5, '10 cm', 'deep']],
+                },
+              ],
+              parts: [20, 'π cm'],
+              why: [
+                [[40], 'Four half circles make two whole circles, not four.'],
+                [[10], 'That is only one whole circle.'],
+                [[5], 'That is only one half circle.'],
+              ],
+              hint: 'How many whole circles do four halves make?',
+              ok: '2 × 10π. The sides of the square are inside.',
+            },
+            {
+              q: 'The arc of a semicircle is 7π cm long. Find its diameter and its perimeter.',
+              pic: [
+                'draw',
+                {
+                  pieces: [['arc', 0, 0, 7, 0, 180, 'blue']],
+                  text: [[0, 7, 'arc: 7π cm', 'deep', 0, -14]],
+                },
+              ],
+              parts: ['*d* = ', 14, ' cm\nPerimeter: ', 7, 'π + ', 14, ' cm'],
+              why: [
+                [[7, 7, 7], 'The whole circumference is 14π, so *d* = 14.'],
+                [[14, 14, 14], 'The arc stays 7π.'],
+              ],
+              hint: 'The whole circumference is 2 × 7π.',
+              ok: '14π ÷ π = 14.',
+            },
+            {
+              q: 'You cut a circle along its diameter. What is true for the two halves?',
+              options: [
+                'Together they have the same perimeter as the circle',
+                'Together they have a shorter perimeter',
+                'Together they have a longer perimeter than the circle',
+              ],
+              a: 2,
+              why: ['The cut makes two new edges.', 'The cut makes two new edges.', ''],
+              hint: 'What happens at the cut?',
+              ok: 'Each half gets one more diameter.',
+            },
+            {
+              q: 'Write the perimeter in terms of π.',
+              pic: ['circle', { r: 8, part: 0.75 }],
+              parts: [12, 'π + ', 16, ' cm'],
+              why: [
+                [[4, 16], 'That is the missing quarter.'],
+                [[16, 16], 'One quarter is missing.'],
+                [[12, 8], 'There are two radii.'],
+              ],
+              hint: 'Three quarters of 16π.',
+              ok: '12π + 8 + 8.',
+            },
+          ],
+          end: 'You can find the perimeter of a part of a circle.',
+          how: [
+            'For every question',
+            'Which part of the circumference is it?',
+            'How many straight edges?',
+            'Lines inside do not count.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Figures.pictures,
+            steps: [
+              Circles.edgeStep(
+                {
+                  id: 'edge',
+                  tab: 'Edges',
+                  how: [
+                    'What to look for',
+                    'Go round with your finger.',
+                    'The arc is only a part of the circumference.',
+                    'Then the straight edges.',
+                  ],
+                },
+                DATA.edge,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Semicircle: ÷ 2. Quarter: ÷ 4.',
+                  'Use the diameter for the circumference.',
+                  'Add the straight edges last.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
