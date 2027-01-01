@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Vertically opposite angles lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Vertically opposite angles<small>Level 8, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles builds -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Two lines, four angles',
+          intro: 'When two straight lines cross, the angles that look at each other are equal.',
+          words: [
+            ['Vertically opposite', 'they look at each other across the crossing'],
+            ['Side by side', 'together 180°, a straight line'],
+            ['All round a point', '360°'],
+            ['Straight', 'the rule needs two straight lines'],
+          ],
+          swing: [
+            {
+              q: 'Turn the line until the blue angles are 130°. What do the gold ones do?',
+              start: 60,
+              want: 130,
+              by: 10,
+              ok: '130° and 130°, 50° and 50°. Opposite angles are always equal.',
+            },
+            {
+              q: 'Turn the line until all four angles are equal.',
+              start: 120,
+              want: 90,
+              by: 10,
+              ok: '360° ÷ 4 = 90°. The lines are perpendicular.',
+            },
+            {
+              q: 'Turn the line until a gold angle is 3 times as large as a blue one.',
+              start: 70,
+              want: 45,
+              by: 5,
+              ok: '45° and 135°: together 180°, and 3 × 45 = 135.',
+            },
+          ],
+          chase: [
+            {
+              q: 'Two straight lines cross. Find *x*, then *y*.',
+              fig: {
+                p: {
+                  O: [0, 0],
+                  R: [2.93, -0.62],
+                  T: [2.72, 1.27],
+                  L: [-2.93, 0.62],
+                  S: [-2.72, -1.27],
+                },
+                lines: [
+                  ['L', 'R'],
+                  ['S', 'T'],
+                ],
+                arcs: [
+                  ['R', 'O', 'T', '37°'],
+                  ['L', 'O', 'S', 'x'],
+                  ['S', 'O', 'R', 'y'],
+                ],
+                high: 130,
+              },
+              asks: [
+                {
+                  arc: 1,
+                  got: '37°',
+                  tiles: [
+                    ['143°: straight line', '*x* is not next to 37°. It is opposite.'],
+                    ['37°: vertically opposite', ''],
+                    ['53°: right angle', 'There is no right angle here.'],
+                  ],
+                },
+                {
+                  arc: 2,
+                  got: '143°',
+                  tiles: [
+                    ['143°: straight line', ''],
+                    ['37°: vertically opposite', '*y* is next to 37°, not opposite.'],
+                    ['323°: around a point', 'That needs all four angles.'],
+                  ],
+                },
+              ],
+              ok: '37 + 143 + 37 + 143 = 360.',
+            },
+            {
+              q: 'Three straight lines cross in one point. Find *x*, then *y*.',
+              fig: {
+                p: {
+                  O: [0, 0],
+                  A: [3, 0],
+                  B: [1.85, 2.36],
+                  C: [-1.55, 2.57],
+                  D: [-3, 0],
+                  E: [-1.85, -2.36],
+                  F: [1.55, -2.57],
+                },
+                lines: [
+                  ['A', 'D'],
+                  ['B', 'E'],
+                  ['C', 'F'],
+                ],
+                arcs: [
+                  ['A', 'O', 'B', '52°'],
+                  ['B', 'O', 'C', '69°'],
+                  ['C', 'O', 'D', 'x'],
+                  ['D', 'O', 'E', 'y'],
+                ],
+                high: 150,
+              },
+              asks: [
+                {
+                  arc: 2,
+                  got: '59°',
+                  tiles: [
+                    ['69°: vertically opposite', '69° is next to *x*.'],
+                    ['121°: straight line', '121° is 52° + 69°. Subtract it from 180°.'],
+                    ['59°: straight line', ''],
+                  ],
+                },
+                {
+                  arc: 3,
+                  got: '52°',
+                  tiles: [
+                    ['52°: vertically opposite', ''],
+                    [
+                      '59°: vertically opposite',
+                      '*x* is next to *y*. Follow both lines of *y* through the point.',
+                    ],
+                    ['128°: straight line', 'Follow both lines of *y* through the point.'],
+                  ],
+                },
+              ],
+              ok: '52 + 69 + 59 = 180, on one side of a line.',
+            },
+          ],
+          work: [
+            {
+              q: 'Two opposite angles. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    O: [0, 0],
+                    R: [2.82, -1.03],
+                    T: [1.93, 2.3],
+                    L: [-2.82, 1.03],
+                    S: [-1.93, -2.3],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'O', 'T', '70°'],
+                    ['L', 'O', 'S', '2x+10'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['2*x* + 10 = ', 70, '\n*x* = ', 30],
+              why: [
+                [[110, 50], 'Opposite angles are equal. They do not make 180°.'],
+                [[70, 40], 'Take 10 away first, then divide by 2.'],
+                [[70, 60], 'Now divide by 2.'],
+              ],
+              hint: 'They are equal, so 2*x* + 10 = 70.',
+              ok: '2 × 30 + 10 = 70.',
+            },
+            {
+              q: 'Three straight lines cross. Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    O: [0, 0],
+                    A: [2.95, 0.52],
+                    B: [1.59, 2.54],
+                    C: [-1.72, 2.46],
+                    D: [-2.95, -0.52],
+                    E: [-1.59, -2.54],
+                    F: [1.72, -2.46],
+                  },
+                  lines: [
+                    ['A', 'D'],
+                    ['B', 'E'],
+                    ['C', 'F'],
+                  ],
+                  arcs: [
+                    ['A', 'O', 'B', '48°'],
+                    ['B', 'O', 'C', '67°'],
+                    ['C', 'O', 'D', 'y'],
+                    ['D', 'O', 'E', 'x'],
+                  ],
+                  high: 150,
+                },
+              ],
+              parts: ['*x* = ', 48, '°\n*y* = ', 65, '°'],
+              why: [
+                [[65, 48], 'It is the other way round.'],
+                [[48, 115], '115° is 48° + 67°. Subtract it from 180°.'],
+                [[132, 65], '*x* is opposite 48°, so it is equal.'],
+              ],
+              hint: '*x* is opposite 48°. Then 180° − 48° − 67°.',
+              ok: '48 + 67 + 65 = 180.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], R: [2.6, -1.5], T: [0.1, 3], L: [-2.6, 1.5], S: [-0.1, -3] },
+                  lines: [
+                    ['L', 'R'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'O', 'T', '118°'],
+                    ['L', 'O', 'S', 'x'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['*x* = ', 118, '°'],
+              why: [
+                [[62], 'That is the angle next to it. *x* is opposite.'],
+                [[242], 'All four angles make 360°, not two of them.'],
+              ],
+              hint: 'Look across the crossing.',
+              ok: 'Opposite angles are equal.',
+            },
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    O: [0, 0],
+                    R: [2.95, 0.52],
+                    T: [0.83, 2.88],
+                    L: [-2.95, -0.52],
+                    S: [-0.83, -2.88],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'O', 'T', '64°'],
+                    ['T', 'O', 'L', 'x'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['*x* = ', 116, '°'],
+              why: [
+                [[64], '*x* is next to 64°, not opposite.'],
+                [[26], 'A straight line has 180°, not 90°.'],
+                [[296], '*x* and 64° make a straight line, not a full turn.'],
+              ],
+              hint: '180° − 64°.',
+              ok: '64 + 116 = 180.',
+            },
+            {
+              q: 'Which two angles are vertically opposite?',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    O: [0, 0],
+                    R: [2.99, 0.26],
+                    T: [0.52, 2.95],
+                    L: [-2.99, -0.26],
+                    S: [-0.52, -2.95],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'O', 'T', 'a'],
+                    ['T', 'O', 'L', 'b'],
+                    ['L', 'O', 'S', 'c'],
+                    ['S', 'O', 'R', 'd'],
+                  ],
+                  high: 130,
+                },
+              ],
+              options: ['*a* and *b*', '*b* and *c*', '*a* and *c*', '*a* and *d*'],
+              a: 2,
+              why: [
+                'They are next to each other on a line.',
+                'They are next to each other on a line.',
+                '',
+                'They are next to each other on a line.',
+              ],
+              hint: 'They look at each other across the crossing.',
+              ok: '*b* and *d* are the other pair.',
+            },
+            {
+              q: 'Four lines start in one point. Is *x* equal to 50°?',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], A: [3, 0], B: [1.93, 2.3], C: [-2.9, -0.78], D: [0.26, -2.99] },
+                  lines: [
+                    ['O', 'A'],
+                    ['O', 'B'],
+                    ['O', 'C'],
+                    ['O', 'D'],
+                  ],
+                  arcs: [
+                    ['A', 'O', 'B', '50°'],
+                    ['C', 'O', 'D', 'x'],
+                  ],
+                  high: 150,
+                },
+              ],
+              options: [
+                'Yes, they are vertically opposite',
+                'No, the lines are not straight through the point',
+                'Yes, they make 180° together',
+              ],
+              a: 1,
+              why: [
+                'For this the lines must go straight on through the point.',
+                '',
+                '50 + 50 is not 180.',
+              ],
+              hint: 'Put a ruler on the lines. Do they go straight on?',
+              ok: 'The rule is only for two straight lines.',
+            },
+            {
+              q: 'Three straight lines cross in one point. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    O: [0, 0],
+                    A: [3, 0],
+                    B: [1.27, 2.72],
+                    C: [-2.26, 1.97],
+                    D: [-3, 0],
+                    E: [-1.27, -2.72],
+                    F: [2.26, -1.97],
+                  },
+                  lines: [
+                    ['A', 'D'],
+                    ['B', 'E'],
+                    ['C', 'F'],
+                  ],
+                  arcs: [
+                    ['A', 'O', 'B', '65°'],
+                    ['C', 'O', 'D', '41°'],
+                    ['E', 'O', 'F', 'x'],
+                  ],
+                  high: 150,
+                },
+              ],
+              parts: ['*x* = ', 74, '°'],
+              why: [
+                [[106], 'Subtract both angles from 180°.'],
+                [[41], '*x* is not opposite 41°. Follow its lines.'],
+                [[65], '*x* is not opposite 65°. Follow its lines.'],
+              ],
+              hint: '*x* is opposite the angle between 65° and 41°.',
+              ok: '180 − 65 − 41 = 74.',
+            },
+            {
+              q: 'Two straight lines cross. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], R: [2.97, -0.42], T: [0.1, 3], L: [-2.97, 0.42], S: [-0.1, -3] },
+                  lines: [
+                    ['L', 'R'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'O', 'T', '3x'],
+                    ['L', 'O', 'S', '96°'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['*x* = ', 32],
+              why: [
+                [[96], 'That is 3*x*. Divide by 3.'],
+                [[28], 'Opposite angles are equal: 3*x* = 96.'],
+                [[93], '3*x* means 3 times *x*.'],
+              ],
+              hint: '3*x* = 96.',
+              ok: '3 × 32 = 96.',
+            },
+            {
+              q: 'Two straight lines cross. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], R: [3, 0], T: [-0.52, 2.95], L: [-3, 0], S: [0.52, -2.95] },
+                  lines: [
+                    ['L', 'R'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'O', 'T', '5x'],
+                    ['T', 'O', 'L', '4x'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['*x* = ', 20],
+              why: [
+                [[40], 'They make 180°, not 360°.'],
+                [[10], 'They make 180°, not 90°.'],
+                [[9], 'That is 5 + 4. Divide 180 by it.'],
+              ],
+              hint: '5*x* + 4*x* = 180.',
+              ok: 'The angles are 100° and 80°.',
+            },
+            {
+              q: 'You open scissors with two straight parts. The angle between the blades is 34°. What is the angle between the handles?',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    O: [0, 0],
+                    R: [2.87, -0.88],
+                    T: [2.87, 0.88],
+                    L: [-2.87, 0.88],
+                    S: [-2.87, -0.88],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'O', 'T', '34°'],
+                    ['L', 'O', 'S', '?'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['It is ', 34, '°'],
+              why: [
+                [[146], 'The handles are opposite the blades, not next to them.'],
+                [[17], 'Both sides open by the same angle.'],
+              ],
+              hint: 'Blades and handles look at each other.',
+              ok: 'This is why it works: both sides open together.',
+            },
+            {
+              q: 'Two straight lines cross. One of the four angles is 90°. How many right angles are there?',
+              parts: [4, ' right angles'],
+              why: [
+                [[1], 'The opposite one is equal. And 180° − 90° = 90°.'],
+                [[2], 'Look at the two angles next to them too.'],
+              ],
+              hint: 'Work out the other three.',
+              ok: 'One right angle makes all four right angles.',
+            },
+            {
+              q: 'Two straight lines cross. Two opposite angles make 150° together. Find all sizes.',
+              parts: ['These two: ', 75, '° each\nThe other two: ', 105, '° each'],
+              why: [
+                [[150, 30], '150° is for both angles together.'],
+                [[75, 15], '180° − 75°.'],
+                [[75, 210], 'That is for both angles together.'],
+              ],
+              hint: '150 ÷ 2. Then 180 − 75.',
+              ok: '75 + 105 + 75 + 105 = 360.',
+            },
+          ],
+          end: 'You can use vertically opposite angles.',
+          how: [
+            'For every question',
+            'Are both lines straight through the point?',
+            'Opposite: equal.',
+            'Next to each other: 180° together.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Builds.pictures,
+            steps: [
+              Builds.swingStep(
+                {
+                  id: 'swing',
+                  tab: 'Turn',
+                  how: [
+                    'What to look for',
+                    'Same colour: equal angles.',
+                    'Blue and gold together: 180°.',
+                    'Turn slowly and watch both.',
+                  ],
+                },
+                DATA.swing,
+              ),
+              Angles.chaseStep(
+                {
+                  id: 'chase',
+                  tab: 'Find',
+                  how: [
+                    'What to look for',
+                    'Go straight on through the point.',
+                    'Is it opposite? Then it is equal.',
+                    'Is it next to it? Then 180°.',
+                  ],
+                },
+                DATA.chase,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Opposite angles: make the two equal.',
+                  'Next to each other: add up to 180.',
+                  'Three lines: three angles make 180°.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -575,6 +575,10 @@ The owner put Learner 9 before Learner 8 on 31 December 2026. Chapters 1, 2, 3, 
 
 The owner asked on 31 December 2026 to go on with the labs. Done when: every lesson of Learner 8 chapter 3 (Place value and rounding) has a plain lab with the kinds of question of both books of its year, played by touch, and CI is green.
 
+## W523 Level 8, chapter by chapter: every lesson a lab
+
+The owner asked on 1 January 2027 to complete Level 8. Chapters 5, 6, 7, 8, 9, 10 and 14, in this order, whole chapters only. Done when: every lesson of Level 8 that is not a recap has a plain lab planned from our own topic list, reviewed for originality, played by touch, and CI is green.
+
 ## W522 Labs: the right option stands in different places
 
 In some older labs the right option of a choice question was nearly always the first one, so a kid could guess it. The owner asked on 1 January 2027 to fix it. Done when: the choices of Level 9 chapter 7 and Level 8 chapters 12, 13 and 15 are spread evenly, no lab keeps all its right options at one place (`checkLab` refuses it), and CI is green.

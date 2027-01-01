@@ -1,7 +1,7 @@
 # How to make a lesson lab
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
-30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 11, 12, 13, 15 and 16 and of
+30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 5, 11, 12, 13, 15 and 16 and of
 Level 9 chapters 1 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
@@ -147,6 +147,7 @@ write a space: `24 000`.
 | `with fractions`, `Fractions` | `primeStep` (does the decimal end? cancel, then the primes of the denominator), `divideStep` (a division digit by digit with its remainders), `blockStep` (a recurring decimal from a block you know), `orderStep` (what comes first in a calculation), `crossStep` (two fractions that cancel, also a division: `turn`), `partStep` (a decimal as a part of a bar), `wayStep` (one calculation in two ways); picture `bar`. The tests use `fraction-check.mjs`: exact fractions |
 | `with graphs curves`, `Curves` | `pairStep` (all pairs that fit an equation with two letters), `axesStep` (a line from where it crosses the axes), `curveStep` (a curve with a square, point by point), `turnStep` (an equation turned to *y* = line by line), `phaseStep` (what happens in the red part of a graph); picture `curve`. `Graphs.rideStep` with two lines finds a crossing |
 | `with proportions`, `Proportions` | `blockStep` (which parts of a ratio is the given amount? then one part), `sameStep` (two amounts, both × or ÷ by the same number), `areaStep` (two amounts whose product stays, as a rectangle) |
+| `with angles builds`, `Builds` | `swingStep` (a line turns through one line or two parallel ones), `outerStep` (an exterior angle and its two far angles), `equalStep` (points equally far from two points or two arms), `armsStep` (compass arcs that meet, also with a right angle). For ruler and compasses in words use `Angles.buildStep` |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of

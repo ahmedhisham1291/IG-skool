@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The exterior angle of a triangle lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The exterior angle of a triangle<small>Level 8, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles builds -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Two angles in one',
+          intro:
+            'Make one side of a triangle longer. The angle outside is as large as the two angles inside that are far away.',
+          words: [
+            ['Exterior angle', 'between a side and the longer next side'],
+            ['The far angles', 'the two that do not touch it'],
+            ['Next to it, inside', '180° − exterior angle'],
+            ['The rule', 'exterior angle = far angle + far angle'],
+          ],
+          outer: [
+            {
+              q: 'Change angle C until the exterior angle is 120°.',
+              a: 50,
+              c: 40,
+              lock: true,
+              want: 120,
+              by: 5,
+              ok: '50° + 70° = 120°. The angle inside, next to it, is 60°.',
+            },
+            {
+              q: 'Make an exterior angle of 130° with two equal far angles.',
+              a: 40,
+              c: 50,
+              equal: true,
+              want: 130,
+              by: 5,
+              ok: '65° + 65° = 130°. This triangle is isosceles.',
+            },
+            {
+              q: 'Make the exterior angle a right angle.',
+              a: 60,
+              c: 60,
+              want: 90,
+              by: 10,
+              ok: 'Then the angle inside, next to it, is 90° too: a right-angled triangle.',
+            },
+          ],
+          chase: [
+            {
+              q: 'Find *x*, then *y*.',
+              fig: {
+                p: { A: [0, 0], B: [5, 0], C: [3.54, 3.8], D: [7.4, 0] },
+                shapes: ['ABC'],
+                lines: [['B', 'D']],
+                arcs: [
+                  ['B', 'A', 'C', '47°'],
+                  ['A', 'C', 'B', '64°'],
+                  ['D', 'B', 'C', 'x'],
+                  ['C', 'B', 'A', 'y'],
+                ],
+              },
+              asks: [
+                {
+                  arc: 2,
+                  got: '111°',
+                  tiles: [
+                    ['69°: triangle', 'That is the angle inside, next to *x*.'],
+                    ['111°: the two far angles', ''],
+                    ['133°: straight line', '47° is not next to *x*.'],
+                  ],
+                },
+                {
+                  arc: 3,
+                  got: '69°',
+                  tiles: [
+                    ['64°: isosceles', 'No sides are marked as equal.'],
+                    ['111°: vertically opposite', '*y* is next to *x*.'],
+                    ['69°: straight line', ''],
+                  ],
+                },
+              ],
+              ok: '47 + 64 + 69 = 180, and 111 + 69 = 180.',
+            },
+            {
+              q: 'Now you know the exterior angle. Find *x*, then *y*.',
+              fig: {
+                p: { A: [0, 0], B: [5, 0], C: [1.53, 4.44], D: [7.4, 0] },
+                shapes: ['ABC'],
+                lines: [['B', 'D']],
+                arcs: [
+                  ['B', 'A', 'C', '71°'],
+                  ['A', 'C', 'B', 'x'],
+                  ['D', 'B', 'C', '128°'],
+                  ['C', 'B', 'A', 'y'],
+                ],
+              },
+              asks: [
+                {
+                  arc: 1,
+                  got: '57°',
+                  tiles: [
+                    ['57°: 128° − 71°', ''],
+                    ['52°: straight line', 'That is the angle inside, next to 128°.'],
+                    ['109°: triangle', 'You do not know the third angle yet.'],
+                  ],
+                },
+                {
+                  arc: 3,
+                  got: '52°',
+                  tiles: [
+                    ['128°: equal angles', '*y* is next to 128°, not opposite.'],
+                    ['52°: straight line', ''],
+                    ['71°: isosceles', 'No sides are marked as equal.'],
+                  ],
+                },
+              ],
+              ok: '71 + 57 = 128.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [4.24, 3.31], D: [7.4, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  arcs: [
+                    ['B', 'A', 'C', '38°'],
+                    ['A', 'C', 'B', '65°'],
+                    ['D', 'B', 'C', 'x'],
+                    ['C', 'B', 'A', 'y'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 103, '°\n*y* = ', 77, '°'],
+              why: [
+                [[77, 103], 'It is the other way round: *x* is outside.'],
+                [[142, 38], '*x* is as large as both far angles together: 38° + 65°.'],
+                [[103, 65], 'No sides are marked as equal.'],
+              ],
+              hint: '38 + 65. Then 180 − 103.',
+              ok: '38 + 65 + 77 = 180.',
+            },
+            {
+              q: 'The two far angles are equal. Find them.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [1.79, 3.83], D: [7.4, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  arcs: [
+                    ['B', 'A', 'C', 'x'],
+                    ['A', 'C', 'B', 'x'],
+                    ['D', 'B', 'C', '130°'],
+                  ],
+                },
+              ],
+              parts: ['2*x* = ', 130, '\n*x* = ', 65, '°'],
+              why: [
+                [[50, 25], '50° is inside, next to 130°. The far angles make 130°.'],
+                [[130, 130], 'That is for both together.'],
+                [[180, 90], 'The two far angles make 130°.'],
+              ],
+              hint: '*x* + *x* = 130.',
+              ok: '65 + 65 + 50 = 180.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [3.87, 5.32], D: [7.4, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  arcs: [
+                    ['B', 'A', 'C', '54°'],
+                    ['A', 'C', 'B', '48°'],
+                    ['D', 'B', 'C', 'x'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 102, '°'],
+              why: [
+                [[78], 'That is the angle inside. *x* is outside.'],
+                [[126], 'Use both far angles, not only 54°.'],
+                [[6], 'Add the two far angles.'],
+              ],
+              hint: '54 + 48.',
+              ok: 'The two far angles together.',
+            },
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [1.32, 2.98], D: [7.4, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  arcs: [
+                    ['B', 'A', 'C', '66°'],
+                    ['A', 'C', 'B', 'x'],
+                    ['D', 'B', 'C', '141°'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 75, '°'],
+              why: [
+                [[39], 'That is the angle inside, next to 141°.'],
+                [[207], 'Subtract, do not add: *x* + 66 = 141.'],
+                [[114], 'That is 180° − 66°.'],
+              ],
+              hint: '141 − 66.',
+              ok: '66 + 75 = 141.',
+            },
+            {
+              q: 'Which two angles make *d* together?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [3.41, 4.37], D: [7.4, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  arcs: [
+                    ['B', 'A', 'C', 'a'],
+                    ['A', 'C', 'B', 'c'],
+                    ['D', 'B', 'C', 'd'],
+                    ['C', 'B', 'A', 'b'],
+                  ],
+                },
+              ],
+              options: ['*a* and *b*', '*b* and *c*', '*a* and *c*', 'All three'],
+              a: 2,
+              why: ['*b* touches *d*.', '*b* touches *d*.', '', 'All three make 180°.'],
+              hint: 'Take the two that do not touch *d*.',
+              ok: '*a* + *c* = *d*.',
+            },
+            {
+              q: 'The two long sides are equal. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [2.5, 5.13], D: [7.4, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  arcs: [
+                    ['A', 'C', 'B', '52°'],
+                    ['D', 'B', 'C', 'x'],
+                  ],
+                  same: [
+                    ['A', 'C'],
+                    ['B', 'C'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 116, '°'],
+              why: [
+                [[64], 'That is the angle inside, next to *x*.'],
+                [[128], 'That is for both equal angles together.'],
+                [[104], '*x* is not 2 times 52°. First find the equal angles.'],
+              ],
+              hint: 'The equal angles: (180 − 52) ÷ 2 = 64. Then add the far angles.',
+              ok: '64 + 52 = 116, and 180 − 64 = 116 too.',
+            },
+            {
+              q: 'The angles at A and B inside are 50° and 70°. A student says: "The exterior angle at B is 50° + 70° = 120°." What is wrong?',
+              options: [
+                'The angles must be subtracted',
+                '70° is next to it, not far away',
+                'It must be 130°, because 180 − 50 = 130',
+                'Nothing is wrong',
+              ],
+              a: 1,
+              why: [
+                'The two far angles are added.',
+                '',
+                '50° is not next to it.',
+                'Which two angles do not touch the exterior angle at B?',
+              ],
+              hint: 'Work out the angle at C first.',
+              ok: 'C = 60°, so it is 50° + 60° = 110°.',
+            },
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [4.36, 3.65], D: [7.4, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  arcs: [
+                    ['B', 'A', 'C', '2x'],
+                    ['A', 'C', 'B', '3x'],
+                    ['D', 'B', 'C', '100°'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 20],
+              why: [
+                [[100], 'That is 5*x*. Divide by 5.'],
+                [[36], 'The two far angles make 100°, not 180°.'],
+                [[16], '80° is inside, next to 100°. Use the 100°.'],
+              ],
+              hint: '2*x* + 3*x* = 100.',
+              ok: 'The angles are 40° and 60°.',
+            },
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [4.12, 2.19], D: [7.4, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  arcs: [
+                    ['B', 'A', 'C', 'x'],
+                    ['A', 'C', 'B', '84°'],
+                    ['D', 'B', 'C', '4x'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 28],
+              why: [
+                [[21], '4*x* = *x* + 84. Take *x* away first.'],
+                [[112], 'That is 4*x*. Divide by 4.'],
+                [[24], '84° is not next to 4*x*. Use the two far angles.'],
+              ],
+              hint: '*x* + 84 = 4*x*, so 3*x* = 84.',
+              ok: '28 + 84 = 112, and 4 × 28 = 112.',
+            },
+            {
+              q: 'A triangle has one exterior angle at each corner. Two of them are 130° and 110°. Work out the third one.',
+              parts: ['It is ', 120, '°'],
+              why: [
+                [[60], '60° is the angle inside. 180 − 60 is outside.'],
+                [[240], 'That is the sum of the two.'],
+              ],
+              hint: 'The angles inside are 50° and 70°. Find the third one.',
+              ok: '130 + 110 + 120 = 360: once around the triangle.',
+            },
+            {
+              q: 'Can an exterior angle of a triangle be less than 90°?',
+              options: [
+                'Yes, when the angle next to it is more than 90°',
+                'No, it is always more than 90°',
+                'No, it is always 120°',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Think of a triangle with an angle of 130°.',
+                'That is so only for an equilateral triangle.',
+              ],
+              hint: 'Take a triangle with an angle of 130°.',
+              ok: 'Then the exterior angle there is 50°.',
+            },
+            {
+              q: 'This is why the rule is true. BE is parallel to AC. Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [4.08, 3.43], D: [7.4, 0], E: [7.3, 1.93] },
+                  shapes: ['ABC'],
+                  lines: [
+                    ['B', 'D'],
+                    ['B', 'E', 'dash'],
+                  ],
+                  names: 'ABCDE',
+                  par: [
+                    ['A', 'C'],
+                    ['B', 'E'],
+                  ],
+                  arcs: [
+                    ['B', 'A', 'C', '40°'],
+                    ['A', 'C', 'B', '65°'],
+                    ['D', 'B', 'E', 'x'],
+                    ['E', 'B', 'C', 'y'],
+                  ],
+                  high: 150,
+                },
+              ],
+              parts: ['*x* = ', 40, '°\n*y* = ', 65, '°'],
+              why: [
+                [[65, 40], '*x* is the corresponding angle of A.'],
+                [[40, 40], '*y* is the alternate angle of C.'],
+                [[40, 75], 'That is the angle inside at B.'],
+              ],
+              hint: '*x* corresponds to the angle at A. *y* and C make a Z.',
+              ok: '*x* is a copy of A and *y* a copy of C. Together they are the exterior angle.',
+            },
+          ],
+          end: 'You can use the exterior angle of a triangle.',
+          how: [
+            'For every question',
+            'Find the two far angles.',
+            'Add them for the exterior angle.',
+            'Or subtract one to find the other.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Builds.pictures,
+            steps: [
+              Builds.outerStep(
+                {
+                  id: 'outer',
+                  tab: 'Change',
+                  how: [
+                    'What to look for',
+                    'Blue and gold are the far angles.',
+                    'Red is the angle outside.',
+                    'Red = blue + gold, always.',
+                  ],
+                },
+                DATA.outer,
+              ),
+              Angles.chaseStep(
+                {
+                  id: 'chase',
+                  tab: 'Find',
+                  how: [
+                    'What to look for',
+                    'Is it outside? Add the two far angles.',
+                    'Is it a far one? Subtract.',
+                    'Next to it: 180°.',
+                  ],
+                },
+                DATA.chase,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Two equal far angles: take half.',
+                  'Inside: 180° for all three.',
+                  'Write an equation when there is an *x*.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

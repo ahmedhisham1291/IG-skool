@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Triangles from sides and angles lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Triangles from sides and angles<small>Level 8, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles builds -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What do you know?',
+          intro:
+            'Two sides and the angle between them, or two angles and the side between them: each gives exactly one triangle.',
+          words: [
+            ['Between', 'the angle where the two sides meet'],
+            ['Protractor', 'for the given angles'],
+            ['Two angles', 'the lines meet at the third corner'],
+            ['Third angle', '180° − the other two'],
+          ],
+          build: [
+            {
+              q: 'Draw AB = 6 cm, angle A = 50° and AC = 5 cm.',
+              fig: { p: { A: [0, 0], B: [6, 0], C: [3.21, 3.83], K: [3.99, 4.75] }, high: 160 },
+              moves: [
+                {
+                  tiles: [
+                    ['Draw AB with the ruler', ''],
+                    ['Draw BC with the ruler', 'You do not know how long BC is.'],
+                    ['Draw an arc of 5 cm first', 'It needs the point A.'],
+                  ],
+                  add: { lines: [['A', 'B']], names: 'AB' },
+                },
+                {
+                  tiles: [
+                    ['50° at B', 'The angle is at A.'],
+                    ['50° at A, with the protractor', ''],
+                    ['Arc of 6 cm from B', 'BC is not 6 cm. You do not know BC.'],
+                  ],
+                  add: { lines: [['A', 'K', 'dash']], arcs: [['B', 'A', 'K', '50°']] },
+                },
+                {
+                  tiles: [
+                    ['Measure 5 cm from A on this line', ''],
+                    ['Measure 5 cm from B', '5 cm is AC: from A to C.'],
+                    ['Go on to the edge of the page', 'AC is 5 cm long.'],
+                  ],
+                  add: { lines: [['A', 'C', 'new']], dots: 'C', names: 'C' },
+                },
+                {
+                  tiles: [
+                    ['Join C and B', ''],
+                    ['Draw 50° at C too', 'Nobody says that this angle is 50°.'],
+                  ],
+                  add: {
+                    lines: [['C', 'B', 'new']],
+                    sides: [
+                      ['A', 'B', '6 cm'],
+                      ['A', 'C', '5 cm'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'Two sides and the angle between them: only one triangle fits.',
+            },
+            {
+              q: 'Draw AB = 6 cm, angle A = 45° and angle B = 70°.',
+              fig: {
+                p: { A: [0, 0], B: [6, 0], C: [4.4, 4.4], K: [5, 5], N: [4.09, 5.24] },
+                high: 160,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Draw the two angles first', 'They belong to the ends of AB.'],
+                    ['Draw AB with the ruler', ''],
+                  ],
+                  add: { lines: [['A', 'B']], names: 'AB' },
+                },
+                {
+                  tiles: [
+                    ['45° at A', ''],
+                    ['70° at A', '70° is at B.'],
+                    ['65° at A, because the sum is 180°', '65° is the angle at C.'],
+                  ],
+                  add: { lines: [['A', 'K', 'new']], arcs: [['B', 'A', 'K', '45°']] },
+                },
+                {
+                  tiles: [
+                    ['110° at B', 'That is outside the triangle.'],
+                    ['70° at B, on the same side of AB', ''],
+                    ['70° at B, below AB', 'Then the lines do not meet.'],
+                  ],
+                  add: {
+                    lines: [['B', 'N', 'new']],
+                    arcs: [['N', 'B', 'A', '70°']],
+                    dots: 'C',
+                    names: 'C',
+                  },
+                },
+              ],
+              ok: 'The two lines meet at C. The angle there is 180° − 45° − 70° = 65°.',
+            },
+          ],
+          kind: [
+            {
+              q: 'What is given? Look for what is between.',
+              groups: [
+                'Two sides and the angle between',
+                'Two angles and the side between',
+                'Three sides',
+              ],
+              items: [
+                ['AB = 7 cm, AC = 4 cm, angle A = 35°', 0, 'AB and AC meet at A.'],
+                ['AB = 7 cm, angle A = 60°, angle B = 48°', 1, 'AB goes from A to B.'],
+                ['PQ = 6 cm, QR = 5 cm, PR = 8 cm', 2, 'There is no angle.'],
+                ['Angle Q = 90°, PQ = 3 cm, QR = 6 cm', 0, 'PQ and QR meet at Q.'],
+                ['Angle R = 40°, angle P = 75°, PR = 9 cm', 1, 'PR goes from P to R.'],
+              ],
+              ok: 'The letter tells you where: AB and AC meet at A.',
+            },
+          ],
+          work: [
+            {
+              q: 'A triangle has AB = 7 cm, angle A = 55° and angle B = 68°.',
+              parts: ['Angle C = ', 57, '°'],
+              why: [
+                [[123], 'That is A and B together.'],
+                [[237], 'All three make 180°, not 360°.'],
+                [[67], '55 + 68 = 123.'],
+              ],
+              hint: '180 − 55 − 68.',
+              ok: '55 + 68 + 57 = 180.',
+            },
+            {
+              q: 'A triangle has two sides of 6 cm, and the angle between them is 40°.',
+              parts: ['Each of the other two: ', 70, '°'],
+              why: [
+                [[140], 'That is for both together.'],
+                [[40], '40° is between the equal sides. The other two are equal to each other.'],
+                [[100], '180 − 40 = 140. Then divide by 2.'],
+              ],
+              hint: '(180 − 40) ÷ 2.',
+              ok: '40 + 70 + 70 = 180.',
+            },
+          ],
+          practice: [
+            {
+              q: 'AB = 9 cm, angle A = 37° and AC = 4 cm. Which of these can you draw first?',
+              options: ['The side AB', 'The side BC', 'An arc from B', 'The angle at C'],
+              a: 0,
+              why: [
+                '',
+                'You do not know BC.',
+                'You do not know how long BC is.',
+                'You do not know this angle.',
+              ],
+              hint: 'Begin with a length that you know.',
+              ok: 'Then the angle at A, then AC.',
+            },
+            {
+              q: 'Angle A is 35° and angle B is 95°. How large is angle C?',
+              parts: [50, '°'],
+              why: [
+                [[130], 'That is A and B together.'],
+                [[60], '95 + 35 = 130.'],
+                [[230], 'The sum is 180°, not 360°.'],
+              ],
+              hint: '180 − 35 − 95.',
+              ok: '35 + 95 + 50 = 180.',
+            },
+            {
+              q: 'Which tool do you need for an angle of 52°?',
+              options: ['Compasses', 'Only a ruler', 'A protractor', 'A set square'],
+              a: 2,
+              why: [
+                'Compasses make equal distances. 52° is not easy with them.',
+                'A ruler gives lengths.',
+                '',
+                'A set square has 90°, 60°, 45° and 30°.',
+              ],
+              hint: '52° is no special angle.',
+              ok: 'Put its middle on the corner, and 0 on the side.',
+            },
+            {
+              q: 'Which angle is between the sides AB and AC?',
+              options: ['The angle at B', 'The angle at C', 'The angle at A'],
+              a: 2,
+              why: ['At B the sides BA and BC meet.', 'At C the sides CA and CB meet.', ''],
+              hint: 'Which letter is in both names?',
+              ok: 'AB and AC both have an A.',
+            },
+            {
+              q: 'You want a triangle with angles of 100° and 85°. What happens?',
+              options: [
+                'You get a very long triangle',
+                'The two lines never meet',
+                'You get a triangle with a third angle of 5°',
+              ],
+              a: 1,
+              why: ['Work out 100 + 85.', '', '180 − 185 is less than 0.'],
+              hint: 'What is 100 + 85?',
+              ok: '185° is more than 180°: there is no such triangle.',
+            },
+            {
+              q: 'AB is 5 cm, and the angles at A and B are both 60°. Work out the perimeter.',
+              parts: [15, ' cm'],
+              why: [
+                [[5], 'That is one side.'],
+                [[10], 'There are three equal sides.'],
+              ],
+              hint: 'How large is the third angle?',
+              ok: 'All angles are 60°, so all sides are 5 cm.',
+            },
+            {
+              q: 'Which two sides are equal?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [2.5, 5.36] },
+                  shapes: ['ABC'],
+                  names: 'ABC',
+                  arcs: [
+                    ['B', 'A', 'C', '65°'],
+                    ['C', 'B', 'A', '65°'],
+                  ],
+                  sides: [['A', 'B', '5 cm']],
+                  high: 150,
+                },
+              ],
+              options: ['AB and AC', 'AB and BC', 'None', 'AC and BC'],
+              a: 3,
+              why: [
+                'Equal sides are opposite equal angles.',
+                'Equal sides are opposite equal angles.',
+                'Two angles are equal. What does it tell you?',
+                '',
+              ],
+              hint: 'The sides opposite the two equal angles.',
+              ok: 'AC is opposite B, and BC is opposite A.',
+            },
+            {
+              q: 'Two students know only three angles: 50°, 60° and 70°. Do they draw the same triangle?',
+              options: [
+                'Yes, the angles are enough',
+                'No, the size can be different',
+                'No, the angles do not fit',
+              ],
+              a: 1,
+              why: [
+                'One triangle can be twice as large as the other one.',
+                '',
+                '50 + 60 + 70 = 180.',
+              ],
+              hint: 'Think of a small and a large copy.',
+              ok: 'The same shape, but not the same size. You need at least one side.',
+            },
+            {
+              q: 'You draw a garden with the scale 1 cm for 2 m. AB is 4.5 cm on the page. How long is it really?',
+              parts: [9, ' m'],
+              why: [
+                [[2.25], 'Each cm stands for 2 m: multiply.'],
+                [[6.5], 'Multiply, do not add.'],
+              ],
+              hint: '4.5 × 2.',
+              ok: 'Angles stay the same on a scale drawing.',
+            },
+            {
+              q: 'Given are AB = 7 cm, BC = 5 cm and angle A = 40°. What is special here?',
+              options: [
+                'The angle is not between the sides, so two triangles can fit',
+                'It is the easiest case',
+                'There is no such triangle',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Where do AB and BC meet?',
+                'Draw AB and 40° at A. The arc of 5 cm from B cuts the line.',
+              ],
+              hint: 'AB and BC meet at B, but the angle is at A.',
+              ok: 'The arc from B cuts the line from A two times.',
+            },
+          ],
+          end: 'You can construct a triangle with a given angle.',
+          how: [
+            'For every question',
+            'What is given: sides, angles?',
+            'Is the angle between the sides?',
+            'Begin with a side that you know.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Builds.pictures,
+            steps: [
+              Angles.buildStep(
+                {
+                  id: 'build',
+                  tab: 'Draw',
+                  how: [
+                    'What to look for',
+                    'Start with the side between.',
+                    'Put each angle at its own corner.',
+                    'Then the third corner.',
+                  ],
+                },
+                DATA.build,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'kind',
+                  tab: 'Sort',
+                  how: [
+                    'What to look for',
+                    'Which letter do both sides share?',
+                    'Is the angle at this letter?',
+                    'Is the side between the two angles?',
+                  ],
+                },
+                DATA.kind,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Three angles: 180°.',
+                  'Two equal sides: two equal angles.',
+                  'Make a small sketch first.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

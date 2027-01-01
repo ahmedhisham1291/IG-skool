@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Angles and parallel lines lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Angles and parallel lines<small>Level 8, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles builds -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The same angle twice',
+          intro: 'A line that crosses two parallel lines makes the same angles at both of them.',
+          words: [
+            ['Corresponding', 'the same place at both lines: an F'],
+            ['Alternate', 'inside, on different sides: a Z'],
+            ['Same side, inside', 'together 180°'],
+            ['Arrows', 'these lines are parallel'],
+          ],
+          swing: [
+            {
+              q: 'Turn the line until the blue angles are 60°. Look at both crossings.',
+              start: 90,
+              want: 60,
+              by: 10,
+              two: true,
+              ok: 'The angles at the upper line are a copy of the angles at the lower line.',
+            },
+            {
+              q: 'Turn the line until all eight angles are equal.',
+              start: 130,
+              want: 90,
+              by: 10,
+              two: true,
+              ok: '90° everywhere: the line is perpendicular to both.',
+            },
+            {
+              q: 'Turn the line until a blue angle is 2 times as large as a gold one.',
+              start: 80,
+              want: 120,
+              by: 10,
+              two: true,
+              ok: '120° and 60°. There are only two sizes, and together they are 180°.',
+            },
+          ],
+          chase: [
+            {
+              q: 'The lines are parallel. Find *x*, then *y*.',
+              fig: {
+                p: {
+                  A: [0, 0],
+                  B: [0.84, 2.6],
+                  L: [-3.4, 0],
+                  R: [3.8, 0],
+                  M: [-3.06, 2.6],
+                  N: [4.14, 2.6],
+                  S: [-0.46, -1.43],
+                  T: [1.31, 4.03],
+                },
+                lines: [
+                  ['L', 'R'],
+                  ['M', 'N'],
+                  ['S', 'T'],
+                ],
+                arcs: [
+                  ['R', 'A', 'B', '72°'],
+                  ['N', 'B', 'T', 'x'],
+                  ['M', 'B', 'A', 'y'],
+                ],
+                high: 150,
+                par: [
+                  ['A', 'R'],
+                  ['B', 'N'],
+                ],
+              },
+              asks: [
+                {
+                  arc: 1,
+                  got: '72°',
+                  tiles: [
+                    [
+                      '72°: alternate angles',
+                      '*x* is in the same place at the upper line. That has another name.',
+                    ],
+                    ['108°: straight line', '*x* is not next to 72°.'],
+                    ['72°: corresponding angles', ''],
+                  ],
+                },
+                {
+                  arc: 2,
+                  got: '72°',
+                  tiles: [
+                    ['72°: alternate angles', ''],
+                    [
+                      '72°: corresponding angles',
+                      '*y* is on the other side of the line. Look for a Z.',
+                    ],
+                    ['108°: same side, inside', '*y* and 72° are on different sides of the line.'],
+                  ],
+                },
+              ],
+              ok: '*x* and *y* are opposite each other, so they must be equal too.',
+            },
+            {
+              q: 'The lines are parallel. Find *y*, then *x*.',
+              fig: {
+                p: {
+                  A: [0, 0],
+                  B: [-1.82, 2.6],
+                  L: [-3.4, 0],
+                  R: [3.8, 0],
+                  M: [-4.13, 2.6],
+                  N: [3.07, 2.6],
+                  S: [0.86, -1.23],
+                  T: [-2.68, 3.83],
+                },
+                lines: [
+                  ['L', 'R'],
+                  ['M', 'N'],
+                  ['S', 'T'],
+                ],
+                arcs: [
+                  ['R', 'A', 'B', '125°'],
+                  ['T', 'B', 'M', 'x'],
+                  ['A', 'B', 'N', 'y'],
+                ],
+                high: 150,
+                par: [
+                  ['A', 'R'],
+                  ['B', 'N'],
+                ],
+              },
+              asks: [
+                {
+                  arc: 2,
+                  got: '55°',
+                  tiles: [
+                    [
+                      '125°: corresponding angles',
+                      'The corresponding angle is above the upper line. *y* is below it.',
+                    ],
+                    ['55°: same side, inside', ''],
+                    ['125°: alternate angles', 'They are on the same side of the line.'],
+                  ],
+                },
+                {
+                  arc: 1,
+                  got: '55°',
+                  tiles: [
+                    ['125°: alternate angles', '*x* is outside. Look at *y*.'],
+                    ['55°: vertically opposite to *y*', ''],
+                    ['35°: right angle', 'There is no right angle.'],
+                  ],
+                },
+              ],
+              ok: 'Only two sizes: 125° and 55°.',
+            },
+          ],
+          work: [
+            {
+              q: 'ABCD is a parallelogram. Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], D: [1.12, 2.78], C: [6.12, 2.78] },
+                  shapes: ['ABCD'],
+                  names: 'ABCD',
+                  par: [
+                    ['A', 'B'],
+                    ['D', 'C'],
+                  ],
+                  arcs: [
+                    ['B', 'A', 'D', 'x'],
+                    ['A', 'D', 'C', '112°'],
+                    ['D', 'C', 'B', 'y'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 68, '°\n*y* = ', 68, '°'],
+              why: [
+                [[112, 112], '*x* and 112° are between parallel lines, on the same side: 180°.'],
+                [[68, 112], '*y* and 112° are between parallel lines too.'],
+                [[22, 68], '180° − 112°.'],
+              ],
+              hint: '180° − 112° for *x*, and again for *y*.',
+              ok: 'Opposite angles of a parallelogram are equal.',
+            },
+            {
+              q: 'The lines are parallel. Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [0.75, 2.6],
+                    L: [-3.4, 0],
+                    R: [3.8, 0],
+                    M: [-3.1, 2.6],
+                    N: [4.1, 2.6],
+                    S: [-0.41, -1.44],
+                    T: [1.16, 4.04],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'A', 'B', '74°'],
+                    ['T', 'B', 'M', 'x'],
+                    ['M', 'B', 'A', 'y'],
+                  ],
+                  high: 150,
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 106, '°\n*y* = ', 74, '°'],
+              why: [
+                [[74, 106], 'It is the other way round.'],
+                [[74, 74], '*x* is next to the corresponding angle.'],
+                [[106, 106], '*y* is the alternate angle of 74°.'],
+              ],
+              hint: 'The alternate angle is 74°. Then 180° − 74°.',
+              ok: '106 + 74 = 180.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The lines are parallel. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [1.69, 2.6],
+                    L: [-3.4, 0],
+                    R: [3.8, 0],
+                    M: [-2.72, 2.6],
+                    N: [4.48, 2.6],
+                    S: [-0.82, -1.26],
+                    T: [2.51, 3.86],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'A', 'B', '57°'],
+                    ['N', 'B', 'T', 'x'],
+                  ],
+                  high: 150,
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 57, '°'],
+              why: [
+                [[123], 'They are in the same place at both lines, so they are equal.'],
+                [[33], 'There is no right angle.'],
+              ],
+              hint: 'Look for an F.',
+              ok: 'Corresponding angles are equal.',
+            },
+            {
+              q: 'The lines are parallel. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [-2.03, 2.6],
+                    L: [-3.4, 0],
+                    R: [3.8, 0],
+                    M: [-4.21, 2.6],
+                    N: [2.99, 2.6],
+                    S: [0.92, -1.18],
+                    T: [-2.95, 3.78],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'A', 'B', 'x'],
+                    ['M', 'B', 'A', '128°'],
+                  ],
+                  high: 150,
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 128, '°'],
+              why: [
+                [[52], 'They are on different sides, inside: equal.'],
+                [[232], 'Alternate angles are equal.'],
+              ],
+              hint: 'Look for a Z.',
+              ok: 'Alternate angles are equal.',
+            },
+            {
+              q: 'The lines are parallel. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [0.32, 2.6],
+                    L: [-3.4, 0],
+                    R: [3.8, 0],
+                    M: [-3.27, 2.6],
+                    N: [3.93, 2.6],
+                    S: [-0.18, -1.49],
+                    T: [0.5, 4.09],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'A', 'B', '83°'],
+                    ['A', 'B', 'N', 'x'],
+                  ],
+                  high: 150,
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 97, '°'],
+              why: [
+                [[83], 'Same side, inside: together 180°, not equal.'],
+                [[7], '180°, not 90°.'],
+                [[277], 'Together 180°, not 360°.'],
+              ],
+              hint: '180° − 83°.',
+              ok: '83 + 97 = 180.',
+            },
+            {
+              q: 'What is the name of the pair *a* and *b*?',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [1.27, 2.6],
+                    L: [-3.4, 0],
+                    R: [3.8, 0],
+                    M: [-2.89, 2.6],
+                    N: [4.31, 2.6],
+                    S: [-0.66, -1.35],
+                    T: [1.93, 3.95],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['B', 'A', 'L', 'a'],
+                    ['T', 'B', 'M', 'b'],
+                  ],
+                  high: 150,
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                },
+              ],
+              options: [
+                'Alternate angles',
+                'Vertically opposite angles',
+                'Angles on a line',
+                'Corresponding angles',
+              ],
+              a: 3,
+              why: [
+                'Alternate angles are on different sides of the line.',
+                'Those are at the same crossing.',
+                'Those are next to each other.',
+                '',
+              ],
+              hint: 'They are in the same place at both lines.',
+              ok: 'Look for an F.',
+            },
+            {
+              q: 'What is the name of the pair *a* and *b*?',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [0.95, 2.6],
+                    L: [-3.4, 0],
+                    R: [3.8, 0],
+                    M: [-3.02, 2.6],
+                    N: [4.18, 2.6],
+                    S: [-0.51, -1.41],
+                    T: [1.46, 4.01],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['B', 'A', 'L', 'a'],
+                    ['A', 'B', 'N', 'b'],
+                  ],
+                  high: 150,
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                },
+              ],
+              options: [
+                'Corresponding angles',
+                'Alternate angles',
+                'Vertically opposite angles',
+                'Angles on a line',
+              ],
+              a: 1,
+              why: [
+                'Corresponding angles are in the same place at both lines.',
+                '',
+                'Those are at the same crossing.',
+                'Those are next to each other.',
+              ],
+              hint: 'Both are inside, on different sides of the line.',
+              ok: 'Look for a Z.',
+            },
+            {
+              q: 'Are the two lines parallel?',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [0.9, 2.6],
+                    L: [-3.4, 0],
+                    R: [3.8, 0],
+                    M: [-3.04, 2.6],
+                    N: [4.16, 2.6],
+                    S: [-0.49, -1.42],
+                    T: [1.38, 4.02],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'A', 'B', '71°'],
+                    ['M', 'B', 'A', '71°'],
+                  ],
+                  high: 150,
+                  par: [],
+                },
+              ],
+              options: [
+                'Yes, the alternate angles are equal',
+                'No, they make 142° together',
+                'You cannot know it',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Alternate angles must be equal. They do not need to make 180°.',
+                'Equal alternate angles are enough.',
+              ],
+              hint: 'The two angles are alternate.',
+              ok: 'It works the other way round too: equal alternate angles make parallel lines.',
+            },
+            {
+              q: 'Two angles on the same side, inside, are 104° and 78°. Are the lines parallel?',
+              options: [
+                'Yes, they are nearly equal',
+                'Yes, one is greater than 90°',
+                'No, they make 182°',
+                'No, they are not equal',
+              ],
+              a: 2,
+              why: [
+                'On the same side they must make 180°.',
+                'On the same side they must make 180°.',
+                '',
+                'On the same side they need not be equal. What is their sum?',
+              ],
+              hint: '104 + 78.',
+              ok: 'It must be exactly 180°. These lines meet far away.',
+            },
+            {
+              q: 'The lines are parallel. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [0.27, 2.6],
+                    L: [-3.4, 0],
+                    R: [3.8, 0],
+                    M: [-3.29, 2.6],
+                    N: [3.91, 2.6],
+                    S: [-0.16, -1.49],
+                    T: [0.43, 4.09],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'A', 'B', '3x'],
+                    ['M', 'B', 'A', '84°'],
+                  ],
+                  high: 150,
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 28],
+              why: [
+                [[84], 'That is 3*x*. Divide by 3.'],
+                [[32], 'Alternate angles are equal: 3*x* = 84.'],
+              ],
+              hint: '3*x* = 84.',
+              ok: '3 × 28 = 84.',
+            },
+            {
+              q: 'A line crosses two parallel lines. One of the eight angles is 50°. How many of them are 50°?',
+              parts: [4, ' angles'],
+              why: [
+                [[2], 'That is at one crossing. There are two crossings.'],
+                [[8], 'The others are 130°.'],
+              ],
+              hint: 'How many are there at each crossing?',
+              ok: 'Four are 50°, and four are 130°.',
+            },
+            {
+              q: 'The lines are parallel. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [0.84, 2.6],
+                    L: [-3.4, 0],
+                    R: [3.8, 0],
+                    M: [-3.06, 2.6],
+                    N: [4.14, 2.6],
+                    S: [-0.46, -1.43],
+                    T: [1.31, 4.03],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'A', 'B', '2x'],
+                    ['A', 'B', 'N', '3x'],
+                  ],
+                  high: 150,
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 36],
+              why: [
+                [[18], 'They make 180° together, not 90°.'],
+                [[72], 'They make 180° together, not 360°.'],
+              ],
+              hint: '2*x* + 3*x* = 180.',
+              ok: 'The angles are 72° and 108°.',
+            },
+          ],
+          end: 'You can find angles on parallel lines.',
+          how: [
+            'For every question',
+            'Do the lines have arrows?',
+            'F: equal. Z: equal.',
+            'Same side, inside: 180° together.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Builds.pictures,
+            steps: [
+              Builds.swingStep(
+                {
+                  id: 'swing',
+                  tab: 'Turn',
+                  how: [
+                    'What to look for',
+                    'Same colour: equal angles.',
+                    'The two crossings are copies.',
+                    'There are only two sizes.',
+                  ],
+                },
+                DATA.swing,
+              ),
+              Angles.chaseStep(
+                {
+                  id: 'chase',
+                  tab: 'Find',
+                  how: [
+                    'What to look for',
+                    'The same place: corresponding.',
+                    'A Z shape: alternate.',
+                    'Or find a neighbour first.',
+                  ],
+                },
+                DATA.chase,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Write every angle you find into the drawing.',
+                  'Next to each other: 180°.',
+                  'Opposite sides of a parallelogram are parallel.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

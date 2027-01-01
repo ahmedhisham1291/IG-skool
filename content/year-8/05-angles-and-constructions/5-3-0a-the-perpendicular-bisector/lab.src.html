@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The perpendicular bisector lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The perpendicular bisector<small>Level 8, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles builds -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Equally far from A and B',
+          intro:
+            'The perpendicular bisector of AB is the line of all points that are equally far from A and from B.',
+          words: [
+            ['Bisector', 'it cuts in two equal parts'],
+            ['Perpendicular', 'at 90°'],
+            ['Compasses', 'the same width gives the same distance'],
+            ['Construct', 'compasses and a ruler, no measuring'],
+            ['The arcs', 'leave them: they are your working'],
+          ],
+          equal: [
+            {
+              q: 'Move P. Find three points that are equally far from A and B.',
+              size: [8, 6],
+              a: [1, 2],
+              b: [7, 2],
+              from: [2, 5],
+              need: 3,
+              ends: [
+                [4, 0],
+                [4, 6],
+              ],
+              ok: 'They all lie on one line: the perpendicular bisector of AB.',
+            },
+            {
+              q: 'Now AB is sloping. Find three points again.',
+              size: [7, 6],
+              a: [1, 1],
+              b: [5, 5],
+              from: [1, 3],
+              need: 3,
+              ends: [
+                [0, 6],
+                [6, 0],
+              ],
+              ok: 'One line again. It goes through the middle (3, 3) and makes 90° with AB.',
+            },
+          ],
+          build: [
+            {
+              q: 'Draw the perpendicular bisector of AB.',
+              fig: {
+                p: {
+                  A: [0, 0],
+                  B: [6, 0],
+                  C: [3, 2.65],
+                  D: [3, -2.65],
+                  M: [3, 0],
+                  G: [3, 3.6],
+                  H: [3, -3.6],
+                },
+                lines: [['A', 'B']],
+                names: 'AB',
+                dots: 'AB',
+                high: 170,
+              },
+              moves: [
+                {
+                  tiles: [
+                    [
+                      'Open the compasses to less than half of AB',
+                      'Then the arcs from A and B do not meet.',
+                    ],
+                    ['Open them to more than half of AB, arcs from A', ''],
+                    ['Measure the middle with a ruler', 'That is measuring, not constructing.'],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 4, 29.4, 53.4],
+                      ['A', 4, 306.6, 330.6],
+                    ],
+                  },
+                },
+                {
+                  tiles: [
+                    ['The same width, arcs from B', ''],
+                    [
+                      'A larger width, arcs from B',
+                      'Then the crossings are not equally far from A and B.',
+                    ],
+                    ['Arcs from the middle of AB', 'You do not have the middle yet.'],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['B', 4, 126.6, 150.6],
+                      ['B', 4, 209.4, 233.4],
+                    ],
+                    dots: 'CD',
+                    names: 'CD',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join A with C', 'Then you get one side of a triangle.'],
+                    [
+                      'Draw a line through C that is parallel to AB',
+                      'It must go through both crossings.',
+                    ],
+                    ['Join C and D', ''],
+                  ],
+                  add: {
+                    lines: [['C', 'D', 'new']],
+                    arcs: [['B', 'M', 'C', '90']],
+                    same: [
+                      ['A', 'M'],
+                      ['M', 'B'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'The line cuts AB in half, at a right angle.',
+            },
+          ],
+          work: [
+            {
+              q: 'AB is 9 cm long. The perpendicular bisector meets AB at M.',
+              parts: ['AM = ', 4.5, ' cm\nAngle at M: ', 90, '°'],
+              why: [
+                [[9, 90], 'M is the middle of AB.'],
+                [[18, 90], 'Half of AB, not double.'],
+                [[4.5, 45], 'Perpendicular means a right angle.'],
+              ],
+              hint: '9 ÷ 2.',
+              ok: 'Bisector: half. Perpendicular: 90°.',
+            },
+            {
+              q: 'AB is 9 cm long. P lies on the perpendicular bisector, and PA = 7.5 cm.',
+              parts: ['PB = ', 7.5, ' cm\nPerimeter of PAB: ', 24, ' cm'],
+              why: [
+                [[4.5, 21], '4.5 cm is from A to the middle.'],
+                [[7.5, 15], 'Add AB too.'],
+                [[7.5, 16.5], 'There are two sides of 7.5 cm.'],
+              ],
+              hint: 'P is equally far from A and B.',
+              ok: '7.5 + 7.5 + 9 = 24.',
+            },
+          ],
+          practice: [
+            {
+              q: 'AB is 10 cm long. How wide do you open the compasses?',
+              options: ['5 cm', '4 cm', '7 cm', '2 cm'],
+              a: 2,
+              why: [
+                'With exactly half the arcs only touch, on AB itself.',
+                'Less than half: the arcs do not meet.',
+                '',
+                'Less than half: the arcs do not meet.',
+              ],
+              hint: 'More than half of AB.',
+              ok: 'Every width of more than 5 cm works.',
+            },
+            {
+              q: 'AB is 13.6 cm long. How far is its middle from A?',
+              parts: [6.8, ' cm'],
+              why: [
+                [[27.2], 'Half of AB, not double.'],
+                [[6.3], 'Half of 13 is 6.5, and half of 0.6 is 0.3.'],
+              ],
+              hint: '13.6 ÷ 2.',
+              ok: '6.8 + 6.8 = 13.6.',
+            },
+            {
+              q: 'The perpendicular bisector of AB meets AB at M. AM is 3.7 cm. How long is AB?',
+              parts: [7.4, ' cm'],
+              why: [
+                [[3.7], 'That is only half of AB.'],
+                [[1.85], 'AM is already half of AB.'],
+              ],
+              hint: 'AM is half of AB.',
+              ok: '3.7 × 2 = 7.4.',
+            },
+            {
+              q: 'The arcs from A and from B do not meet. What went wrong?',
+              options: [
+                'The compasses are open too wide',
+                'The compasses are not open enough',
+                'The pencil is not sharp',
+                'AB must be horizontal',
+              ],
+              a: 1,
+              why: [
+                'Wider arcs always meet.',
+                '',
+                'A thick line still meets another one.',
+                'AB can have any direction.',
+              ],
+              hint: 'Compare the width with half of AB.',
+              ok: 'Open them to more than half of AB.',
+            },
+            {
+              q: 'A student changes the width of the compasses between the two arcs. What happens?',
+              options: [
+                'The line is in the wrong place',
+                'Nothing, it is still right',
+                'The arcs never meet',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The crossings must be equally far from A and B.',
+                'They can meet, but at the wrong place.',
+              ],
+              hint: 'How far are the crossings from A and from B?',
+              ok: 'The crossings are nearer to one end.',
+            },
+            {
+              q: 'Two villages want a well that is equally far from both. Where can it be?',
+              options: [
+                'Only in the middle between them',
+                'Anywhere on the perpendicular bisector',
+                'Anywhere on the line that joins them',
+                'Nowhere',
+              ],
+              a: 1,
+              why: [
+                'The middle works, but other places work too.',
+                '',
+                'There it is nearer to one of them, if it is not the middle.',
+                'The middle works, so there are places.',
+              ],
+              hint: 'Which points are equally far from A and B?',
+              ok: 'There are as many places as points on a line.',
+            },
+            {
+              q: 'ACBD comes from four arcs with the same width of 4 cm. Work out its perimeter.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [6, 0], C: [3, 2.65], D: [3, -2.65] },
+                  lines: [
+                    ['A', 'B'],
+                    ['A', 'C'],
+                    ['C', 'B'],
+                    ['B', 'D'],
+                    ['D', 'A'],
+                    ['C', 'D', 'dash'],
+                  ],
+                  names: 'ABCD',
+                  sides: [['A', 'C', '4 cm']],
+                  high: 150,
+                },
+              ],
+              parts: [16, ' cm'],
+              why: [
+                [[8], 'It has four sides.'],
+                [[4], 'That is one side.'],
+              ],
+              hint: 'All four sides are as long as the width.',
+              ok: 'A rhombus. Its diagonals always cross at 90°, and that is why the construction works.',
+            },
+            {
+              q: 'PA = 5 cm and PB = 6 cm. Where is P?',
+              options: ['On the side of A', 'On the perpendicular bisector', 'On the side of B'],
+              a: 0,
+              why: ['', 'There PA and PB are equal.', 'It is nearer to A.'],
+              hint: 'Which point is nearer?',
+              ok: 'The bisector divides the page: nearer to A, or nearer to B.',
+            },
+            {
+              q: 'O lies on the perpendicular bisectors of AB and of BC. OA is 6 cm. How long is OC?',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], A: [-2.6, -1.5], B: [2.6, -1.5], C: [0.78, 2.9] },
+                  shapes: ['ABC'],
+                  circles: [['O', 3]],
+                  lines: [
+                    ['O', 'A', 'dash'],
+                    ['O', 'B', 'dash'],
+                    ['O', 'C', 'dash'],
+                  ],
+                  names: 'ABC',
+                  dots: 'O',
+                  high: 170,
+                },
+              ],
+              parts: [6, ' cm'],
+              why: [
+                [[12], 'OC is equal to OB, and OB is equal to OA.'],
+                [[3], 'O is not the middle of AC.'],
+              ],
+              hint: 'OA = OB, and OB = OC.',
+              ok: 'A circle round O goes through all three corners.',
+            },
+            {
+              q: 'Which is a construction of the middle of AB?',
+              options: [
+                'Measure AB and divide by 2',
+                'Fold the paper and press',
+                'Arcs from A and B, then join the crossings',
+                'Guess and check with a ruler',
+              ],
+              a: 2,
+              why: [
+                'That is measuring.',
+                'It works, but there are no arcs on the page.',
+                '',
+                'That is guessing.',
+              ],
+              hint: 'Only compasses and a straight edge.',
+              ok: 'The arcs show how you did it.',
+            },
+          ],
+          end: 'You can construct a perpendicular bisector.',
+          how: [
+            'For every question',
+            'More than half of AB.',
+            'The same width from both ends.',
+            'Join the two crossings.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Builds.pictures,
+            steps: [
+              Builds.equalStep(
+                {
+                  id: 'equal',
+                  tab: 'Find',
+                  how: [
+                    'What to look for',
+                    'Compare the two distances.',
+                    'Keep a point when they are equal.',
+                    'Where do these points lie?',
+                  ],
+                },
+                DATA.equal,
+              ),
+              Angles.buildStep(
+                {
+                  id: 'build',
+                  tab: 'Draw',
+                  how: [
+                    'Three steps',
+                    'Arcs from A, more than half.',
+                    'Arcs from B, the same width.',
+                    'Join the crossings.',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'M is the middle: AM = MB.',
+                  'P on the bisector: PA = PB.',
+                  'The angle at M is 90°.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
