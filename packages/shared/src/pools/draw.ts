@@ -50,28 +50,45 @@ function shuffled<T>(items: readonly T[], random: RandomSource): T[] {
   return out;
 }
 
-/** One alternative of a slot: an unseen one at random, else one of the least recently seen. */
-function chooseFrom<T extends SlotItem>(slot: readonly T[], seen: SeenAt, random: RandomSource): T {
-  const fresh = slot.filter((item) => !seen.has(item.id));
-  if (fresh.length > 0) return pick(fresh, random);
-  const oldest = Math.min(...slot.map((item) => seen.get(item.id) ?? 0));
+/** One of the items seen longest ago. */
+function pickOldest<T extends SlotItem>(items: readonly T[], at: SeenAt, random: RandomSource): T {
+  const oldest = Math.min(...items.map((item) => at.get(item.id) ?? 0));
   return pick(
-    slot.filter((item) => seen.get(item.id) === oldest),
+    items.filter((item) => (at.get(item.id) ?? 0) === oldest),
     random,
   );
 }
 
 /**
+ * One alternative of a slot: an unseen one at random; else one only met elsewhere, the longest ago
+ * (docs/adr/0191); else one of the least recently seen in this assessment.
+ */
+function chooseFrom<T extends SlotItem>(
+  slot: readonly T[],
+  seen: SeenAt,
+  random: RandomSource,
+  met: SeenAt,
+): T {
+  const unseen = slot.filter((item) => !seen.has(item.id));
+  const fresh = unseen.filter((item) => !met.has(item.id));
+  if (fresh.length > 0) return pick(fresh, random);
+  if (unseen.length > 0) return pickOldest(unseen, met, random);
+  return pickOldest(slot, seen, random);
+}
+
+/**
  * The questions of a new attempt, in the order the kid sees them. Without alternatives: every
  * question in its authored order, as before pools. With them: one per slot, slots shuffled.
+ * `met` holds the questions the kid met outside this assessment, for an exam.
  */
 export function drawQuestions<T extends SlotItem>(
   items: readonly T[],
   seen: SeenAt,
   random: RandomSource,
+  met: SeenAt = new Map(),
 ): T[] {
   if (!isPooled(items)) return groupSlots(items).flat();
-  const chosen = groupSlots(items).map((slot) => chooseFrom(slot, seen, random));
+  const chosen = groupSlots(items).map((slot) => chooseFrom(slot, seen, random, met));
   return shuffled(chosen, random);
 }
 

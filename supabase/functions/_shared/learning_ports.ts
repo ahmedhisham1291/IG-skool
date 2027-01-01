@@ -188,6 +188,11 @@ export interface LearningStore {
     questionIds: string[],
     exceptId: string,
   ): Promise<{ question_id: string; exam: Assessment }[]>;
+  /**
+   * questions_met() in SQL: the questions of the assessment that the kid met in another quiz or
+   * exam, as the same row or a copy, with the last time in epoch milliseconds (adr 0191).
+   */
+  questionsMet(assessmentId: string, kidId: string): Promise<Map<string, number>>;
   /** can_access_lesson() in SQL. */
   canAccessLesson(userId: string, lessonId: string): Promise<boolean>;
   /** can_access_section() in SQL: a unit test (an exam of a section, W66c). */

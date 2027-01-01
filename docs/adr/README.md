@@ -178,3 +178,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0188](0188-chapter-exam-banks.md) | Every chapter exam has 24 questions and 40 marks, drawn from a bank that holds the question bank |
 | [0189](0189-labs-check-in-parts.md) | The lab check runs in three parts at the same time; `web-build` is green only when all of them are |
 | [0190](0190-labs-planned-with-the-books.md) | Labs are planned with the learner's book and the workbook of their level; numbers, words, drawings and order are ours |
+| [0191](0191-exams-ask-what-was-not-met.md) | An exam asks first the questions the kid has met in no quiz, other exam, daily challenge or placement test |

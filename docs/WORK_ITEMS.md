@@ -637,6 +637,14 @@ Asked by the owner on 1 January 2027: publish the newest build on the App Store.
 
 Asked by the owner on 1 January 2027: each chapter exam holds every question of the bank (docs/adr/0183) that belongs to its chapter, next to the questions it has, which stay; a chapter without an exam gets one. The same day: every chapter exam has the same time, the same number of questions and the same marks, weighted by the marks in the twenty papers. Done when: every bank question is in its chapter's exam, all 31 exams of Levels 8 and 9 have 24 questions, 40 marks, 45 minutes and 2 attempts, every attempt asks about every lesson of the chapter, no old question is changed or removed, and CI is green (docs/adr/0188).
 
+## W543 An exam asks first what the kid has not met
+
+From the review of 1 January 2027, started by the owner the same day: chapter and training exams share their questions with the quizzes, which show the answers. Done when: a new exam attempt draws in each slot a question the kid met in no quiz, other exam, daily challenge or placement test, as long as there is one (docs/adr/0191), with tests in the shared package, the function and the database, and CI is green.
+
+## W544 Questions that stand in exams only, for seventeen chapters
+
+Approved by the owner on 1 January 2027, after W543: new number sets that no quiz holds, for the kids who repeat the quizzes, starting with the chapters that are complete. Here: Level 8 Chapters 12 to 16 and Level 9 Chapters 1 to 4, 7 and 9 to 15. Done when: every slot of these exams has two questions that no quiz holds, no exam holds more than 200 questions, no old question has changed, each answer is worked out by its template and has been read, the pictures have been looked at, and CI is green.
+
 ## W524 The question bank in the lesson quizzes
 
 Asked by the owner on 1 January 2027: the questions of the bank (docs/adr/0183) join the quiz of the lesson they teach, a lesson without a quiz gets one, no old quiz question is removed or replaced, and each try shows 10 questions that change (docs/adr/0187). The same day he asked for new questions for the 121 lessons that still had fewer than 20. Done when: every question of the bank is in its lesson's quiz, every Year 8 lesson that is not withdrawn has 20 questions or more and shows 10, the old questions are unchanged, and CI is green.
