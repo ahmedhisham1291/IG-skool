@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2027-01-01
-- Work item: W522
+- Work item: W523
 
 ## Context
 
