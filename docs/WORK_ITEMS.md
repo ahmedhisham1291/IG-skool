@@ -624,3 +624,7 @@ Asked by the owner on 31 December 2026: change the documents only, no lab and no
 ## W515 The live app on an Android phone
 
 Asked by the owner on 31 December 2026: an Android app to install from a link that uses the live server, not the test server. Done when: "App build" makes the live app as an APK (docs/adr/0064, point 8), CI is green, and the owner has the link.
+
+## W522 The store texts and pictures for version 1.1.0
+
+Asked by the owner on 1 January 2027: publish the newest build on the App Store. Done when: the pictures say "Level" and show the lab at its full size, the texts match what is live, and build 13 is on TestFlight.
