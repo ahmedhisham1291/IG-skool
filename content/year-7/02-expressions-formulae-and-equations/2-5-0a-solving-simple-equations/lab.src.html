@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Solving simple equations lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Solving simple equations<small>Level 7, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Get the letter alone',
+          intro:
+            'Both sides of an equation are equal. What you do to one side, do to the other side too.',
+          bars: [
+            {
+              q: 'Get *x* alone. Both bars stay equally long.',
+              letter: 'x',
+              m: 1,
+              b: 9,
+              r: 16,
+              ops: [
+                ['+ 9', 'add', 9],
+                ['− 9', 'add', -9],
+                ['÷ 9', 'div', 9],
+              ],
+              ok: '*x* = 7. Check: 7 + 9 = 16.',
+            },
+            {
+              q: 'Here there are six *x*.',
+              letter: 'x',
+              m: 6,
+              b: 0,
+              r: 54,
+              ops: [
+                ['− 6', 'add', -6],
+                ['× 6', 'times', 6],
+                ['÷ 6', 'div', 6],
+              ],
+              ok: '*x* = 9. Check: 6 × 9 = 54.',
+            },
+            {
+              q: 'Now two steps: the number first, then one *x*.',
+              letter: 'x',
+              m: 3,
+              b: 5,
+              r: 29,
+              ops: [
+                ['÷ 3', 'div', 3],
+                ['− 5', 'add', -5],
+                ['+ 5', 'add', 5],
+              ],
+              ok: '3*x* = 24, so *x* = 8. Check: 3 × 8 + 5 = 29.',
+            },
+          ],
+          work: [
+            {
+              q: 'Solve *y* − 14 = 9.',
+              parts: ['*y* = 9 + ', 14, ' = ', 23],
+              why: [[[-14, -5], 'The opposite of − 14 is + 14.']],
+              neg: true,
+              hint: 'The opposite of − 14 is + 14.',
+              ok: 'Check: 23 − 14 = 9.',
+            },
+            {
+              q: 'Solve 5*c* + 6 = 26.',
+              parts: ['5*c* = ', 20, '\n*c* = ', 4],
+              why: [
+                [[32, 6.4], 'The opposite of + 6 is − 6.'],
+                [[20, 15], '5*c* means 5 × *c*, so divide by 5.'],
+              ],
+              hint: 'First − 6, then ÷ 5.',
+              ok: 'Check: 5 × 4 + 6 = 26.',
+            },
+            {
+              q: 'I think of a number *n*, multiply it by 3 and subtract 4. The answer is 23. Which equation is right?',
+              options: ['3(*n* − 4) = 23', '4 − 3*n* = 23', '3*n* − 4 = 23'],
+              a: 2,
+              why: ['That subtracts 4 first.', 'That starts with 4.', ''],
+              hint: 'Write the steps in the same order.',
+              ok: '3*n* = 27, so the number is 9.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which words belong to 4*n* − 9 = 15?',
+              options: [
+                'I think of a number, subtract 9 and multiply by 4. The answer is 15.',
+                'I think of a number, multiply it by 4 and subtract 9. The answer is 15.',
+                'I think of a number, add 4 and subtract 9. The answer is 15.',
+              ],
+              a: 1,
+              why: ['There the 9 goes away first: 4(*n* − 9) = 15.', '', '4*n* means 4 × *n*.'],
+              hint: 'What happens to *n* first?',
+              ok: 'The number is 6: 4 × 6 − 9 = 15.',
+            },
+            {
+              q: 'Solve 9*k* = 45.',
+              parts: ['*k* = ', 5],
+              why: [
+                [[36], '9*k* means 9 × *k*, so divide.'],
+                [[405], 'The opposite of × 9 is ÷ 9.'],
+              ],
+              hint: '45 ÷ 9.',
+              ok: 'Check: 9 × 5 = 45.',
+            },
+            {
+              q: 'The letter stands on the right. Solve 21 = *y* − 8.',
+              parts: ['*y* = ', 29],
+              why: [[[13], 'The opposite of − 8 is + 8.']],
+              hint: 'It is the same as *y* − 8 = 21.',
+              ok: 'Check: 29 − 8 = 21. You can turn an equation round.',
+            },
+            {
+              q: 'Solve 14 = 4*b* − 10.',
+              parts: ['*b* = ', 6],
+              why: [
+                [[1], 'The opposite of − 10 is + 10.'],
+                [[24], 'That is 4*b*. Divide by 4.'],
+              ],
+              hint: '4*b* = 24.',
+              ok: 'Check: 4 × 6 − 10 = 14.',
+            },
+            {
+              q: 'Solve *x* + 9 = −3.',
+              neg: true,
+              parts: ['*x* = ', -12],
+              why: [
+                [[-6], '−3 − 9 goes further to the left: −12.'],
+                [[6], 'The opposite of + 9 is − 9.'],
+                [[12], 'The answer is below 0.'],
+              ],
+              hint: '−3 − 9.',
+              ok: 'Check: −12 + 9 = −3.',
+            },
+            {
+              q: 'Solve *x* − 11 = −4, and 5*y* = −40.',
+              neg: true,
+              parts: ['*x* = ', 7, '\n*y* = ', -8],
+              why: [
+                [[-15, -8], 'The opposite of − 11 is + 11.'],
+                [[7, 8], '5 × 8 is 40, not −40.'],
+              ],
+              hint: '−4 + 11, and −40 ÷ 5.',
+              ok: 'Check: 7 − 11 = −4 and 5 × (−8) = −40.',
+            },
+            {
+              q: 'Opposite sides of a rectangle are equal. The lengths are in cm. Find *h*.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [9, 0],
+                    [9, 4],
+                    [0, 4],
+                  ],
+                  text: [
+                    [0, '4h − 3'],
+                    [2, '33'],
+                  ],
+                },
+              ],
+              parts: ['*h* = ', 9],
+              why: [
+                [[36], 'That is 4*h*. Divide by 4.'],
+                [[7.5], 'The opposite of − 3 is + 3.'],
+              ],
+              hint: '4*h* − 3 = 33.',
+              ok: '4 × 9 − 3 = 33.',
+            },
+            {
+              q: 'Two cartoons of *c* minutes each and a break of 5 minutes take 59 minutes. How long is one cartoon?',
+              options: [
+                '2*c* + 5 = 59, so *c* = 27',
+                '2*c* − 5 = 59, so *c* = 32',
+                '2(*c* + 5) = 59, so *c* = 24.5',
+              ],
+              a: 0,
+              why: ['', 'The break takes time too: + 5.', 'There is only one break.'],
+              hint: 'Two times *c*, then + 5.',
+              ok: '2 × 27 + 5 = 59.',
+            },
+            {
+              q: 'A path has two parts: 4*w* metres and 3*w* metres. All of it is 84 metres. Find *w*.',
+              parts: [7, '*w* = 84\n*w* = ', 12],
+              why: [
+                [[12, 7], 'The two parts are added: 4*w* + 3*w*.'],
+                [[7, 77], '7*w* means 7 × *w*, so divide.'],
+              ],
+              hint: 'First collect the like terms: 4*w* + 3*w*.',
+              ok: '4 × 12 = 48 and 3 × 12 = 36, together 84.',
+            },
+            {
+              q: 'Which equation has the greatest solution?',
+              options: ['3*m* + 1 = 25', '3*m* − 11 = 25', '3*m* + 1 = 40'],
+              a: 2,
+              why: ['3*m* = 24, so *m* = 8.', '3*m* = 36, so *m* = 12.', ''],
+              hint: 'Solve all three.',
+              ok: '3*m* = 39, so *m* = 13. The others are 8 and 12.',
+            },
+          ],
+          end: 'You can write and solve an equation.',
+          how: [
+            'For every question',
+            'Do the same on both sides.',
+            'First the number that stands alone, then the number in front of the letter.',
+            'Put your answer in to check it.',
+          ],
+          words: [
+            ['Equation', 'Two sides that are equal'],
+            ['Solve', 'Find the value of the letter'],
+            ['Solution', 'The value that fits'],
+            ['Inverse operation', 'The opposite one: − for +, and ÷ for ×'],
+            ['Check', 'Put your answer into the equation'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.balanceStep(
+                {
+                  id: 'bars',
+                  tab: 'Bars',
+                  how: [
+                    'What to look for',
+                    'The two bars are equally long.',
+                    'Get rid of the number first.',
+                    'Then make one *x*.',
+                  ],
+                },
+                DATA.bars,
+              ),
+              {
+                id: 'work',
+                tab: 'Solve',
+                how: [
+                  'Three steps',
+                  'What was done to the letter?',
+                  'Undo the last step first.',
+                  'Check your answer.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16 and of
-Level 9 chapters 1 to 15 were made with it, and since January 2027 Level 7, chapter by chapter (chapter 1 so far). The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Level 9 chapters 1 to 15 were made with it, and since January 2027 Level 7, chapter by chapter (chapters 1 and 2 so far). The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions on the lesson's

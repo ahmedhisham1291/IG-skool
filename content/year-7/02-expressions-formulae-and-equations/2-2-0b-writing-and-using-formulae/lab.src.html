@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Writing and using formulae lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Writing and using formulae<small>Level 7, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'One rule for every case',
+          intro:
+            'A formula is a rule with an equals sign. It works for every number that you put in.',
+          bill: [
+            {
+              q: 'A locker costs 4 dollars for the key, and 3 dollars for each day. Find the bill of 22 dollars.',
+              fix: 4,
+              per: 3,
+              each: 'day',
+              letter: 'd',
+              start: 1,
+              want: 6,
+              max: 7,
+              unit: 'dollars',
+              ok: 'The cost is 3 × the number of days, and 4 for the key: *C* = 3*d* + 4.',
+            },
+            {
+              q: 'A boat costs 12 dollars, and 5 dollars for each hour. Find the bill of 32 dollars.',
+              fix: 12,
+              per: 5,
+              each: 'hour',
+              letter: 'h',
+              start: 0,
+              want: 4,
+              max: 6,
+              unit: 'dollars',
+              ok: '12 is paid once and 5 comes again each hour: *C* = 5*h* + 12.',
+            },
+          ],
+          work: [
+            {
+              q: 'One box holds 12 eggs. Which formula gives the number of eggs *e* in *b* boxes?',
+              options: ['*b* = 12*e*', '*e* = 12*b*', '*e* = *b* + 12'],
+              a: 1,
+              why: [
+                'Then there would be more boxes than eggs.',
+                '',
+                'Then 2 boxes would hold 14 eggs.',
+              ],
+              hint: '2 boxes hold 24 eggs.',
+              ok: 'In words: number of eggs = 12 × number of boxes.',
+            },
+            {
+              q: 'Use *e* = 12*b*. How many eggs are in 7 boxes?',
+              parts: ['*e* = 12 × ', 7, ' = ', 84],
+              why: [
+                [[7, 19], '12*b* means 12 × *b*.'],
+                [[7, 127], 'Write the × sign between 12 and 7.'],
+              ],
+              hint: 'Put 7 in the place of *b*.',
+              ok: '12 × 7 = 84.',
+            },
+            {
+              q: 'A ribbon of *r* cm is cut into 6 equal pieces. Each piece is *p* cm long. Which formula is right?',
+              options: ['*p* = 6*r*', '*p* = [[*r*/6]]', '*p* = [[6/*r*]]'],
+              a: 1,
+              why: [
+                'Then a piece would be longer than the ribbon.',
+                '',
+                'The ribbon is divided, not the 6.',
+              ],
+              hint: 'Try a ribbon of 60 cm.',
+              ok: '60 ÷ 6 = 10 cm for each piece.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write a formula for the number of months *m* in *y* years.',
+              options: ['*y* = 12*m*', '*m* = *y* + 12', '*m* = 12*y*'],
+              a: 2,
+              why: ['Then 1 month would be 12 years.', 'Then 2 years would have 14 months.', ''],
+              hint: '1 year has 12 months. 2 years have 24.',
+              ok: 'Months = 12 × years.',
+            },
+            {
+              q: 'Use *m* = 12*y*. How many months are in 8 years?',
+              parts: [96, ' months'],
+              why: [
+                [[20], '12*y* means 12 × *y*.'],
+                [[128], 'Put a × sign between 12 and 8.'],
+              ],
+              hint: '12 × 8.',
+              ok: '12 × 8 = 96.',
+            },
+            {
+              q: 'Dina gets 7 dollars for each car she washes: *T* = 7*n*. What is *n*?',
+              options: ['The money she gets', 'The price of one wash', 'The number of cars'],
+              a: 2,
+              why: ['That is *T*.', 'That is the 7.', ''],
+              hint: 'What is multiplied by 7 dollars?',
+              ok: 'Money = 7 × number of cars.',
+            },
+            {
+              q: 'The total is *T* = *f* + *g*, with *f* for the food and *g* for the gift. Find *T* when *f* = 38 and *g* = 16.',
+              parts: [54, ' dollars'],
+              why: [
+                [[22], 'Add the two costs.'],
+                [[44], '8 + 6 = 14. Do not forget the ten.'],
+              ],
+              hint: '38 + 16.',
+              ok: '38 + 16 = 54.',
+            },
+            {
+              q: 'A tank holds *F* litres of water. You take *U* litres out, so *L* = *F* − *U* litres are left. Find *L* when *F* = 90 and *U* = 47.',
+              parts: [43, ' litres'],
+              why: [
+                [[137], 'The formula has a minus.'],
+                [[57], 'Count again: 90 − 40 = 50, then − 7.'],
+              ],
+              hint: '90 − 47.',
+              ok: '90 − 47 = 43.',
+            },
+            {
+              q: 'In *L* = *F* − *U*, now *L* = 25 and *U* = 60. Find *F*.',
+              parts: [85, ''],
+              why: [[[35], '60 is taken away from *F*, so *F* is more than 60.']],
+              hint: 'Something − 60 = 25. Go back: 25 + 60.',
+              ok: '85 − 60 = 25.',
+            },
+            {
+              q: 'The distance in km is *D* = *vt*: *v* is the speed in km per hour and *t* is the time in hours. Find *D* when *v* = 15 and *t* = 4. Then find *t* when *D* = 45 and *v* = 15.',
+              parts: ['*D* = ', 60, '\n*t* = ', 3],
+              why: [
+                [[19, 3], '*vt* means *v* × *t*.'],
+                [[60, 30], 'Go back with ÷: 45 ÷ 15.'],
+                [[154, 3], 'Multiply 15 by 4. Do not write them side by side.'],
+              ],
+              hint: '15 × 4. Then 15 × what is 45?',
+              ok: 'To find one of two factors, divide.',
+            },
+            {
+              q: '*G* = *a* − *b* is the number of free seats in a bus. What is *a*?',
+              options: [
+                'The number of people in the bus',
+                'The number of all the seats',
+                'It can be either one',
+              ],
+              a: 1,
+              why: [
+                'Then the free seats would be less than 0.',
+                '',
+                'The order matters when you subtract.',
+              ],
+              hint: 'All the seats, take away the people.',
+              ok: 'Start with all the seats, then take the people away.',
+            },
+            {
+              q: '*M* = *x* + *y* is the mass of a parcel: the box and the things in it. Which formula is easier to understand?',
+              options: [
+                '*M* = *y* + *x*',
+                '*M* = *b* + *t*, with *b* for the box and *t* for the things',
+                '*M* = *xy*',
+              ],
+              a: 1,
+              why: [
+                'You still cannot see which one is the box.',
+                '',
+                'That multiplies the two masses.',
+              ],
+              hint: 'Which letters help you to remember?',
+              ok: 'Choose letters that help, and say what they mean.',
+            },
+            {
+              q: 'A card costs 2 dollars, and sending all the cards costs 9 dollars. Fill in the formula for *n* cards.',
+              parts: ['*C* = ', 2, '*n* + ', 9],
+              why: [
+                [[9, 2], 'Which amount comes again for each card?'],
+                [[11, 0], 'The 9 dollars are paid only once.'],
+              ],
+              hint: 'What comes again stands in front of *n*.',
+              ok: '5 cards cost 2 × 5 + 9 = 19 dollars.',
+            },
+          ],
+          end: 'You can write a formula and use it.',
+          how: [
+            'For every question',
+            'Write the rule in words first.',
+            'Choose a letter for each amount.',
+            'Test the formula with a small number.',
+          ],
+          words: [
+            ['Formula', 'A rule that joins amounts'],
+            ['Formulae', 'More than one formula'],
+            ['Derive', 'Find a formula yourself'],
+            ['Substitute', 'Put a number in the place of a letter'],
+            ['Go back', 'Use − for +, + for −, and ÷ for ×'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.billStep(
+                {
+                  id: 'bill',
+                  tab: 'Bill',
+                  how: [
+                    'What to look for',
+                    'Blue comes again each time.',
+                    'Gold is paid once.',
+                    'So blue is multiplied by the letter.',
+                  ],
+                },
+                DATA.bill,
+              ),
+              {
+                id: 'work',
+                tab: 'Write',
+                how: [
+                  'Three steps',
+                  'Say the rule in words.',
+                  'Write it with letters.',
+                  'Put a number in.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Collecting like terms lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Collecting like terms<small>Level 7, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Only the same kind goes together',
+          intro:
+            'Like terms have the same letters. You can add and subtract them. Other terms stay apart.',
+          sums: [
+            {
+              q: 'Put the like terms together.',
+              terms: [
+                ['*a*', 4],
+                ['*b*', 2],
+                ['*a*', 3],
+                ['*b*', 5],
+              ],
+              ok: '7*a* + 7*b*. The *a* and the *b* stay apart.',
+            },
+            {
+              q: 'Here some terms are taken away. The sign belongs to the term after it.',
+              terms: [
+                ['*x*', 9],
+                ['', 4],
+                ['*x*', -5],
+                ['', 6],
+              ],
+              ok: '9 − 5 = 4 and 4 + 6 = 10: 4*x* + 10.',
+            },
+            {
+              q: 'A letter alone means 1 of it.',
+              terms: [
+                ['*t*', 6],
+                ['*w*', 3],
+                ['*t*', -1],
+                ['*w*', 1],
+              ],
+              ok: '6 − 1 = 5 and 3 + 1 = 4: 5*t* + 4*w*. We write *w*, not 1*w*.',
+            },
+          ],
+          work: [
+            {
+              q: 'Simplify 8*p* + 3*q* − 2*p* + 4*q*.',
+              parts: [6, '*p* + ', 7, '*q*'],
+              why: [
+                [[10, 7], 'The 2*p* has a minus.'],
+                [[7, 6], 'Look again: which ones are the *p* terms?'],
+              ],
+              hint: '8*p* − 2*p*, and 3*q* + 4*q*.',
+              ok: '6*p* + 7*q* is finished: the letters are different.',
+            },
+            {
+              q: 'Which terms are like 5*xy*?',
+              options: ['2*yx*', '5*x*', '*xy*', '5*y*'],
+              a: ['2*yx*', '*xy*'],
+              why: { '5*x*': 'It has no *y*.', '5*y*': 'It has no *x*.' },
+              hint: '*x* × *y* and *y* × *x* are the same.',
+              ok: '*yx* is the same as *xy*. The number in front does not matter.',
+            },
+            {
+              q: 'Simplify [[*a*/2]] + [[*a*/5]].',
+              parts: ['[[5*a*/10]] + [[2*a*/10]] = ', 7, { v: 10, low: 1 }, ' *a*'],
+              why: [
+                [[7, 20], 'Tenths and tenths stay tenths.'],
+                [[2, 7], 'Do not add the tops and the bottoms. Use tenths.'],
+              ],
+              hint: '5 tenths and 2 tenths.',
+              ok: 'First the same bottom number, then add the tops.',
+            },
+            {
+              q: 'Simplify [[2*a*/3]] + *a*.',
+              parts: ['[[2*a*/3]] + [[3*a*/3]] = ', 5, { v: 3, low: 1 }, ' *a*'],
+              why: [
+                [[3, 3], '*a* is 3 thirds of *a*, not 1 third.'],
+                [[5, 6], 'Thirds and thirds stay thirds.'],
+              ],
+              hint: 'One whole *a* is 3 thirds.',
+              ok: 'The top can be greater than the bottom: [[5/3]].',
+            },
+          ],
+          practice: [
+            {
+              q: 'Simplify *k* + *k* + *k* + *k* + *k* + *k*.',
+              options: ['*k*^{6}', '6*k*', '*k* + 6'],
+              a: 1,
+              why: [
+                'That is *k* × *k* × *k* × *k* × *k* × *k*.',
+                '',
+                'There are 6 of them. Do not add a 6.',
+              ],
+              hint: 'How many *k* are there?',
+              ok: '6 times *k* is 6*k*.',
+            },
+            {
+              q: 'Simplify 7*m* + 6*m* − *m*.',
+              parts: [12, '*m*'],
+              why: [
+                [[13], 'Take away one *m* too.'],
+                [[14], '*m* has a minus.'],
+              ],
+              hint: '*m* is 1*m*.',
+              ok: '7 + 6 − 1 = 12.',
+            },
+            {
+              q: 'Simplify 9*c*^{2} − 3*c*^{2}.',
+              options: ['6', '6*c*^{2}', '6*c*'],
+              a: 1,
+              why: ['The *c*^{2} stays.', '', 'The power stays as it is.'],
+              hint: '9 of them, take away 3 of them.',
+              ok: '9 − 3 = 6 of the same kind.',
+            },
+            {
+              q: 'Simplify 2*d* + 5*e* + 6*d* − 4*e* + 3.',
+              options: ['8*d* + *e* + 3', '12*de*', '8*d* + 9*e* + 3'],
+              a: 0,
+              why: ['', 'Different kinds stay apart.', 'The 4*e* has a minus.'],
+              hint: 'The *d* terms, the *e* terms, then the number.',
+              ok: '5*e* − 4*e* is 1*e*, and we write *e*.',
+            },
+            {
+              q: 'Each block is the sum of the two below it. Which expression is missing?',
+              pic: ['pyramid', [['?'], ['5a + b', '2a + 3b']]],
+              parts: [7, '*a* + ', 4, '*b*'],
+              why: [
+                [[7, 3], '*b* is 1*b*.'],
+                [[3, 2], 'Add the two blocks, do not subtract.'],
+              ],
+              hint: '5*a* + 2*a*, and *b* + 3*b*.',
+              ok: '7*a* + 4*b*.',
+            },
+            {
+              q: 'Now a block below is missing. Each block is the sum of the two below it.',
+              pic: ['pyramid', [['15n'], ['9n', '?']]],
+              parts: [6, '*n*'],
+              why: [[[24], 'The 15*n* is the sum already. Take 9*n* away.']],
+              hint: '9*n* + what = 15*n*?',
+              ok: '15*n* − 9*n* = 6*n*.',
+            },
+            {
+              q: 'Simplify 6*gh* + 2*hg* − 3*gh*.',
+              parts: [5, '*gh*'],
+              why: [
+                [[3], '*hg* is the same as *gh*, so the 2 counts too.'],
+                [[11], 'The last term has a minus.'],
+                [[8], 'Take away 3*gh* too.'],
+              ],
+              hint: '*hg* = *gh*.',
+              ok: '6 + 2 − 3 = 5.',
+            },
+            {
+              q: 'A student writes 3*x* + 5 = 8*x*. What is right?',
+              options: ['15*x*', '8', '3*x* + 5 is finished'],
+              a: 2,
+              why: ['Nothing is multiplied here.', 'The *x* cannot go away.', ''],
+              hint: 'Has the 5 an *x*?',
+              ok: '3*x* and 5 are not like terms. Try *x* = 2: 11, not 16.',
+            },
+            {
+              q: 'Now multiply: 5*x* × 2*y*.',
+              options: ['7*xy*', '10*xy*', '10*x* + *y*'],
+              a: 1,
+              why: ['5 × 2, not 5 + 2.', '', 'Nothing is added here.'],
+              hint: '5 × 2 × *x* × *y*.',
+              ok: 'You can multiply terms that are not alike. You cannot add them.',
+            },
+            {
+              q: 'Simplify [[5*b*/6]] − [[*b*/3]].',
+              parts: ['[[5*b*/6]] − [[2*b*/6]] = [[3*b*/6]] = ', 1, { v: 2, low: 1 }, ' *b*'],
+              why: [[[4, 3], 'Write [[*b*/3]] with sixths first.']],
+              hint: 'Make 3 sixths as simple as you can.',
+              ok: '[[1/2]]*b* is the same as [[*b*/2]].',
+            },
+          ],
+          end: 'You can collect like terms.',
+          how: [
+            'For every question',
+            'Find the terms with the same letters.',
+            'Keep the sign in front of each term.',
+            'Terms that are not alike stay apart.',
+          ],
+          words: [
+            ['Like terms', 'The same letters, with the same powers'],
+            ['Simplify', 'Write it as short as you can'],
+            ['*x*', '1*x*'],
+            ['*ab* and *ba*', 'The same term'],
+            ['*x* and *x*^{2}', 'Not like terms'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: {
+              table: Lab.table,
+              pyramid: function (ui, a) {
+                ui.scene(
+                  a[0].length * 44 + 10,
+                  Lab.pyramid(a[0]),
+                  'Each block is the sum of the two below it',
+                );
+              },
+            },
+            steps: [
+              Algebra.collectStep(
+                {
+                  id: 'sums',
+                  tab: 'Collect',
+                  how: [
+                    'What to look for',
+                    'Tap two terms of the same kind.',
+                    'Keep the sign in front of each one.',
+                    'Stop when no two are alike.',
+                  ],
+                },
+                DATA.sums,
+              ),
+              {
+                id: 'work',
+                tab: 'Simplify',
+                how: [
+                  'Three steps',
+                  'Same letters?',
+                  'Work with the numbers in front.',
+                  'The letters stay as they are.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
