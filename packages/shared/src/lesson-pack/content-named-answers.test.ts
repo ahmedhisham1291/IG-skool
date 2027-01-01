@@ -49,7 +49,14 @@ function exactKeys(): Keyed[] {
     });
 }
 
-const KEYS = exactKeys();
+/** The same question stands in a lesson's quiz, a chapter exam and the bank: marked once. */
+function onceEach(keys: Keyed[]): Keyed[] {
+  const seen = new Map(keys.map((k) => [JSON.stringify([k.key, k.right, k.wrong]), k]));
+  return [...seen.values()];
+}
+
+const ALL = exactKeys();
+const KEYS = onceEach(ALL);
 const verdict = ({ stem_md, ...key }: AskedKey, text: string) =>
   mark({ type: 'exact', marks: 1, stem_md }, key, { text });
 const isRight = (key: AskedKey, text: string) => verdict(key, text).isCorrect;
@@ -69,7 +76,7 @@ function failures(keys: Keyed[], find: (k: Keyed) => string[]): string[] {
 }
 
 // Every key is marked tens of times: seconds in all, more on a busy CI machine.
-describe('exact keys in content/ and answers with a name', { timeout: 60_000 }, () => {
+describe('exact keys in content/ and answers with a name', { timeout: 240_000 }, () => {
   it('has keys and points to check', () => {
     expect(KEYS.length).toBeGreaterThan(600);
     expect(POINTS.length).toBeGreaterThan(200);

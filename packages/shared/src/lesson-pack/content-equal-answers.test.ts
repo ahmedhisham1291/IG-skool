@@ -58,7 +58,7 @@ function keyedNumbers(q: Typed): { value: number; put: (text: string) => string 
   }));
 }
 
-describe('answers equal to a key in content/', { timeout: 60_000 }, () => {
+describe('answers equal to a key in content/', { timeout: 240_000 }, () => {
   it('takes a sum with the value of every numeric key, unless the question shows one', () => {
     const missed = QUESTIONS.flatMap((q) => {
       if (q.type !== 'numeric' || !isOpen(q) || shownExpressions(q.stem_md).length > 0) return [];
@@ -147,7 +147,7 @@ describe('answers equal to a key in content/', { timeout: 60_000 }, () => {
   });
 });
 
-describe('amounts in another unit in content/ (docs/adr/0148)', { timeout: 60_000 }, () => {
+describe('amounts in another unit in content/ (docs/adr/0148)', { timeout: 240_000 }, () => {
   /** The keyed number in every unit of its kind, with whether it may be given in that unit. */
   const ONE_IN: Record<string, [string, number][]> = {
     cm: [

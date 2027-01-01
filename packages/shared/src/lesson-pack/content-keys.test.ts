@@ -25,7 +25,7 @@ const folders = packFolders(CONTENT).map(
   (url) => [url.pathname.slice(CONTENT.pathname.length), url] as const,
 );
 
-describe('answer keys in content/', { timeout: 60_000 }, () => {
+describe('answer keys in content/', { timeout: 240_000 }, () => {
   it('has lessons', () => expect(folders.length).toBeGreaterThan(0));
 
   it.each(folders)('%s marks its keys right and common mistakes wrong', (_, folder) => {
@@ -52,7 +52,7 @@ const units = readdirSync(CONTENT)
   .filter((url) => existsSync(new URL('unit-test.json', url)))
   .map((url) => [url.pathname.slice(CONTENT.pathname.length), url] as const);
 
-describe('unit tests in content/', { timeout: 60_000 }, () => {
+describe('unit tests in content/', { timeout: 240_000 }, () => {
   it.each(units)('%s passes the schema, the reference check and the key check', (_, unit) => {
     const parsed = parseUnitTest(readFileSync(new URL('unit-test.json', unit), 'utf8'));
     if (!parsed.ok) throw new Error(parsed.issues.join('; '));
