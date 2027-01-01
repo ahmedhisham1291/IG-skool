@@ -633,6 +633,10 @@ Asked by the owner on 31 December 2026: an Android app to install from a link th
 
 Asked by the owner on 1 January 2027: publish the newest build on the App Store. Done when: the pictures say "Level" and show the lab at its full size, the texts match what is live, and build 13 is on TestFlight.
 
+## W552 Level 7 chapter 3: all labs
+
+The next chapter after W551: a lesson lab for both lessons of chapter 3 (place value and rounding). Done when: both lessons have their lab, every goal of sections 3.1 and 3.2 is in one of them, and CI is green. Next: chapters 4 to 16.
+
 ## W551 Level 7 chapter 2: all labs
 
 Asked by the owner on 1 January 2027: the labs of Level 7, whole chapters, in book order. Build: a lesson lab for each of the seven lessons of chapter 2 (expressions, formulae and equations); docs/adr/0190. The lessons stay coming soon until their video, notes and quiz exist. Done when: every lesson of the chapter has its lab, every goal of sections 2.1 to 2.6 is in one of them, and CI is green. Next: chapters 3 to 16.

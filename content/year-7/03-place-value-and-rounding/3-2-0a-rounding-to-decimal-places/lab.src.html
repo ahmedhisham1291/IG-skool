@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Rounding to decimal places lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Rounding to decimal places<small>Level 7, Chapter 3</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with places -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The next digit decides',
+          intro:
+            'To round to 2 decimal places (2 d.p.), keep two digits after the point. The next digit says: up or not.',
+          round: [
+            {
+              q: 'Round 8.3472 to 2 decimal places.',
+              n: '8.3472',
+              d: 2,
+              opts: [
+                ['8.34', '7 is 5 or more, so the 4 goes up.'],
+                ['8.35', ''],
+                ['8.3', 'That has only 1 decimal place.'],
+              ],
+              ok: 'The 4 goes up to 5. The digits after it go away.',
+            },
+            {
+              q: 'Round 14.2839 to 3 decimal places.',
+              n: '14.2839',
+              d: 3,
+              opts: [
+                ['14.284', ''],
+                ['14.283', '9 is 5 or more, so the 3 goes up.'],
+                ['14.28', 'That has only 2 decimal places.'],
+              ],
+              ok: '14.284 has three digits after the point.',
+            },
+            {
+              q: 'Round 2.7964 to 2 decimal places.',
+              n: '2.7964',
+              d: 2,
+              opts: [
+                ['2.79', '6 is 5 or more, so the 9 goes up.'],
+                ['2.8', 'Write two decimal places, also when the last one is 0.'],
+                ['2.80', ''],
+              ],
+              ok: '79 goes up to 80. The last 0 shows that there are 2 decimal places.',
+            },
+            {
+              q: 'Round 30.0428 to 1 decimal place.',
+              n: '30.0428',
+              d: 1,
+              opts: [
+                ['30.1', '4 is less than 5, so the 0 stays.'],
+                ['30', 'Write one decimal place.'],
+                ['30.0', ''],
+              ],
+              ok: 'Only the 4 decides. The 2 and the 8 do not count.',
+            },
+          ],
+          work: [
+            {
+              q: 'Round 0.04827 to two degrees of accuracy.',
+              parts: ['3 d.p.: ', 0.048, '\n2 d.p.: ', 0.05],
+              why: [
+                [[0.048, 0.04], 'For 2 d.p. the 8 decides, so the 4 goes up.'],
+                [[0.049, 0.05], 'For 3 d.p. the 2 decides, so the 8 stays.'],
+                [[0.0483, 0.048], 'Count the 0 after the point too.'],
+              ],
+              hint: 'The first decimal place is a 0. Count it.',
+              ok: 'The degree of accuracy says how many decimal places you keep.',
+            },
+            {
+              q: 'Round 7.30196 to 4 decimal places.',
+              options: ['7.302', '7.3019', '7.3020'],
+              a: 2,
+              why: ['That shows only 3 decimal places.', '6 is 5 or more, so the 9 goes up.', ''],
+              hint: '19 goes up to …?',
+              ok: '19 goes up to 20, and the 0 stays.',
+            },
+            {
+              q: 'A calculator shows 20 ÷ 7 = 2.857142… Round it.',
+              parts: ['3 d.p.: ', 2.857, '\n1 d.p.: ', 2.9],
+              why: [
+                [[2.857, 2.8], 'For 1 d.p. the 5 decides, and 5 goes up.'],
+                [[2.858, 2.9], 'For 3 d.p. the 1 decides, so the 7 stays.'],
+              ],
+              hint: 'Find the digit after the last one that you keep.',
+              ok: '5 or more goes up. 0, 1, 2, 3 and 4 do not.',
+            },
+            {
+              q: 'You divide 13 by 6 on paper. You want 3 decimal places. How many must you work out first?',
+              parts: [4, ' decimal places'],
+              why: [[[3], 'Then you cannot see the digit that decides.']],
+              hint: 'Which digit decides?',
+              ok: '13 ÷ 6 = 2.1666…, so the answer is 2.167.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Round 347.82 to two degrees of accuracy.',
+              parts: ['Nearest 10: ', 350, '\nNearest whole number: ', 348],
+              why: [
+                [[340, 348], 'The 7 decides, so the 4 goes up.'],
+                [[350, 347], 'The 8 decides, so the 7 goes up.'],
+                [[35, 348], 'Fill the place of the ones with a 0.'],
+              ],
+              hint: 'The same rule: look at the next digit.',
+              ok: 'The next digit decides in front of the point too.',
+            },
+            {
+              q: 'Round 0.7749 to 2 decimal places.',
+              parts: [0.77, ''],
+              why: [
+                [[0.78], 'Only the next digit decides, and that is a 4.'],
+                [[0.775], 'That has 3 decimal places.'],
+                [[0.8], 'That has 1 decimal place.'],
+              ],
+              hint: 'Keep 0.77 and look at the 4.',
+              ok: 'The 9 after the 4 does not count.',
+            },
+            {
+              q: 'Round 4.73190582 to 6 decimal places.',
+              parts: [4.731906, ''],
+              why: [
+                [[4.731905], '8 is 5 or more, so the 5 goes up.'],
+                [[4.73191], 'That has 5 decimal places.'],
+              ],
+              hint: 'Keep 4.731905 and look at the 8.',
+              ok: 'The rule is the same for any number of decimal places.',
+            },
+            {
+              q: '16.4738 was rounded to 16.474. To how many decimal places?',
+              parts: [3, ' d.p.'],
+              why: [
+                [[5], 'Count only the digits after the point.'],
+                [[2], 'Count again: 4, 7, 4.'],
+              ],
+              hint: 'Count the digits after the point in 16.474.',
+              ok: 'Three digits after the point.',
+            },
+            {
+              q: 'Which numbers are 4.6 to 1 decimal place?',
+              options: ['4.55', '4.649', '4.65', '4.54', '4.608'],
+              a: ['4.55', '4.649', '4.608'],
+              why: { 4.65: 'The 5 goes up: 4.7.', 4.54: 'The 4 does not go up: 4.5.' },
+              hint: 'Round each one.',
+              ok: 'All numbers from 4.55 up to just below 4.65.',
+            },
+            {
+              q: 'A length is 2.4 m to 1 decimal place. What is the smallest length it can be?',
+              parts: [2.35, ' m'],
+              why: [
+                [[2.3], '2.3 stays 2.3.'],
+                [[2.4], 'Some numbers below 2.4 go up to 2.4 too.'],
+                [[2.34], 'That goes to 2.3.'],
+                [[2.36], '2.35 goes up to 2.4 too.'],
+              ],
+              hint: 'Halfway between 2.3 and 2.4.',
+              ok: '2.35 goes up to 2.4. Numbers just below it go to 2.3.',
+            },
+            {
+              q: 'A student rounds 5.3847 to 3 d.p. and gets 5.385. Then she rounds 5.385 to 2 d.p. and gets 5.39. What is 5.3847 to 2 d.p.?',
+              options: ['5.39', '5.38', '5.385'],
+              a: 1,
+              why: [
+                'She rounded twice. Start from 5.3847: the 4 decides.',
+                '',
+                'That has 3 decimal places.',
+              ],
+              hint: 'Start from the first number: 5.38|47.',
+              ok: 'Never round a number that is rounded already.',
+            },
+            {
+              q: 'You cut 10 m of wire into 3 equal pieces. The calculator shows 3.33333333 m. Your ruler shows mm. Which answer is best?',
+              options: ['3 m', '3.333 m', '3.333333 m'],
+              a: 1,
+              why: ['Then 1 m is left.', '', 'You cannot see that on a ruler.'],
+              hint: '1 mm is 0.001 m.',
+              ok: '3 decimal places of a metre are millimetres.',
+            },
+            {
+              q: 'Find 2.34 + 1.33 to 1 d.p. in two ways.',
+              parts: ['Add, then round: ', 3.7, '\nRound both, then add: ', 3.6],
+              why: [
+                [[3.6, 3.6], 'First add: 3.67. Then round.'],
+                [[3.67, 3.6], 'Now round 3.67 to 1 d.p.'],
+              ],
+              hint: 'First add the full numbers. Then round each one and add.',
+              ok: 'The first way is right: round only at the end.',
+            },
+            {
+              q: 'Round 59.997 to 2 decimal places.',
+              options: ['59.99', '60', '60.00'],
+              a: 2,
+              why: ['7 is 5 or more, so the last 9 goes up.', 'Write two decimal places.', ''],
+              hint: '59.99 and one hundredth more.',
+              ok: 'Each 9 becomes 0 and adds 1 to the place before it.',
+            },
+          ],
+          end: 'You can round to any number of decimal places.',
+          how: [
+            'For every question',
+            'Find the last digit that you keep.',
+            'The next digit decides: 5 or more goes up.',
+            'Write all the decimal places, also a 0.',
+          ],
+          words: [
+            ['2 d.p.', 'Two digits after the decimal point'],
+            ['Round', 'Write a number that is close and shorter'],
+            ['Degree of accuracy', 'How exact the answer must be'],
+            ['5, 6, 7, 8, 9', 'The digit before it goes up'],
+            ['0, 1, 2, 3, 4', 'The digit before it stays'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Places.pictures,
+            steps: [
+              Places.roundStep(
+                {
+                  id: 'round',
+                  tab: 'Digit by digit',
+                  how: [
+                    'What to look for',
+                    'Count from the decimal point.',
+                    'The next digit decides.',
+                    'How many decimal places has the answer?',
+                  ],
+                },
+                DATA.round,
+              ),
+              {
+                id: 'work',
+                tab: 'Round',
+                how: [
+                  'Three steps',
+                  'Draw a line after the last digit that you keep.',
+                  'Look at the next digit.',
+                  'Up, or not?',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
