@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { figureKeyProblem } from './check/index.ts';
 import { figureCheckSchema } from './check/schema.ts';
+import { compileFigure, repeatable } from './compile/index.ts';
 import { type FigureInput, figureSchema } from './schema/index.ts';
 
 type Key = Parameters<typeof figureKeyProblem>[2];
@@ -275,5 +276,26 @@ describe('the right option', () => {
     expect(problem(bars, { measure: 'value', at: 'Tue' }, mcq('12', '$12$ cups', '9'))).toContain(
       'option o1 says so too',
     );
+  });
+});
+
+describe('a length typed in another unit', () => {
+  const draw = (text: string) =>
+    compileFigure(
+      figureSchema.parse({
+        kind: 'shape',
+        unit: 'cm',
+        parts: [{ shape: 'parallelogram', base: 6, height: 4.5, shift: 2 }],
+        heights: [{ from: 'D', to: 'AB', text }],
+      }),
+      repeatable(),
+    );
+  it('is drawn when it is the same length', () => {
+    expect(JSON.stringify(draw('45 mm'))).toContain('45 mm');
+    expect(JSON.stringify(draw('0.045 m'))).toContain('0.045 m');
+  });
+  it('is refused when it is not', () => {
+    expect(() => draw('4.5 mm')).toThrow(/own numbers give 4.5 cm/);
+    expect(() => draw('450 mm')).toThrow(/own numbers give 4.5 cm/);
   });
 });

@@ -431,6 +431,33 @@
         "value": 54,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 9,
+            "height": 6,
+            "shift": 2.52,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
       }
     },
     {
@@ -445,6 +472,33 @@
         "value": 54,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 12,
+            "height": 4.5,
+            "shift": 2.25,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
       }
     },
     {
@@ -459,6 +513,33 @@
         "value": 77,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 7,
+            "height": 11,
+            "shift": 1.96,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
       }
     },
     {
@@ -473,6 +554,33 @@
         "value": 48,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 15,
+            "height": 3.2,
+            "shift": 1.6,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
       }
     },
     {
@@ -675,6 +783,24 @@
         "value": 126,
         "units": ["cm^3"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6.1101009266,
+          "height": 4.582575695,
+          "apex": 3.0550504633,
+          "length": 9
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "14 * 9 = 126"
       }
     },
     {
@@ -689,6 +815,24 @@
         "value": 150,
         "units": ["cm^3"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8.1649658093,
+          "height": 6.123724357,
+          "apex": 4.0824829046,
+          "length": 6
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "25 * 6 = 150"
       }
     },
     {
@@ -703,6 +847,24 @@
         "value": 60,
         "units": ["cm^3"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4.472135955,
+          "height": 3.3541019662,
+          "apex": 2.2360679775,
+          "length": 8
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "7.5 * 8 = 60"
       }
     },
     {
@@ -717,6 +879,24 @@
         "value": 160,
         "units": ["cm^3"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 9.237604307,
+          "height": 6.9282032303,
+          "apex": 4.6188021535,
+          "length": 5
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "32 * 5 = 160"
       }
     },
     {
@@ -1144,55 +1324,131 @@
       }
     },
     {
-      "ref": "bank-t094-1",
-      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$56$ km $+ 4.3$ miles $= x$ miles. Work out the value of $x$.",
+      "ref": "bank-t330-1",
+      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Change the kilometres to miles first: $56 \\div 8 \\times 5 = 35$ miles.\n\nThen add: $35 + 4.3 = 39.3$. A distance in miles is a smaller number than in kilometres.",
+      "solution_md": "Area of the end: $\\frac{1}{2} \\times 7 \\times 4 = 14$ cm².\n\nVolume: $14 \\times 5 = 70$ cm³. $7 \\times 4 \\times 5$ is the volume of a cuboid, twice as much.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 39.3,
-        "units": ["miles"]
+        "value": 70,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 4,
+          "apex": 0,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
       }
     },
     {
-      "ref": "bank-t094-2",
-      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$40$ km $+ 6.5$ miles $= x$ miles. Work out the value of $x$.",
+      "ref": "bank-t330-2",
+      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Change the kilometres to miles first: $40 \\div 8 \\times 5 = 25$ miles.\n\nThen add: $25 + 6.5 = 31.5$. A distance in miles is a smaller number than in kilometres.",
+      "solution_md": "Area of the end: $\\frac{1}{2} \\times 6 \\times 5 = 15$ cm².\n\nVolume: $15 \\times 9 = 135$ cm³. $6 \\times 5 \\times 9$ is the volume of a cuboid, twice as much.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 31.5,
-        "units": ["miles"]
+        "value": 135,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 5,
+          "apex": 0,
+          "length": 9
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
       }
     },
     {
-      "ref": "bank-t094-3",
-      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$72$ km $+ 3.8$ miles $= x$ miles. Work out the value of $x$.",
+      "ref": "bank-t330-3",
+      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Change the kilometres to miles first: $72 \\div 8 \\times 5 = 45$ miles.\n\nThen add: $45 + 3.8 = 48.8$. A distance in miles is a smaller number than in kilometres.",
+      "solution_md": "Area of the end: $\\frac{1}{2} \\times 8 \\times 3 = 12$ cm².\n\nVolume: $12 \\times 11 = 132$ cm³. $8 \\times 3 \\times 11$ is the volume of a cuboid, twice as much.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 48.8,
-        "units": ["miles"]
+        "value": 132,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 3,
+          "apex": 0,
+          "length": 11
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
       }
     },
     {
-      "ref": "bank-t094-4",
-      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$24$ km $+ 9.4$ miles $= x$ miles. Work out the value of $x$.",
+      "ref": "bank-t330-4",
+      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Change the kilometres to miles first: $24 \\div 8 \\times 5 = 15$ miles.\n\nThen add: $15 + 9.4 = 24.4$. A distance in miles is a smaller number than in kilometres.",
+      "solution_md": "Area of the end: $\\frac{1}{2} \\times 10 \\times 7 = 35$ cm².\n\nVolume: $35 \\times 6 = 210$ cm³. $10 \\times 7 \\times 6$ is the volume of a cuboid, twice as much.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 24.4,
-        "units": ["miles"]
+        "value": 210,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 7,
+          "apex": 0,
+          "length": 6
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
       }
     },
     {
@@ -1432,6 +1688,58 @@
       }
     },
     {
+      "ref": "bank-t094-1",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$56$ km $+ 4.3$ miles $= x$ miles. Work out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Change the kilometres to miles first: $56 \\div 8 \\times 5 = 35$ miles.\n\nThen add: $35 + 4.3 = 39.3$. A distance in miles is a smaller number than in kilometres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 39.3,
+        "units": ["miles"]
+      }
+    },
+    {
+      "ref": "bank-t094-2",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$40$ km $+ 6.5$ miles $= x$ miles. Work out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Change the kilometres to miles first: $40 \\div 8 \\times 5 = 25$ miles.\n\nThen add: $25 + 6.5 = 31.5$. A distance in miles is a smaller number than in kilometres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 31.5,
+        "units": ["miles"]
+      }
+    },
+    {
+      "ref": "bank-t094-3",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$72$ km $+ 3.8$ miles $= x$ miles. Work out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Change the kilometres to miles first: $72 \\div 8 \\times 5 = 45$ miles.\n\nThen add: $45 + 3.8 = 48.8$. A distance in miles is a smaller number than in kilometres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48.8,
+        "units": ["miles"]
+      }
+    },
+    {
+      "ref": "bank-t094-4",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$24$ km $+ 9.4$ miles $= x$ miles. Work out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Change the kilometres to miles first: $24 \\div 8 \\times 5 = 15$ miles.\n\nThen add: $15 + 9.4 = 24.4$. A distance in miles is a smaller number than in kilometres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24.4,
+        "units": ["miles"]
+      }
+    },
+    {
       "ref": "bank-t095-1",
       "stem_md": "Work out the area of the trapezium.",
       "marks": 2,
@@ -1617,134 +1925,6 @@
       },
       "figure_check": {
         "measure": "area"
-      }
-    },
-    {
-      "ref": "bank-t330-1",
-      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Area of the end: $\\frac{1}{2} \\times 7 \\times 4 = 14$ cm².\n\nVolume: $14 \\times 5 = 70$ cm³. $7 \\times 4 \\times 5$ is the volume of a cuboid, twice as much.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 70,
-        "units": ["cm^3"]
-      },
-      "figure": {
-        "kind": "solid",
-        "unit": "cm",
-        "solid": {
-          "form": "triangular_prism",
-          "base": 7,
-          "height": 4,
-          "apex": 0,
-          "length": 5
-        },
-        "show": {
-          "base": true,
-          "height": true,
-          "length": true
-        }
-      },
-      "figure_check": {
-        "measure": "volume"
-      }
-    },
-    {
-      "ref": "bank-t330-2",
-      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Area of the end: $\\frac{1}{2} \\times 6 \\times 5 = 15$ cm².\n\nVolume: $15 \\times 9 = 135$ cm³. $6 \\times 5 \\times 9$ is the volume of a cuboid, twice as much.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 135,
-        "units": ["cm^3"]
-      },
-      "figure": {
-        "kind": "solid",
-        "unit": "cm",
-        "solid": {
-          "form": "triangular_prism",
-          "base": 6,
-          "height": 5,
-          "apex": 0,
-          "length": 9
-        },
-        "show": {
-          "base": true,
-          "height": true,
-          "length": true
-        }
-      },
-      "figure_check": {
-        "measure": "volume"
-      }
-    },
-    {
-      "ref": "bank-t330-3",
-      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Area of the end: $\\frac{1}{2} \\times 8 \\times 3 = 12$ cm².\n\nVolume: $12 \\times 11 = 132$ cm³. $8 \\times 3 \\times 11$ is the volume of a cuboid, twice as much.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 132,
-        "units": ["cm^3"]
-      },
-      "figure": {
-        "kind": "solid",
-        "unit": "cm",
-        "solid": {
-          "form": "triangular_prism",
-          "base": 8,
-          "height": 3,
-          "apex": 0,
-          "length": 11
-        },
-        "show": {
-          "base": true,
-          "height": true,
-          "length": true
-        }
-      },
-      "figure_check": {
-        "measure": "volume"
-      }
-    },
-    {
-      "ref": "bank-t330-4",
-      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Area of the end: $\\frac{1}{2} \\times 10 \\times 7 = 35$ cm².\n\nVolume: $35 \\times 6 = 210$ cm³. $10 \\times 7 \\times 6$ is the volume of a cuboid, twice as much.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 210,
-        "units": ["cm^3"]
-      },
-      "figure": {
-        "kind": "solid",
-        "unit": "cm",
-        "solid": {
-          "form": "triangular_prism",
-          "base": 10,
-          "height": 7,
-          "apex": 0,
-          "length": 6
-        },
-        "show": {
-          "base": true,
-          "height": true,
-          "length": true
-        }
-      },
-      "figure_check": {
-        "measure": "volume"
       }
     },
     {

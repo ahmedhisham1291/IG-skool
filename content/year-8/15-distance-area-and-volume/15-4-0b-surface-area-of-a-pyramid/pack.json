@@ -111,7 +111,18 @@
       "solution_md": "The height of a triangle is measured at right angles to its base. For a sloping face, that is the perpendicular height of the face (the slant height): it runs up the middle of the face and meets the base edge at a right angle. Straight down to the centre is the vertical height, which is inside the pyramid. The sloping edge to a corner is longer than the height of the face.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "pyramids"]
+      "tags": ["level-1", "fluency", "surface area", "pyramids"],
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "square_pyramid",
+          "base": 7,
+          "height": 6
+        }
+      },
+      "figure_check": {
+        "by_eye": "a square-based pyramid"
+      }
     },
     {
       "ref": "q12-tetra-equal-faces",
@@ -126,7 +137,37 @@
       "solution_md": "One face: $\\frac{1}{2} \\times 14 \\times 12.1 = 84.7$ cm$^2$.\n\nThere are $4$ equal faces: $4 \\times 84.7 = 338.8$, so the surface area is **$338.8$ cm$^2$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+      "tags": ["level-2", "multi-step", "surface area", "pyramids"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 14,
+              "height": 12.1,
+              "apex": 7
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4*14*12.1/2 = 338.8"
+      }
     },
     {
       "ref": "e15-find-the-mistake",
@@ -197,7 +238,24 @@
       "solution_md": "Base: $5 \\times 5 = 25$ cm$^2$, so the four triangles are $85 - 25 = 60$ cm$^2$. Each triangle is $60 \\div 4 = 15$ cm$^2$. Then $\\frac{1}{2} \\times 5 \\times h = 15$, so $2.5h = 15$ and $h = 6$ cm. The answer $3$ forgets the half; $8.5$ forgets the base.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "surface area", "pyramids"]
+      "tags": ["level-3", "problem solving", "multi-step", "surface area", "pyramids"],
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "scale": "sketch",
+        "net": {
+          "form": "square_pyramid",
+          "base": 5,
+          "slant": 6
+        },
+        "show": {
+          "base": true,
+          "slant": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "(85-25)/(2*5) = 6"
+      }
     },
     {
       "ref": "s07-pyramid-letters",
@@ -211,7 +269,23 @@
       "solution_md": "Base: $x \\times x = x^2$. One face: $\\frac{1}{2} \\times x \\times 5x = 2.5x^2$. Four faces: $4 \\times 2.5x^2 = 10x^2$.\n\n$x^2 + 10x^2 = 11x^2$, so the surface area is **$11x^2$** cm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "formula", "pyramid"]
+      "tags": ["level-3", "reasoning", "formula", "pyramid"],
+      "figure": {
+        "kind": "net",
+        "scale": "sketch",
+        "net": {
+          "form": "square_pyramid",
+          "base": 5,
+          "slant": 5
+        },
+        "show": {
+          "base": "x",
+          "slant": "5x"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^2 + 2*x*5x = 11x^2"
+      }
     },
     {
       "ref": "e07-pyramid-four-triangles",
@@ -283,7 +357,75 @@
       "solution_md": "Base: $\\frac{1}{2} \\times 10 \\times 8.7 = 43.5$ cm$^2$. Each sloping face: $\\frac{1}{2} \\times 10 \\times 14 = 70$ cm$^2$; three: $210$ cm$^2$. Total: $43.5 + 210 = 253.5$ cm$^2$. Using $14$ cm for the base as well, $4 \\times 70 = 280$, is wrong: the base has its own height.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+      "tags": ["level-2", "multi-step", "surface area", "pyramids"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Base",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "triangle",
+                  "given": {
+                    "base": 10,
+                    "height": 8.7,
+                    "apex": 5
+                  },
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                }
+              ],
+              "heights": [
+                {
+                  "from": "C",
+                  "to": "AB"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Sloping face",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "triangle",
+                  "given": {
+                    "base": 10,
+                    "height": 14,
+                    "apex": 5
+                  },
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                }
+              ],
+              "heights": [
+                {
+                  "from": "C",
+                  "to": "AB"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "43.5 + 3*70 = 253.5"
+      }
     },
     {
       "ref": "py01-face",
@@ -448,7 +590,37 @@
       "solution_md": "One face: $\\frac{1}{2} \\times 8 \\times 6.9 = 27.6$ cm$^2$.\n\nThere are $4$ equal faces: $4 \\times 27.6 = 110.4$, so the surface area is **$110.4$ cm$^2$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+      "tags": ["level-2", "multi-step", "surface area", "pyramids"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "height": 6.9,
+              "apex": 4
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4*8*6.9/2 = 110.4"
+      }
     },
     {
       "ref": "py07-tetra-two",
@@ -463,7 +635,37 @@
       "solution_md": "One face: $\\frac{1}{2} \\times 16 \\times 13.8 = 110.4$ cm$^2$.\n\nThere are $4$ equal faces: $4 \\times 110.4 = 441.6$, so the surface area is **$441.6$ cm$^2$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "surface area", "pyramids"]
+      "tags": ["level-2", "multi-step", "surface area", "pyramids"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 16,
+              "height": 13.8,
+              "apex": 8
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4*16*13.8/2 = 441.6"
+      }
     },
     {
       "ref": "py08-mistake",
@@ -537,7 +739,24 @@
       "solution_md": "Base: $6 \\times 6 = 36$ cm$^2$, so the four triangles are $120 - 36 = 84$ cm$^2$; each is $84 \\div 4 = 21$ cm$^2$.\n\n$\\frac{1}{2} \\times 6 \\times h = 21$, so $h = 2 \\times 21 \\div 6 = 7$. The height is **$7$** cm. Forgetting the half gives $3.5$.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "surface area", "pyramids"]
+      "tags": ["level-3", "problem solving", "multi-step", "surface area", "pyramids"],
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "scale": "sketch",
+        "net": {
+          "form": "square_pyramid",
+          "base": 6,
+          "slant": 7
+        },
+        "show": {
+          "base": true,
+          "slant": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "(120-36)/(2*6) = 7"
+      }
     },
     {
       "ref": "py11-find-height-two",
@@ -551,7 +770,24 @@
       "solution_md": "Base: $8 \\times 8 = 64$ cm$^2$, so the four triangles are $224 - 64 = 160$ cm$^2$; each is $160 \\div 4 = 40$ cm$^2$.\n\n$\\frac{1}{2} \\times 8 \\times h = 40$, so $h = 2 \\times 40 \\div 8 = 10$. The height is **$10$** cm. Forgetting the half gives $5$.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "surface area", "pyramids"]
+      "tags": ["level-3", "problem solving", "multi-step", "surface area", "pyramids"],
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "scale": "sketch",
+        "net": {
+          "form": "square_pyramid",
+          "base": 8,
+          "slant": 10
+        },
+        "show": {
+          "base": true,
+          "slant": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "(224-64)/(2*8) = 10"
+      }
     },
     {
       "ref": "py12-letters",
@@ -565,7 +801,23 @@
       "solution_md": "Base: $x \\times x = x^2$. One face: $\\frac{1}{2} \\times x \\times 6x = 3x^2$. Four faces: $4 \\times 3x^2 = 12x^2$.\n\n$x^2 + 12x^2 = 13x^2$, so the surface area is **$13x^2$** cm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "formula", "surface area", "pyramids"]
+      "tags": ["level-3", "reasoning", "formula", "surface area", "pyramids"],
+      "figure": {
+        "kind": "net",
+        "scale": "sketch",
+        "net": {
+          "form": "square_pyramid",
+          "base": 5,
+          "slant": 5
+        },
+        "show": {
+          "base": "x",
+          "slant": "6x"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^2 + 2*x*6x = 13x^2"
+      }
     },
     {
       "ref": "py13-letters-two",
@@ -579,7 +831,23 @@
       "solution_md": "Base: $x^2$. Each face: $\\frac{1}{2} \\times x \\times 4x = 2x^2$. Four faces: $8x^2$.\n\nTotal: $x^2 + 8x^2 = 9x^2$ cm$^2$, so **$9x^2$**. Forgetting the half gives $17x^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "formula", "surface area", "pyramids"]
+      "tags": ["level-3", "reasoning", "formula", "surface area", "pyramids"],
+      "figure": {
+        "kind": "net",
+        "scale": "sketch",
+        "net": {
+          "form": "square_pyramid",
+          "base": 5,
+          "slant": 5
+        },
+        "show": {
+          "base": "x",
+          "slant": "4x"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^2 + 2*x*4x = 9x^2"
+      }
     },
     {
       "ref": "py14-net-square",
@@ -684,7 +952,75 @@
       "solution_md": "Base: $\\frac{1}{2} \\times 8 \\times 6.9 = 27.6$ cm$^2$. One sloping face: $\\frac{1}{2} \\times 8 \\times 11 = 44$ cm$^2$.\n\n$27.6 + 3 \\times 44 = 159.6$, so the surface area is **$159.6$ cm$^2$**.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "multi-step", "different faces", "surface area", "pyramids"]
+      "tags": ["level-3", "multi-step", "different faces", "surface area", "pyramids"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Base",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "triangle",
+                  "given": {
+                    "base": 8,
+                    "height": 6.9,
+                    "apex": 4
+                  },
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                }
+              ],
+              "heights": [
+                {
+                  "from": "C",
+                  "to": "AB"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Sloping face",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "triangle",
+                  "given": {
+                    "base": 8,
+                    "height": 11,
+                    "apex": 4
+                  },
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                }
+              ],
+              "heights": [
+                {
+                  "from": "C",
+                  "to": "AB"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "27.6 + 3*44 = 159.6"
+      }
     },
     {
       "ref": "py18-other-base-two",
@@ -699,7 +1035,75 @@
       "solution_md": "Base: $\\frac{1}{2} \\times 12 \\times 10.4 = 62.4$ cm$^2$. One sloping face: $\\frac{1}{2} \\times 12 \\times 15 = 90$ cm$^2$.\n\n$62.4 + 3 \\times 90 = 332.4$, so the surface area is **$332.4$ cm$^2$**.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "multi-step", "different faces", "surface area", "pyramids"]
+      "tags": ["level-3", "multi-step", "different faces", "surface area", "pyramids"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Base",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "triangle",
+                  "given": {
+                    "base": 12,
+                    "height": 10.4,
+                    "apex": 6
+                  },
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                }
+              ],
+              "heights": [
+                {
+                  "from": "C",
+                  "to": "AB"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Sloping face",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "triangle",
+                  "given": {
+                    "base": 12,
+                    "height": 15,
+                    "apex": 6
+                  },
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                }
+              ],
+              "heights": [
+                {
+                  "from": "C",
+                  "to": "AB"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "62.400000000000006 + 3*90 = 332.4"
+      }
     },
     {
       "ref": "py19-other-base-three",
@@ -714,7 +1118,75 @@
       "solution_md": "Base: $\\frac{1}{2} \\times 4 \\times 3.5 = 7$ cm$^2$. One sloping face: $\\frac{1}{2} \\times 4 \\times 9 = 18$ cm$^2$.\n\n$7 + 3 \\times 18 = 61$, so the surface area is **$61$ cm$^2$**.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "multi-step", "different faces", "surface area", "pyramids"]
+      "tags": ["level-3", "multi-step", "different faces", "surface area", "pyramids"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Base",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "triangle",
+                  "given": {
+                    "base": 4,
+                    "height": 3.5,
+                    "apex": 2
+                  },
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                }
+              ],
+              "heights": [
+                {
+                  "from": "C",
+                  "to": "AB"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Sloping face",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "triangle",
+                  "given": {
+                    "base": 4,
+                    "height": 9,
+                    "apex": 2
+                  },
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                }
+              ],
+              "heights": [
+                {
+                  "from": "C",
+                  "to": "AB"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "7 + 3*18 = 61"
+      }
     },
     {
       "ref": "py20-cuboid",
@@ -729,7 +1201,49 @@
       "solution_md": "Pyramid: $10 \\times 10 + 4 \\times \\frac{1}{2} \\times 10 \\times 9 = 100 + 180 = 280$ cm$^2$.\n\nCuboid: $2 \\times (20 + 32 + 40) = 184$ cm$^2$.\n\n$280 - 184 = 96$, so **$96$** cm$^2$ greater.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "compare", "surface area", "pyramids"]
+      "tags": ["level-3", "multi-step", "compare", "surface area", "pyramids"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Pyramid",
+            "figure": {
+              "kind": "net",
+              "unit": "cm",
+              "net": {
+                "form": "square_pyramid",
+                "base": 10,
+                "slant": 9
+              },
+              "show": {
+                "base": true,
+                "slant": true
+              }
+            }
+          },
+          {
+            "label": "Cuboid",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 5,
+                "height": 8,
+                "depth": 4
+              },
+              "show": {
+                "width": true,
+                "height": true,
+                "depth": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "280 - 184"
+      }
     },
     {
       "ref": "py21-cuboid-two",
@@ -744,7 +1258,49 @@
       "solution_md": "Pyramid: $6 \\times 6 + 4 \\times \\frac{1}{2} \\times 6 \\times 11 = 36 + 132 = 168$ cm$^2$.\n\nCuboid: $2 \\times (30 + 10 + 12) = 104$ cm$^2$.\n\n$168 - 104 = 64$, so **$64$** cm$^2$ greater.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "compare", "surface area", "pyramids"]
+      "tags": ["level-3", "multi-step", "compare", "surface area", "pyramids"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Pyramid",
+            "figure": {
+              "kind": "net",
+              "unit": "cm",
+              "net": {
+                "form": "square_pyramid",
+                "base": 6,
+                "slant": 11
+              },
+              "show": {
+                "base": true,
+                "slant": true
+              }
+            }
+          },
+          {
+            "label": "Cuboid",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 6,
+                "height": 2,
+                "depth": 5
+              },
+              "show": {
+                "width": true,
+                "height": true,
+                "depth": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "168 - 104"
+      }
     },
     {
       "ref": "py22-cuboid-three",
@@ -759,7 +1315,49 @@
       "solution_md": "Pyramid: $8 \\times 8 + 4 \\times \\frac{1}{2} \\times 8 \\times 13 = 64 + 208 = 272$ cm$^2$.\n\nCuboid: $2 \\times (36 + 20 + 45) = 202$ cm$^2$.\n\n$272 - 202 = 70$, so **$70$** cm$^2$ greater.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "compare", "surface area", "pyramids"]
+      "tags": ["level-3", "multi-step", "compare", "surface area", "pyramids"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Pyramid",
+            "figure": {
+              "kind": "net",
+              "unit": "cm",
+              "net": {
+                "form": "square_pyramid",
+                "base": 8,
+                "slant": 13
+              },
+              "show": {
+                "base": true,
+                "slant": true
+              }
+            }
+          },
+          {
+            "label": "Cuboid",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 9,
+                "height": 5,
+                "depth": 4
+              },
+              "show": {
+                "width": true,
+                "height": true,
+                "depth": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "272 - 202"
+      }
     },
     {
       "ref": "py23-formula",

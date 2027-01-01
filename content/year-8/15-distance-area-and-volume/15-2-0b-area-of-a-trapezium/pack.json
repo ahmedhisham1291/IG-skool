@@ -53,7 +53,44 @@
       "solution_md": "Add the parallel sides, multiply by the perpendicular height, and halve: **$\\frac{1}{2} \\times (a + b) \\times h$**. Without the half you get the area of a parallelogram made of two such trapezia.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "trapezium"]
+      "tags": ["level-1", "fluency", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 6,
+            "height": 5,
+            "shift": 1.75,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true,
+            "text": "b"
+          },
+          {
+            "of": "CD",
+            "arrows": true,
+            "text": "a"
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "h"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the letters of the question"
+      }
     },
     {
       "ref": "tz02-which-calc",
@@ -83,7 +120,41 @@
       "solution_md": "The parallel sides are $6$ and $10$, and the height is $4$: **$\\frac{1}{2} \\times (6 + 10) \\times 4$**. The parallel sides are added, not multiplied, and the height is not one of the sides that are added.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "trapezium"]
+      "tags": ["level-1", "fluency", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 10,
+            "top": 6,
+            "height": 4,
+            "shift": 1.4,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(6+10)/2*4 = 32"
+      }
     },
     {
       "ref": "tz03-not-a-method",
@@ -113,7 +184,44 @@
       "solution_md": "The first three all work out $\\frac{1}{2} \\times (a + b) \\times h$: you can halve at any point. **Multiplying $a$ by $b$** is wrong: the parallel sides must be added.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "trapezium"]
+      "tags": ["level-1", "fluency", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 6,
+            "height": 5,
+            "shift": 1.75,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true,
+            "text": "b"
+          },
+          {
+            "of": "CD",
+            "arrows": true,
+            "text": "a"
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "h"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the letters of the question"
+      }
     },
     {
       "ref": "tz04-area",
@@ -779,7 +887,44 @@
       "solution_md": "Turn the second trapezium upside down and put it next to the first: its long side meets the short side. The base of the parallelogram is **$a + b$**, its height is $h$, so its area is $(a + b) \\times h$ and one trapezium is half of it.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area", "trapezium"]
+      "tags": ["level-2", "reasoning", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 6,
+            "height": 5,
+            "shift": 1.75,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true,
+            "text": "b"
+          },
+          {
+            "of": "CD",
+            "arrows": true,
+            "text": "a"
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "h"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the letters of the question"
+      }
     },
     {
       "ref": "tz23-base-numbers",
@@ -809,7 +954,36 @@
       "solution_md": "Turned upside down, the second trapezium puts its $11$ cm side next to the first one's $4$ cm side, so the base is $4 + 11 =$ **$15$ cm**. That is why the formula adds the parallel sides.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area", "trapezium"]
+      "tags": ["level-2", "reasoning", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 4,
+            "height": 5,
+            "shift": 2.45,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": []
+      },
+      "figure_check": {
+        "by_eye": "4 + 11 = 15"
+      }
     },
     {
       "ref": "tz24-base-m",
@@ -839,7 +1013,36 @@
       "solution_md": "Turned upside down, the second trapezium puts its $9$ m side next to the first one's $2$ m side, so the base is $2 + 9 =$ **$11$ m**. That is why the formula adds the parallel sides.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area", "trapezium"]
+      "tags": ["level-2", "reasoning", "area", "trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9,
+            "top": 2,
+            "height": 4,
+            "shift": 2.45,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": []
+      },
+      "figure_check": {
+        "by_eye": "2 + 9 = 11"
+      }
     },
     {
       "ref": "tz25-one-of-two",
@@ -853,7 +1056,52 @@
       "solution_md": "Area of the parallelogram: $18 \\times 5 = 90$ cm$^2$. That is two trapezia.\n\nOne trapezium is half of it: $90 \\div 2 = 45$, so **$45$** cm$^2$. The answer $90$ is the area of both.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area of a trapezium"]
+      "tags": ["level-2", "reasoning", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 18,
+            "height": 5,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "points": [
+          {
+            "name": "P",
+            "on": "AB",
+            "ratio": 0.65
+          },
+          {
+            "name": "Q",
+            "on": "DC",
+            "ratio": 0.35
+          }
+        ],
+        "lines": [
+          {
+            "from": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "18*5/2 = 45"
+      }
     },
     {
       "ref": "tz26-one-of-two-m",
@@ -867,7 +1115,52 @@
       "solution_md": "Area of the parallelogram: $11 \\times 6 = 66$ m$^2$. That is two trapezia.\n\nOne trapezium is half of it: $66 \\div 2 = 33$, so **$33$** m$^2$. The answer $66$ is the area of both.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area of a trapezium"]
+      "tags": ["level-2", "reasoning", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 11,
+            "height": 6,
+            "shift": 2.4000000000000004,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "points": [
+          {
+            "name": "P",
+            "on": "AB",
+            "ratio": 0.65
+          },
+          {
+            "name": "Q",
+            "on": "DC",
+            "ratio": 0.35
+          }
+        ],
+        "lines": [
+          {
+            "from": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "11*6/2 = 33"
+      }
     },
     {
       "ref": "tz27-one-of-two-cm",
@@ -881,7 +1174,52 @@
       "solution_md": "Area of the parallelogram: $24 \\times 7 = 168$ cm$^2$. That is two trapezia.\n\nOne trapezium is half of it: $168 \\div 2 = 84$, so **$84$** cm$^2$. The answer $168$ is the area of both.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area of a trapezium"]
+      "tags": ["level-2", "reasoning", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 24,
+            "height": 7,
+            "shift": 2.8000000000000003,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "points": [
+          {
+            "name": "P",
+            "on": "AB",
+            "ratio": 0.65
+          },
+          {
+            "name": "Q",
+            "on": "DC",
+            "ratio": 0.35
+          }
+        ],
+        "lines": [
+          {
+            "from": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "24*7/2 = 84"
+      }
     },
     {
       "ref": "tz28-difference",
@@ -895,7 +1233,76 @@
       "solution_md": "Parallelogram: $9 \\times 4 = 36$ cm$^2$.\n\nTrapezium: $7 + 13 = 20$, then $\\frac{1}{2} \\times 20 \\times 5 = 50$ cm$^2$.\n\nDifference: $50 - 36 = 14$, so **$14$** cm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "area of a trapezium"]
+      "tags": ["level-3", "multi-step", "area of a trapezium"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Parallelogram",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "parallelogram",
+                  "base": 9,
+                  "height": 4,
+                  "shift": 2,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB"
+                }
+              ],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Trapezium",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "trapezium",
+                  "base": 13,
+                  "top": 7,
+                  "height": 5,
+                  "shift": 2.1,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                },
+                {
+                  "of": "CD",
+                  "arrows": true
+                }
+              ],
+              "parallel": [["AB", "CD"]],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": 2
+      },
+      "figure_check": {
+        "by_eye": "36 and 50"
+      }
     },
     {
       "ref": "tz29-difference-m",
@@ -909,7 +1316,76 @@
       "solution_md": "Parallelogram: $12 \\times 3 = 36$ m$^2$.\n\nTrapezium: $5 + 9 = 14$, then $\\frac{1}{2} \\times 14 \\times 4 = 28$ m$^2$.\n\nDifference: $36 - 28 = 8$, so **$8$** m$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "area of a trapezium"]
+      "tags": ["level-3", "multi-step", "area of a trapezium"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Parallelogram",
+            "figure": {
+              "kind": "shape",
+              "unit": "m",
+              "parts": [
+                {
+                  "shape": "parallelogram",
+                  "base": 12,
+                  "height": 3,
+                  "shift": 1.5,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB"
+                }
+              ],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Trapezium",
+            "figure": {
+              "kind": "shape",
+              "unit": "m",
+              "parts": [
+                {
+                  "shape": "trapezium",
+                  "base": 9,
+                  "top": 5,
+                  "height": 4,
+                  "shift": 1.4,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                },
+                {
+                  "of": "CD",
+                  "arrows": true
+                }
+              ],
+              "parallel": [["AB", "CD"]],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "36 and 28"
+      }
     },
     {
       "ref": "tz30-difference-cm",
@@ -923,7 +1399,76 @@
       "solution_md": "Parallelogram: $7 \\times 8 = 56$ cm$^2$.\n\nTrapezium: $4 + 14 = 18$, then $\\frac{1}{2} \\times 18 \\times 6 = 54$ cm$^2$.\n\nDifference: $56 - 54 = 2$, so **$2$** cm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "area of a trapezium"]
+      "tags": ["level-3", "multi-step", "area of a trapezium"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Parallelogram",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "parallelogram",
+                  "base": 7,
+                  "height": 8,
+                  "shift": 1.96,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB"
+                }
+              ],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Trapezium",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "trapezium",
+                  "base": 14,
+                  "top": 4,
+                  "height": 6,
+                  "shift": 3.5,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                },
+                {
+                  "of": "CD",
+                  "arrows": true
+                }
+              ],
+              "parallel": [["AB", "CD"]],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": 2
+      },
+      "figure_check": {
+        "by_eye": "56 and 54"
+      }
     },
     {
       "ref": "tz31-next-line",
@@ -1447,7 +1992,76 @@
       "solution_md": "Parallelogram: $10 \\times 6 = 60$ cm$^2$.\n\nTrapezium: $8 + 16 = 24$, then $\\frac{1}{2} \\times 24 \\times 7 = 84$ cm$^2$.\n\nDifference: $84 - 60 = 24$, so **$24$** cm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "area of a trapezium"]
+      "tags": ["level-3", "multi-step", "area of a trapezium"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Parallelogram",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "parallelogram",
+                  "base": 10,
+                  "height": 6,
+                  "shift": 2.8,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB"
+                }
+              ],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Trapezium",
+            "figure": {
+              "kind": "shape",
+              "unit": "cm",
+              "parts": [
+                {
+                  "shape": "trapezium",
+                  "base": 16,
+                  "top": 8,
+                  "height": 7,
+                  "shift": 2.8,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                },
+                {
+                  "of": "CD",
+                  "arrows": true
+                }
+              ],
+              "parallel": [["AB", "CD"]],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": 2
+      },
+      "figure_check": {
+        "by_eye": "60 and 84"
+      }
     },
     {
       "ref": "x15-tz-diff-b",
@@ -1461,7 +2075,77 @@
       "solution_md": "Parallelogram: $15 \\times 4 = 60$ m$^2$.\n\nTrapezium: $6 + 12 = 18$, then $\\frac{1}{2} \\times 18 \\times 8 = 72$ m$^2$.\n\nDifference: $72 - 60 = 12$, so **$12$** m$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "area of a trapezium"]
+      "tags": ["level-3", "multi-step", "area of a trapezium"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Parallelogram",
+            "figure": {
+              "kind": "shape",
+              "unit": "m",
+              "parts": [
+                {
+                  "shape": "parallelogram",
+                  "base": 15,
+                  "height": 4,
+                  "shift": 2,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB"
+                }
+              ],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          },
+          {
+            "label": "Trapezium",
+            "figure": {
+              "kind": "shape",
+              "unit": "m",
+              "parts": [
+                {
+                  "shape": "trapezium",
+                  "base": 12,
+                  "top": 6,
+                  "height": 8,
+                  "shift": 2.1,
+                  "fill": "shaded"
+                }
+              ],
+              "lengths": [
+                {
+                  "of": "AB",
+                  "arrows": true
+                },
+                {
+                  "of": "CD",
+                  "arrows": true
+                }
+              ],
+              "parallel": [["AB", "CD"]],
+              "heights": [
+                {
+                  "from": "D",
+                  "to": "AB"
+                }
+              ]
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "60 and 72"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "x15-tz-one-a",
@@ -1475,7 +2159,52 @@
       "solution_md": "Area of the parallelogram: $14 \\times 9 = 126$ cm$^2$. That is two trapezia.\n\nOne trapezium is half of it: $126 \\div 2 = 63$, so **$63$** cm$^2$. The answer $126$ is the area of both.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area of a trapezium"]
+      "tags": ["level-2", "reasoning", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 14,
+            "height": 9,
+            "shift": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "points": [
+          {
+            "name": "P",
+            "on": "AB",
+            "ratio": 0.65
+          },
+          {
+            "name": "Q",
+            "on": "DC",
+            "ratio": 0.35
+          }
+        ],
+        "lines": [
+          {
+            "from": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "14*9/2 = 63"
+      }
     },
     {
       "ref": "x15-tz-one-b",
@@ -1489,7 +2218,52 @@
       "solution_md": "Area of the parallelogram: $16 \\times 5 = 80$ m$^2$. That is two trapezia.\n\nOne trapezium is half of it: $80 \\div 2 = 40$, so **$40$** m$^2$. The answer $80$ is the area of both.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area of a trapezium"]
+      "tags": ["level-2", "reasoning", "area of a trapezium"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 16,
+            "height": 5,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "points": [
+          {
+            "name": "P",
+            "on": "AB",
+            "ratio": 0.65
+          },
+          {
+            "name": "Q",
+            "on": "DC",
+            "ratio": 0.35
+          }
+        ],
+        "lines": [
+          {
+            "from": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "16*5/2 = 40"
+      }
     },
     {
       "ref": "bank-t095-1",

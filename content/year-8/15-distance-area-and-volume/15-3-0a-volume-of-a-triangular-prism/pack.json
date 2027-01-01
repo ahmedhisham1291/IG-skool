@@ -37,7 +37,26 @@
       "solution_md": "The two shorter sides meet at the right angle, so they are the base and the height. $A = \\frac{1}{2} \\times 3 \\times 4 = 6$ cm$^2$, and $V = 6 \\times 10 = 60$ cm$^3$. Without the $\\frac{1}{2}$ you get $120$, the volume of a cuboid twice as big.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+      "tags": ["level-1", "fluency", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 3,
+          "apex": 0,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "q03-which-formula",
@@ -67,7 +86,26 @@
       "solution_md": "The cross-section is a triangle, with area $\\frac{1}{2} \\times b \\times h$. Multiply the area by the length: $V = \\frac{1}{2} \\times b \\times h \\times l$. Option a forgets the $\\frac{1}{2}$, option c adds the length instead of multiplying, and option d adds all three.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+      "tags": ["level-1", "fluency", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 5,
+          "apex": 3.5,
+          "length": 9
+        },
+        "show": {
+          "base": "b",
+          "height": "h",
+          "length": "l"
+        }
+      },
+      "figure_check": {
+        "by_eye": "the letters of the question"
+      }
     },
     {
       "ref": "q04-cm3-to-litres",
@@ -109,7 +147,26 @@
       "solution_md": "The prism's length is the distance between its two triangle ends: $3$ m. $A = \\frac{1}{2} \\times 5 \\times 2 = 5$ m$^2$, and $V = 5 \\times 3 = 15$ m$^3$. Without the $\\frac{1}{2}$ you get $30$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "triangular prism", "context"]
+      "tags": ["level-1", "fluency", "volume", "triangular prism", "context"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 5,
+          "height": 2,
+          "apex": 0,
+          "length": 3
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "q07-which-unit",
@@ -153,7 +210,38 @@
       "solution_md": "$A = \\frac{1}{2} \\times 20 \\times 10 = 100$ cm$^2$. $V = 100 \\times 50 = 5000$ cm$^3$. $5000 \\div 1000 = 5$ litres. Without the $\\frac{1}{2}$ you get $10$ litres; $5000$ is the volume in cm$^3$, not in litres.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "litres", "triangular prism", "context"]
+      "tags": ["level-2", "multi-step", "litres", "triangular prism", "context"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 20,
+              "height": 10,
+              "apex": 10
+            },
+            "turn": 180,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "cross-section 100"
+      }
     },
     {
       "ref": "q12-slant-side",
@@ -183,7 +271,27 @@
       "solution_md": "The area of a triangle uses the height at right angles to the base, which is $3$ cm, not the sloping side. $A = \\frac{1}{2} \\times 8 \\times 3 = 12$ cm$^2$ and $V = 12 \\times 12 = 144$ cm$^3$. Karim's $\\frac{1}{2}$ was right, so c is wrong, and d multiplies every number.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "volume", "triangular prism"]
+      "tags": ["level-3", "find the mistake", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 3,
+          "apex": 4,
+          "length": 12
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true,
+          "slope": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "8*3/2*12 = 144"
+      }
     },
     {
       "ref": "s01-triangle-prism",
@@ -197,7 +305,26 @@
       "solution_md": "$A = \\frac{1}{2} \\times 7 \\times 4 = 14$ cm$^2$. $V = 14 \\times 5 = 70$ cm$^3$. Without the $\\frac{1}{2}$ you get $140$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+      "tags": ["level-1", "fluency", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 4,
+          "apex": 3.5,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "s02-litres-to-cm3",
@@ -225,7 +352,25 @@
       "solution_md": "The cuboid holds $8 \\times 5 \\times 9 = 360$ cm$^3$. It is made of two identical prisms, so one prism is half of it: $360 \\div 2 = 180$ cm$^3$. The answer $360$ forgets to halve.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "volume", "triangular prism"]
+      "tags": ["level-2", "reasoning", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 8,
+          "height": 5,
+          "depth": 9
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "8*5*9/2"
+      }
     },
     {
       "ref": "q16-mixed-units-mm",
@@ -239,7 +384,26 @@
       "solution_md": "Change the length to centimetres first: $50$ mm $= 5$ cm. $A = \\frac{1}{2} \\times 4 \\times 3 = 6$ cm$^2$ and $V = 6 \\times 5 = 30$ cm$^3$. Using $50$ as if it were centimetres gives $300$, ten times too big.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "units", "triangular prism"]
+      "tags": ["level-2", "multi-step", "units", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 3,
+          "apex": 2,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "50 mm"
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "q17-same-volume",
@@ -269,7 +433,26 @@
       "solution_md": "The prism has volume $\\frac{1}{2} \\times 10 \\times 4 \\times 6 = 120$ cm$^3$. Option c: $\\frac{1}{2} \\times 5 \\times 4 \\times 12 = 120$ cm$^3$, the same: halving the base and doubling the length keeps the volume. Option a gives $60$, b gives $30$ and d gives $960$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "volume", "triangular prism"]
+      "tags": ["level-2", "reasoning", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 4,
+          "apex": 5,
+          "length": 6
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 120"
+      }
     },
     {
       "ref": "e01-right-triangle-prism",
@@ -283,7 +466,26 @@
       "solution_md": "$A = \\frac{1}{2} \\times 4 \\times 9 = 18$ cm$^2$. $V = 18 \\times 7 = 126$ cm$^3$. Without the $\\frac{1}{2}$ the answer would be $252$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+      "tags": ["level-1", "fluency", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 9,
+          "height": 4,
+          "apex": 0,
+          "length": 7
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "e02-cm3-to-litres",
@@ -356,7 +558,26 @@
       "solution_md": "$A = \\frac{1}{2} \\times 2 \\times 1.5 = 1.5$ m$^2$. $V = 1.5 \\times 4 = 6$ m$^3$. Without the $\\frac{1}{2}$ you get $12$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+      "tags": ["level-1", "fluency", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 2,
+          "height": 1.5,
+          "apex": 1,
+          "length": 4
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "e07-m3-to-litres",
@@ -384,7 +605,38 @@
       "solution_md": "$A = \\frac{1}{2} \\times 60 \\times 40 = 1200$ cm$^2$. $V = 1200 \\times 200 = 240\\,000$ cm$^3$. Divide by $1000$: $240$ litres. Without the $\\frac{1}{2}$ you get $480$; $240\\,000$ is the volume in cm$^3$.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "litres", "triangular prism", "context"]
+      "tags": ["level-2", "multi-step", "litres", "triangular prism", "context"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 60,
+              "height": 40,
+              "apex": 30
+            },
+            "turn": 180,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "cross-section 1200"
+      }
     },
     {
       "ref": "e12-forgot-half",
@@ -414,7 +666,26 @@
       "solution_md": "The cross-section is a triangle, half of an $8$ by $3$ rectangle: $A = \\frac{1}{2} \\times 8 \\times 3 = 12$ cm$^2$. $V = 12 \\times 10 = 120$ cm$^3$. Omar found the volume of a cuboid, twice the prism.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "volume", "triangular prism"]
+      "tags": ["level-2", "find the mistake", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 3,
+          "apex": 4,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "8*3/2*10 = 120"
+      }
     },
     {
       "ref": "e13-mixed-units",
@@ -441,7 +712,26 @@
       "solution_md": "The clay: $\\frac{1}{2} \\times 10 \\times 9 = 45$ cm$^2$, and $45 \\times 16 = 720$ cm$^3$. One cube: $4 \\times 4 \\times 4 = 64$ cm$^3$. $720 \\div 64 = 11.25$, so she can make $11$ whole cubes (the clay left over is not enough for a $12$th). Forgetting the $\\frac{1}{2}$ gives $22$.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "context", "triangular prism"]
+      "tags": ["level-3", "problem solving", "multi-step", "context", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 9,
+          "apex": 5,
+          "length": 16
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 720"
+      }
     },
     {
       "ref": "vt01-volume-rule",
@@ -501,7 +791,25 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length: **$11 \\times 14$** $= 154$ cm$^3$. The area $11$ cm$^2$ already includes the half of the triangle, so it is not halved again.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "triangular prism"]
+      "tags": ["level-1", "fluency", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 5.5,
+          "height": 4,
+          "apex": 2.75,
+          "length": 14
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "11*14 = 154"
+      }
     },
     {
       "ref": "vt03-unit-m",
@@ -591,7 +899,26 @@
       "solution_md": "Youssef forgot the $\\frac{1}{2}$: the cross-section is a triangle, and its area is $\\frac{1}{2} \\times 6 \\times 5 = 15$ cm$^2$.\n\nVolume $= 15 \\times 9 = 135$, so **$135$ cm$^3$**. $270$ is the volume of a cuboid, twice the prism.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "volume", "triangular prism"]
+      "tags": ["level-3", "find the mistake", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 5,
+          "apex": 3,
+          "length": 9
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "6*5/2*9 = 135"
+      }
     },
     {
       "ref": "vt06-mistake-slant",
@@ -621,7 +948,27 @@
       "solution_md": "Nadia used the sloping side. The area of a triangle needs the **perpendicular height**, $12$ cm, at right angles to the base.\n\n$\\frac{1}{2} \\times 10 \\times 12 \\times 7 = 420$, so the volume is **$420$ cm$^3$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "volume", "triangular prism"]
+      "tags": ["level-3", "find the mistake", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 12,
+          "apex": 5,
+          "length": 7
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true,
+          "slope": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "10*12/2*7 = 420"
+      }
     },
     {
       "ref": "vt07-units-mm",
@@ -635,7 +982,26 @@
       "solution_md": "First write every length in cm: $80$ mm $=$ $8$ cm.\n\n$\\frac{1}{2} \\times 6 \\times 4 \\times 8 = 96$, so the volume is **$96$ cm$^3$**. Multiplying the numbers as they are mixes two units: $\\frac{1}{2} \\times 6 \\times 4 \\times 80 = 960$ is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "units", "volume", "triangular prism"]
+      "tags": ["level-2", "multi-step", "units", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 4,
+          "apex": 3,
+          "length": 8
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "80 mm"
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "vt08-units-m",
@@ -649,7 +1015,26 @@
       "solution_md": "First write every length in m: $150$ cm $=$ $1.5$ m.\n\n$\\frac{1}{2} \\times 4 \\times 3 \\times 1.5 = 9$, so the volume is **$9$ m$^3$**. Multiplying the numbers as they are mixes two units: $\\frac{1}{2} \\times 4 \\times 3 \\times 150 = 900$ is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "units", "volume", "triangular prism"]
+      "tags": ["level-2", "multi-step", "units", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 3,
+          "apex": 2,
+          "length": 1.5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "150 cm"
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "vt09-half-cuboid",
@@ -663,7 +1048,25 @@
       "solution_md": "The cuboid's volume is $6 \\times 4 \\times 10 = 240$ cm$^3$. The two prisms are identical, so each is half: $240 \\div 2 = 120$.\n\nOne prism is **$120$ cm$^3$**. This is why the triangle's area has the $\\frac{1}{2}$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "volume", "triangular prism"]
+      "tags": ["level-2", "reasoning", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 6,
+          "height": 4,
+          "depth": 10
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "6*4*10/2"
+      }
     },
     {
       "ref": "vt10-half-cuboid-two",
@@ -677,7 +1080,25 @@
       "solution_md": "The cuboid's volume is $12 \\times 5 \\times 3 = 180$ cm$^3$. The two prisms are identical, so each is half: $180 \\div 2 = 90$.\n\nOne prism is **$90$ cm$^3$**. This is why the triangle's area has the $\\frac{1}{2}$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "volume", "triangular prism"]
+      "tags": ["level-2", "reasoning", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 12,
+          "height": 5,
+          "depth": 3
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "12*5*3/2"
+      }
     },
     {
       "ref": "vt11-compound-house",
@@ -691,7 +1112,36 @@
       "solution_md": "Area of the cross-section: rectangle $6 \\times 4 = 24$ plus triangle $\\frac{1}{2} \\times 6 \\times 3 = 9$, so $24 + 9 = 33$ cm$^2$.\n\nVolume $= 33 \\times 10 = 330$, so **$330$ cm$^3$**. Leaving out the half of the triangle gives $420$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "compound prism", "volume", "triangular prism"]
+      "tags": ["level-2", "multi-step", "compound prism", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [6, 0],
+            [6, 4],
+            [3, 7],
+            [0, 4]
+          ],
+          "length": 10,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "vt12-compound-shed",
@@ -705,7 +1155,36 @@
       "solution_md": "Area of the cross-section: rectangle $4 \\times 3 = 12$ plus triangle $\\frac{1}{2} \\times 4 \\times 2 = 4$, so $12 + 4 = 16$ m$^2$.\n\nVolume $= 16 \\times 5 = 80$, so **$80$ m$^3$**. Leaving out the half of the triangle gives $100$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "compound prism", "volume", "triangular prism"]
+      "tags": ["level-2", "multi-step", "compound prism", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [4, 0],
+            [4, 3],
+            [2, 5],
+            [0, 3]
+          ],
+          "length": 5,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "vt13-compound-box",
@@ -719,7 +1198,36 @@
       "solution_md": "Area of the cross-section: rectangle $8 \\times 5 = 40$ plus triangle $\\frac{1}{2} \\times 8 \\times 3 = 12$, so $40 + 12 = 52$ cm$^2$.\n\nVolume $= 52 \\times 12 = 624$, so **$624$ cm$^3$**. Leaving out the half of the triangle gives $768$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "compound prism", "volume", "triangular prism"]
+      "tags": ["level-2", "multi-step", "compound prism", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [8, 0],
+            [8, 5],
+            [4, 8],
+            [0, 5]
+          ],
+          "length": 12,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "vt14-trough-feed",
@@ -733,7 +1241,38 @@
       "solution_md": "Volume $= \\frac{1}{2} \\times 30 \\times 20 \\times 150 = 45\\,000$ cm$^3$.\n\n$45\\,000 \\div 1000 = 45$, so it holds **$45$ litres**. Forgetting the half gives $90$ litres.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "litres", "context", "volume", "triangular prism"]
+      "tags": ["level-2", "multi-step", "litres", "context", "volume", "triangular prism"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 30,
+              "height": 20,
+              "apex": 15
+            },
+            "turn": 180,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "cross-section 300"
+      }
     },
     {
       "ref": "vt15-trough-planter",
@@ -747,7 +1286,38 @@
       "solution_md": "Volume $= \\frac{1}{2} \\times 40 \\times 15 \\times 100 = 30\\,000$ cm$^3$.\n\n$30\\,000 \\div 1000 = 30$, so it holds **$30$ litres**. Forgetting the half gives $60$ litres.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "litres", "context", "volume", "triangular prism"]
+      "tags": ["level-2", "multi-step", "litres", "context", "volume", "triangular prism"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 40,
+              "height": 15,
+              "apex": 20
+            },
+            "turn": 180,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "cross-section 300"
+      }
     },
     {
       "ref": "x15-vt-same-volume",
@@ -777,7 +1347,26 @@
       "solution_md": "The first prism: $\\frac{1}{2} \\times 8 \\times 6 \\times 5 = 120$ cm$^3$. Option (d): $\\frac{1}{2} \\times 4 \\times 6 \\times 10 = 120$ cm$^3$, **the same**: halving the base and doubling the length cancel out. The others are $60$, $480$ and $30$ cm$^3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "volume", "triangular prism"]
+      "tags": ["level-2", "reasoning", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 6,
+          "apex": 4,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 120"
+      }
     },
     {
       "ref": "x15-vt-melt-wax",
@@ -790,7 +1379,26 @@
       "solution_md": "Volume of the prism: $\\frac{1}{2} \\times 9 \\times 8 \\times 10 = 360$ cm$^3$. One cube: $3 \\times 3 \\times 3 = 27$ cm$^3$.\n\n$360 \\div 27 = 13.33$ (not whole), so **$13$** whole cubes. Rounding up would need more wax than there is.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "context", "volume", "triangular prism"]
+      "tags": ["level-3", "problem solving", "multi-step", "context", "volume", "triangular prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 9,
+          "height": 8,
+          "apex": 4.5,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 360"
+      }
     },
     {
       "ref": "bank-t330-1",

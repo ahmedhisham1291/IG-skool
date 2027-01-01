@@ -893,6 +893,24 @@ num(
     R(b * h),
     r`The area of a parallelogram is the base times the perpendicular height, as for a rectangle.¶The calculation is $${b} \times ${h}$.`,
     { units: ['cm^2'] },
+    {
+      f: {
+        kind: 'shape',
+        unit: 'cm',
+        parts: [
+          {
+            shape: 'parallelogram',
+            base: b,
+            height: h,
+            shift: R(Math.min(b * 0.28, h * 0.5)),
+            fill: 'shaded',
+          },
+        ],
+        lengths: [{ of: 'AB' }],
+        heights: [{ from: 'D', to: 'AB' }],
+      },
+      c: { measure: 'area' },
+    },
   ],
 );
 lesson('15:15-3-0a', 'exam');
@@ -909,5 +927,22 @@ num(
     R(a * l),
     r`The volume of a prism is the area of the cross-section times the length.¶The area is given, so do not halve it again. The calculation is $${a} \times ${l}$.`,
     { units: ['cm^3'] },
+    {
+      f: {
+        kind: 'solid',
+        unit: 'cm',
+        // A triangle of this area, 4 wide for 3 high; its sides are not in the question.
+        solid: {
+          form: 'triangular_prism',
+          base: R(Math.sqrt((a * 8) / 3)),
+          height: R(Math.sqrt((a * 3) / 2)),
+          apex: R(Math.sqrt((a * 2) / 3)),
+          length: l,
+        },
+        show: { length: true },
+        shade: 'section',
+      },
+      c: { by_eye: `${a} * ${l} = ${R(a * l)}` },
+    },
   ],
 );

@@ -53,7 +53,41 @@
       "solution_md": "You can take the half at any step, but only once. Each friend takes it once, so **all three get the same answer**: $24$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "trapezium order estimates units"]
+      "tags": ["level-1", "reasoning", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 7,
+            "top": 5,
+            "height": 4,
+            "shift": 0.7,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(5+7)/2*4 = 24"
+      }
     },
     {
       "ref": "tc02-orders-m",
@@ -83,7 +117,41 @@
       "solution_md": "You can take the half at any step, but only once. Each friend takes it once, so **all three get the same answer**: $42$ m$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "trapezium order estimates units"]
+      "tags": ["level-1", "reasoning", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 3,
+            "height": 6,
+            "shift": 2.8,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(3+11)/2*6 = 42"
+      }
     },
     {
       "ref": "tc03-orders-cm",
@@ -113,7 +181,41 @@
       "solution_md": "You can take the half at any step, but only once. Each friend takes it once, so **all three get the same answer**: $108$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "reasoning", "trapezium order estimates units"]
+      "tags": ["level-1", "reasoning", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 10,
+            "top": 8,
+            "height": 12,
+            "shift": 0.7,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(8+10)/2*12 = 108"
+      }
     },
     {
       "ref": "tc04-easy-half",
@@ -143,7 +245,42 @@
       "solution_md": "Look for the even number: **halve $8$, because it is even**. Then $19 \\times 4 = 76$, so the area is $76$ cm$^2$. Halve once only.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "trapezium order estimates units"]
+      "tags": ["level-2", "reasoning", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 7,
+            "height": 8,
+            "shift": 1.75,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(7+12)/2*8 = 76"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "tc05-easy-half-m",
@@ -173,7 +310,41 @@
       "solution_md": "Look for the even number: **halve $22$, because it is even**. Then $11 \\times 7 = 77$, so the area is $77$ m$^2$. Halve once only.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "trapezium order estimates units"]
+      "tags": ["level-2", "reasoning", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 13,
+            "top": 9,
+            "height": 7,
+            "shift": 1.4,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(9+13)/2*7 = 77"
+      }
     },
     {
       "ref": "tc06-easy-half-cm",
@@ -203,7 +374,42 @@
       "solution_md": "Look for the even number: **halve $14$, because it is even**. Then $15 \\times 7 = 105$, so the area is $105$ cm$^2$. Halve once only.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "trapezium order estimates units"]
+      "tags": ["level-2", "reasoning", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 4,
+            "height": 14,
+            "shift": 2.45,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(4+11)/2*14 = 105"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "tc07-even-height",
@@ -991,7 +1197,42 @@
       "solution_md": "Put every length in cm first: $50$ mm $= 5$ cm.\n\n$\\frac{1}{2} \\times (6 + 8) \\times 5 = 35$, so the area is **$35$** cm$^2$. Mixing the units gives $350$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium order estimates units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 8,
+            "top": 6,
+            "height": 5,
+            "shift": 0.7,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "50 mm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc23-units-side",
@@ -1005,7 +1246,42 @@
       "solution_md": "Put every length in cm first: $70$ mm $= 7$ cm.\n\n$\\frac{1}{2} \\times (7 + 9) \\times 4 = 32$, so the area is **$32$** cm$^2$. Mixing the units gives $158$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium order estimates units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9,
+            "top": 7,
+            "height": 4,
+            "shift": 0.7,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true,
+            "text": "70 mm"
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc24-units-mm",
@@ -1019,7 +1295,42 @@
       "solution_md": "Put every length in mm first: $2$ cm $= 20$ mm.\n\n$\\frac{1}{2} \\times (20 + 30) \\times 12 = 300$, so the area is **$300$** mm$^2$. Mixing the units gives $192$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium order estimates units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 30,
+            "top": 20,
+            "height": 12,
+            "shift": 3.5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true,
+            "text": "2 cm"
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "tc25-mistake-units",
@@ -1049,7 +1360,42 @@
       "solution_md": "The sides are in cm, but the height is in mm. $60$ mm $= 6$ cm.\n\n$\\frac{1}{2} \\times (3 + 7) \\times 6 = 30$, so the area is **$30$ cm$^2$**, not $300$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "units", "trapezium order estimates units"]
+      "tags": ["level-3", "find the mistake", "units", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 7,
+            "top": 3,
+            "height": 6,
+            "shift": 1.4,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "60 mm"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(3+7)/2*6 = 30"
+      }
     },
     {
       "ref": "tc26-mistake-units-two",
@@ -1079,7 +1425,42 @@
       "solution_md": "The sides are in cm, but the height is in mm. $30$ mm $= 3$ cm.\n\n$\\frac{1}{2} \\times (4 + 8) \\times 3 = 18$, so the area is **$18$ cm$^2$**, not $180$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "units", "trapezium order estimates units"]
+      "tags": ["level-3", "find the mistake", "units", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 8,
+            "top": 4,
+            "height": 3,
+            "shift": 1.4,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "30 mm"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(4+8)/2*3 = 18"
+      }
     },
     {
       "ref": "tc27-mistake-units-three",
@@ -1109,7 +1490,42 @@
       "solution_md": "The sides are in cm, but the height is in mm. $20$ mm $= 2$ cm.\n\n$\\frac{1}{2} \\times (5 + 11) \\times 2 = 16$, so the area is **$16$ cm$^2$**, not $160$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "units", "trapezium order estimates units"]
+      "tags": ["level-3", "find the mistake", "units", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 5,
+            "height": 2,
+            "shift": 2.1,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "20 mm"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(5+11)/2*2 = 16"
+      }
     },
     {
       "ref": "tc28-match",
@@ -1507,7 +1923,42 @@
       "solution_md": "Put every length in cm first: $40$ mm $= 4$ cm.\n\n$\\frac{1}{2} \\times (9 + 12) \\times 4 = 42$, so the area is **$42$** cm$^2$. Mixing the units gives $420$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium order estimates units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 9,
+            "height": 4,
+            "shift": 1.05,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "40 mm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "x15-tc-units-b",
@@ -1521,7 +1972,42 @@
       "solution_md": "Put every length in cm first: $60$ mm $= 6$ cm.\n\n$\\frac{1}{2} \\times (6 + 10) \\times 5 = 40$, so the area is **$40$** cm$^2$. Mixing the units gives $175$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "units", "trapezium order estimates units"]
+      "tags": ["level-3", "units", "trapezium order estimates units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 10,
+            "top": 6,
+            "height": 5,
+            "shift": 1.4,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true,
+            "text": "60 mm"
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     }
   ],
   "quiz": {
