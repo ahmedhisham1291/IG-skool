@@ -25,6 +25,8 @@ The fields go on the question, beside `stem_md`:
 | `figure_check` | What to work out from the figure. CI compares it with the answer key |
 | `figure_reads_answer` | `true` when the answer stands in the figure because reading it is the task. Otherwise leave it out |
 
+A length may be typed in another unit than the figure's (`45 mm` on a figure in cm) when the question is about mixed units; the check converts it.
+
 A figure is at most 8 KB. Its texts are plain text: `x`, `6 cm`, `3/4`, never `$...$`.
 
 ## 2. Which kind

@@ -53,7 +53,27 @@
       "solution_md": "The solid is two simple parts put together, so its volume is the two volumes **added** together.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+      "tags": ["level-1", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [7, 0],
+            [7, 4],
+            [3.5, 7],
+            [0, 4]
+          ],
+          "length": 9,
+          "sides": []
+        },
+        "show": {},
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "a cuboid with a triangular prism on top"
+      }
     },
     {
       "ref": "cp02-same-length",
@@ -113,7 +133,27 @@
       "solution_md": "The shape that stays the same all through a prism is its **cross-section**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+      "tags": ["level-1", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [7, 0],
+            [7, 4],
+            [3.5, 7],
+            [0, 4]
+          ],
+          "length": 9,
+          "sides": []
+        },
+        "show": {},
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "a cuboid with a triangular prism on top"
+      }
     },
     {
       "ref": "cp04-area",
@@ -127,7 +167,48 @@
       "solution_md": "Rectangle: $8 \\times 5 = 40$ cm$^2$. Triangle: $\\frac{1}{2} \\times 8 \\times 4 = 16$ cm$^2$.\n\n$40 + 16 = 56$, so the area is **$56$ cm$^2$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+      "tags": ["level-1", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 8,
+            "height": 5,
+            "fill": "shaded"
+          },
+          {
+            "shape": "triangle",
+            "at": [0, 5],
+            "given": {
+              "base": 8,
+              "height": 4,
+              "apex": 4
+            },
+            "fill": "shaded",
+            "names": ["E", "F", "G"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "G",
+            "to": "EF",
+            "text": "4 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "cp05-area-two",
@@ -141,7 +222,48 @@
       "solution_md": "Rectangle: $12 \\times 3 = 36$ cm$^2$. Triangle: $\\frac{1}{2} \\times 12 \\times 5 = 30$ cm$^2$.\n\n$36 + 30 = 66$, so the area is **$66$ cm$^2$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+      "tags": ["level-1", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 12,
+            "height": 3,
+            "fill": "shaded"
+          },
+          {
+            "shape": "triangle",
+            "at": [0, 3],
+            "given": {
+              "base": 12,
+              "height": 5,
+              "apex": 6
+            },
+            "fill": "shaded",
+            "names": ["E", "F", "G"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "G",
+            "to": "EF",
+            "text": "5 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "cp06-area-three",
@@ -155,7 +277,48 @@
       "solution_md": "Rectangle: $7 \\times 4 = 28$ cm$^2$. Triangle: $\\frac{1}{2} \\times 7 \\times 6 = 21$ cm$^2$.\n\n$28 + 21 = 49$, so the area is **$49$ cm$^2$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+      "tags": ["level-1", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 7,
+            "height": 4,
+            "fill": "shaded"
+          },
+          {
+            "shape": "triangle",
+            "at": [0, 4],
+            "given": {
+              "base": 7,
+              "height": 6,
+              "apex": 3.5
+            },
+            "fill": "shaded",
+            "names": ["E", "F", "G"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "G",
+            "to": "EF",
+            "text": "6 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "cp07-from-areas",
@@ -169,7 +332,30 @@
       "solution_md": "The whole cross-section is $20 + 8 = 28$ cm$^2$.\n\n$28 \\times 9 = 252$, so the volume is **$252$ cm$^3$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+      "tags": ["level-1", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [5.657, 0],
+            [5.657, 3.536],
+            [2.8285, 6.364],
+            [0, 3.536]
+          ],
+          "length": 9,
+          "sides": []
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "(20+8)*9 = 252"
+      }
     },
     {
       "ref": "cp08-from-areas-two",
@@ -183,7 +369,30 @@
       "solution_md": "The whole cross-section is $14 + 6 = 20$ cm$^2$.\n\n$20 \\times 5 = 100$, so the volume is **$100$ cm$^3$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+      "tags": ["level-1", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [4.733, 0],
+            [4.733, 2.958],
+            [2.3665, 5.493],
+            [0, 2.958]
+          ],
+          "length": 5,
+          "sides": []
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "(14+6)*5 = 100"
+      }
     },
     {
       "ref": "cp09-from-areas-three",
@@ -197,7 +406,30 @@
       "solution_md": "The whole cross-section is $25 + 10 = 35$ cm$^2$.\n\n$35 \\times 12 = 420$, so the volume is **$420$ cm$^3$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound prisms", "volume", "prisms"]
+      "tags": ["level-1", "compound prisms", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [6.325, 0],
+            [6.325, 3.953],
+            [3.1625, 7.115],
+            [0, 3.953]
+          ],
+          "length": 12,
+          "sides": []
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "(25+10)*12 = 420"
+      }
     },
     {
       "ref": "cp10-roof",
@@ -482,7 +714,36 @@
       "solution_md": "The triangle is $\\frac{1}{2} \\times 10 \\times 4 = 20$ cm$^2$, not $40$.\n\nThe volume is $(30 + 20) \\times 5 = 250$ cm$^3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "volume", "prisms"]
+      "tags": ["level-3", "find the mistake", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [10, 0],
+            [10, 3],
+            [5, 7],
+            [0, 3]
+          ],
+          "length": 5,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(30+20)*5 = 250"
+      }
     },
     {
       "ref": "cp17-mistake-box",
@@ -512,7 +773,36 @@
       "solution_md": "The corners beside the roof are empty. The triangle is only half of a rectangle: $8$ cm$^2$.\n\nThe volume is $(40 + 8) \\times 6 = 288$ cm$^3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "volume", "prisms"]
+      "tags": ["level-3", "find the mistake", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [8, 0],
+            [8, 5],
+            [4, 7],
+            [0, 5]
+          ],
+          "length": 6,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(40+8)*6 = 288"
+      }
     },
     {
       "ref": "cp18-mistake-add",
@@ -542,7 +832,36 @@
       "solution_md": "The volume is the area of the cross-section **times** the length.\n\nThe volume is $(24 + 12) \\times 7 = 252$ cm$^3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "volume", "prisms"]
+      "tags": ["level-3", "find the mistake", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [6, 0],
+            [6, 4],
+            [3, 8],
+            [0, 4]
+          ],
+          "length": 7,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 4
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(24+12)*7 = 252"
+      }
     },
     {
       "ref": "cp19-same",
@@ -572,7 +891,26 @@
       "solution_md": "The first volume is $\\frac{1}{2} \\times 6 \\times 4 \\times 5 = 60$ cm$^3$.\n\nThe right one: $\\frac{1}{2} \\times 6 \\times 2 \\times 10 = 60$ cm$^3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "same volume", "volume", "prisms"]
+      "tags": ["level-2", "same volume", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 4,
+          "apex": 3,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 60"
+      }
     },
     {
       "ref": "cp20-same-two",
@@ -602,7 +940,26 @@
       "solution_md": "The first volume is $\\frac{1}{2} \\times 10 \\times 8 \\times 3 = 120$ cm$^3$.\n\nThe right one: $\\frac{1}{2} \\times 5 \\times 8 \\times 6 = 120$ cm$^3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "same volume", "volume", "prisms"]
+      "tags": ["level-2", "same volume", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 8,
+          "apex": 5,
+          "length": 3
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 120"
+      }
     },
     {
       "ref": "cp21-same-three",
@@ -632,7 +989,27 @@
       "solution_md": "The first volume is $\\frac{1}{2} \\times 4 \\times 9 \\times 8 = 144$ cm$^3$.\n\nThe right one: $\\frac{1}{2} \\times 8 \\times 9 \\times 4 = 144$ cm$^3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "same volume", "volume", "prisms"]
+      "tags": ["level-2", "same volume", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 9,
+          "apex": 2,
+          "length": 8
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 144"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "cp22-length",
@@ -646,7 +1023,55 @@
       "solution_md": "First volume: $\\frac{1}{2} \\times 8 \\times 3 \\times 10 = 120$ cm$^3$.\n\nSecond triangle: $\\frac{1}{2} \\times 6 \\times 4 = 12$ cm$^2$. Length: $120 \\div 12 = 10$, so **$10$ cm**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "same volume", "volume", "prisms"]
+      "tags": ["level-3", "same volume", "volume", "prisms"],
+      "figure": {
+        "panels": [
+          {
+            "label": "First prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 8,
+                "height": 3,
+                "apex": 4,
+                "length": 10
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          },
+          {
+            "label": "Second prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "scale": "sketch",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 6,
+                "height": 4,
+                "apex": 3,
+                "length": 10
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": "l"
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "120/12 = 10"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "cp23-length-two",
@@ -660,7 +1085,54 @@
       "solution_md": "First volume: $\\frac{1}{2} \\times 12 \\times 5 \\times 7 = 210$ cm$^3$.\n\nSecond triangle: $\\frac{1}{2} \\times 10 \\times 3 = 15$ cm$^2$. Length: $210 \\div 15 = 14$, so **$14$ cm**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "same volume", "volume", "prisms"]
+      "tags": ["level-3", "same volume", "volume", "prisms"],
+      "figure": {
+        "panels": [
+          {
+            "label": "First prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 12,
+                "height": 5,
+                "apex": 6,
+                "length": 7
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          },
+          {
+            "label": "Second prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "scale": "sketch",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 10,
+                "height": 3,
+                "apex": 5,
+                "length": 14
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": "l"
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "210/15 = 14"
+      }
     },
     {
       "ref": "cp24-length-three",
@@ -674,7 +1146,54 @@
       "solution_md": "First volume: $\\frac{1}{2} \\times 9 \\times 8 \\times 5 = 180$ cm$^3$.\n\nSecond triangle: $\\frac{1}{2} \\times 6 \\times 6 = 18$ cm$^2$. Length: $180 \\div 18 = 10$, so **$10$ cm**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "same volume", "volume", "prisms"]
+      "tags": ["level-3", "same volume", "volume", "prisms"],
+      "figure": {
+        "panels": [
+          {
+            "label": "First prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 9,
+                "height": 8,
+                "apex": 4.5,
+                "length": 5
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          },
+          {
+            "label": "Second prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "scale": "sketch",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 6,
+                "height": 6,
+                "apex": 3,
+                "length": 10
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": "l"
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "180/18 = 10"
+      }
     },
     {
       "ref": "cp25-cubes",
@@ -726,7 +1245,26 @@
       "solution_md": "Candle: $\\frac{1}{2} \\times 10 \\times 9 = 45$ cm$^2$, and $45 \\times 4 = 180$ cm$^3$. One cube: $3^3 = 27$ cm$^3$.\n\n$180 \\div 27$ is about $6.7$, so **$6$** whole cubes.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "whole cubes", "volume", "prisms"]
+      "tags": ["level-3", "whole cubes", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 9,
+          "apex": 5,
+          "length": 4
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 180"
+      }
     },
     {
       "ref": "cp29-melt-two",
@@ -739,7 +1277,26 @@
       "solution_md": "Candle: $\\frac{1}{2} \\times 14 \\times 5 = 35$ cm$^2$, and $35 \\times 10 = 350$ cm$^3$. One cube: $5^3 = 125$ cm$^3$.\n\n$350 \\div 125$ is about $2.8$, so **$2$** whole cubes.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "whole cubes", "volume", "prisms"]
+      "tags": ["level-3", "whole cubes", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 14,
+          "height": 5,
+          "apex": 7,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 350"
+      }
     },
     {
       "ref": "cp30-melt-three",
@@ -752,7 +1309,26 @@
       "solution_md": "Candle: $\\frac{1}{2} \\times 8 \\times 7 = 28$ cm$^2$, and $28 \\times 9 = 252$ cm$^3$. One cube: $4^3 = 64$ cm$^3$.\n\n$252 \\div 64$ is about $3.9$, so **$3$** whole cubes.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "whole cubes", "volume", "prisms"]
+      "tags": ["level-3", "whole cubes", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 7,
+          "apex": 4,
+          "length": 9
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "volume 252"
+      }
     },
     {
       "ref": "x15-cp-a",

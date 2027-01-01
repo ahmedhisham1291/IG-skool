@@ -685,6 +685,10 @@ Approved by the owner on 1 January 2027, after W551: every slot of the 26 traini
 
 From the review of 1 January 2027: questions of the bank name a shape and have no picture (the owner's rule of 28 December 2026). Here: 14 templates get one, in every quiz and exam that asks them; `tooling/exam-bank/pictures.mjs` says which templates have none on purpose, and why. Done when: 190 questions have their picture and have changed in nothing else, no quiz or exam has changed its slots, every picture has been looked at, and CI is green.
 
+## W556 Pictures for the shape questions of Level 8 Chapter 15
+
+Approved by the owner on 1 January 2027, chapter by chapter where a picture helps and does not show the answer. Here: 185 questions of area, volume and surface area. 27 stay without one: the picture would be the answer (how many faces, which net), the question is about a formula or a unit, or the picture was too crowded to read. Done when: each picture has the numbers of its question and has been looked at, nothing else in a question has changed, and CI is green.
+
 ## W524 The question bank in the lesson quizzes
 
 Asked by the owner on 1 January 2027: the questions of the bank (docs/adr/0183) join the quiz of the lesson they teach, a lesson without a quiz gets one, no old quiz question is removed or replaced, and each try shows 10 questions that change (docs/adr/0187). The same day he asked for new questions for the 121 lessons that still had fewer than 20. Done when: every question of the bank is in its lesson's quiz, every Year 8 lesson that is not withdrawn has 20 questions or more and shows 10, the old questions are unchanged, and CI is green.

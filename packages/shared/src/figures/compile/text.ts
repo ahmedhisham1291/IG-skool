@@ -25,6 +25,14 @@ export interface Read {
   /** The text is a letter (or an expression in one): the kid works this measure out. */
   unknown: boolean;
 }
+const LENGTH = /(mm|cm|km|m)$/;
+const IN_MM: Record<string, number> = { mm: 1, cm: 10, m: 1000, km: 1_000_000 };
+/** `value` in the unit that `typed` names: `45 mm` on a figure in cm is its 4.5. */
+function inUnitOf(typed: string, value: number, measured: string): number {
+  const from = IN_MM[LENGTH.exec(measured)?.[1] ?? ''];
+  const to = IN_MM[LENGTH.exec(typed.trim())?.[1] ?? ''];
+  return from && to ? (value * from) / to : value;
+}
 /** The label of a measure `value`: its own text checked, or the measure written out. */
 export function readLabel(
   typed: string | true | undefined,
@@ -39,7 +47,7 @@ export function readLabel(
       throw new FigureError(`${what}: "${typed}" is neither a letter nor a number`);
     return { text: typed, unknown: true };
   }
-  if (Math.abs(rounded(value, number.decimals) - number.value) > 1e-9)
+  if (Math.abs(rounded(inUnitOf(typed, value, measured), number.decimals) - number.value) > 1e-9)
     throw new FigureError(`${what} says "${typed}", but the figure's own numbers give ${measured}`);
   return { text: typed, unknown: false };
 }

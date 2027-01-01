@@ -66,7 +66,25 @@
       "solution_md": "The rectangle is the side of the triangle times the length of the prism: $4 \\times 9 = 36$ cm$^2$. Adding, $4 + 9 = 13$, is not an area.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 2.8,
+          "apex": 2,
+          "length": 9
+        },
+        "show": {
+          "base": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "4*9 = 36"
+      }
     },
     {
       "ref": "q03-prism-two-ends",
@@ -79,7 +97,37 @@
       "solution_md": "One triangle: $\\frac{1}{2} \\times 6 \\times 7 = 21$ cm$^2$. Two ends: $2 \\times 21 = 42$ cm$^2$. The answer $84$ forgets the half; $21$ counts only one end.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "height": 7,
+              "apex": 2.4
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*6*7/2 = 42"
+      }
     },
     {
       "ref": "q11-prism-total",
@@ -193,7 +241,50 @@
       "solution_md": "Cube: $6 \\times 5 \\times 5 = 150$ cm$^2$. Prism: two triangles $2 \\times \\frac{1}{2} \\times 6 \\times 8 = 48$ cm$^2$ and rectangles $(6 + 8 + 10) \\times 8 = 192$ cm$^2$, so $240$ cm$^2$. Difference: $240 - 150 = 90$ cm$^2$. Forgetting that a cube has $6$ faces, or counting one triangle only, gives a different answer.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "compare", "surface area"]
+      "tags": ["level-2", "multi-step", "compare", "surface area"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Cube",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 5,
+                "height": 5,
+                "depth": 5
+              },
+              "show": {
+                "width": true
+              }
+            }
+          },
+          {
+            "label": "Prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 8,
+                "height": 6,
+                "apex": 0,
+                "length": 8
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "prism 240, cube 150"
+      }
     },
     {
       "ref": "e02-prism-rectangle",
@@ -206,7 +297,25 @@
       "solution_md": "The rectangle is $7$ cm by $15$ cm: $7 \\times 15 = 105$ cm$^2$. Half of it, $52.5$, would be the area of a triangle, but this face is a rectangle.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 4.9,
+          "apex": 3.5,
+          "length": 15
+        },
+        "show": {
+          "base": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "7*15 = 105"
+      }
     },
     {
       "ref": "e03-prism-ends",
@@ -219,7 +328,37 @@
       "solution_md": "One end: $\\frac{1}{2} \\times 8 \\times 5 = 20$ cm$^2$. Two ends: $40$ cm$^2$. The answer $80$ forgets the half.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "height": 5,
+              "apex": 3.2
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*8*5/2 = 40"
+      }
     },
     {
       "ref": "e10-prism-total",
@@ -356,7 +495,25 @@
       "solution_md": "Each rectangular face is a side of the triangle times the length of the prism: $6 \\times 11 = 66$.\n\nThe area is **$66$** cm$^2$. Adding, $6 + 11$, does not give an area.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 4.2,
+          "apex": 3,
+          "length": 11
+        },
+        "show": {
+          "base": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "6*11 = 66"
+      }
     },
     {
       "ref": "sa05-rectangle-m",
@@ -370,7 +527,25 @@
       "solution_md": "Each rectangular face is a side of the triangle times the length of the prism: $5 \\times 8 = 40$.\n\nThe area is **$40$** m$^2$. Adding, $5 + 8$, does not give an area.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 5,
+          "height": 3.5,
+          "apex": 2.5,
+          "length": 8
+        },
+        "show": {
+          "base": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "5*8 = 40"
+      }
     },
     {
       "ref": "sa06-ends",
@@ -384,7 +559,37 @@
       "solution_md": "One end: $\\frac{1}{2} \\times 10 \\times 3 = 15$ cm$^2$. There are two ends: $2 \\times 15 = 30$.\n\nThe total is **$30$** cm$^2$. Counting one end only gives $15$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 10,
+              "height": 3,
+              "apex": 4
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*10*3/2 = 30"
+      }
     },
     {
       "ref": "sa07-ends-m",
@@ -398,7 +603,37 @@
       "solution_md": "One end: $\\frac{1}{2} \\times 9 \\times 4 = 18$ m$^2$. There are two ends: $2 \\times 18 = 36$.\n\nThe total is **$36$** m$^2$. Counting one end only gives $18$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 9,
+              "height": 4,
+              "apex": 3.6
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*9*4/2 = 36"
+      }
     },
     {
       "ref": "sa08-total",
@@ -617,7 +852,50 @@
       "solution_md": "Cube: $6 \\times 6 \\times 6 = 216$ cm$^2$. Prism: two triangles $2 \\times \\frac{1}{2} \\times 5 \\times 12 = 60$ cm$^2$ and rectangles $(5 + 12 + 13) \\times 9 = 270$ cm$^2$, so $330$ cm$^2$.\n\nDifference: $330 - 216 = 114$, so **$114$** cm$^2$ greater.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "compare", "surface area", "prisms"]
+      "tags": ["level-2", "multi-step", "compare", "surface area", "prisms"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Cube",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 6,
+                "height": 6,
+                "depth": 6
+              },
+              "show": {
+                "width": true
+              }
+            }
+          },
+          {
+            "label": "Prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 12,
+                "height": 5,
+                "apex": 0,
+                "length": 9
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "prism 330, cube 216"
+      }
     },
     {
       "ref": "sa15-compare-two",
@@ -632,7 +910,50 @@
       "solution_md": "Cube: $6 \\times 3 \\times 3 = 54$ cm$^2$. Prism: two triangles $2 \\times \\frac{1}{2} \\times 6 \\times 8 = 48$ cm$^2$ and rectangles $(6 + 8 + 10) \\times 2 = 48$ cm$^2$, so $96$ cm$^2$.\n\nDifference: $96 - 54 = 42$, so **$42$** cm$^2$ greater.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "compare", "surface area", "prisms"]
+      "tags": ["level-2", "multi-step", "compare", "surface area", "prisms"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Cube",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 3,
+                "height": 3,
+                "depth": 3
+              },
+              "show": {
+                "width": true
+              }
+            }
+          },
+          {
+            "label": "Prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 8,
+                "height": 6,
+                "apex": 0,
+                "length": 2
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "prism 96, cube 54"
+      }
     },
     {
       "ref": "sa16-mistake-end",
@@ -812,7 +1133,34 @@
       "solution_md": "The two sloping sides are equal, so $C$ is the same as $B$. The two ends are the same, so $E$ is the same as $D$.\n\nThe surface area is **$A + 2 \\times B + 2 \\times D$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "same faces", "surface area", "prisms"]
+      "tags": ["level-2", "same faces", "surface area", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "sides": [10, 13, 13]
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two equal sides, so two equal rectangles"
+      }
     },
     {
       "ref": "sa20-same-faces-right",
@@ -842,7 +1190,42 @@
       "solution_md": "The three sides of the triangle are different, so the three rectangles are different. The two ends are the same.\n\nThe surface area is **$A + B + C + 2 \\times D$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "same faces", "surface area", "prisms"]
+      "tags": ["level-2", "same faces", "surface area", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 7,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "three different sides"
+      }
     },
     {
       "ref": "sa21-same-faces-equal",
@@ -872,7 +1255,22 @@
       "solution_md": "The three sides of the triangle are equal, so the three rectangles are the same. The two ends are the same.\n\nThe surface area is **$3 \\times A + 2 \\times D$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "same faces", "surface area", "prisms"]
+      "tags": ["level-2", "same faces", "surface area", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "regular",
+            "sides": 3,
+            "side": 6,
+            "fill": "shaded"
+          }
+        ],
+        "equal": [["AB", "BC", "CA"]]
+      },
+      "figure_check": {
+        "by_eye": "three equal sides"
+      }
     },
     {
       "ref": "sa22-cuboid",
@@ -887,7 +1285,52 @@
       "solution_md": "Cuboid: $2 \\times (6 \\times 4 + 4 \\times 7 + 6 \\times 7) = 2 \\times 94 = 188$ cm$^2$.\n\nPrism: two ends $2 \\times 24 = 48$ cm$^2$ and three rectangles $(6 + 8 + 10) \\times 11 = 264$ cm$^2$, so $312$ cm$^2$.\n\nDifference: $312 - 188 = 124$, so **$124$** cm$^2$ greater.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "compare", "surface area", "prisms"]
+      "tags": ["level-3", "multi-step", "compare", "surface area", "prisms"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Cuboid",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 6,
+                "height": 7,
+                "depth": 4
+              },
+              "show": {
+                "width": true,
+                "height": true,
+                "depth": true
+              }
+            }
+          },
+          {
+            "label": "Prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 8,
+                "height": 6,
+                "apex": 0,
+                "length": 11
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "prism 312, cuboid 188"
+      }
     },
     {
       "ref": "sa23-cuboid-two",
@@ -902,7 +1345,52 @@
       "solution_md": "Cuboid: $2 \\times (10 \\times 4 + 4 \\times 3 + 10 \\times 3) = 2 \\times 82 = 164$ cm$^2$.\n\nPrism: two ends $2 \\times 54 = 108$ cm$^2$ and three rectangles $(9 + 12 + 15) \\times 6 = 216$ cm$^2$, so $324$ cm$^2$.\n\nDifference: $324 - 164 = 160$, so **$160$** cm$^2$ greater.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "compare", "surface area", "prisms"]
+      "tags": ["level-3", "multi-step", "compare", "surface area", "prisms"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Cuboid",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 10,
+                "height": 3,
+                "depth": 4
+              },
+              "show": {
+                "width": true,
+                "height": true,
+                "depth": true
+              }
+            }
+          },
+          {
+            "label": "Prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 12,
+                "height": 9,
+                "apex": 0,
+                "length": 6
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "prism 324, cuboid 164"
+      }
     },
     {
       "ref": "sa24-cuboid-three",
@@ -917,7 +1405,52 @@
       "solution_md": "Cuboid: $2 \\times (9 \\times 5 + 5 \\times 2 + 9 \\times 2) = 2 \\times 73 = 146$ cm$^2$.\n\nPrism: two ends $2 \\times 30 = 60$ cm$^2$ and three rectangles $(5 + 12 + 13) \\times 8 = 240$ cm$^2$, so $300$ cm$^2$.\n\nDifference: $300 - 146 = 154$, so **$154$** cm$^2$ greater.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "compare", "surface area", "prisms"]
+      "tags": ["level-3", "multi-step", "compare", "surface area", "prisms"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Cuboid",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 9,
+                "height": 2,
+                "depth": 5
+              },
+              "show": {
+                "width": true,
+                "height": true,
+                "depth": true
+              }
+            }
+          },
+          {
+            "label": "Prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 12,
+                "height": 5,
+                "apex": 0,
+                "length": 8
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "prism 300, cuboid 146"
+      }
     },
     {
       "ref": "sa25-from-volume",
@@ -931,7 +1464,27 @@
       "solution_md": "One end: $\\frac{1}{2} \\times 6 \\times 8 = 24$ cm$^2$. Length: $120 \\div 24 = 5$ cm.\n\nTwo ends: $2 \\times 24 = 48$ cm$^2$. Three rectangles: $(6 + 8 + 10) \\times 5 = 120$ cm$^2$.\n\n$48 + 120 = 168$, so the surface area is **$168$ cm$^2$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "volume", "surface area", "prisms"]
+      "tags": ["level-3", "multi-step", "volume", "surface area", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 6,
+          "apex": 0,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "l"
+        }
+      },
+      "figure_check": {
+        "by_eye": "l = 5, surface 168"
+      }
     },
     {
       "ref": "sa26-from-volume-two",
@@ -945,7 +1498,27 @@
       "solution_md": "One end: $\\frac{1}{2} \\times 9 \\times 12 = 54$ cm$^2$. Length: $216 \\div 54 = 4$ cm.\n\nTwo ends: $2 \\times 54 = 108$ cm$^2$. Three rectangles: $(9 + 12 + 15) \\times 4 = 144$ cm$^2$.\n\n$108 + 144 = 252$, so the surface area is **$252$ cm$^2$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "volume", "surface area", "prisms"]
+      "tags": ["level-3", "multi-step", "volume", "surface area", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 9,
+          "apex": 0,
+          "length": 4
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "l"
+        }
+      },
+      "figure_check": {
+        "by_eye": "l = 4, surface 252"
+      }
     },
     {
       "ref": "sa27-from-volume-three",
@@ -959,7 +1532,27 @@
       "solution_md": "One end: $\\frac{1}{2} \\times 5 \\times 12 = 30$ cm$^2$. Length: $210 \\div 30 = 7$ cm.\n\nTwo ends: $2 \\times 30 = 60$ cm$^2$. Three rectangles: $(5 + 12 + 13) \\times 7 = 210$ cm$^2$.\n\n$60 + 210 = 270$, so the surface area is **$270$ cm$^2$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "multi-step", "volume", "surface area", "prisms"]
+      "tags": ["level-3", "multi-step", "volume", "surface area", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 5,
+          "apex": 0,
+          "length": 7
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "l"
+        }
+      },
+      "figure_check": {
+        "by_eye": "l = 7, surface 270"
+      }
     },
     {
       "ref": "x15-sa-rectangle",
@@ -973,7 +1566,25 @@
       "solution_md": "Each rectangular face is a side of the triangle times the length of the prism: $8 \\times 13 = 104$.\n\nThe area is **$104$** cm$^2$. Adding, $8 + 13$, does not give an area.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 5.6,
+          "apex": 4,
+          "length": 13
+        },
+        "show": {
+          "base": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "8*13 = 104"
+      }
     },
     {
       "ref": "x15-sa-ends",
@@ -987,7 +1598,37 @@
       "solution_md": "One end: $\\frac{1}{2} \\times 12 \\times 5 = 30$ cm$^2$. There are two ends: $2 \\times 30 = 60$.\n\nThe total is **$60$** cm$^2$. Counting one end only gives $30$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "prisms"]
+      "tags": ["level-1", "fluency", "surface area", "prisms"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 5,
+              "apex": 4.8
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*12*5/2 = 60"
+      }
     },
     {
       "ref": "x15-sa-total",
