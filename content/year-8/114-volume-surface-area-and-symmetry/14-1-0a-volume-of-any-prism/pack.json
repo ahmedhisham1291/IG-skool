@@ -37,7 +37,25 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length $= 9 \\times 7 = 63$ cm$^3$. Adding the numbers, $9 + 7 = 16$, does not count the cubes.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "prism"]
+      "tags": ["level-1", "fluency", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4.899,
+          "height": 3.6742,
+          "apex": 2.4495,
+          "length": 7
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "9*7 = 63"
+      }
     },
     {
       "ref": "vp01-volume",
@@ -51,7 +69,25 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length: $14 \\times 6 = 84$.\n\nThe volume is **$84$** cm$^3$. Adding, $14 + 6$, does not give a volume.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "prisms"]
+      "tags": ["level-1", "fluency", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6.1101,
+          "height": 4.5826,
+          "apex": 3.05505,
+          "length": 6
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "14*6 = 84"
+      }
     },
     {
       "ref": "vp02-volume-m",
@@ -65,7 +101,25 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length: $3.5 \\times 4 = 14$.\n\nThe volume is **$14$** m$^3$. Adding, $3.5 + 4$, does not give a volume.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "prisms"]
+      "tags": ["level-1", "fluency", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 3.0551,
+          "height": 2.2913,
+          "apex": 1.52755,
+          "length": 4
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "3.5*4 = 14"
+      }
     },
     {
       "ref": "vp18-length-three",
@@ -79,7 +133,26 @@
       "solution_md": "$270 = 18 \\times l$, so $l = 270 \\div 18 = 15$.\n\nThe prism is **$15$** cm long. Check: $18 \\times 15 = 270$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "missing length", "volume", "prisms"]
+      "tags": ["level-1", "fluency", "missing length", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6.9282,
+          "height": 5.1962,
+          "apex": 3.4641,
+          "length": 15
+        },
+        "show": {
+          "length": "l"
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "270/18 = 15"
+      }
     },
     {
       "ref": "vp03-length",
@@ -93,7 +166,26 @@
       "solution_md": "$312 = 24 \\times l$, so $l = 312 \\div 24 = 13$.\n\nThe prism is **$13$** cm long. Check: $24 \\times 13 = 312$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "missing length", "volume", "prisms"]
+      "tags": ["level-1", "fluency", "missing length", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 6,
+          "apex": 4,
+          "length": 13
+        },
+        "show": {
+          "length": "l"
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "312/24 = 13"
+      }
     },
     {
       "ref": "vp04-length-two",
@@ -107,7 +199,26 @@
       "solution_md": "$132 = 12 \\times l$, so $l = 132 \\div 12 = 11$.\n\nThe prism is **$11$** cm long. Check: $12 \\times 11 = 132$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "missing length", "volume", "prisms"]
+      "tags": ["level-1", "fluency", "missing length", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 5.6569,
+          "height": 4.2426,
+          "apex": 2.82845,
+          "length": 11
+        },
+        "show": {
+          "length": "l"
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "132/12 = 11"
+      }
     },
     {
       "ref": "pr01-area-cheese",
@@ -121,7 +232,25 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length, so $210 =$ area $\\times 14$. Use the inverse operation: area $= 210 \\div 14 = 15$ cm$^2$. Multiplying, $210 \\times 14$, does not undo the multiplication.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "inverse operations", "volume", "prism"]
+      "tags": ["level-1", "inverse operations", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6.3246,
+          "height": 4.7434,
+          "apex": 3.1623,
+          "length": 14
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "210/14 = 15"
+      }
     },
     {
       "ref": "pr02-area-beam",
@@ -135,7 +264,28 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length, so $4.8 =$ area $\\times 6$. Use the inverse operation: area $= 4.8 \\div 6 = 0.8$ m$^2$. Multiplying, $4.8 \\times 6$, does not undo the multiplication.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "inverse operations", "volume", "prism"]
+      "tags": ["level-1", "inverse operations", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [1.1952, 0],
+            [0.9562, 0.8367],
+            [0.239, 0.8367]
+          ],
+          "length": 6
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "4.8/6 = 0.7999999999999999"
+      }
     },
     {
       "ref": "pr03-area-soap",
@@ -149,7 +299,28 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length, so $156 =$ area $\\times 12$. Use the inverse operation: area $= 156 \\div 12 = 13$ cm$^2$. Multiplying, $156 \\times 12$, does not undo the multiplication.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "inverse operations", "volume", "prism"]
+      "tags": ["level-1", "inverse operations", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [4.8181, 0],
+            [3.8545, 3.3727],
+            [0.9636, 3.3727]
+          ],
+          "length": 12
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "156/12 = 13"
+      }
     },
     {
       "ref": "pr04-tri-ramp",
@@ -163,7 +334,26 @@
       "solution_md": "Area of cross-section $= \\frac{1}{2} \\times 3 \\times 4 = 6$ m$^2$.\n\nVolume $=$ area of cross-section $\\times$ length $= 6 \\times 2 = 12$ m$^3$. The answer $24$ forgets the $\\frac{1}{2}$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "triangle", "volume", "prism"]
+      "tags": ["level-2", "triangle", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 3,
+          "apex": 0,
+          "length": 2
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "pr05-tri-wedge",
@@ -177,7 +367,26 @@
       "solution_md": "Area of cross-section $= \\frac{1}{2} \\times 9 \\times 6 = 27$ cm$^2$.\n\nVolume $=$ area of cross-section $\\times$ length $= 27 \\times 11 = 297$ cm$^3$. The answer $594$ forgets the $\\frac{1}{2}$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "triangle", "volume", "prism"]
+      "tags": ["level-2", "triangle", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 9,
+          "apex": 0,
+          "length": 11
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "pr06-tri-box",
@@ -191,7 +400,26 @@
       "solution_md": "Area of cross-section $= \\frac{1}{2} \\times 5 \\times 8 = 20$ cm$^2$.\n\nVolume $=$ area of cross-section $\\times$ length $= 20 \\times 7 = 140$ cm$^3$. The answer $280$ forgets the $\\frac{1}{2}$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "triangle", "volume", "prism"]
+      "tags": ["level-2", "triangle", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 5,
+          "apex": 0,
+          "length": 7
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     },
     {
       "ref": "vp19-trapezium-two",
@@ -205,7 +433,35 @@
       "solution_md": "Area of the trapezium: $\\frac{1}{2} \\times (5 + 11) \\times 4 = 32$ cm$^2$.\n\nVolume: $32 \\times 6 = 192$, so **$192$** cm$^3$. Forgetting the half gives $384$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "trapezium", "volume", "prisms"]
+      "tags": ["level-2", "multi-step", "trapezium", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [11, 0],
+            [8, 4],
+            [3, 4]
+          ],
+          "length": 6,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(5+11)/2*4*6 = 192"
+      }
     },
     {
       "ref": "s03-trapezium-prism",
@@ -219,7 +475,35 @@
       "solution_md": "$A = \\frac{1}{2} \\times (8 + 12) \\times 5 = 50$ cm$^2$. $V = 50 \\times 7 = 350$ cm$^3$. Without the $\\frac{1}{2}$ you get $700$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "volume", "trapezium"]
+      "tags": ["level-2", "multi-step", "volume", "trapezium"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [12, 0],
+            [10, 5],
+            [2, 5]
+          ],
+          "length": 7,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(8+12)/2*5*7 = 350"
+      }
     },
     {
       "ref": "vp05-trapezium",
@@ -233,7 +517,35 @@
       "solution_md": "Area of the trapezium: $\\frac{1}{2} \\times (3 + 7) \\times 4 = 20$ cm$^2$.\n\nVolume: $20 \\times 9 = 180$, so **$180$** cm$^3$. Forgetting the half gives $360$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "trapezium", "volume", "prisms"]
+      "tags": ["level-2", "multi-step", "trapezium", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [7, 0],
+            [5, 4],
+            [2, 4]
+          ],
+          "length": 9,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(3+7)/2*4*9 = 180"
+      }
     },
     {
       "ref": "pr07-what-is-prism",
@@ -338,7 +650,26 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length, so area of cross-section $= 310 \\div 11.2 = 27.68$ cm$^2$ (to 2 d.p.).\n\nThe area of the rectangle is width $\\times 4.5$, so the width is $310 \\div 11.2 \\div 4.5 = 6.150...$, which is $6.2$ cm to one decimal place.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "inverse operations", "rounding", "volume", "prism"]
+      "tags": ["level-2", "inverse operations", "rounding", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cuboid",
+          "width": 6.1508,
+          "height": 4.5,
+          "depth": 11.2
+        },
+        "show": {
+          "width": "w",
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "310/11.2/4.5 = 6.150793650793651"
+      }
     },
     {
       "ref": "pr11-rect-side-two",
@@ -353,7 +684,26 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length, so area of cross-section $= 180 \\div 9.6 = 18.75$ cm$^2$ (to 2 d.p.).\n\nThe area of the rectangle is width $\\times 3.4$, so the width is $180 \\div 9.6 \\div 3.4 = 5.514...$, which is $5.5$ cm to one decimal place.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "inverse operations", "rounding", "volume", "prism"]
+      "tags": ["level-2", "inverse operations", "rounding", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cuboid",
+          "width": 5.5147,
+          "height": 3.4,
+          "depth": 9.6
+        },
+        "show": {
+          "width": "w",
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "180/9.6/3.4 = 5.514705882352941"
+      }
     },
     {
       "ref": "pr12-rect-side-three",
@@ -368,7 +718,26 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length, so area of cross-section $= 425 \\div 14.5 = 29.31$ cm$^2$ (to 2 d.p.).\n\nThe area of the rectangle is width $\\times 6.2$, so the width is $425 \\div 14.5 \\div 6.2 = 4.727...$, which is $4.7$ cm to one decimal place.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "inverse operations", "rounding", "volume", "prism"]
+      "tags": ["level-2", "inverse operations", "rounding", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cuboid",
+          "width": 4.7275,
+          "height": 6.2,
+          "depth": 14.5
+        },
+        "show": {
+          "width": "w",
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "425/14.5/6.2 = 4.727474972191324"
+      }
     },
     {
       "ref": "pr13-tri-height",
@@ -383,7 +752,27 @@
       "solution_md": "Area of cross-section $= 150 \\div 10.5 = 14.29$ cm$^2$ (to 2 d.p.).\n\nThe area of the triangle is $\\frac{1}{2} \\times 7.6 \\times$ height $= 3.8 \\times$ height, so the height is $150 \\div 10.5 \\div 3.8 = 3.759...$, which is $3.8$ cm to one decimal place. The answer $1.9$ forgets the $\\frac{1}{2}$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"]
+      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7.6,
+          "height": 3.7594,
+          "apex": 0,
+          "length": 10.5
+        },
+        "show": {
+          "base": true,
+          "height": "h",
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*150/10.5/7.6 = 3.759398496240602"
+      }
     },
     {
       "ref": "pr14-tri-height-two",
@@ -398,7 +787,27 @@
       "solution_md": "Area of cross-section $= 320 \\div 13.6 = 23.53$ cm$^2$ (to 2 d.p.).\n\nThe area of the triangle is $\\frac{1}{2} \\times 8.4 \\times$ height $= 4.2 \\times$ height, so the height is $320 \\div 13.6 \\div 4.2 = 5.602...$, which is $5.6$ cm to one decimal place. The answer $2.8$ forgets the $\\frac{1}{2}$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"]
+      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8.4,
+          "height": 5.6022,
+          "apex": 0,
+          "length": 13.6
+        },
+        "show": {
+          "base": true,
+          "height": "h",
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*320/13.6/8.4 = 5.602240896358544"
+      }
     },
     {
       "ref": "pr15-tri-height-three",
@@ -413,7 +822,27 @@
       "solution_md": "Area of cross-section $= 95 \\div 7.4 = 12.84$ cm$^2$ (to 2 d.p.).\n\nThe area of the triangle is $\\frac{1}{2} \\times 6.2 \\times$ height $= 3.1 \\times$ height, so the height is $95 \\div 7.4 \\div 3.1 = 4.141...$, which is $4.1$ cm to one decimal place. The answer $2.1$ forgets the $\\frac{1}{2}$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"]
+      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6.2,
+          "height": 4.1412,
+          "apex": 0,
+          "length": 7.4
+        },
+        "show": {
+          "base": true,
+          "height": "h",
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*95/7.4/6.2 = 4.141238012205753"
+      }
     },
     {
       "ref": "pr16-wrong-face",
@@ -427,7 +856,35 @@
       "solution_md": "Hana used a sloping rectangle, but that face is not the cross-section. The cross-section is the shape that is the same all along the prism: the trapezium.\n\nArea $= \\frac{1}{2} \\times (6 + 12) \\times 4 = 36$ cm$^2$. Volume $= 36 \\times 15 = 540$ cm$^3$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "trapezium", "volume", "prism"]
+      "tags": ["level-3", "find the mistake", "trapezium", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [12, 0],
+            [9, 4],
+            [3, 4]
+          ],
+          "length": 15,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(6+12)/2*4*15 = 540"
+      }
     },
     {
       "ref": "pr17-wrong-face-two",
@@ -441,7 +898,35 @@
       "solution_md": "Youssef used a sloping rectangle, but that face is not the cross-section. The cross-section is the shape that is the same all along the prism: the trapezium.\n\nArea $= \\frac{1}{2} \\times (4 + 10) \\times 4 = 28$ cm$^2$. Volume $= 28 \\times 12 = 336$ cm$^3$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "trapezium", "volume", "prism"]
+      "tags": ["level-3", "find the mistake", "trapezium", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [10, 0],
+            [7, 4],
+            [3, 4]
+          ],
+          "length": 12,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(4+10)/2*4*12 = 336"
+      }
     },
     {
       "ref": "pr18-wrong-face-three",
@@ -455,7 +940,35 @@
       "solution_md": "Layla used a sloping rectangle, but that face is not the cross-section. The cross-section is the shape that is the same all along the prism: the trapezium.\n\nArea $= \\frac{1}{2} \\times (5 + 21) \\times 15 = 195$ cm$^2$. Volume $= 195 \\times 10 = 1950$ cm$^3$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "trapezium", "volume", "prism"]
+      "tags": ["level-3", "find the mistake", "trapezium", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [21, 0],
+            [13, 15],
+            [8, 15]
+          ],
+          "length": 10,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(5+21)/2*15*10 = 1950"
+      }
     },
     {
       "ref": "vp15-mistake-trapezium",
@@ -485,7 +998,35 @@
       "solution_md": "The working forgot the half in the area of the trapezium: $\\frac{1}{2} \\times (4 + 8) \\times 5 = 30$ cm$^2$, and $30 \\times 10 = 300$.\n\nSo the volume is **$300$ cm$^3$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "volume", "prisms"]
+      "tags": ["level-3", "find the mistake", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [8, 0],
+            [6, 5],
+            [2, 5]
+          ],
+          "length": 10,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(4+8)/2*5*10 = 300"
+      }
     },
     {
       "ref": "vp17-mistake-lengths",
@@ -515,7 +1056,25 @@
       "solution_md": "Volume is area of cross-section **times** length: $18 \\times 5 = 90$.\n\nSo the volume is **$90$ cm$^3$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "volume", "prisms"]
+      "tags": ["level-3", "find the mistake", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6.9282,
+          "height": 5.1962,
+          "apex": 3.4641,
+          "length": 5
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "18*5 = 90"
+      }
     },
     {
       "ref": "pr19-mistake-length",
@@ -545,7 +1104,26 @@
       "solution_md": "$96 = 12 \\times$ length, so use the inverse operation: length $= 96 \\div 12 = 8$ cm.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "inverse operations", "volume", "prism"]
+      "tags": ["level-2", "find the mistake", "inverse operations", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 5.6569,
+          "height": 4.2426,
+          "apex": 2.82845,
+          "length": 8
+        },
+        "show": {
+          "length": "l"
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "96/12 = 8"
+      }
     },
     {
       "ref": "x14-pr-area",
@@ -559,7 +1137,28 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length, so $9.6 =$ area $\\times 8$. Use the inverse operation: area $= 9.6 \\div 8 = 1.2$ m$^2$. Multiplying, $9.6 \\times 8$, does not undo the multiplication.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "inverse operations", "volume", "prism"]
+      "tags": ["level-1", "inverse operations", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [1.4639, 0],
+            [1.1711, 1.0247],
+            [0.2928, 1.0247]
+          ],
+          "length": 8
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "9.6/8 = 1.2"
+      }
     },
     {
       "ref": "x14-pr-area-two",
@@ -573,7 +1172,28 @@
       "solution_md": "Volume $=$ area of cross-section $\\times$ length, so $6.5 =$ area $\\times 5$. Use the inverse operation: area $= 6.5 \\div 5 = 1.3$ m$^2$. Multiplying, $6.5 \\times 5$, does not undo the multiplication.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "inverse operations", "volume", "prism"]
+      "tags": ["level-1", "inverse operations", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [1.5236, 0],
+            [1.2189, 1.0665],
+            [0.3047, 1.0665]
+          ],
+          "length": 5
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "6.5/5 = 1.3"
+      }
     },
     {
       "ref": "e08-trapezium-prism",
@@ -587,7 +1207,35 @@
       "solution_md": "$A = \\frac{1}{2} \\times (5 + 9) \\times 4 = \\frac{1}{2} \\times 14 \\times 4 = 28$ cm$^2$. $V = 28 \\times 12 = 336$ cm$^3$. Without the $\\frac{1}{2}$ the answer is $672$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "volume", "trapezium"]
+      "tags": ["level-2", "multi-step", "volume", "trapezium"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [9, 0],
+            [7, 4],
+            [2, 4]
+          ],
+          "length": 12,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(5+9)/2*4*12 = 336"
+      }
     },
     {
       "ref": "x14-vp-trapezium",
@@ -601,7 +1249,35 @@
       "solution_md": "Area of the trapezium: $\\frac{1}{2} \\times (6 + 10) \\times 5 = 40$ cm$^2$.\n\nVolume: $40 \\times 8 = 320$, so **$320$** cm$^3$. Forgetting the half gives $640$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "trapezium", "volume", "prisms"]
+      "tags": ["level-2", "multi-step", "trapezium", "volume", "prisms"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [10, 0],
+            [8, 5],
+            [2, 5]
+          ],
+          "length": 8,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(6+10)/2*5*8 = 320"
+      }
     },
     {
       "ref": "x14-pr-height",
@@ -616,7 +1292,27 @@
       "solution_md": "Area of cross-section $= 240 \\div 12.5 = 19.20$ cm$^2$ (to 2 d.p.).\n\nThe area of the triangle is $\\frac{1}{2} \\times 9.4 \\times$ height $= 4.7 \\times$ height, so the height is $240 \\div 12.5 \\div 4.7 = 4.085...$, which is $4.1$ cm to one decimal place. The answer $2.0$ forgets the $\\frac{1}{2}$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"]
+      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 9.4,
+          "height": 4.0851,
+          "apex": 0,
+          "length": 12.5
+        },
+        "show": {
+          "base": true,
+          "height": "h",
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*240/12.5/9.4 = 4.085106382978723"
+      }
     },
     {
       "ref": "x14-pr-height-two",
@@ -631,7 +1327,27 @@
       "solution_md": "Area of cross-section $= 275 \\div 15.5 = 17.74$ cm$^2$ (to 2 d.p.).\n\nThe area of the triangle is $\\frac{1}{2} \\times 8.6 \\times$ height $= 4.3 \\times$ height, so the height is $275 \\div 15.5 \\div 4.3 = 4.126...$, which is $4.1$ cm to one decimal place. The answer $2.1$ forgets the $\\frac{1}{2}$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"]
+      "tags": ["level-3", "inverse operations", "rounding", "triangle", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8.6,
+          "height": 4.126,
+          "apex": 0,
+          "length": 15.5
+        },
+        "show": {
+          "base": true,
+          "height": "h",
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*275/15.5/8.6 = 4.126031507876969"
+      }
     },
     {
       "ref": "q08-trapezium-prism",
@@ -659,7 +1375,26 @@
       "solution_md": "$V = A \\times l$, so $l = V \\div A = 200 \\div 25 = 8$ cm. Check: $25 \\times 8 = 200$. Multiplying instead gives $5000$, which is not a length.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "missing length", "prism"]
+      "tags": ["level-1", "fluency", "missing length", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8.165,
+          "height": 6.1237,
+          "apex": 4.0825,
+          "length": 8
+        },
+        "show": {
+          "length": "l"
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "200/25 = 8"
+      }
     },
     {
       "ref": "e04-area-times-length-m",
@@ -673,7 +1408,25 @@
       "solution_md": "$V = 2.5 \\times 6 = 15$ m$^3$. Adding gives $8.5$, which is not a volume.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "prism"]
+      "tags": ["level-1", "fluency", "volume", "prism"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 2.582,
+          "height": 1.9365,
+          "apex": 1.291,
+          "length": 6
+        },
+        "show": {
+          "length": true
+        },
+        "shade": "section"
+      },
+      "figure_check": {
+        "by_eye": "2.5*6 = 15"
+      }
     },
     {
       "ref": "bank-t208-1",

@@ -127,7 +127,44 @@
       "solution_md": "By Pythagoras' theorem, the square of the hypotenuse is $8^2 + 15^2 = 64 + 225 = 289$.\n\n$\\sqrt{289} = 17$ cm. Adding the sides, $8 + 15 = 23$, is not the way.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "height": 15,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "c"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "c = 17"
+      }
     },
     {
       "ref": "tp05-hyp-two",
@@ -141,7 +178,44 @@
       "solution_md": "By Pythagoras' theorem, the square of the hypotenuse is $7^2 + 24^2 = 49 + 576 = 625$.\n\n$\\sqrt{625} = 25$ mm. Adding the sides, $7 + 24 = 31$, is not the way.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 7,
+              "height": 24,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "c"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "c = 25"
+      }
     },
     {
       "ref": "tp06-hyp-three",
@@ -155,7 +229,44 @@
       "solution_md": "By Pythagoras' theorem, the square of the hypotenuse is $12^2 + 16^2 = 144 + 256 = 400$.\n\n$\\sqrt{400} = 20$ cm. Adding the sides, $12 + 16 = 28$, is not the way.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-1", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 16,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "c"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "c = 20"
+      }
     },
     {
       "ref": "tp07-side",
@@ -169,7 +280,44 @@
       "solution_md": "By Pythagoras' theorem, $20^2 +$ (missing side)$^2 = 29^2$. So (missing side)$^2 = 841 - 400 = 441$.\n\n$\\sqrt{441} = 21$ cm. Subtract, because the hypotenuse is the longest side.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 21,
+              "height": 20,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "a"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "a = 21"
+      }
     },
     {
       "ref": "tp08-side-two",
@@ -183,7 +331,44 @@
       "solution_md": "By Pythagoras' theorem, $15^2 +$ (missing side)$^2 = 25^2$. So (missing side)$^2 = 625 - 225 = 400$.\n\n$\\sqrt{400} = 20$ cm. Subtract, because the hypotenuse is the longest side.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 20,
+              "height": 15,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "a"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "a = 20"
+      }
     },
     {
       "ref": "tp09-side-three",
@@ -197,7 +382,44 @@
       "solution_md": "By Pythagoras' theorem, $9^2 +$ (missing side)$^2 = 41^2$. So (missing side)$^2 = 1681 - 81 = 1600$.\n\n$\\sqrt{1600} = 40$ mm. Subtract, because the hypotenuse is the longest side.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 40,
+              "height": 9,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "a"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "a = 40"
+      }
     },
     {
       "ref": "tp10-ends",
@@ -211,7 +433,39 @@
       "solution_md": "One triangle: $\\frac{1}{2} \\times 7 \\times 24 = 84$ cm$^2$. Two ends: $2 \\times 84 = 168$ cm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "surface area", "triangular prism", "triangle"]
+      "tags": ["level-1", "surface area", "triangular prism", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 7,
+              "height": 24,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*24*7/2 = 168"
+      }
     },
     {
       "ref": "tp11-ends-two",
@@ -225,7 +479,39 @@
       "solution_md": "One triangle: $\\frac{1}{2} \\times 3 \\times 4 = 6$ m$^2$. Two ends: $2 \\times 6 = 12$ m$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "surface area", "triangular prism", "triangle"]
+      "tags": ["level-1", "surface area", "triangular prism", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 3,
+              "height": 4,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*4*3/2 = 12"
+      }
     },
     {
       "ref": "tp12-ends-three",
@@ -239,7 +525,39 @@
       "solution_md": "One triangle: $\\frac{1}{2} \\times 9 \\times 8 = 36$ cm$^2$. Two ends: $2 \\times 36 = 72$ cm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "surface area", "triangular prism", "triangle"]
+      "tags": ["level-1", "surface area", "triangular prism", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 9,
+              "height": 8,
+              "apex": 0
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*8*9/2 = 72"
+      }
     },
     {
       "ref": "tp13-rects",
@@ -253,7 +571,37 @@
       "solution_md": "Each rectangle is $9$ cm long and as wide as one side of the triangle: $3 \\times 9 = 27$, $4 \\times 9 = 36$ and $5 \\times 9 = 45$.\n\nTotal $= 27 + 36 + 45 = 108$ cm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "surface area", "triangular prism", "net"]
+      "tags": ["level-1", "surface area", "triangular prism", "net"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [4, 0],
+            [0, 3]
+          ],
+          "length": 9,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 1
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(3+4+5)*9 = 108"
+      }
     },
     {
       "ref": "tp14-rects-two",
@@ -267,7 +615,37 @@
       "solution_md": "Each rectangle is $10$ cm long and as wide as one side of the triangle: $8 \\times 10 = 80$, $15 \\times 10 = 150$ and $17 \\times 10 = 170$.\n\nTotal $= 80 + 150 + 170 = 400$ cm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "surface area", "triangular prism", "net"]
+      "tags": ["level-1", "surface area", "triangular prism", "net"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [15, 0],
+            [0, 8]
+          ],
+          "length": 10,
+          "sides": [
+            {
+              "side": 0
+            },
+            {
+              "side": 1
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(8+15+17)*10 = 400"
+      }
     },
     {
       "ref": "tp15-rects-three",
@@ -281,7 +659,26 @@
       "solution_md": "Each rectangle is $5$ mm long and as wide as one side of the triangle: $7 \\times 5 = 35$, $24 \\times 5 = 120$ and $25 \\times 5 = 125$.\n\nTotal $= 35 + 120 + 125 = 280$ mm$^2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "surface area", "triangular prism", "net"]
+      "tags": ["level-1", "surface area", "triangular prism", "net"],
+      "figure": {
+        "kind": "solid",
+        "unit": "mm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 24,
+          "height": 7,
+          "apex": 0,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "(7+24+25)*5 = 280"
+      }
     },
     {
       "ref": "tp16-total",
@@ -295,7 +692,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $8^2 + 15^2 = 289$, so the hypotenuse is $\\sqrt{289} = 17$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 8 \\times 15 = 120$ cm$^2$.\n\nThree rectangles, each $12$ cm long: $96 + 180 + 204 = 480$ cm$^2$.\n\nTotal $= 120 + 480 = 600$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 15,
+          "height": 8,
+          "apex": 0,
+          "length": 12
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "120+(8+15+17)*12"
+      }
     },
     {
       "ref": "tp17-total-two",
@@ -309,7 +725,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $3^2 + 4^2 = 25$, so the hypotenuse is $\\sqrt{25} = 5$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 3 \\times 4 = 12$ cm$^2$.\n\nThree rectangles, each $7$ cm long: $21 + 28 + 35 = 84$ cm$^2$.\n\nTotal $= 12 + 84 = 96$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 3,
+          "apex": 0,
+          "length": 7
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "12+(3+4+5)*7"
+      }
     },
     {
       "ref": "tp18-total-three",
@@ -323,7 +758,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $12^2 + 16^2 = 400$, so the hypotenuse is $\\sqrt{400} = 20$ mm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 12 \\times 16 = 192$ mm$^2$.\n\nThree rectangles, each $25$ mm long: $300 + 400 + 500 = 1200$ mm$^2$.\n\nTotal $= 192 + 1200 = 1392$ mm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "mm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 16,
+          "height": 12,
+          "apex": 0,
+          "length": 25
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "192+(12+16+20)*25"
+      }
     },
     {
       "ref": "tp19-shorter",
@@ -337,7 +791,39 @@
       "solution_md": "One shorter side is missing. By Pythagoras' theorem, $17^2 - 8^2 = 225$, so it is $\\sqrt{225} = 15$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 8 \\times 15 = 120$ cm$^2$.\n\nThree rectangles, each $20$ cm long: $160 + 300 + 340 = 800$ cm$^2$.\n\nTotal $= 120 + 800 = 920$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [15, 0],
+            [0, 8]
+          ],
+          "length": 20,
+          "sides": [
+            {
+              "side": 0,
+              "text": "b"
+            },
+            {
+              "side": 1
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "b = 15"
+      }
     },
     {
       "ref": "tp20-shorter-two",
@@ -351,7 +837,27 @@
       "solution_md": "One shorter side is missing. By Pythagoras' theorem, $25^2 - 7^2 = 576$, so it is $\\sqrt{576} = 24$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 7 \\times 24 = 168$ cm$^2$.\n\nThree rectangles, each $10$ cm long: $70 + 240 + 250 = 560$ cm$^2$.\n\nTotal $= 168 + 560 = 728$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 24,
+          "height": 7,
+          "apex": 0,
+          "length": 10
+        },
+        "show": {
+          "base": "b",
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "b = 24"
+      }
     },
     {
       "ref": "tp21-shorter-three",
@@ -365,7 +871,39 @@
       "solution_md": "One shorter side is missing. By Pythagoras' theorem, $5^2 - 3^2 = 16$, so it is $\\sqrt{16} = 4$ m.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 3 \\times 4 = 12$ m$^2$.\n\nThree rectangles, each $6$ m long: $18 + 24 + 30 = 72$ m$^2$.\n\nTotal $= 12 + 72 = 84$ m$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "scale": "sketch",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [0, 0],
+            [4, 0],
+            [0, 3]
+          ],
+          "length": 6,
+          "sides": [
+            {
+              "side": 0,
+              "text": "b"
+            },
+            {
+              "side": 1
+            },
+            {
+              "side": 2
+            }
+          ]
+        },
+        "show": {
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "b = 4"
+      }
     },
     {
       "ref": "tp22-rounded",
@@ -380,7 +918,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $5^2 + 7^2 = 74$, so the hypotenuse is $\\sqrt{74} = 8.602...$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 5 \\times 7 = 35.00$ cm$^2$.\n\nThree rectangles, each $11$ cm long: $55.00 + 77.00 + 94.63 = 226.63$ cm$^2$.\n\nTotal $= 35.00 + 226.63 = 261.63$, so $261.6$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 5,
+          "apex": 0,
+          "length": 11
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "35+(5+7+8.6023)*11"
+      }
     },
     {
       "ref": "tp23-rounded-two",
@@ -395,7 +952,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $2^2 + 3^2 = 13$, so the hypotenuse is $\\sqrt{13} = 3.605...$ m.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 2 \\times 3 = 6.00$ m$^2$.\n\nThree rectangles, each $4$ m long: $8.00 + 12.00 + 14.42 = 34.42$ m$^2$.\n\nTotal $= 6.00 + 34.42 = 40.42$, so $40.4$ m$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 3,
+          "height": 2,
+          "apex": 0,
+          "length": 4
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "6+(2+3+3.6056)*4"
+      }
     },
     {
       "ref": "tp24-rounded-three",
@@ -410,7 +986,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $4^2 + 6^2 = 52$, so the hypotenuse is $\\sqrt{52} = 7.211...$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 4 \\times 6 = 24.00$ cm$^2$.\n\nThree rectangles, each $9$ cm long: $36.00 + 54.00 + 64.90 = 154.90$ cm$^2$.\n\nTotal $= 24.00 + 154.90 = 178.90$, so $178.9$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 4,
+          "apex": 0,
+          "length": 9
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "24+(4+6+7.2111)*9"
+      }
     },
     {
       "ref": "tp25-mistake",
@@ -424,7 +1019,26 @@
       "solution_md": "Mohamed left out the sloping rectangle, because its width is not on the diagram.\n\nBy Pythagoras' theorem the hypotenuse is $\\sqrt{25} = 5$ cm. Two triangles: $12$ cm$^2$. Three rectangles: $24 + 32 + 40 = 96$ cm$^2$.\n\nTotal $= 108$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "find the mistake", "pythagoras"]
+      "tags": ["level-3", "surface area", "triangular prism", "find the mistake", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 3,
+          "apex": 0,
+          "length": 8
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "12+(3+4+5)*8"
+      }
     },
     {
       "ref": "tp26-mistake-two",
@@ -438,7 +1052,26 @@
       "solution_md": "Nadeen counted only one triangular end. A prism has two.\n\nBy Pythagoras' theorem the hypotenuse is $\\sqrt{289} = 17$ cm. Two triangles: $120$ cm$^2$. Three rectangles: $80 + 150 + 170 = 400$ cm$^2$.\n\nTotal $= 520$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "find the mistake", "pythagoras"]
+      "tags": ["level-3", "surface area", "triangular prism", "find the mistake", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 15,
+          "height": 8,
+          "apex": 0,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "120+(8+15+17)*10"
+      }
     },
     {
       "ref": "tp27-mistake-three",
@@ -452,7 +1085,26 @@
       "solution_md": "Eslam forgot the $\\frac{1}{2}$ in the area of each triangle.\n\nBy Pythagoras' theorem the hypotenuse is $\\sqrt{400} = 20$ cm. Two triangles: $192$ cm$^2$. Three rectangles: $120 + 160 + 200 = 480$ cm$^2$.\n\nTotal $= 672$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "find the mistake", "pythagoras"]
+      "tags": ["level-3", "surface area", "triangular prism", "find the mistake", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 16,
+          "height": 12,
+          "apex": 0,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "192+(12+16+20)*10"
+      }
     },
     {
       "ref": "tp28-boxes",
@@ -482,7 +1134,52 @@
       "solution_md": "Cuboid: $2 \\times (32 + 240 + 120) = 784$ cm$^2$.\n\nPrism: the hypotenuse is $20$ cm, so the surface area is $192 + 480 = 672$ cm$^2$.\n\nThe prism needs $112$ cm$^2$ less card. The same volume does not mean the same surface area.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "problem solving", "compare"]
+      "tags": ["level-3", "surface area", "triangular prism", "problem solving", "compare"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Cuboid",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 4,
+                "height": 8,
+                "depth": 30
+              },
+              "show": {
+                "width": true,
+                "height": true,
+                "depth": true
+              }
+            }
+          },
+          {
+            "label": "Prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 16,
+                "height": 12,
+                "apex": 0,
+                "length": 10
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "the two boxes of the question"
+      }
     },
     {
       "ref": "tp29-boxes-two",
@@ -512,7 +1209,52 @@
       "solution_md": "Cuboid: $2 \\times (120 + 84 + 70) = 548$ cm$^2$.\n\nPrism: the hypotenuse is $17$ cm, so the surface area is $120 + 560 = 680$ cm$^2$.\n\nThe cuboid needs $132$ cm$^2$ less card. The same volume does not mean the same surface area.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "problem solving", "compare"]
+      "tags": ["level-3", "surface area", "triangular prism", "problem solving", "compare"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Cuboid",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 10,
+                "height": 7,
+                "depth": 12
+              },
+              "show": {
+                "width": true,
+                "height": true,
+                "depth": true
+              }
+            }
+          },
+          {
+            "label": "Prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 15,
+                "height": 8,
+                "apex": 0,
+                "length": 14
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "the two boxes of the question"
+      }
     },
     {
       "ref": "tp30-boxes-three",
@@ -542,7 +1284,52 @@
       "solution_md": "Cuboid: $2 \\times (120 + 70 + 84) = 548$ cm$^2$.\n\nPrism: the hypotenuse is $25$ cm, so the surface area is $168 + 560 = 728$ cm$^2$.\n\nThe cuboid needs $180$ cm$^2$ less card. The same volume does not mean the same surface area.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "problem solving", "compare"]
+      "tags": ["level-3", "surface area", "triangular prism", "problem solving", "compare"],
+      "figure": {
+        "panels": [
+          {
+            "label": "Cuboid",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "cuboid",
+                "width": 12,
+                "height": 7,
+                "depth": 10
+              },
+              "show": {
+                "width": true,
+                "height": true,
+                "depth": true
+              }
+            }
+          },
+          {
+            "label": "Prism",
+            "figure": {
+              "kind": "solid",
+              "unit": "cm",
+              "solid": {
+                "form": "triangular_prism",
+                "base": 24,
+                "height": 7,
+                "apex": 0,
+                "length": 10
+              },
+              "show": {
+                "base": true,
+                "height": true,
+                "length": true
+              }
+            }
+          }
+        ],
+        "columns": 1
+      },
+      "figure_check": {
+        "by_eye": "the two boxes of the question"
+      }
     },
     {
       "ref": "x14-tp-total",
@@ -556,7 +1343,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $9^2 + 40^2 = 1681$, so the hypotenuse is $\\sqrt{1681} = 41$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 9 \\times 40 = 360$ cm$^2$.\n\nThree rectangles, each $10$ cm long: $90 + 400 + 410 = 900$ cm$^2$.\n\nTotal $= 360 + 900 = 1260$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 40,
+          "height": 9,
+          "apex": 0,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "360+(9+40+41)*10"
+      }
     },
     {
       "ref": "x14-tp-total-two",
@@ -570,7 +1376,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $20^2 + 21^2 = 841$, so the hypotenuse is $\\sqrt{841} = 29$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 20 \\times 21 = 420$ cm$^2$.\n\nThree rectangles, each $10$ cm long: $200 + 210 + 290 = 700$ cm$^2$.\n\nTotal $= 420 + 700 = 1120$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-2", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 21,
+          "height": 20,
+          "apex": 0,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "420+(20+21+29)*10"
+      }
     },
     {
       "ref": "x14-tp-rounded",
@@ -585,7 +1410,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $4^2 + 7^2 = 65$, so the hypotenuse is $\\sqrt{65} = 8.062...$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 4 \\times 7 = 28.00$ cm$^2$.\n\nThree rectangles, each $10$ cm long: $40.00 + 70.00 + 80.62 = 190.62$ cm$^2$.\n\nTotal $= 28.00 + 190.62 = 218.62$, so $218.6$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 4,
+          "apex": 0,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "28+(4+7+8.0623)*10"
+      }
     },
     {
       "ref": "x14-tp-rounded-two",
@@ -600,7 +1444,26 @@
       "solution_md": "The sloping side is missing. By Pythagoras' theorem, $5^2 + 8^2 = 89$, so the hypotenuse is $\\sqrt{89} = 9.433...$ cm.\n\nTwo triangles: $2 \\times \\frac{1}{2} \\times 5 \\times 8 = 40.00$ cm$^2$.\n\nThree rectangles, each $13$ cm long: $65.00 + 104.00 + 122.64 = 291.64$ cm$^2$.\n\nTotal $= 40.00 + 291.64 = 331.64$, so $331.6$ cm$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"]
+      "tags": ["level-3", "surface area", "triangular prism", "pythagoras"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 5,
+          "apex": 0,
+          "length": 13
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "40+(5+8+9.434)*13"
+      }
     }
   ],
   "quiz": {
