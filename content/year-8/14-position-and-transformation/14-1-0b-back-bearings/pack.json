@@ -36,7 +36,32 @@
       "solution_md": "Use the alternate angle at the other point and the $180^\\circ$ of the half circle. $40^\\circ$ is less than $180^\\circ$, so add: $40^\\circ + 180^\\circ = 220^\\circ$. $320^\\circ$ is wrong: that is $360^\\circ - 40^\\circ$, which does not point back to $A$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles"]
+      "tags": ["level-1", "fluency", "alternate angles"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 40,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
     },
     {
       "ref": "s02-back-168",
@@ -49,7 +74,32 @@
       "solution_md": "$168^\\circ$ is less than $180^\\circ$, so add: $168^\\circ + 180^\\circ = 348^\\circ$. Subtracting gives a negative angle, which is not a bearing.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles"]
+      "tags": ["level-1", "fluency", "alternate angles"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "S",
+        "legs": [
+          {
+            "from": "S",
+            "to": "T",
+            "bearing": 168,
+            "distance": 5
+          }
+        ],
+        "north": ["S", "T"],
+        "angles": [
+          {
+            "at": "S",
+            "to": "T"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "T",
+        "to": "S"
+      }
     },
     {
       "ref": "bb13-back-072",
@@ -62,7 +112,32 @@
       "solution_md": "Use the alternate angle at the other point and the $180^\\circ$ of the half circle. $72^\\circ$ is less than $180^\\circ$, so add: $72^\\circ + 180^\\circ = 252^\\circ$. The bearing is **$252^\\circ$**.\n\n$360^\\circ - 72^\\circ = 288^\\circ$ is wrong: it does not point back.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "G",
+        "legs": [
+          {
+            "from": "G",
+            "to": "H",
+            "bearing": 72,
+            "distance": 5
+          }
+        ],
+        "north": ["G", "H"],
+        "angles": [
+          {
+            "at": "G",
+            "to": "H"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "H",
+        "to": "G"
+      }
     },
     {
       "ref": "q08-back-bearing-250",
@@ -75,7 +150,32 @@
       "solution_md": "$250^\\circ$ is more than $180^\\circ$, so subtract: $250^\\circ - 180^\\circ = 70^\\circ$, written $070^\\circ$. Adding gives $430^\\circ$, more than a full turn, so it is not a bearing.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles"]
+      "tags": ["level-1", "fluency", "alternate angles"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "C",
+        "legs": [
+          {
+            "from": "C",
+            "to": "D",
+            "bearing": 250,
+            "distance": 5
+          }
+        ],
+        "north": ["C", "D"],
+        "angles": [
+          {
+            "at": "C",
+            "to": "D"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "D",
+        "to": "C"
+      }
     },
     {
       "ref": "bb01-back-205",
@@ -88,7 +188,32 @@
       "solution_md": "Use the alternate angle at the other point and the $180^\\circ$ of the half circle. $205^\\circ$ is more than $180^\\circ$, so subtract: $205^\\circ - 180^\\circ = 25^\\circ$. The bearing is **$025^\\circ$**.\n\nAdding gives $385^\\circ$, more than a full turn, so it is not a bearing.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "E",
+        "legs": [
+          {
+            "from": "E",
+            "to": "F",
+            "bearing": 205,
+            "distance": 5
+          }
+        ],
+        "north": ["E", "F"],
+        "angles": [
+          {
+            "at": "E",
+            "to": "F"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "F",
+        "to": "E"
+      }
     },
     {
       "ref": "bb14-back-330",
@@ -221,7 +346,31 @@
       "solution_md": "The north arrows are parallel, and $AB$ crosses them. The angle at $A$ and the angle at $B$ below are alternate angles, so both are $52^\\circ$. Then the bearing of $A$ from $B$ is $180^\\circ + 52^\\circ = 232^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "alternate angles", "bearings"]
+      "tags": ["level-2", "reasoning", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 52,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the way back differs by 180"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-alternate-b",
@@ -251,7 +400,31 @@
       "solution_md": "The north arrows are parallel, and $AB$ crosses them. The angle at $A$ and the angle at $B$ below are alternate angles, so both are $104^\\circ$. Then the bearing of $A$ from $B$ is $180^\\circ + 104^\\circ = 284^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "alternate angles", "bearings"]
+      "tags": ["level-2", "reasoning", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 104,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the way back differs by 180"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-alternate-c",
@@ -281,7 +454,31 @@
       "solution_md": "The north arrows are parallel, and $AB$ crosses them. The angle at $A$ and the angle at $B$ below are alternate angles, so both are $23^\\circ$. Then the bearing of $A$ from $B$ is $180^\\circ + 23^\\circ = 203^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "alternate angles", "bearings"]
+      "tags": ["level-2", "reasoning", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 23,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the way back differs by 180"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-add-or-subtract-a",
@@ -311,7 +508,30 @@
       "solution_md": "$086^\\circ$ is less than $180^\\circ$, so add $180^\\circ$: $266^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 86,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the way back differs by 180"
+      }
     },
     {
       "ref": "k-add-or-subtract-b",
@@ -341,7 +561,30 @@
       "solution_md": "$215^\\circ$ is more than $180^\\circ$, so subtract $180^\\circ$: $035^\\circ$. Adding would give more than $360^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 215,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the way back differs by 180"
+      }
     },
     {
       "ref": "k-add-or-subtract-c",
@@ -371,7 +614,30 @@
       "solution_md": "$139^\\circ$ is less than $180^\\circ$, so add $180^\\circ$: $319^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 139,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the way back differs by 180"
+      }
     },
     {
       "ref": "e09-lighthouse-back",
@@ -384,7 +650,29 @@
       "solution_md": "$90^\\circ$ is less than $180^\\circ$, so add, using alternate angles: $90^\\circ + 180^\\circ = 270^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles"]
+      "tags": ["level-1", "fluency", "alternate angles"],
+      "figure": {
+        "kind": "bearings",
+        "start": "Boat",
+        "legs": [
+          {
+            "from": "Boat",
+            "to": "Lighthouse",
+            "bearing": 90,
+            "distance": 5
+          }
+        ],
+        "north": ["Boat", "Lighthouse"],
+        "angles": [
+          {
+            "at": "Boat",
+            "to": "Lighthouse"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "090 and 180"
+      }
     },
     {
       "ref": "bb02-farm-village",
@@ -397,7 +685,29 @@
       "solution_md": "Use the alternate angle at the other point and the $180^\\circ$ of the half circle. $270^\\circ$ is more than $180^\\circ$, so subtract: $270^\\circ - 180^\\circ = 90^\\circ$. The bearing is **$090^\\circ$**.\n\nAdding gives $450^\\circ$, more than a full turn, so it is not a bearing.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "start": "Farm",
+        "legs": [
+          {
+            "from": "Farm",
+            "to": "Village",
+            "bearing": 270,
+            "distance": 5
+          }
+        ],
+        "north": ["Farm", "Village"],
+        "angles": [
+          {
+            "at": "Farm",
+            "to": "Village"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "270 and 180"
+      }
     },
     {
       "ref": "bb03-tent-well",
@@ -410,7 +720,30 @@
       "solution_md": "Use the alternate angle at the other point and the $180^\\circ$ of the half circle. $225^\\circ$ is more than $180^\\circ$, so subtract: $225^\\circ - 180^\\circ = 45^\\circ$. The bearing is **$045^\\circ$**.\n\nAdding gives $405^\\circ$, more than a full turn, so it is not a bearing.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "Tent",
+        "legs": [
+          {
+            "from": "Tent",
+            "to": "Well",
+            "bearing": 225,
+            "distance": 5
+          }
+        ],
+        "north": ["Tent", "Well"],
+        "angles": [
+          {
+            "at": "Tent",
+            "to": "Well"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "225 and 180"
+      }
     },
     {
       "ref": "k-small-a",
@@ -423,7 +756,32 @@
       "solution_md": "$7^\\circ$ is less than $180^\\circ$, so add: $180^\\circ + 7^\\circ = 187^\\circ$. The $7^\\circ$ at $N$ comes from alternate angles.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "M",
+        "legs": [
+          {
+            "from": "M",
+            "to": "N",
+            "bearing": 7,
+            "distance": 5
+          }
+        ],
+        "north": ["M", "N"],
+        "angles": [
+          {
+            "at": "M",
+            "to": "N"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "N",
+        "to": "M"
+      }
     },
     {
       "ref": "k-small-b",
@@ -436,7 +794,32 @@
       "solution_md": "$12^\\circ$ is less than $180^\\circ$, so add: $180^\\circ + 12^\\circ = 192^\\circ$. The $12^\\circ$ at $H$ comes from alternate angles.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "G",
+        "legs": [
+          {
+            "from": "G",
+            "to": "H",
+            "bearing": 12,
+            "distance": 5
+          }
+        ],
+        "north": ["G", "H"],
+        "angles": [
+          {
+            "at": "G",
+            "to": "H"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "H",
+        "to": "G"
+      }
     },
     {
       "ref": "k-small-c",
@@ -449,7 +832,32 @@
       "solution_md": "$4^\\circ$ is less than $180^\\circ$, so add: $180^\\circ + 4^\\circ = 184^\\circ$. The $4^\\circ$ at $D$ comes from alternate angles.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "C",
+        "legs": [
+          {
+            "from": "C",
+            "to": "D",
+            "bearing": 4,
+            "distance": 5
+          }
+        ],
+        "north": ["C", "D"],
+        "angles": [
+          {
+            "at": "C",
+            "to": "D"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "D",
+        "to": "C"
+      }
     },
     {
       "ref": "k-nearly-full-a",
@@ -518,7 +926,29 @@
       "solution_md": "$310^\\circ$ is more than $180^\\circ$, so subtracting $180^\\circ$ is right: $130^\\circ$. $490^\\circ$ is more than a full turn, so it is not a bearing. $050^\\circ$ comes from $360^\\circ - 310^\\circ$, which does not point back. The two bearings are $180^\\circ$ apart, so the other one cannot be the same bearing.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "find the mistake", "alternate angles"]
+      "tags": ["level-2", "reasoning", "find the mistake", "alternate angles"],
+      "figure": {
+        "kind": "bearings",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 310,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the way back differs by 180"
+      }
     },
     {
       "ref": "bb04-mistake-tamer",
@@ -548,7 +978,30 @@
       "solution_md": "The north arrows at $A$ and $B$ are parallel, so alternate angles are equal and the two bearings differ by $180^\\circ$. $65^\\circ$ is less than $180^\\circ$, so add: $65^\\circ + 180^\\circ = 245^\\circ$.\n\nThe bearing of $A$ from $B$ is **$245^\\circ$**, so Yassin is wrong. $295^\\circ$ does not point back to $A$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "find the mistake", "alternate angles", "bearings"]
+      "tags": ["level-2", "reasoning", "find the mistake", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 65,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the way back differs by 180"
+      }
     },
     {
       "ref": "bb05-mistake-salma",
@@ -578,7 +1031,29 @@
       "solution_md": "The north arrows at $A$ and $B$ are parallel, so alternate angles are equal and the two bearings differ by $180^\\circ$. $290^\\circ$ is more than $180^\\circ$, so subtract: $290^\\circ - 180^\\circ = 110^\\circ$.\n\nThe bearing of $A$ from $B$ is **$110^\\circ$**, so Hana is wrong. $470^\\circ$ does not point back to $A$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "find the mistake", "alternate angles", "bearings"]
+      "tags": ["level-2", "reasoning", "find the mistake", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 290,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the way back differs by 180"
+      }
     },
     {
       "ref": "k-pair-a",
@@ -681,7 +1156,32 @@
       "solution_md": "$115^\\circ$ is less than $180^\\circ$, so add: $115^\\circ + 180^\\circ = 295^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles"]
+      "tags": ["level-1", "fluency", "alternate angles"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "X",
+        "legs": [
+          {
+            "from": "X",
+            "to": "Y",
+            "bearing": 115,
+            "distance": 5
+          }
+        ],
+        "north": ["X", "Y"],
+        "angles": [
+          {
+            "at": "X",
+            "to": "Y"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Y",
+        "to": "X"
+      }
     },
     {
       "ref": "k-x-under-b",
@@ -694,7 +1194,32 @@
       "solution_md": "$157^\\circ$ is less than $180^\\circ$, so add: $180^\\circ + 157^\\circ = 337^\\circ$. The $157^\\circ$ at $Q$ comes from alternate angles.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 157,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
     },
     {
       "ref": "e07-back-312",
@@ -733,7 +1258,32 @@
       "solution_md": "$8^\\circ$ is less than $180^\\circ$, so add: $180^\\circ + 8^\\circ = 188^\\circ$. The $8^\\circ$ at $S$ comes from alternate angles.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "R",
+        "legs": [
+          {
+            "from": "R",
+            "to": "S",
+            "bearing": 8,
+            "distance": 5
+          }
+        ],
+        "north": ["R", "S"],
+        "angles": [
+          {
+            "at": "R",
+            "to": "S"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "S",
+        "to": "R"
+      }
     },
     {
       "ref": "k-x-small-b",
@@ -746,7 +1296,32 @@
       "solution_md": "$15^\\circ$ is less than $180^\\circ$, so add: $180^\\circ + 15^\\circ = 195^\\circ$. The $15^\\circ$ at $U$ comes from alternate angles.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "alternate angles", "bearings"]
+      "tags": ["level-1", "fluency", "alternate angles", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "T",
+        "legs": [
+          {
+            "from": "T",
+            "to": "U",
+            "bearing": 15,
+            "distance": 5
+          }
+        ],
+        "north": ["T", "U"],
+        "angles": [
+          {
+            "at": "T",
+            "to": "U"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "U",
+        "to": "T"
+      }
     },
     {
       "ref": "k-x-pair-a",

@@ -219,6 +219,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(7, 9)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-3, 9],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "x": 2,
+            "style": "mirror",
+            "name": "x = 2"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (7, 9)"
       }
     },
     {
@@ -231,6 +260,34 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-6, 1)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -7,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 2,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [4, 1],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "x": -1,
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (-6, 1)"
       }
     },
     {
@@ -243,6 +300,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-2, -4)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 1,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [6, -4],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "x": 2,
+            "style": "mirror",
+            "name": "x = 2"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (-2, -4)"
       }
     },
     {

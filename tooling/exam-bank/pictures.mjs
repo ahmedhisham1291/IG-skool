@@ -5,8 +5,8 @@
 //   angle reflex?), t317 (see the right angle), t319, t338;
 // - a sketch has no room for the ratio at each angle, and a bare shape would say nothing: t084,
 //   t177, t224;
-// - they are about points, areas or percentages in numbers, not about a drawn shape: t090, t092,
-//   t195 to t197, t199 to t203, t339, t343 to t346; t314 would show where the arcs cross.
+// - they are about points, areas or percentages in numbers, not about a drawn shape: t090,
+//   t195 to t197, t199 to t202, t339, t343, t344; t314 would show where the arcs cross.
 const LETTERS = 'ABCDEFGHIJKL';
 const says = (text) => ({ by_eye: text });
 const sketch = (rest) => ({ kind: 'shape', scale: 'sketch', ...rest });
@@ -21,6 +21,16 @@ const uneven = (n) =>
   Array.from({ length: n }, (_, i) =>
     onCircle(5, -90 - 180 / n + (360 / n) * (i + (i > 1 ? 0.28 * (i % 2 ? 1 : -1) : 0))),
   );
+/** A grid that holds the points, the origin and the image, which is not drawn. */
+function onGrid(shown, rest, hidden) {
+  const all = [[0, 0], ...shown, ...hidden];
+  const axis = (i) => ({
+    min: Math.min(...all.map((p) => p[i])) - 1,
+    max: Math.max(...all.map((p) => p[i])) + 1,
+    step: 1,
+  });
+  return { kind: 'grid', x: axis(0), y: axis(1), ...rest };
+}
 const rectangle = (width, height, lengths) =>
   sketch({ parts: [{ shape: 'rectangle', width, height }], lengths });
 /** The corners of a polygon and a line from the centre to each of them. The corners fix the angle, so none is marked. */
@@ -66,6 +76,17 @@ const PICTURES = {
       round: [{ part: 0, show: 'radius' }],
     }),
     c: says(`one turn is 2*pi*${r} cm`),
+  }),
+  t092: ([p, x]) => ({
+    f: onGrid(
+      [p],
+      {
+        points: [{ at: p, name: 'P' }],
+        lines: [{ x, style: 'mirror', ...(x > 0 ? { name: `x = ${x}` } : {}) }],
+      },
+      [[2 * x - p[0], p[1]]],
+    ),
+    c: says(`the image is (${2 * x - p[0]}, ${p[1]})`),
   }),
   t123: ([k]) => ({
     f: sketch({

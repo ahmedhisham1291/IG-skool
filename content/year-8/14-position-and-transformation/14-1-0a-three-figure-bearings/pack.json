@@ -126,7 +126,33 @@
       "solution_md": "A bearing is the angle clockwise from north, so the bearing is $117^\\circ$. Taking it from $360^\\circ$ to get $243^\\circ$ is wrong: that is for an angle measured anticlockwise.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "measuring"]
+      "tags": ["level-1", "fluency", "bearings", "measuring"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 117,
+            "distance": 5
+          }
+        ],
+        "north": ["A"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "A",
+        "to": "B"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-clockwise-a",
@@ -139,7 +165,33 @@
       "solution_md": "The angle is measured from north, clockwise, at $K$. That is the bearing: $246^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "measuring", "bearings"]
+      "tags": ["level-1", "fluency", "measuring", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "K",
+        "legs": [
+          {
+            "from": "K",
+            "to": "L",
+            "bearing": 246,
+            "distance": 5
+          }
+        ],
+        "north": ["K"],
+        "angles": [
+          {
+            "at": "K",
+            "to": "L"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "K",
+        "to": "L"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-clockwise-b",
@@ -654,7 +706,46 @@
       "solution_md": "The walk from the park starts at the park, so use the angle measured there: $131^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "context", "bearings"]
+      "tags": ["level-2", "reasoning", "context", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "start": "School",
+        "legs": [
+          {
+            "from": "School",
+            "to": "Park",
+            "bearing": 58,
+            "distance": 6
+          },
+          {
+            "from": "Park",
+            "to": "Bakery",
+            "bearing": 131,
+            "distance": 6
+          },
+          {
+            "from": "Bakery",
+            "to": "Club",
+            "bearing": 242,
+            "distance": 6
+          }
+        ],
+        "north": ["School", "Park", "Bakery"],
+        "angles": [
+          {
+            "at": "School",
+            "to": "Park"
+          },
+          {
+            "at": "Park",
+            "to": "Bakery"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the angle at the start of the leg"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-route-b",
@@ -667,7 +758,50 @@
       "solution_md": "The walk from the river starts at the river, so use the angle measured there: $281^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "context", "bearings"]
+      "tags": ["level-2", "reasoning", "context", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "start": "Tent",
+        "legs": [
+          {
+            "from": "Tent",
+            "to": "Hill",
+            "bearing": 37,
+            "distance": 6
+          },
+          {
+            "from": "Hill",
+            "to": "River",
+            "bearing": 164,
+            "distance": 6
+          },
+          {
+            "from": "River",
+            "to": "Bridge",
+            "bearing": 281,
+            "distance": 2.5
+          }
+        ],
+        "north": ["Tent", "Hill", "River"],
+        "angles": [
+          {
+            "at": "Tent",
+            "to": "Hill"
+          },
+          {
+            "at": "Hill",
+            "to": "River"
+          },
+          {
+            "at": "River",
+            "to": "Bridge"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the angle at the start of the leg"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-route-c",
@@ -680,7 +814,50 @@
       "solution_md": "The walk from the gate starts at the gate, so use the angle measured there: $112^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "context", "bearings"]
+      "tags": ["level-2", "reasoning", "context", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "start": "Gate",
+        "legs": [
+          {
+            "from": "Gate",
+            "to": "Cafe",
+            "bearing": 112,
+            "distance": 6
+          },
+          {
+            "from": "Cafe",
+            "to": "Pool",
+            "bearing": 206,
+            "distance": 6
+          },
+          {
+            "from": "Pool",
+            "to": "Garden",
+            "bearing": 319,
+            "distance": 2.5
+          }
+        ],
+        "north": ["Gate", "Cafe", "Pool"],
+        "angles": [
+          {
+            "at": "Gate",
+            "to": "Cafe"
+          },
+          {
+            "at": "Cafe",
+            "to": "Pool"
+          },
+          {
+            "at": "Pool",
+            "to": "Garden"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the angle at the start of the leg"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-steps-a",
@@ -822,7 +999,33 @@
       "solution_md": "The angle is clockwise from north, so it is the bearing: $084^\\circ$, with three figures.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "bearings", "measuring"]
+      "tags": ["level-1", "fluency", "bearings", "measuring"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "F",
+        "legs": [
+          {
+            "from": "F",
+            "to": "G",
+            "bearing": 84,
+            "distance": 5
+          }
+        ],
+        "north": ["F"],
+        "angles": [
+          {
+            "at": "F",
+            "to": "G"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "F",
+        "to": "G"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-clockwise-x",
@@ -835,7 +1038,33 @@
       "solution_md": "The angle is measured from north, clockwise, at $V$. That is the bearing: $096^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "measuring", "bearings"]
+      "tags": ["level-1", "fluency", "measuring", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "V",
+        "legs": [
+          {
+            "from": "V",
+            "to": "W",
+            "bearing": 96,
+            "distance": 5
+          }
+        ],
+        "north": ["V"],
+        "angles": [
+          {
+            "at": "V",
+            "to": "W"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "V",
+        "to": "W"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-x-route-a",
@@ -848,7 +1077,46 @@
       "solution_md": "The walk from the market starts at the market, so use the angle measured there: $158^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "context", "bearings"]
+      "tags": ["level-2", "reasoning", "context", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "start": "Club",
+        "legs": [
+          {
+            "from": "Club",
+            "to": "Market",
+            "bearing": 73,
+            "distance": 6
+          },
+          {
+            "from": "Market",
+            "to": "Station",
+            "bearing": 158,
+            "distance": 6
+          },
+          {
+            "from": "Station",
+            "to": "School",
+            "bearing": 264,
+            "distance": 6
+          }
+        ],
+        "north": ["Club", "Market", "Station"],
+        "angles": [
+          {
+            "at": "Club",
+            "to": "Market"
+          },
+          {
+            "at": "Market",
+            "to": "Station"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the angle at the start of the leg"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-x-route-b",
@@ -861,7 +1129,50 @@
       "solution_md": "The walk from the lake starts at the lake, so use the angle measured there: $199^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "context", "bearings"]
+      "tags": ["level-2", "reasoning", "context", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "start": "Farm",
+        "legs": [
+          {
+            "from": "Farm",
+            "to": "Lake",
+            "bearing": 46,
+            "distance": 6
+          },
+          {
+            "from": "Lake",
+            "to": "Hut",
+            "bearing": 199,
+            "distance": 6
+          },
+          {
+            "from": "Hut",
+            "to": "Road",
+            "bearing": 327,
+            "distance": 2.5
+          }
+        ],
+        "north": ["Farm", "Lake", "Hut"],
+        "angles": [
+          {
+            "at": "Farm",
+            "to": "Lake"
+          },
+          {
+            "at": "Lake",
+            "to": "Hut"
+          },
+          {
+            "at": "Hut",
+            "to": "Road"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the angle at the start of the leg"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-first-walk-xa",
