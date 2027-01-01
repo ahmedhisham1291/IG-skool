@@ -588,6 +588,39 @@
         "form": "simplest",
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 18,
+              "height": 5,
+              "apex": 0
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "4y"
+          },
+          {
+            "of": "CA",
+            "text": "y"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 4y times y = 2y^2"
       }
     },
     {
@@ -603,6 +636,39 @@
         "form": "simplest",
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 18,
+              "height": 5,
+              "apex": 0
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "10y"
+          },
+          {
+            "of": "CA",
+            "text": "y"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 10y times y = 5y^2"
       }
     },
     {
@@ -618,6 +684,39 @@
         "form": "simplest",
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 18,
+              "height": 5,
+              "apex": 0
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "14y"
+          },
+          {
+            "of": "CA",
+            "text": "y"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 14y times y = 7y^2"
       }
     },
     {
@@ -1142,6 +1241,28 @@
       "answer_key": {
         "value": 61.75,
         "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 6
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "upper bounds 9.5 and 6.5"
       }
     },
     {
@@ -1155,6 +1276,28 @@
       "answer_key": {
         "value": 69.75,
         "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 15,
+            "height": 4
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "upper bounds 15.5 and 4.5"
       }
     },
     {
@@ -1168,6 +1311,28 @@
       "answer_key": {
         "value": 137.75,
         "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 14,
+            "height": 9
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "upper bounds 14.5 and 9.5"
       }
     },
     {

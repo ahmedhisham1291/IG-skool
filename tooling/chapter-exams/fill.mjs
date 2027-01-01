@@ -261,7 +261,12 @@ if (process.argv[1] === import.meta.filename) {
     stale += 1;
     if (check) console.error(`${chapter.file} lacks ${lacks.length} questions, or its size is old`);
     else {
-      writeFileSync(chapter.file, `${JSON.stringify(examOf(chapter, kinds), null, 2)}\n`);
+      const next = examOf(chapter, kinds);
+      // A question that only reads differently keeps its place: the slots stay as they are.
+      const inExam = new Set((chapter.exam?.items ?? []).map((i) => i.ref));
+      const settled = fits(chapter) && lacks.every((ref) => inExam.has(ref));
+      const items = settled ? chapter.exam.items : next.items;
+      writeFileSync(chapter.file, `${JSON.stringify({ ...next, items }, null, 2)}\n`);
       files.push(chapter.file);
     }
   }

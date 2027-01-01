@@ -109,13 +109,17 @@ export function lessonPacks() {
     .filter(({ pack }) => pack.lesson.kind !== 'recap');
 }
 
+/** The same text and the same picture. The key may differ: withSkillKeys() adds to it. */
+const same = (a, b) =>
+  a?.stem_md === b.stem_md && JSON.stringify(a.figure) === JSON.stringify(b.figure);
+
 /** What a quiz lacks: a question of the bank, or one that differs from it. */
 export function missing(pack, kinds) {
   const inQuiz = new Set((pack.quiz?.questions ?? []).map((i) => i.ref));
   const byRef = new Map(pack.questions.map((q) => [q.ref, q]));
   return kinds
     .flat()
-    .filter((q) => !inQuiz.has(q.ref) || byRef.get(q.ref)?.stem_md !== q.stem_md)
+    .filter((q) => !inQuiz.has(q.ref) || !same(byRef.get(q.ref), q))
     .map((q) => q.ref);
 }
 
@@ -140,7 +144,14 @@ if (process.argv[1] === import.meta.filename) {
       }));
       if (missing(pack, kinds).length === 0 && poolReport(items, 'quiz').problems.length === 0)
         continue;
-      writeFileSync(file, `${JSON.stringify(filled(pack, key, kinds), null, 2)}\n`);
+      const inQuiz = new Set(items.map((i) => i.ref));
+      const next = filled(pack, key, kinds);
+      // A question that only reads differently keeps its place: the slots stay as they are.
+      const settled =
+        kinds.flat().every((q) => inQuiz.has(q.ref)) &&
+        poolReport(items, 'quiz').problems.length === 0;
+      const { lesson, quiz } = settled ? pack : next;
+      writeFileSync(file, `${JSON.stringify({ ...next, lesson, quiz }, null, 2)}\n`);
       written.push(file);
     }
     if (written.length > 0)

@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { templates } from './lib.mjs';
+import { withPicture } from './pictures.mjs';
 import { trainingSet } from './training-sets.mjs';
 
 const YEAR = path.resolve(import.meta.dirname, '..', '..', 'content', 'year-8');
@@ -204,7 +205,7 @@ export const folderOf = (n) => `${200 + n}-final-exam-training-${n}`;
 /** Every template of the bank, in its order. */
 export async function bankTemplates() {
   for (const bank of BANKS) await import(`./bank/${bank}.mjs`);
-  return templates();
+  return templates().map(withPicture);
 }
 export async function build() {
   return plan(await bankTemplates()).map((e, i) => examFile(e, i + 1));

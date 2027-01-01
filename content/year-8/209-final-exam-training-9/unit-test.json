@@ -1130,6 +1130,23 @@
         "accepted": ["20pi"],
         "form": "in_terms_of_pi",
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 13
+          },
+          {
+            "shape": "circle",
+            "radius": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*pi*13 - 2*pi*3 = 20*pi"
       }
     },
     {
@@ -1144,6 +1161,23 @@
         "accepted": ["14pi"],
         "form": "in_terms_of_pi",
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 15
+          },
+          {
+            "shape": "circle",
+            "radius": 8
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*pi*15 - 2*pi*8 = 14*pi"
       }
     },
     {
@@ -1158,6 +1192,23 @@
         "accepted": ["10pi"],
         "form": "in_terms_of_pi",
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 14
+          },
+          {
+            "shape": "circle",
+            "radius": 9
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*pi*14 - 2*pi*9 = 10*pi"
       }
     },
     {
@@ -1338,6 +1389,35 @@
       "answer_key": {
         "value": 118,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.913, -4.619],
+              [1.913, -4.619],
+              [4.091, -2.875],
+              [4.091, 2.875],
+              [2.875, 4.091],
+              [-2.875, 4.091],
+              [-4.091, 2.875],
+              [-4.091, -2.875]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "HAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8 sides, one interior angle x"
       }
     },
     {
@@ -1351,6 +1431,32 @@
       "answer_key": {
         "value": 108,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.939, -4.045],
+              [2.939, -4.045],
+              [4.996, -0.188],
+              [-1.723, 4.694],
+              [-3.931, 3.089]
+            ],
+            "names": ["A", "B", "C", "D", "E"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "EAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 sides, one interior angle x"
       }
     },
     {
@@ -1364,6 +1470,39 @@
       "answer_key": {
         "value": 150,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-1.294, -4.83],
+              [1.294, -4.83],
+              [2.981, -4.014],
+              [4.967, -0.575],
+              [4.967, 0.575],
+              [2.981, 4.014],
+              [1.986, 4.589],
+              [-1.986, 4.589],
+              [-2.981, 4.014],
+              [-4.967, 0.575],
+              [-4.967, -0.575],
+              [-2.981, -4.014]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "LAB",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "12 sides, one interior angle x"
       }
     },
     {

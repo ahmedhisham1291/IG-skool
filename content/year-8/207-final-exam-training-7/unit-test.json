@@ -144,6 +144,39 @@
         "form": "simplest",
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 18,
+              "height": 5,
+              "apex": 0
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "6y"
+          },
+          {
+            "of": "CA",
+            "text": "y"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 6y times y = 3y^2"
       }
     },
     {
@@ -159,6 +192,39 @@
         "form": "simplest",
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 18,
+              "height": 5,
+              "apex": 0
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "8y"
+          },
+          {
+            "of": "CA",
+            "text": "y"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 8y times y = 4y^2"
       }
     },
     {
@@ -174,6 +240,39 @@
         "form": "simplest",
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 18,
+              "height": 5,
+              "apex": 0
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "12y"
+          },
+          {
+            "of": "CA",
+            "text": "y"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 12y times y = 6y^2"
       }
     },
     {
@@ -840,6 +939,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(4, 7)"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 5,
+            "names": ["B", "C", "D", "A"]
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": "BD",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "M is in the middle of BD, so also of AC"
       }
     },
     {
@@ -852,6 +980,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-1, 8)"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 5,
+            "names": ["B", "C", "D", "A"]
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": "BD",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "M is in the middle of BD, so also of AC"
       }
     },
     {
@@ -864,6 +1021,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(4, 1)"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 5,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": "BD",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "M is in the middle of BD, so also of AC"
       }
     },
     {
@@ -1157,6 +1343,23 @@
         "accepted": ["8pi"],
         "form": "in_terms_of_pi",
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 11
+          },
+          {
+            "shape": "circle",
+            "radius": 7
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*pi*11 - 2*pi*7 = 8*pi"
       }
     },
     {
@@ -1171,6 +1374,23 @@
         "accepted": ["14pi"],
         "form": "in_terms_of_pi",
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 12
+          },
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*pi*12 - 2*pi*5 = 14*pi"
       }
     },
     {
@@ -1185,6 +1405,23 @@
         "accepted": ["18pi"],
         "form": "in_terms_of_pi",
         "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 13
+          },
+          {
+            "shape": "circle",
+            "radius": 4
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*pi*13 - 2*pi*4 = 18*pi"
       }
     },
     {

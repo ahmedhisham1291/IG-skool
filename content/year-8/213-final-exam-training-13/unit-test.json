@@ -346,6 +346,26 @@
       "answer_key": {
         "value": 9,
         "units": ["planes"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [-1.148, -2.772],
+            [1.148, -2.772],
+            [2.772, -1.148],
+            [2.772, 1.148],
+            [1.148, 2.772],
+            [-1.148, 2.772],
+            [-2.772, 1.148],
+            [-2.772, -1.148]
+          ],
+          "length": 8
+        }
+      },
+      "figure_check": {
+        "by_eye": "8 planes along the prism and one across it"
       }
     },
     {
@@ -359,6 +379,21 @@
       "answer_key": {
         "value": 4,
         "units": ["planes"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [-2.598, -1.5],
+            [2.598, -1.5],
+            [0, 3]
+          ],
+          "length": 8
+        }
+      },
+      "figure_check": {
+        "by_eye": "3 planes along the prism and one across it"
       }
     },
     {
@@ -475,6 +510,45 @@
       "answer_key": {
         "value": 60,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.939, -4.045],
+              [2.939, -4.045],
+              [4.996, -0.188],
+              [-1.723, 4.694],
+              [-3.931, 3.089]
+            ],
+            "names": ["A", "B", "C", "D", "E"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5 sides, one exterior angle x"
       }
     },
     {
@@ -488,6 +562,44 @@
       "answer_key": {
         "value": 96,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-3.536, -3.536],
+              [3.536, -3.536],
+              [4.704, 1.694],
+              [-4.704, 1.694]
+            ],
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4 sides, one exterior angle x"
       }
     },
     {
@@ -501,6 +613,46 @@
       "answer_key": {
         "value": 70,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.5, -4.33],
+              [2.5, -4.33],
+              [4.787, -1.445],
+              [1.142, 4.868],
+              [-1.142, 4.868],
+              [-4.787, -1.445]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F"]
+          }
+        ],
+        "points": [
+          {
+            "name": "X",
+            "on": "AB",
+            "ratio": 1.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "X"
+          }
+        ],
+        "angles": [
+          {
+            "at": "XBC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 sides, one exterior angle x"
       }
     },
     {
