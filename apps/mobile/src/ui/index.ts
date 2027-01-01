@@ -34,6 +34,7 @@ export {
 export { RemoteImage, type RemoteImageProps } from './components/RemoteImage';
 export { Row, type RowProps } from './components/Row';
 export { Screen, type ScreenProps } from './components/Screen';
+export { ScrollTarget } from './components/ScrollTarget';
 export { Segmented, type SegmentedOption, type SegmentedProps } from './components/Segmented';
 export { Sheet, type SheetProps } from './components/Sheet';
 export { Skeleton, SkeletonGroup, SkeletonRow, SkeletonText } from './components/Skeleton';
