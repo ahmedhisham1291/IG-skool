@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Writing expressions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Writing expressions<small>Level 7, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A letter for a number you do not know',
+          intro: 'Write a letter for a number that you do not know, and go on.',
+          chain: [
+            {
+              q: 'A jar holds *n* shells. You take 7 out.',
+              letter: 'n',
+              ops: ['+ 7', '7 −', '− 7'],
+              way: [2],
+              see: ['*n* − 7'],
+              no: {
+                '+ 7': 'That puts 7 more in.',
+                '7 −': 'That starts with 7. Here you start with *n*.',
+              },
+              ok: 'There are *n* − 7 shells left. It stays like that, because you do not know *n*.',
+            },
+            {
+              q: 'Think of a number *x*. Multiply it by 8, then add 3.',
+              letter: 'x',
+              ops: ['+ 3', '× 8', '+ 8'],
+              way: [1, 0],
+              see: ['8*x*', '8*x* + 3'],
+              no: { '+ 8': 'Multiply means times, not plus.' },
+              ok: '8 × *x* is written 8*x*: the number first, and no × sign.',
+            },
+            {
+              q: 'Think of a number *y*. Divide it by 9, then subtract 2.',
+              letter: 'y',
+              ops: ['− 2', '× 9', '÷ 9'],
+              way: [2, 0],
+              see: ['[[*y*/9]]', '[[*y*/9]] − 2'],
+              no: { '× 9': 'Divide means that you share.' },
+              ok: '*y* ÷ 9 is written as a fraction.',
+            },
+            {
+              q: 'Think of a number *m*. Multiply it by 4. Then take the result away from 30.',
+              letter: 'm',
+              ops: ['− 30', '× 4', '30 −'],
+              way: [1, 2],
+              see: ['4*m*', '30 − 4*m*'],
+              no: { '− 30': 'That takes 30 away from 4*m*. Here you start with 30.' },
+              ok: '30 − 4*m*. What you take away stands after the minus.',
+            },
+          ],
+          work: [
+            {
+              q: 'Look at 7*n* + 2. Name its parts.',
+              parts: ['The coefficient of *n* is ', 7, '\nThe constant is ', 2],
+              why: [[[2, 7], 'The coefficient stands in front of the letter.']],
+              hint: 'The coefficient multiplies the letter. The constant stands alone.',
+              ok: '*n* is the variable. 7*n* and 2 are the two terms.',
+            },
+            {
+              q: 'Which one is an equation?',
+              options: ['6*n* + 1', '6*n* + 1 = 31', '6*n*'],
+              a: 1,
+              why: [
+                'There is no equals sign, so it is an expression.',
+                '',
+                'This is one term of an expression.',
+              ],
+              hint: 'Look for the equals sign.',
+              ok: 'An equation has an equals sign. An expression has none.',
+            },
+            {
+              q: 'A pen costs *p* dollars and a ruler costs *r* dollars. What do 3 pens and 1 ruler cost?',
+              options: ['3*pr*', '3*p* + *r*', '*p* + 3*r*'],
+              a: 1,
+              why: ['The two prices are added, not multiplied.', '', 'That is 1 pen and 3 rulers.'],
+              hint: 'First the pens: 3 × *p*.',
+              ok: '3*p* for the pens, plus *r* for the ruler.',
+            },
+          ],
+          practice: [
+            {
+              q: 'A tree is *h* metres high. Ten years later it is 6 metres higher. How high is it then?',
+              options: ['6*h*', '*h* + 6', '*h* − 6'],
+              a: 1,
+              why: ['That is 6 times as high.', '', 'That is 6 metres lower.'],
+              hint: 'A tree of 5 metres would be 11 metres high.',
+              ok: '6 metres higher: add 6.',
+            },
+            {
+              q: 'What does 3*m* − 10 say?',
+              options: [
+                'Subtract 10 from *m*, then triple it',
+                'Add 3 to *m*, then subtract 10',
+                'Triple *m*, then subtract 10',
+              ],
+              a: 2,
+              why: [
+                'Then the 3 would multiply the 10 too.',
+                '3*m* means 3 × *m*, not 3 + *m*.',
+                '',
+              ],
+              hint: 'Triple means × 3.',
+              ok: 'First 3 × *m*, then − 10.',
+            },
+            {
+              q: 'Write: 8 less than *d*.',
+              options: ['8 − *d*', '8*d*', '*d* − 8'],
+              a: 2,
+              why: ['That starts with 8 and takes *d* away.', 'That is 8 times *d*.', ''],
+              hint: 'With *d* = 20 it is 12.',
+              ok: 'Start with *d*, then take 8 away.',
+            },
+            {
+              q: 'Write: 5 more than three times *k*.',
+              parts: [3, '*k* + ', 5],
+              why: [
+                [[5, 3], 'The 3 multiplies *k*. The 5 is added.'],
+                [[8, 0], 'The 5 is added to 3*k*. It does not join the 3.'],
+              ],
+              hint: 'Three times *k* is 3*k*.',
+              ok: '3*k* + 5.',
+            },
+            {
+              q: 'Which ones are the same as 4*n* + 7?',
+              cols: 1,
+              options: ['7 + 4 × *n*', '7*n* + 4', '4 × *n* + 7', '11*n*', '7 + 4*n*'],
+              a: ['7 + 4 × *n*', '4 × *n* + 7', '7 + 4*n*'],
+              why: {
+                '7*n* + 4': 'Here the 7 multiplies *n*, not the 4.',
+                '11*n*': 'The 7 has no *n*, so it cannot join the 4*n*.',
+              },
+              hint: 'The 4 must multiply *n*, and the 7 is added.',
+              ok: 'They are equivalent: for each *n* they give the same number.',
+            },
+            {
+              q: 'Is 5 − 3*n* the same as 3*n* − 5?',
+              options: ['Yes', 'No'],
+              a: 1,
+              why: ['Try *n* = 1: 5 − 3 = 2, but 3 − 5 = −2.', ''],
+              hint: 'Put 1 in the place of *n*.',
+              ok: 'You can change the order of a plus, but not of a minus.',
+            },
+            {
+              q: 'You walk for *w* minutes, and then you ride a bus for *b* minutes. A student writes the whole time as *wb*. What is right?',
+              options: ['*w* × *b*', '*w* + *b*', '2*wb*'],
+              a: 1,
+              why: [
+                '*w* × *b* is the same as *wb*.',
+                '',
+                'The two times come one after the other, so add them.',
+              ],
+              hint: 'Try 5 minutes and 20 minutes.',
+              ok: '5 and 20 minutes are 25 minutes together, not 100.',
+            },
+            {
+              q: 'A song lasts *v* seconds. The next song is half as long. How long is it?',
+              options: ['*v* − 2', '[[*v*/2]]', '2*v*'],
+              a: 1,
+              why: ['That is 2 seconds shorter.', '', 'That is twice as long.'],
+              hint: 'With 200 seconds it is 100 seconds.',
+              ok: 'Half means ÷ 2. Twice means × 2.',
+            },
+            {
+              q: 'Write: 6 times *a*, multiplied by *b*.',
+              options: ['6*a* + *b*', '6 + *ab*', '6*ab*'],
+              a: 2,
+              why: ['*b* multiplies. It is not added.', 'The 6 multiplies too.', ''],
+              hint: '6 × *a* × *b*.',
+              ok: 'Three things multiplied are written side by side.',
+            },
+            {
+              q: 'Rope A is 7*x* cm long. Rope B is 4 cm longer than 2*x* cm. How much longer is A than B, if A is the longer one?',
+              options: ['7*x* − (2*x* + 4)', '7*x* − 2*x* + 4', '(2*x* + 4) − 7*x*'],
+              a: 0,
+              why: [
+                '',
+                'Here the 4 is added. You must take all of B away.',
+                'That is B take away A.',
+              ],
+              hint: 'B is 2*x* + 4. Take all of it away.',
+              ok: 'The bracket shows that all of B goes away.',
+            },
+          ],
+          end: 'You can write words as an expression.',
+          how: [
+            'For every question',
+            'Start with the letter.',
+            'Follow the words one by one.',
+            'Try it with an easy number.',
+          ],
+          words: [
+            ['Variable, unknown', 'A letter for a number that you do not know'],
+            ['Expression', 'Letters and numbers, no equals sign'],
+            ['Equation', 'It has an equals sign'],
+            ['Coefficient', 'The number in front of the letter'],
+            ['Constant', 'A number that stays the same, such as 5 or π'],
+            ['Equivalent', 'The same for every number'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.chainStep(
+                {
+                  id: 'chain',
+                  tab: 'Machine',
+                  how: [
+                    'What to look for',
+                    'The letter goes in at the left.',
+                    'Each word is one step.',
+                    'The expression comes out.',
+                  ],
+                },
+                DATA.chain,
+              ),
+              {
+                id: 'work',
+                tab: 'Names',
+                how: [
+                  'Three steps',
+                  'Is there an equals sign?',
+                  'Which number multiplies the letter?',
+                  'Which number stands alone?',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

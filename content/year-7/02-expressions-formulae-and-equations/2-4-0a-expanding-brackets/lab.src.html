@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Expanding brackets lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Expanding brackets<small>Level 7, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Every term gets its turn',
+          intro: 'To expand a bracket, multiply each term inside by the number outside.',
+          boxes: [
+            {
+              q: 'Fill both boxes: 7 times each part.',
+              eq: ['7(*n* + 4)', '7(*n* + 4) = 7*n* + 28'],
+              side: '7',
+              top: ['*n*', '+ 4'],
+              in: ['7*n*', '+ 28'],
+              asks: [
+                [
+                  'in0',
+                  [
+                    ['*n* + 7', 'Multiply: 7 times *n*.'],
+                    ['7*n*', ''],
+                    ['11*n*', 'The 4 has its own box.'],
+                  ],
+                ],
+                [
+                  'in1',
+                  [
+                    ['+ 11', 'Multiply, do not add.'],
+                    ['+ 4', 'The 7 multiplies the 4 too.'],
+                    ['+ 28', ''],
+                  ],
+                ],
+              ],
+              ok: 'Two boxes, two products: 7*n* and 28.',
+            },
+            {
+              q: 'Now there is a minus in the bracket.',
+              eq: ['5(3*c* − 8)', '5(3*c* − 8) = 15*c* − 40'],
+              side: '5',
+              top: ['3*c*', '− 8'],
+              in: ['15*c*', '− 40'],
+              asks: [
+                [
+                  'in0',
+                  [
+                    ['8*c*', '5 × 3, not 5 + 3.'],
+                    ['15*c*', ''],
+                    ['53*c*', 'Multiply 5 by 3.'],
+                  ],
+                ],
+                [
+                  'in1',
+                  [
+                    ['− 40', ''],
+                    ['+ 40', 'The 8 is taken away, so 5 times 8 is taken away.'],
+                    ['− 13', '5 × 8, not 5 + 8.'],
+                  ],
+                ],
+              ],
+              ok: '5 × 3*c* = 15*c*, and 5 × 8 = 40 is taken away.',
+            },
+            {
+              q: 'Here the number comes first.',
+              eq: ['2(9 − 6*y*)', '2(9 − 6*y*) = 18 − 12*y*'],
+              side: '2',
+              top: ['9', '− 6*y*'],
+              in: ['18', '− 12*y*'],
+              asks: [
+                [
+                  'in0',
+                  [
+                    ['18', ''],
+                    ['11', '2 × 9, not 2 + 9.'],
+                    ['18*y*', 'The 9 has no letter.'],
+                  ],
+                ],
+                [
+                  'in1',
+                  [
+                    ['− 12', 'The letter stays.'],
+                    ['− 8*y*', '2 × 6, not 2 + 6.'],
+                    ['− 12*y*', ''],
+                  ],
+                ],
+              ],
+              ok: '18 − 12*y*. The order stays as it was.',
+            },
+          ],
+          work: [
+            {
+              q: 'Expand 4(*w* + 9).',
+              parts: [4, '*w* + ', 36],
+              why: [
+                [[4, 9], 'The 4 multiplies the 9 too.'],
+                [[4, 13], '4 × 9, not 4 + 9.'],
+                [[1, 36], 'The 4 multiplies *w* too.'],
+              ],
+              hint: '4 × *w* and 4 × 9.',
+              ok: '4*w* + 36.',
+            },
+            {
+              q: 'Expand 3(5*a* + 2*b* − 7).',
+              parts: [15, '*a* + ', 6, '*b* − ', 21],
+              why: [
+                [[15, 2, 7], 'The 3 multiplies all three terms.'],
+                [[15, 6, 7], 'The 3 multiplies the 7 too.'],
+                [[8, 5, 10], 'Multiply, do not add.'],
+              ],
+              hint: 'Three terms in the bracket: three products.',
+              ok: '3 × 5*a*, 3 × 2*b* and 3 × 7.',
+            },
+            {
+              q: 'Expand and simplify 6(*x* + 3) − 5.',
+              parts: ['6*x* + ', 18, ' − 5\n= ', 6, '*x* + ', 13],
+              why: [
+                [[3, 6, -2], 'The 6 multiplies the 3 too.'],
+                [[18, 6, 23], 'The 5 is taken away.'],
+              ],
+              neg: true,
+              hint: 'First the bracket. Then 18 − 5.',
+              ok: 'Only the numbers go together: 18 − 5 = 13.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the two missing numbers.',
+              parts: [8, '(*e* − 6) = 8*e* − ', 48],
+              why: [
+                [[8, 6], 'The 8 multiplies the 6 too.'],
+                [[8, 14], '8 × 6, not 8 + 6.'],
+                [[1, 48], 'What times *e* is 8*e*?'],
+              ],
+              hint: 'What times *e* is 8*e*?',
+              ok: '8 × *e* = 8*e* and 8 × 6 = 48.',
+            },
+            {
+              q: 'Expand 5(6 + *f*).',
+              parts: [30, ' + ', 5, '*f*'],
+              why: [
+                [[30, 1], 'The 5 multiplies *f* too.'],
+                [[11, 5], '5 × 6, not 5 + 6.'],
+                [[5, 30], 'The 6 comes first, so the plain number comes first.'],
+              ],
+              hint: '5 × 6 and 5 × *f*.',
+              ok: '30 + 5*f*.',
+            },
+            {
+              q: 'Expand 9(4*h* + 5).',
+              parts: [36, '*h* + ', 45],
+              why: [
+                [[13, 14], 'Multiply, do not add.'],
+                [[36, 5], 'The 9 multiplies the 5 too.'],
+              ],
+              hint: '9 × 4*h* and 9 × 5.',
+              ok: '36*h* + 45.',
+            },
+            {
+              q: 'Expand and simplify 2(*a* + 5) + 3(*a* + 1).',
+              parts: [5, '*a* + ', 13],
+              why: [
+                [[5, 6], 'The numbers outside multiply 5 and 1 too.'],
+                [[2, 13], 'Each bracket has its own *a* term: 2*a* and 3*a*.'],
+              ],
+              hint: '2*a* + 10 + 3*a* + 3.',
+              ok: '2*a* + 3*a* and 10 + 3.',
+            },
+            {
+              q: 'A student writes 2(8 − 3*x*) = 16 − 6*x* = 10*x*. Where is the mistake?',
+              options: [
+                '2 × 8 is not 16',
+                'It must be 16 + 6*x*',
+                '16 and 6*x* are not like terms',
+              ],
+              a: 2,
+              why: ['2 × 8 = 16 is right.', 'The minus stays a minus.', ''],
+              hint: 'Look at the last step.',
+              ok: '16 − 6*x* is finished. The 16 has no *x*.',
+            },
+            {
+              q: 'Which ones are the same as 12*y* + 36?',
+              cols: 1,
+              options: [
+                '3(4*y* + 12)',
+                '6(2*y* + 36)',
+                '2(18 + 6*y*)',
+                '6(6 + 2*y*)',
+                '4(3*y* + 8)',
+              ],
+              a: ['3(4*y* + 12)', '2(18 + 6*y*)', '6(6 + 2*y*)'],
+              why: {
+                '6(2*y* + 36)': '6 × 36 = 216, not 36.',
+                '4(3*y* + 8)': '4 × 8 = 32, not 36.',
+              },
+              hint: 'Expand each one.',
+              ok: 'Different brackets can give the same expression.',
+            },
+            {
+              q: 'Do 3(2*t* − 9) and 3(9 − 2*t*) give the same?',
+              options: ['Yes, the order does not matter', 'No: 6*t* − 27 and 27 − 6*t*'],
+              a: 1,
+              why: ['You can change the order of a plus, but not of a minus.', ''],
+              hint: 'Expand both. Or try *t* = 5.',
+              ok: 'With *t* = 5 the first is 3 and the second is −3.',
+            },
+            {
+              q: 'The sides are in cm. Find the area and the perimeter of the rectangle.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [9, 0],
+                    [9, 4],
+                    [0, 4],
+                  ],
+                  text: [
+                    [0, '2x + 5'],
+                    [1, '6'],
+                  ],
+                },
+              ],
+              parts: ['Area: ', 12, '*x* + ', 30, '\nPerimeter: ', 4, '*x* + ', 22],
+              why: [
+                [[12, 5, 4, 22], 'The 6 multiplies the 5 too.'],
+                [[12, 30, 2, 11], 'Go all the way round: two long and two short sides.'],
+                [[12, 30, 4, 17], 'There are two long sides, so 2 × 5 as well.'],
+                [[12, 30, 4, 16], 'There are two short sides: 6 + 6.'],
+              ],
+              hint: 'Area: 6(2*x* + 5). Perimeter: 2 × (2*x* + 5) + 2 × 6.',
+              ok: '6(2*x* + 5) inside, and 4*x* + 10 + 12 all around.',
+            },
+            {
+              q: 'Expand and simplify 5(*p* + 4) + 3*p*.',
+              parts: [8, '*p* + ', 20],
+              why: [
+                [[8, 4], 'The 5 multiplies the 4 too.'],
+                [[5, 23], '5*p* and 3*p* are the like terms.'],
+                [[4, 20], 'The first term is 5*p*, not *p*.'],
+              ],
+              hint: '5*p* + 20 + 3*p*.',
+              ok: '5*p* + 3*p* = 8*p*.',
+            },
+            {
+              q: 'Expand and simplify 20 + 2(4*y* − 7).',
+              parts: [8, '*y* + ', 6],
+              why: [
+                [[88, -154], 'First the bracket, × 2. Then add 20.'],
+                [[8, 13], 'The 2 multiplies the 7 too.'],
+                [[8, 34], 'The 14 is taken away.'],
+              ],
+              neg: true,
+              hint: '20 + 8*y* − 14.',
+              ok: '20 − 14 = 6.',
+            },
+          ],
+          end: 'You can expand a bracket.',
+          how: [
+            'For every question',
+            'Multiply every term in the bracket.',
+            'Keep the signs.',
+            'Collect like terms at the end.',
+          ],
+          words: [
+            ['Bracket', 'What is inside belongs together'],
+            ['Expand', 'Multiply the bracket out'],
+            ['4(*n* + 3)', '4 × (*n* + 3)'],
+            ['≡', 'The same for every number'],
+            ['Simplify', 'Collect the like terms'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.boxStep(
+                {
+                  id: 'boxes',
+                  tab: 'Boxes',
+                  how: [
+                    'What to look for',
+                    'Each term in the bracket has a box.',
+                    'The number outside goes into every box.',
+                    'Look at the sign.',
+                  ],
+                },
+                DATA.boxes,
+              ),
+              {
+                id: 'work',
+                tab: 'Expand',
+                how: [
+                  'Three steps',
+                  'Count the terms in the bracket.',
+                  'Multiply each one.',
+                  'Collect what is alike.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

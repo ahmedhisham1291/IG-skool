@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Inequalities lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Inequalities<small>Level 7, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with intervals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Many numbers fit',
+          intro: 'An inequality says: greater than, or less than. Many numbers fit.',
+          rays: [
+            {
+              q: 'Show *x* > 6.',
+              letter: 'x',
+              from: 2,
+              to: 11,
+              start: { at: 4, in: false, dir: -1 },
+              want: { at: 6, in: false, dir: 1 },
+              ok: 'The circle stays open: 6 is not greater than 6.',
+            },
+            {
+              q: 'Show *y* < 1.',
+              letter: 'y',
+              from: -5,
+              to: 4,
+              start: { at: -1, in: false, dir: 1 },
+              want: { at: 1, in: false, dir: -1 },
+              ok: 'Less than 1 is to the left. The arrow goes on and on.',
+            },
+            {
+              q: 'Show *n* > −6.',
+              letter: 'n',
+              from: -9,
+              to: 0,
+              start: { at: -4, in: false, dir: -1 },
+              want: { at: -6, in: false, dir: 1 },
+              ok: '−5 is greater than −6, so the arrow goes to the right.',
+            },
+          ],
+          work: [
+            {
+              q: 'Which words say *x* < 17?',
+              options: ['*x* is greater than 17', '*x* is less than 17', '17 is less than *x*'],
+              a: 1,
+              why: [
+                'The point of < is on the side of the smaller one.',
+                '',
+                'Then *x* would be the greater one.',
+              ],
+              hint: 'The open side of the sign is at the greater number.',
+              ok: '< means: is less than.',
+            },
+            {
+              q: 'What does this line show?',
+              pic: ['line', { from: -8, to: 1, rays: [{ at: -4, in: false, dir: 1 }] }],
+              options: ['*x* < −4', '*x* > −4', '*x* > 4'],
+              a: 1,
+              why: ['The arrow goes to the greater numbers.', '', 'The circle is at −4, not at 4.'],
+              hint: 'Where is the circle? Which way does the arrow go?',
+              ok: 'The numbers to the right of −4 are greater than −4.',
+            },
+            {
+              q: 'Look at *y* > 11. Write the smallest integer that fits, and the next two.',
+              parts: [12, ', ', 13, ', ', 14, ', …'],
+              why: [
+                [[11, 12, 13], '11 is not greater than 11.'],
+                [[10, 9, 8], 'Greater numbers are on the right.'],
+              ],
+              hint: 'Is 11 greater than 11?',
+              ok: 'The three dots … say that the list goes on for ever.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write as an inequality: *p* is greater than −4.',
+              options: ['*p* < −4', '*p* > 4', '*p* > −4'],
+              a: 2,
+              why: ['That is less than −4.', 'The minus is missing.', ''],
+              hint: 'Greater than: >.',
+              ok: '*p* > −4.',
+            },
+            {
+              q: 'The circle is between two integers. What does this line show?',
+              pic: ['line', { from: -2, to: 7, rays: [{ at: 2.5, in: false, dir: -1 }] }],
+              options: ['*x* > 2.5', '*x* < 2', '*x* < 2.5'],
+              a: 2,
+              why: [
+                'The arrow goes to the smaller numbers.',
+                'The circle is in the middle of 2 and 3.',
+                '',
+              ],
+              hint: 'What is in the middle of 2 and 3?',
+              ok: '2.5 is in the middle of 2 and 3. Left means less.',
+            },
+            {
+              q: 'Which numbers fit *x* < 0?',
+              options: ['0', '−1', '4', '−0.5', '−20'],
+              a: ['−1', '−0.5', '−20'],
+              why: { 0: '0 is not less than 0.', 4: '4 is greater than 0.' },
+              hint: 'Less than 0: left of 0.',
+              ok: 'Decimals fit too, not only integers.',
+            },
+            {
+              q: 'What is the largest integer that fits *n* < 15?',
+              parts: [14, ''],
+              why: [
+                [[15], '15 is not less than 15.'],
+                [[16], '16 is greater than 15.'],
+                [[14.9], 'An integer is a whole number.'],
+              ],
+              hint: 'Is 15 less than 15?',
+              ok: '14 is the first integer below 15.',
+            },
+            {
+              q: 'What is the largest integer that fits *n* < −8?',
+              neg: true,
+              parts: [-9, ''],
+              why: [
+                [[-7], '−7 is greater than −8.'],
+                [[-8], '−8 is not less than −8.'],
+                [[9], 'It must be to the left of −8.'],
+              ],
+              hint: 'Go to the left of −8.',
+              ok: '−9, and then −10, −11 and so on.',
+            },
+            {
+              q: 'What is the smallest integer that fits *y* > 3.4?',
+              parts: [4, ''],
+              why: [
+                [[3], '3 is less than 3.4.'],
+                [[5], '4 fits too, and it is smaller.'],
+                [[3.5], 'An integer is a whole number.'],
+              ],
+              hint: 'The first whole number to the right of 3.4.',
+              ok: '4 is greater than 3.4, and 3 is not.',
+            },
+            {
+              q: 'Which list fits *m* < −2.5?',
+              options: ['−2, −3, −4, …', '−3, −4, −5, …', '−2, −1, 0, …'],
+              a: 1,
+              why: ['−2 is greater than −2.5.', '', 'These are all greater than −2.5.'],
+              hint: 'Is −2 to the left or to the right of −2.5?',
+              ok: '−3 is the largest integer below −2.5.',
+            },
+            {
+              q: 'A student says: “The integers that fit *x* > 20 are 20, 21 and 22.” What is right?',
+              options: ['20, 21, 22, …', '21, 22, 23, …', '21, 22'],
+              a: 1,
+              why: ['20 is not greater than 20.', '', 'The list goes on for ever.'],
+              hint: 'There are two mistakes: the first number and the end.',
+              ok: 'Start with 21, and write … at the end.',
+            },
+            {
+              q: 'What is the largest integer that fits *y* > 50?',
+              options: ['51', '1000', 'There is none'],
+              a: 2,
+              why: ['That is the smallest one. 52 fits too.', '1001 fits too.', ''],
+              hint: 'Can you always find a greater one?',
+              ok: 'You can always add 1, so the list has no end.',
+            },
+            {
+              q: 'For which inequality is 0 the smallest integer?',
+              options: ['*k* > 0', '*k* > −0.4', '*k* < 0.4'],
+              a: 1,
+              why: [
+                '0 is not greater than 0. There it is 1.',
+                '',
+                'There 0 is the largest integer.',
+              ],
+              hint: '0 must fit, and −1 must not fit.',
+              ok: '0 is greater than −0.4, and −1 is not.',
+            },
+          ],
+          end: 'You can read, draw and write an inequality.',
+          how: [
+            'For every question',
+            'Find the number on the line.',
+            'Greater is to the right, less is to the left.',
+            'The number itself does not fit.',
+          ],
+          words: [
+            ['Inequality symbols', '< is less than, > is greater than'],
+            ['Open interval', 'The number at its end does not fit'],
+            ['Integer', 'A whole number, also 0 and negative ones'],
+            ['Positive infinity', 'To the right, without end'],
+            ['Negative infinity', 'To the left, without end'],
+            ['…', 'The list goes on for ever'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Intervals.pictures,
+            steps: [
+              Intervals.rayStep(
+                {
+                  id: 'rays',
+                  tab: 'Draw',
+                  how: [
+                    'What to look for',
+                    'Put the circle on the number.',
+                    'Leave the circle open.',
+                    'Which way do the answers go?',
+                  ],
+                },
+                DATA.rays,
+              ),
+              {
+                id: 'work',
+                tab: 'Read',
+                how: [
+                  'Three steps',
+                  'Read the sign from the letter.',
+                  'Look at the arrow.',
+                  'Start the list after the number.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

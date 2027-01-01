@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Substituting into expressions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Substituting into expressions<small>Level 7, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A number in the place of the letter',
+          intro:
+            'To substitute means to put a number in the place of a letter. Then you work it out.',
+          value: [
+            {
+              q: 'Change *x* until 4*x* + 3 is 27.',
+              letter: 'x',
+              a: 4,
+              b: 3,
+              from: 0,
+              to: 36,
+              by: 4,
+              start: 1,
+              want: 27,
+              ok: '4 × 6 = 24, and 24 + 3 = 27. So *x* = 6.',
+            },
+            {
+              q: 'Change *x* until 2*x* + 9 is 19.',
+              letter: 'x',
+              a: 2,
+              b: 9,
+              from: 0,
+              to: 24,
+              by: 2,
+              start: 2,
+              want: 19,
+              ok: '2 × 5 + 9 = 19. Each step of *x* adds 2.',
+            },
+            {
+              q: 'Change *x* until 3*x* − 6 is 0.',
+              letter: 'x',
+              a: 3,
+              b: -6,
+              from: -6,
+              to: 18,
+              by: 3,
+              start: 5,
+              want: 0,
+              ok: '3 × 2 − 6 = 0. An expression can have the value 0.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find 6*x* when *x* = 4.',
+              parts: ['6 × ', 4, ' = ', 24],
+              why: [
+                [[4, 64], '6*x* means 6 × *x*. Do not write the 4 next to the 6.'],
+                [[4, 10], '6*x* means times, not plus.'],
+              ],
+              hint: 'Put 4 in the place of *x*, and write the × sign.',
+              ok: '6 × 4 = 24.',
+            },
+            {
+              q: 'Find 3*a* + 5*b* when *a* = 7 and *b* = 2.',
+              parts: ['3 × 7 = ', 21, '\n5 × 2 = ', 10, '\nTogether: ', 31],
+              why: [[[10, 7, 17], '3*a* means 3 × *a*, not 3 + *a*.']],
+              hint: 'Multiply first, then add.',
+              ok: '21 + 10 = 31.',
+            },
+            {
+              q: 'Find [[*x*/8]] when *x* = 56.',
+              parts: ['56 ÷ ', 8, ' = ', 7],
+              why: [[[8, 448], 'The line means divide, not multiply.']],
+              hint: 'The line of a fraction means ÷.',
+              ok: '56 ÷ 8 = 7.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find *x* + 15 when *x* = 27.',
+              parts: [42, ''],
+              why: [
+                [[12], 'Add, do not subtract.'],
+                [[32], '7 + 5 = 12. Do not forget the ten.'],
+              ],
+              hint: '27 + 15.',
+              ok: '27 + 15 = 42.',
+            },
+            {
+              q: 'Find 40 − *y* when *y* = 13.',
+              parts: [27, ''],
+              why: [
+                [[33], 'Count again: 40 − 10 = 30, then − 3.'],
+                [[53], 'The sign is minus.'],
+              ],
+              hint: '40 − 13.',
+              ok: '40 − 13 = 27.',
+            },
+            {
+              q: 'Find *ab* when *a* = 6 and *b* = 9.',
+              parts: [54, ''],
+              why: [
+                [[69], 'Two letters side by side are multiplied.'],
+                [[15], '*ab* means *a* × *b*, not *a* + *b*.'],
+              ],
+              hint: '*ab* is *a* × *b*.',
+              ok: '6 × 9 = 54.',
+            },
+            {
+              q: 'Find *p* + 4*q* when *p* = 8 and *q* = 5.',
+              parts: [28, ''],
+              why: [
+                [[60], 'Multiply 4 × 5 first. Then add 8.'],
+                [[17], '4*q* means 4 × *q*.'],
+                [[37], '*p* is 8 and *q* is 5.'],
+              ],
+              hint: 'First 4 × 5.',
+              ok: '8 + 20 = 28.',
+            },
+            {
+              q: 'Find *cd* − *e* when *c* = 5, *d* = 12 and *e* = 18.',
+              parts: [42, ''],
+              why: [
+                [[78], 'Take *e* away.'],
+                [[-1], '*cd* means *c* × *d*.'],
+                [[60], 'That is *cd*. Now take 18 away.'],
+              ],
+              neg: true,
+              hint: '5 × 12 = 60.',
+              ok: '60 − 18 = 42.',
+            },
+            {
+              q: 'Find [[*m* + *n*/3]] when *m* = 16 and *n* = 11.',
+              parts: [9, ''],
+              why: [[[27], 'Now divide by 3.']],
+              hint: 'First add what stands on the line.',
+              ok: '16 + 11 = 27, and 27 ÷ 3 = 9.',
+            },
+            {
+              q: 'Find [[48/*k*]] when *k* = 6.',
+              parts: [8, ''],
+              why: [
+                [[42], 'The line means divide.'],
+                [[288], 'The line means divide, not multiply.'],
+              ],
+              hint: '48 ÷ 6.',
+              ok: 'The letter can stand at the bottom too.',
+            },
+            {
+              q: 'Find 5*w* + 2 when *w* = 0.',
+              parts: [2, ''],
+              why: [
+                [[7], '5 × 0 is 0, not 5.'],
+                [[0], 'Only 5*w* is 0. The 2 stays.'],
+                [[52], 'Put 0 in the place of *w*: 5 × 0 + 2.'],
+              ],
+              hint: '5 × 0 = 0.',
+              ok: '0 + 2 = 2.',
+            },
+            {
+              q: 'Which expressions are 12 when *n* = 4?',
+              options: ['3*n*', '*n* + 8', '20 − 3*n*', '[[48/*n*]]', '2*n* + 6'],
+              a: ['3*n*', '*n* + 8', '[[48/*n*]]'],
+              why: { '20 − 3*n*': '20 − 12 = 8.', '2*n* + 6': '8 + 6 = 14.' },
+              hint: 'Put 4 in each one.',
+              ok: '3 × 4, 4 + 8 and 48 ÷ 4 are all 12.',
+            },
+            {
+              q: 'For which *x* do 6*x* and *x* + 15 have the same value?',
+              parts: ['*x* = ', 3],
+              why: [
+                [[2], '6 × 2 = 12, but 2 + 15 = 17.'],
+                [[4], '6 × 4 = 24, but 4 + 15 = 19.'],
+                [[15], '6 × 15 = 90, but 15 + 15 = 30.'],
+                [[18], 'That is the value. Which *x* gives it?'],
+              ],
+              hint: 'Try 1, then 2, and go on.',
+              ok: '6 × 3 = 18 and 3 + 15 = 18.',
+            },
+          ],
+          end: 'You can put numbers into an expression.',
+          how: [
+            'For every question',
+            'Put the number in the place of the letter.',
+            'Write the × sign again.',
+            'Multiply and divide before you add.',
+          ],
+          words: [
+            ['Substitute', 'Put a number in the place of a letter'],
+            ['5*x*', '5 × *x*'],
+            ['*ab*', '*a* × *b*'],
+            ['[[*x*/5]]', '*x* ÷ 5'],
+            ['Value', 'The number that comes out'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.valueStep(
+                {
+                  id: 'value',
+                  tab: 'Change x',
+                  how: [
+                    'What to look for',
+                    'Blue is the part with the letter.',
+                    'Gold is the number after it.',
+                    'See how the value changes.',
+                  ],
+                },
+                DATA.value,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Put the number in.',
+                  'Multiply or divide.',
+                  'Then add or subtract.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
