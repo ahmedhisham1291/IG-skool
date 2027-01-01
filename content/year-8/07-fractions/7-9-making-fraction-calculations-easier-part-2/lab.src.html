@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Recap: Making calculations easier lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Recap: Making calculations easier<small>Level 8, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers fractions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Decimal or fraction? Take the easy one',
+          intro:
+            'Change a decimal to a fraction, or a fraction to a decimal, when it makes the numbers easy. The order stays: brackets, powers, × and ÷, + and −.',
+          words: [
+            ['0.25, 0.5, 0.75', '[[1/4]], [[1/2]], [[3/4]]'],
+            ['1.5 and 2.25', '[[3/2]] and [[9/4]]'],
+            ['Split', '3.5 × 16 = 3 × 16 + 0.5 × 16'],
+            ['Recurring', 'the same digits repeat for ever: keep the fraction'],
+          ],
+          order: [
+            {
+              q: 'What comes first?',
+              lines: [
+                {
+                  eq: '([[2/5]] + 1.6)^{2} + 5',
+                  tiles: [
+                    ['The bracket', ''],
+                    [
+                      'The power',
+                      'The power is for the whole bracket. First work out the bracket.',
+                    ],
+                    ['1.6 + 5', '1.6 is inside the bracket.'],
+                  ],
+                },
+                {
+                  eq: '2^{2} + 5',
+                  tiles: [
+                    ['2 + 5', 'The power comes before +.'],
+                    ['The power', ''],
+                  ],
+                },
+              ],
+              end: '4 + 5 = 9',
+              ok: '[[2/5]] is 0.4, and 0.4 + 1.6 = 2. The decimal makes the bracket easy.',
+            },
+            {
+              q: 'And here?',
+              lines: [
+                {
+                  eq: '0.64 × 5^{2}',
+                  tiles: [
+                    ['0.64 × 5', 'The power comes before ×.'],
+                    ['The power', ''],
+                  ],
+                },
+                {
+                  eq: '0.64 × 25',
+                  tiles: [
+                    ['[[64/100]] × 25 = 64 ÷ 4', ''],
+                    ['[[64/10]] × 25 = 160', '0.64 has two decimal places: hundredths.'],
+                  ],
+                },
+              ],
+              end: '64 ÷ 4 = 16',
+              ok: '25 goes into 100 four times.',
+            },
+            {
+              q: 'Only ÷ and ×.',
+              lines: [
+                {
+                  eq: '0.75 ÷ [[3/8]] × 0.5',
+                  tiles: [
+                    ['[[3/8]] × 0.5', 'Go from left to right: the ÷ comes first here.'],
+                    ['0.75 ÷ [[3/8]]', ''],
+                  ],
+                },
+                {
+                  eq: '[[3/4]] ÷ [[3/8]] × 0.5',
+                  tiles: [
+                    ['[[3/4]] × [[8/3]] = 2', ''],
+                    ['[[3/4]] × [[3/8]] = [[9/32]]', 'For ÷, turn the second fraction over.'],
+                  ],
+                },
+              ],
+              end: '2 × 0.5 = 1',
+              ok: 'From left to right.',
+            },
+          ],
+          part: [
+            {
+              q: 'Cut the bar and fill parts until you have 0.75 of 36.',
+              of: 36,
+              dec: 0.75,
+              ok: '36 ÷ 4 = 9, and 3 × 9 = 27.',
+            },
+            {
+              q: 'Now 0.375 of 32.',
+              of: 32,
+              dec: 0.375,
+              ok: '0.375 is [[3/8]]: 32 ÷ 8 = 4, and 3 × 4 = 12.',
+            },
+          ],
+          way: [
+            {
+              q: 'Work out 3.5 × 16. Go both ways.',
+              ways: [
+                ['Split 3.5', ['3.5 = 3 + 0.5', '3 × 16 = 48', '0.5 × 16 = 8', '48 + 8 = 56']],
+                ['Long way', ['35 × 16', '35 × 10 = 350', '35 × 6 = 210', '560 ÷ 10 = 56']],
+              ],
+              best: 0,
+              no: 'It is right too, but it needs a large multiplication.',
+              ok: 'Or take the fraction: [[7/2]] × 16 = 7 × 8 = 56.',
+            },
+            {
+              q: 'Work out 0.5 × [[2/9]]. Go both ways.',
+              ways: [
+                ['Use decimals', ['[[2/9]] = 0.222…', '0.5 × 0.222… = 0.111…', 'It never ends']],
+                ['Use fractions', ['0.5 = [[1/2]]', '[[1/2]] × [[2/9]]', '[[1/9]]']],
+              ],
+              best: 1,
+              no: 'This decimal never ends. If you round it, it is not exact.',
+              ok: '[[1/9]] is exact.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out 5.4 × [[7/9]]. Divide first.',
+              parts: ['5.4 ÷ 9 = ', 0.6, '\n× 7 = ', 4.2],
+              why: [
+                [[6, 42], '54 ÷ 9 = 6, so 5.4 ÷ 9 is ten times smaller.'],
+                [[0.6, 42], '0.6 × 7 is less than 7.'],
+              ],
+              hint: '54 ÷ 9 = 6.',
+              ok: 'Divide by the bottom, multiply by the top.',
+            },
+            {
+              q: 'Use the formula *y* = 0.9*x*^{2} with *x* = 1[[2/3]].',
+              parts: ['*x*^{2} = ', 25, { v: 9, low: 1 }, '\n0.9 ÷ 9 = ', 0.1, '\n*y* = ', 2.5],
+              why: [
+                [[4, 9, 0.1, 0.4], 'First make 1[[2/3]] top-heavy: [[5/3]].'],
+                [[10, 3, 0.1, 3], 'Squared is times itself, not times 2.'],
+              ],
+              hint: '[[5/3]] × [[5/3]]. Then 0.9 ÷ 9 × 25.',
+              ok: 'The power first, then the multiplication.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write 1.75 as a top-heavy fraction in its simplest form. Then work out 1.75 × 20.',
+              parts: ['1.75 = ', 7, { v: 4, low: 1 }, '\n1.75 × 20 = ', 35],
+              why: [
+                [[1, 75, 35], '1.75 is 1 and [[3/4]].'],
+                [[3, 4, 15], '[[3/4]] is only 0.75. Add the 1.'],
+              ],
+              hint: '20 ÷ 4 = 5, then × 7.',
+              ok: '7 × 5 = 35.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '0.84 × 5^{2}',
+              parts: [21, ''],
+              why: [
+                [[17.64], 'The power is for the 5 only: 5 × 5 = 25.'],
+                [[8.4], '5^{2} is 25, not 10.'],
+                [[210], '0.84 is 84 hundredths.'],
+              ],
+              hint: '84 ÷ 4.',
+              ok: '0.84 × 25 = 84 ÷ 4.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '(1.2 + [[4/5]])^{3}',
+              parts: [8, ''],
+              why: [
+                [[6], 'A cube is 2 × 2 × 2, not 2 × 3.'],
+                [[4], 'That is the square.'],
+              ],
+              hint: '[[4/5]] = 0.8.',
+              ok: '2 × 2 × 2.',
+            },
+            {
+              q: 'Find the exact answer.',
+              eq: '0.25 × [[4/3]]',
+              cols: 2,
+              options: ['0.33', '0.3', '[[1/3]]', '[[4/12]] = 3'],
+              a: 2,
+              why: ['That is rounded.', 'That is rounded even more.', '', '4 ÷ 12 is less than 1.'],
+              hint: '0.25 = [[1/4]].',
+              ok: 'The decimal never ends, so the fraction is the exact answer.',
+            },
+            {
+              q: 'Work it out. Split the decimal, or use a fraction.',
+              eq: '2.5 × 18',
+              parts: [45, ''],
+              why: [
+                [[41], 'Half of 18 is 9, not 5.'],
+                [[36], 'That is only 2 × 18. Add half of 18.'],
+                [[90], 'That is 5 × 18. Halve it.'],
+              ],
+              hint: '2 × 18 + 9.',
+              ok: '36 + 9 = 45.',
+            },
+            {
+              q: 'Make both numbers top-heavy. Then cancel.',
+              eq: '2.25 × 2[[2/3]]',
+              parts: [6, ''],
+              why: [
+                [[4.5], 'You left out the [[2/3]].'],
+                [[4], 'That is 2 × 2. You left out both fraction parts.'],
+              ],
+              hint: '[[9/4]] × [[8/3]].',
+              ok: '9 ÷ 3 = 3 and 8 ÷ 4 = 2: 3 × 2 = 6.',
+            },
+            {
+              q: 'Kenzy writes 1.2 = [[1/2]]. What is right?',
+              cols: 2,
+              options: ['[[12/100]]', '[[6/5]]', '[[2/1]]', '[[1/2]]'],
+              a: 1,
+              why: ['That is 0.12.', '', 'That is 2.', 'That is 0.5. 1.2 is more than 1.'],
+              hint: '1.2 = [[12/10]].',
+              ok: '[[12/10]] = [[6/5]].',
+            },
+            {
+              q: 'Work it out.',
+              eq: '10 − 0.6 × [[5/6]]',
+              parts: [9.5, ''],
+              why: [
+                [[7.83], 'The × comes before the −.'],
+                [[10.5], 'That is 10 + 0.5. Subtract.'],
+                [[9.28], '0.6 × [[5/6]]: 0.6 ÷ 6 × 5 = 0.5.'],
+              ],
+              hint: 'First 0.6 × [[5/6]].',
+              ok: '10 − 0.5.',
+            },
+            {
+              q: 'A box holds 0.75 kg of dates. How many boxes do you fill with 21 kg?',
+              parts: [28, ' boxes'],
+              why: [
+                [[15.75], 'That is 0.75 × 21. How many times does 0.75 fit into 21?'],
+                [[7], 'That is 21 ÷ 3. Then × 4.'],
+              ],
+              hint: '21 ÷ [[3/4]] = 21 × [[4/3]].',
+              ok: '21 ÷ 3 = 7, and 7 × 4 = 28.',
+            },
+            {
+              q: 'Write the exact answer in its simplest form.',
+              eq: '0.3 × [[5/9]]',
+              parts: [1, { v: 6, low: 1 }],
+              why: [
+                [[15, 90], 'Cancel: 15 goes into 90.'],
+                [[5, 3], '0.3 is [[3/10]], not 3.'],
+                [[1, 3], 'That is twice too large: 15 goes into 90 six times.'],
+              ],
+              hint: '[[3/10]] × [[5/9]].',
+              ok: '[[15/90]] = [[1/6]]. As a decimal it never ends.',
+            },
+          ],
+          end: 'You can mix decimals and fractions.',
+          how: [
+            'For every question',
+            'What comes first?',
+            'Which form is easier here?',
+            'Never-ending decimal: answer with a fraction.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Fractions.pictures,
+            steps: [
+              Fractions.orderStep(
+                {
+                  id: 'order',
+                  tab: 'Order',
+                  how: [
+                    'What to look for',
+                    'Brackets, then powers.',
+                    'Then × and ÷ from left to right.',
+                    'Then + and −.',
+                  ],
+                },
+                DATA.order,
+              ),
+              Fractions.partStep(
+                {
+                  id: 'part',
+                  tab: 'Cut',
+                  how: [
+                    'What to look for',
+                    'Which fraction is the decimal?',
+                    'Cut the bar into so many parts.',
+                    'Add the filled parts.',
+                  ],
+                },
+                DATA.part,
+              ),
+              Fractions.wayStep(
+                {
+                  id: 'way',
+                  tab: 'Two ways',
+                  how: [
+                    'What to look for',
+                    'Go both ways.',
+                    'Which one is easier?',
+                    'Which one is exact?',
+                  ],
+                },
+                DATA.way,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Divide first: the numbers stay small.',
+                  'Top-heavy before you square.',
+                  'Halves and quarters are easy.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

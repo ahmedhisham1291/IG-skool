@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Recap: More constructions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Recap: More constructions<small>Level 8, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with angles -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'No protractor: only arcs and lines',
+          intro:
+            'Right angles, triangles, 60° and 45°, and regular polygons: everything begins with equal distances from the compasses.',
+          words: [
+            ['Perpendicular', 'at 90°'],
+            ['Hypotenuse', 'opposite the right angle, the longest side'],
+            ['Bisect', 'cut into two equal parts'],
+            ['Inscribe', 'draw inside a circle, with all corners on it'],
+          ],
+          right: [
+            {
+              q: 'Draw the perpendicular from P to the line.',
+              fig: {
+                p: {
+                  P: [-1.65, 3.04],
+                  L: [-4.5, -1.5],
+                  R: [4.5, 1.5],
+                  F: [-0.57, -0.19],
+                  A: [-3.04, -1.01],
+                  B: [1.9, 0.63],
+                  Q: [0.13, -2.28],
+                },
+                lines: [['L', 'R']],
+                names: 'P',
+                dots: 'P',
+                high: 180,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Compass point on P. An arc that cuts the line twice.', ''],
+                    [
+                      'Compass point on the line. An arc that goes through P.',
+                      'Start at P: then both crossings are equally far from P.',
+                    ],
+                  ],
+                  add: { sweeps: [['P', 4.28, 245.1, 331.8]], dots: 'AB' },
+                },
+                {
+                  tiles: [
+                    [
+                      'One arc from P, on the other side.',
+                      'You need two arcs that cross, one from each crossing.',
+                    ],
+                    ['Equal arcs from the two crossings, on the other side.', ''],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 3.41, 327.2, 349.2],
+                      ['B', 3.41, 227.7, 249.7],
+                    ],
+                    dots: 'Q',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join P with the new crossing.', ''],
+                    ['Join P with the nearest end of the line.', 'That line does not make 90°.'],
+                  ],
+                  add: { lines: [['P', 'F', 'new']], arcs: [['R', 'F', 'P', '90']] },
+                },
+              ],
+              ok: 'Both crossings are equally far from P and from the new point. That makes a kite, and its diagonals meet at 90°.',
+            },
+            {
+              q: 'Now P is on the line. Draw a right angle at P.',
+              fig: {
+                p: {
+                  L: [-4.6, 0],
+                  R: [4.6, 0],
+                  P: [-0.6, 0],
+                  A: [-2.9, 0],
+                  B: [1.7, 0],
+                  T: [-0.6, 2.8],
+                  U: [-0.6, 3.8],
+                },
+                lines: [['L', 'R']],
+                names: 'P',
+                dots: 'P',
+                high: 170,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['An arc from P on one side only.', 'P must be in the middle of two points.'],
+                    ['Equal arcs from P on both sides.', ''],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['P', 2.3, 166.0, 194.0],
+                      ['P', 2.3, -14.0, 14.0],
+                    ],
+                    dots: 'AB',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Open wider. Equal arcs from both points.', ''],
+                    [
+                      'Keep the opening. Arcs from both points.',
+                      'Then the arcs only touch at P. They do not cross above the line.',
+                    ],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 3.62, 39.6, 61.6],
+                      ['B', 3.62, 118.4, 140.4],
+                    ],
+                    dots: 'T',
+                  },
+                },
+                {
+                  tiles: [
+                    [
+                      'Join the two points on the line with the crossing.',
+                      'That is an isosceles triangle. The line you need starts at P.',
+                    ],
+                    ['Join P with the crossing.', ''],
+                  ],
+                  add: { lines: [['P', 'U', 'new']], arcs: [['R', 'P', 'U', '90']] },
+                },
+              ],
+              ok: 'Two equal angles on a straight line: 180° ÷ 2 = 90°.',
+            },
+          ],
+          tri: [
+            {
+              q: 'Draw triangle PQR: a right angle at Q, QR = 3.6 cm and PR = 6 cm.',
+              fig: { p: { Q: [0, 0], R: [-3.6, 0], P: [0, 4.8], G: [0, 5.6] }, high: 170 },
+              moves: [
+                {
+                  tiles: [
+                    ['Draw QR = 3.6 cm.', ''],
+                    ['Draw PR = 6 cm.', 'Then you do not know where the right angle goes.'],
+                  ],
+                  add: { lines: [['Q', 'R']], names: 'QR' },
+                },
+                {
+                  tiles: [
+                    ['A right angle at R, and a long line up.', 'The right angle is at Q.'],
+                    ['A right angle at Q, and a long line up.', ''],
+                  ],
+                  add: { lines: [['Q', 'G', 'dash']], arcs: [['G', 'Q', 'R', '90']] },
+                },
+                {
+                  tiles: [
+                    ['An arc of 6 cm from R.', ''],
+                    ['An arc of 6 cm from Q.', '6 cm is the side from R to P.'],
+                  ],
+                  add: { sweeps: [['R', 6.0, 40.1, 66.1]], dots: 'P', names: 'P' },
+                },
+                {
+                  tiles: [
+                    ['Join R with the end of the long line.', 'P is where the arc meets the line.'],
+                    ['Join P with Q and R.', ''],
+                  ],
+                  add: {
+                    lines: [
+                      ['P', 'Q', 'new'],
+                      ['P', 'R', 'new'],
+                    ],
+                    sides: [
+                      ['Q', 'R', '3.6 cm'],
+                      ['P', 'R', '6 cm'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'PR is opposite the right angle: it is the hypotenuse, the longest side.',
+            },
+          ],
+          ang: [
+            {
+              q: 'Draw an angle of 30° at A, with ruler and compasses only.',
+              fig: {
+                p: { A: [0, 0], B: [5, 0], C: [2.5, 4.33], D: [5.48, 3.16], E: [6.06, 3.5] },
+                lines: [['A', 'B']],
+                names: 'AB',
+                dots: 'AB',
+                high: 170,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Opening AB. Arcs from A and from B.', ''],
+                    ['Opening AB. An arc from A only.', 'One arc gives no crossing.'],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 5.0, 49.0, 71.0],
+                      ['B', 5.0, 109.0, 131.0],
+                    ],
+                    dots: 'C',
+                    names: 'C',
+                  },
+                },
+                {
+                  tiles: [
+                    [
+                      'Join B and C: that is 30°.',
+                      'Angle B is 60° too: all three sides are equal.',
+                    ],
+                    ['Join A and C: that is 60°.', ''],
+                  ],
+                  add: { lines: [['A', 'C', 'new']] },
+                },
+                {
+                  tiles: [
+                    ['Equal arcs from B and from C.', ''],
+                    [
+                      'Equal arcs from A and from B.',
+                      'That gives the middle of AB, not the middle of the angle.',
+                    ],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['B', 3.2, 70.4, 92.4],
+                      ['C', 3.2, 327.6, 349.6],
+                    ],
+                    dots: 'D',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join B with C.', 'That line goes across the angle.'],
+                    ['Join A with the new crossing.', ''],
+                  ],
+                  add: { lines: [['A', 'E', 'new']], arcs: [['B', 'A', 'E', '30°', 'blue']] },
+                },
+              ],
+              ok: 'AB and AC are equal, so you can use B and C at once. 60° ÷ 2 = 30°.',
+            },
+            {
+              q: 'Draw an angle of 135°. The right angle at A is there.',
+              fig: {
+                p: {
+                  L: [-4.5, 0],
+                  A: [0, 0],
+                  R: [4.5, 0],
+                  T: [0, 4.5],
+                  S: [-3, 0],
+                  V: [0, 3],
+                  D: [-3.04, 3.04],
+                  E: [-3.54, 3.54],
+                },
+                lines: [
+                  ['L', 'R'],
+                  ['A', 'T'],
+                ],
+                names: 'AR',
+                dots: 'A',
+                arcs: [['R', 'A', 'T', '90']],
+                high: 170,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['An arc from A that cuts both arms of the right angle on the left.', ''],
+                    [
+                      'An arc from R that cuts the line up.',
+                      'The corner of the angle is A. Start there.',
+                    ],
+                  ],
+                  add: { sweeps: [['A', 3, 80, 190]], dots: 'SV' },
+                },
+                {
+                  tiles: [
+                    ['Equal arcs from R and from A.', 'You want to bisect the left angle.'],
+                    ['Equal arcs from the two crossings.', ''],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['S', 3.04, 79.8, 101.8],
+                      ['V', 3.04, 168.2, 190.2],
+                    ],
+                    dots: 'D',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join A with the new crossing.', ''],
+                    ['Join the two crossings on the arms.', 'That line goes across the angle.'],
+                  ],
+                  add: { lines: [['A', 'E', 'new']], arcs: [['T', 'A', 'E', '45°', 'blue']] },
+                },
+              ],
+              ok: '90° + 45° = 135°, measured from AR.',
+            },
+          ],
+          poly: [
+            {
+              q: 'Draw a regular hexagon. Its first corner is A.',
+              fig: {
+                p: {
+                  A: [0.0, 4.0],
+                  B: [-3.46, 2.0],
+                  C: [-3.46, -2.0],
+                  D: [-0.0, -4.0],
+                  E: [3.46, -2.0],
+                  F: [3.46, 2.0],
+                  O: [0, 0],
+                },
+                circles: [['O', 4]],
+                dots: 'OA',
+                names: 'A',
+                high: 190,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Opening: the radius. Step it round the circle from A.', ''],
+                    [
+                      'Opening: the diameter. Step it round from A.',
+                      'Then you go only to the point opposite, and back.',
+                    ],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 4.0, 199.0, 221.0],
+                      ['B', 4.0, 259.0, 281.0],
+                      ['C', 4.0, 319.0, 341.0],
+                      ['D', 4.0, 19.0, 41.0],
+                      ['E', 4.0, 79.0, 101.0],
+                    ],
+                    dots: 'BCDEF',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join every second point.', 'That is a triangle with three equal sides.'],
+                    ['Join all points in order.', ''],
+                  ],
+                  add: {
+                    lines: [
+                      ['A', 'B', 'new'],
+                      ['B', 'C', 'new'],
+                      ['C', 'D', 'new'],
+                      ['D', 'E', 'new'],
+                      ['E', 'F', 'new'],
+                      ['F', 'A', 'new'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'Six steps of the radius fit exactly: 6 × 60° = 360°.',
+            },
+            {
+              q: 'Now a regular polygon with 12 corners. The six points are there.',
+              fig: {
+                p: {
+                  A: [0.0, 4.0],
+                  B: [-3.46, 2.0],
+                  C: [-3.46, -2.0],
+                  D: [-0.0, -4.0],
+                  E: [3.46, -2.0],
+                  F: [3.46, 2.0],
+                  O: [0, 0],
+                  G: [-2.0, 3.46],
+                  H: [-4.0, 0.0],
+                  I: [-2.0, -3.46],
+                  J: [2.0, -3.46],
+                  K: [4.0, -0.0],
+                  L: [2.0, 3.46],
+                },
+                circles: [['O', 4]],
+                dots: 'OABCDEF',
+                lines: [
+                  ['A', 'D'],
+                  ['B', 'E'],
+                  ['C', 'F'],
+                ],
+                arcs: [['A', 'O', 'B', '60°']],
+                high: 190,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Bisect the six radii.', 'New corners must lie on the circle.'],
+                    ['Bisect the angles at the centre.', ''],
+                  ],
+                  add: {
+                    lines: [
+                      ['G', 'J'],
+                      ['H', 'K'],
+                      ['I', 'L'],
+                    ],
+                    dots: 'GHIJKL',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join all twelve points in order.', ''],
+                    ['Join the six new points.', 'That is another hexagon.'],
+                  ],
+                  add: {
+                    lines: [
+                      ['A', 'G', 'new'],
+                      ['G', 'B', 'new'],
+                      ['B', 'H', 'new'],
+                      ['H', 'C', 'new'],
+                      ['C', 'I', 'new'],
+                      ['I', 'D', 'new'],
+                      ['D', 'J', 'new'],
+                      ['J', 'E', 'new'],
+                      ['E', 'K', 'new'],
+                      ['K', 'F', 'new'],
+                      ['F', 'L', 'new'],
+                      ['L', 'A', 'new'],
+                    ],
+                  },
+                },
+              ],
+              ok: '60° ÷ 2 = 30°, and 360° ÷ 30° = 12.',
+            },
+            {
+              q: 'Draw a regular octagon. One diameter AE is there.',
+              fig: {
+                p: {
+                  A: [4.0, 0.0],
+                  B: [2.83, 2.83],
+                  C: [0.0, 4.0],
+                  D: [-2.83, 2.83],
+                  E: [-4.0, 0.0],
+                  F: [-2.83, -2.83],
+                  G: [-0.0, -4.0],
+                  H: [2.83, -2.83],
+                  O: [0, 0],
+                  T: [0, 3],
+                  U: [0, -3],
+                },
+                circles: [['O', 4]],
+                lines: [['A', 'E']],
+                names: 'AE',
+                dots: 'O',
+                high: 190,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['The perpendicular bisector of AE.', ''],
+                    ['A second circle round A.', 'First you need a second diameter, at 90°.'],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 5.0, 132.1, 154.1],
+                      ['E', 5.0, 25.9, 47.9],
+                      ['A', 5.0, 205.9, 227.9],
+                      ['E', 5.0, 312.1, 334.1],
+                    ],
+                    lines: [['C', 'G']],
+                    arcs: [['A', 'O', 'C', '90']],
+                    dots: 'CG',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join the four points.', 'That is a square. You need eight corners.'],
+                    ['Bisect the right angles at the centre.', ''],
+                  ],
+                  add: {
+                    lines: [
+                      ['B', 'F'],
+                      ['D', 'H'],
+                    ],
+                    dots: 'BDFH',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join all eight points in order.', ''],
+                    ['Join every second point.', 'That is a square again.'],
+                  ],
+                  add: {
+                    lines: [
+                      ['A', 'B', 'new'],
+                      ['B', 'C', 'new'],
+                      ['C', 'D', 'new'],
+                      ['D', 'E', 'new'],
+                      ['E', 'F', 'new'],
+                      ['F', 'G', 'new'],
+                      ['G', 'H', 'new'],
+                      ['H', 'A', 'new'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'Four corners first, then eight: 90° ÷ 2 = 45°.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which way from P to the line is the shortest?',
+              pic: [
+                'fig',
+                {
+                  p: { P: [0.5, 3], L: [-4, 0], R: [4.5, 0], K: [-3, 0], F: [0.5, 0], M: [3.2, 0] },
+                  lines: [
+                    ['L', 'R'],
+                    ['P', 'K', 'dash'],
+                    ['P', 'F', 'dash'],
+                    ['P', 'M', 'dash'],
+                  ],
+                  names: 'PKFM',
+                  dots: 'P',
+                  high: 150,
+                },
+              ],
+              cols: 3,
+              options: ['PK', 'PM', 'PF'],
+              a: 2,
+              why: ['PK slopes, so it is longer.', 'PM slopes, so it is longer.', ''],
+              hint: 'Which one makes 90° with the line?',
+              ok: 'The perpendicular is the shortest way.',
+            },
+            {
+              q: 'The side SR is 8 cm, and the right angle at S is there. The hypotenuse is 17 cm. What do you draw next?',
+              pic: [
+                'fig',
+                {
+                  p: { S: [0, 0], R: [3.2, 0], G: [0, 6.4] },
+                  lines: [
+                    ['S', 'R'],
+                    ['S', 'G', 'dash'],
+                  ],
+                  arcs: [['R', 'S', 'G', '90']],
+                  names: 'SR',
+                  sides: [['S', 'R', '8 cm']],
+                  high: 150,
+                },
+              ],
+              options: [
+                'An arc of 17 cm from S',
+                'An arc of 17 cm from R',
+                'An arc of 8 cm from R',
+              ],
+              a: 1,
+              why: [
+                'The hypotenuse does not touch the right angle.',
+                '',
+                '8 cm is SR. It is there already.',
+              ],
+              hint: 'The hypotenuse starts at the other end of SR.',
+              ok: 'The arc cuts the dashed line in the third corner.',
+            },
+            {
+              q: 'A right-angled triangle has a side of 6 cm. Can its hypotenuse be 6 cm too?',
+              options: [
+                'No, it must be longer',
+                'Yes, always',
+                'Yes, if both other sides are 6 cm',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Then the arc only touches the corner with the right angle.',
+                'Then the hypotenuse is longer than 6 cm.',
+              ],
+              hint: 'Which side is always the longest?',
+              ok: 'With 6 cm the arc ends at the right angle: there is no triangle.',
+            },
+            {
+              q: 'You have 60°. How many times do you bisect to get 7.5°?',
+              parts: [3, ' times'],
+              why: [
+                [[2], 'After two times you have 15°.'],
+                [[8], '60 ÷ 7.5 = 8, but each step halves the angle.'],
+                [[4], 'After four times you have 3.75°.'],
+              ],
+              hint: '60 → 30 → …',
+              ok: '60 → 30 → 15 → 7.5.',
+            },
+            {
+              q: 'Two angles lie side by side at A. How large is angle BAD?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [2.0, 3.46], D: [-1.29, 4.83] },
+                  lines: [
+                    ['A', 'B'],
+                    ['A', 'C'],
+                    ['A', 'D'],
+                  ],
+                  names: 'ABD',
+                  arcs: [
+                    ['B', 'A', 'C', '60°'],
+                    ['C', 'A', 'D', '45°'],
+                  ],
+                  high: 150,
+                },
+              ],
+              parts: [105, '°'],
+              why: [
+                [[15], 'Side by side: add.'],
+                [[75], '60 + 45 is more than 100.'],
+              ],
+              hint: '60° + 45°.',
+              ok: 'So you can draw 105° with compasses.',
+            },
+            {
+              q: 'You want 75°. You have 45° already. Which angle do you put beside it?',
+              parts: [30, '°'],
+              why: [
+                [[35], '45 + 35 = 80.'],
+                [[120], 'Side by side: 45° + ? = 75°.'],
+              ],
+              hint: '75 − 45.',
+              ok: 'You get 30° when you bisect 60°.',
+            },
+            {
+              q: 'The hexagon is regular. The radius is 9 cm. Find one side, and the angle at a corner of the hexagon.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [4.0, 0.0],
+                    B: [2.0, 3.46],
+                    C: [-2.0, 3.46],
+                    D: [-4.0, 0.0],
+                    E: [-2.0, -3.46],
+                    F: [2.0, -3.46],
+                    O: [0, 0],
+                  },
+                  circles: [['O', 4]],
+                  lines: [
+                    ['A', 'B'],
+                    ['B', 'C'],
+                    ['C', 'D'],
+                    ['D', 'E'],
+                    ['E', 'F'],
+                    ['F', 'A'],
+                    ['O', 'A'],
+                  ],
+                  dots: 'O',
+                  sides: [['O', 'A', '9 cm']],
+                  high: 180,
+                },
+              ],
+              parts: ['Side: ', 9, ' cm\nAngle: ', 120, '°'],
+              why: [
+                [[18, 120], 'That is the diameter.'],
+                [[9, 60], 'Two angles of 60° meet at each corner.'],
+                [[4.5, 120], 'The side is as long as the radius.'],
+              ],
+              hint: 'Six equilateral triangles fit round the centre.',
+              ok: '60° + 60° = 120°.',
+            },
+            {
+              q: 'AB is one side of a regular polygon. How many sides does the polygon have?',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], A: [-1.53, -3.7], B: [1.53, -3.7] },
+                  shapes: ['OAB'],
+                  circles: [['O', 4]],
+                  names: 'AB',
+                  dots: 'O',
+                  arcs: [['A', 'O', 'B', '45°']],
+                  high: 170,
+                },
+              ],
+              parts: [8, ''],
+              why: [
+                [[4], '45° is half of 90°.'],
+                [[45], '45° is the angle. How often does it fit into 360°?'],
+                [[6], 'For a hexagon the angle is 60°.'],
+              ],
+              hint: '360 ÷ 45.',
+              ok: 'A regular octagon.',
+            },
+            {
+              q: 'You bisect every angle at the centre of a regular octagon. Now you join all the points on the circle. What do you get?',
+              parts: ['Corners: ', 16, '\nAngle at the centre: ', 22.5, '°'],
+              why: [
+                [[16, 90], 'Bisect means ÷ 2: 45 ÷ 2.'],
+                [[10, 22.5], 'Each of the 8 angles gives one more corner.'],
+                [[8, 45], 'That is the octagon.'],
+              ],
+              hint: '8 + 8 corners, and 45° ÷ 2.',
+              ok: '16 × 22.5° = 360°.',
+            },
+            {
+              q: 'Tap every angle that you can draw by bisecting 90° or 60° and by adding.',
+              cols: 3,
+              options: ['15°', '20°', '75°', '100°', '135°', '150°'],
+              a: ['15°', '75°', '135°', '150°'],
+              why: {
+                '20°': '20° is a third of 60°. Bisecting only halves.',
+                '100°': '90° + 10°: you cannot get 10° in this way.',
+              },
+              hint: 'You have 90, 45, 22.5 and 60, 30, 15.',
+              ok: '45 + 30 = 75, 90 + 45 = 135 and 90 + 60 = 150.',
+            },
+          ],
+          end: 'You can construct without a protractor.',
+          how: [
+            'For every question',
+            'Which equal distances do I need?',
+            '60° from equal sides, 90° from a bisector.',
+            'Then bisect or add.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Angles.pictures,
+            steps: [
+              Angles.buildStep(
+                {
+                  id: 'right',
+                  tab: '90°',
+                  how: [
+                    'What to look for',
+                    'First two points equally far from P.',
+                    'Then equal arcs from both.',
+                    'Join P with the crossing.',
+                  ],
+                },
+                DATA.right,
+              ),
+              Angles.buildStep(
+                {
+                  id: 'tri',
+                  tab: 'Triangle',
+                  how: [
+                    'What to look for',
+                    'The short side first.',
+                    'Then the right angle.',
+                    'The arc of the hypotenuse starts at the other end.',
+                  ],
+                },
+                DATA.tri,
+              ),
+              Angles.buildStep(
+                {
+                  id: 'ang',
+                  tab: 'Angles',
+                  how: [
+                    'What to look for',
+                    'Three equal sides: 60°.',
+                    'Half of 90°: 45°.',
+                    'Put angles side by side to add.',
+                  ],
+                },
+                DATA.ang,
+              ),
+              Angles.buildStep(
+                {
+                  id: 'poly',
+                  tab: 'Polygons',
+                  how: [
+                    'What to look for',
+                    'Share 360° at the centre.',
+                    'Hexagon: the radius fits six times.',
+                    'Bisect for twice as many corners.',
+                  ],
+                },
+                DATA.poly,
+              ),
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
