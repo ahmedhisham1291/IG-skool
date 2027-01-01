@@ -43,6 +43,90 @@ export const MORE_SETS = {
     [90, 40, 20, 650],
     [70, 40, 30, 450],
   ],
+  // Level 8 Chapter 12: ratio and proportion.
+  t083: [
+    [1, 3, 4, 9],
+    [1, 2, 2, 7],
+  ],
+  t284: [
+    [3, 5],
+    [5, 6],
+  ],
+  t285: [
+    [5, 8, 7, 4, 3, 2],
+    [2, 7, 8, 3, 5, 4],
+  ],
+  // Level 8 Chapter 14: position and transformation.
+  t090: [
+    [
+      [3, 2],
+      [-1, 5],
+    ],
+    [
+      [-2, 4],
+      [1, 7],
+    ],
+  ],
+  t091: [
+    [
+      [-7, 3],
+      [5, -6],
+    ],
+    [
+      [9, -4],
+      [-2, 10],
+    ],
+  ],
+  t340: [
+    [6, 4, 8, 7],
+    [3, 6, 5, 9],
+  ],
+  t341: [
+    [2, -3, 5, 4, -1, 6],
+    [-4, 1, -2, 5, 8, -3],
+  ],
+  t342: [
+    [14, -36],
+    [-21, -8],
+  ],
+  // Level 9 Chapter 13: position and transformation.
+  t205: [[222], [265]],
+  t194: [
+    [-5, 8, 15, -7, 3, 2],
+    [2, -5, 16, 16, 2, 5],
+  ],
+  t196: [
+    [
+      [3, -4],
+      [-5, 9],
+    ],
+    [
+      [-2, 6],
+      [8, -1],
+    ],
+  ],
+  t197: [['a translation, then a reflection'], ['a rotation, then a translation']],
+  t198: [
+    [3, 1],
+    [1, 2],
+  ],
+  t203: [
+    [[6, 3], [4, 5], 3],
+    [[2, 5], [6, 4], 2],
+  ],
+  // Level 9 Chapter 14: volume, surface area and symmetry.
+  t208: [
+    [24, 264],
+    [55, 385],
+  ],
+  t210: [
+    ['decagon', 10],
+    ['polygon with $12$ sides', 12],
+  ],
+  t352: [
+    [18, 11],
+    [35, 12],
+  ],
   // Level 9 Chapter 15: interpreting and discussing results.
   t239: [
     [

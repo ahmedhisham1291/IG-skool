@@ -6,7 +6,7 @@
 
 ## Context
 
-Chapter exams and lesson quizzes hold the same bank (docs/adr/0187, 0188), and a quiz shows the answer. A review on 1 January 2027 found 87% of the chapter exam questions and every training exam question in a quiz as well. The draw (docs/adr/0115) only knew the attempts of the exam itself, so a kid who did each quiz of a chapter once met 24% of the exam again, and 48% after two rounds. The exam then measures memory. The owner asked for a fix, and had asked before to add only and remove nothing.
+Chapter exams and lesson quizzes hold the same bank (docs/adr/0187, 0188), and a quiz shows the answer. A review on 1 January 2027 found 66% of the chapter exam questions and every training exam question in a quiz as well. The draw (docs/adr/0115) only knew the attempts of the exam itself, so a kid who did each quiz of a chapter once met 24% of the exam again, and 48% after two rounds. The exam then measures memory. The owner asked for a fix, and had asked before to add only and remove nothing.
 
 ## Decision
 
@@ -14,7 +14,7 @@ Chapter exams and lesson quizzes hold the same bank (docs/adr/0187, 0188), and a
 - **Met** is `questions_met(assessment, kid)` in SQL: shown in an attempt at another quiz or exam, or answered in the daily challenge or the placement test. The copies are rows of their own, so they are compared by what the kid sees: type, text, choices in any order, and the source of the picture.
 - **Service role only.** `start-attempt` calls it once, when a new exam attempt is drawn. Quizzes keep their draw: there, meeting a question again is practice.
 - **No content changes**, and no change in the apps.
-- **Questions for the exams alone** (W544). `tooling/chapter-exams/more-sets.mjs` gives templates of the bank more sets of values that join their slot in the chapter exam and no quiz. Chapters 15 and 16 of Level 8 and 7 and 15 of Level 9, the ones complete or nearly so, have at least two such questions in every slot, so both attempts can be new however often a kid did the quizzes. A test holds the chapters listed in it to that; the others follow as they are completed.
+- **Questions for the exams alone** (W544, W545). `tooling/chapter-exams/more-sets.mjs` gives templates of the bank more sets of values that join their slot in the chapter exam and no quiz. Chapters 12, 14, 15 and 16 of Level 8 and 7, 13, 14 and 15 of Level 9 have at least two such questions in every slot, so both attempts can be new however often a kid did the quizzes. A test holds the chapters listed in it to that; the others follow as they are completed.
 
 ## Consequences
 

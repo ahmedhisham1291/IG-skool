@@ -146,6 +146,76 @@
       }
     },
     {
+      "ref": "bank-t208-5",
+      "stem_md": "The end of a prism is a regular hexagon with an area of $24$ cm². The volume of the prism is $264$ cm³.\n\nWork out the length of the prism.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$264 \\div 24 = 11$ cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [2, 0],
+            [6, 0],
+            [8, 3.5],
+            [6, 7],
+            [2, 7],
+            [0, 3.5]
+          ],
+          "length": 6,
+          "sides": []
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "264/24 = 11"
+      }
+    },
+    {
+      "ref": "bank-t208-6",
+      "stem_md": "The end of a prism is a regular hexagon with an area of $55$ cm². The volume of the prism is $385$ cm³.\n\nWork out the length of the prism.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$385 \\div 55 = 7$ cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [2, 0],
+            [6, 0],
+            [8, 3.5],
+            [6, 7],
+            [2, 7],
+            [0, 3.5]
+          ],
+          "length": 6,
+          "sides": []
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "385/55 = 7"
+      }
+    },
+    {
       "ref": "bank-t352-1",
       "stem_md": "The end of a prism has an area of $10$ cm². The prism is $15$ cm long.\n\nWork out the volume of the prism.",
       "marks": 1,
@@ -275,6 +345,72 @@
       },
       "figure_check": {
         "by_eye": "45 * 6 = 270"
+      }
+    },
+    {
+      "ref": "bank-t352-5",
+      "stem_md": "The end of a prism has an area of $18$ cm². The prism is $11$ cm long.\n\nWork out the volume of the prism.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, whatever the shape of the end.\n\n$18 \\times 11 = 198$ cm³.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 198,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [1, 0],
+            [5, 0],
+            [6, 3],
+            [3, 5],
+            [0, 3]
+          ],
+          "length": 7,
+          "sides": []
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "18 * 11 = 198"
+      }
+    },
+    {
+      "ref": "bank-t352-6",
+      "stem_md": "The end of a prism has an area of $35$ cm². The prism is $12$ cm long.\n\nWork out the volume of the prism.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, whatever the shape of the end.\n\n$35 \\times 12 = 420$ cm³.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 420,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [1, 0],
+            [5, 0],
+            [6, 3],
+            [3, 5],
+            [0, 3]
+          ],
+          "length": 7,
+          "sides": []
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "35 * 12 = 420"
       }
     },
     {
@@ -654,6 +790,32 @@
       "type": "numeric",
       "answer_key": {
         "value": 4,
+        "units": ["planes"]
+      }
+    },
+    {
+      "ref": "bank-t210-5",
+      "stem_md": "The end of a prism is a regular decagon. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of the end gives one plane along the prism: $10$.\n\nOne more plane cuts the prism in half across its length.\n\n$10 + 1 = 11$. The last one is easy to miss.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "units": ["planes"]
+      }
+    },
+    {
+      "ref": "bank-t210-6",
+      "stem_md": "The end of a prism is a regular polygon with $12$ sides. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of the end gives one plane along the prism: $12$.\n\nOne more plane cuts the prism in half across its length.\n\n$12 + 1 = 13$. The last one is easy to miss.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
         "units": ["planes"]
       }
     },
@@ -1356,6 +1518,18 @@
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
+      "ref": "bank-t208-5",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "bank-t208-6",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
       "ref": "bank-t352-1",
       "slot": 5,
       "marks": 1,
@@ -1375,6 +1549,18 @@
     },
     {
       "ref": "bank-t352-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "bank-t352-5",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "bank-t352-6",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
@@ -1543,6 +1729,18 @@
     },
     {
       "ref": "bank-t210-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
+    },
+    {
+      "ref": "bank-t210-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
+    },
+    {
+      "ref": "bank-t210-6",
       "slot": 12,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
@@ -1836,18 +2034,6 @@
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
-      "lesson": "14-1-0a-volume-of-any-prism",
-      "ref": "x14-pr-height",
-      "slot": 23,
-      "marks": 3
-    },
-    {
-      "lesson": "14-1-0a-volume-of-any-prism",
-      "ref": "x14-pr-height-two",
-      "slot": 23,
-      "marks": 3
-    },
-    {
       "lesson": "14-2-0b-surface-area-of-a-triangular-prism",
       "ref": "x14-tp-total",
       "slot": 23,
@@ -1856,6 +2042,18 @@
     {
       "lesson": "14-2-0b-surface-area-of-a-triangular-prism",
       "ref": "x14-tp-total-two",
+      "slot": 23,
+      "marks": 3
+    },
+    {
+      "lesson": "14-1-0a-volume-of-any-prism",
+      "ref": "x14-pr-height",
+      "slot": 23,
+      "marks": 3
+    },
+    {
+      "lesson": "14-1-0a-volume-of-any-prism",
+      "ref": "x14-pr-height-two",
       "slot": 23,
       "marks": 3
     },

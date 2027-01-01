@@ -74,6 +74,37 @@
       }
     },
     {
+      "ref": "bank-t284-5",
+      "stem_md": "Ali and Karim share some money in the ratio $3 : 5$.\n\nWhat fraction of the money does Ali get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $3 + 5 = 8$ equal parts, and Ali gets $3$ of them: $\\frac{3}{8}$.\n\n$\\frac{3}{5}$ compares Ali with Karim, not with all of the money.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.375,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t284-6",
+      "stem_md": "Ali and Karim share some money in the ratio $5 : 6$.\n\nWhat fraction of the money does Ali get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $5 + 6 = 11$ equal parts, and Ali gets $5$ of them: $\\frac{5}{11}$.\n\n$\\frac{5}{6}$ compares Ali with Karim, not with all of the money.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.45454545454545453,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
       "ref": "bank-t285-1",
       "stem_md": "Mona and Dina share some apples. Mona gets less than half of them.\n\nWhich could be the ratio of Mona's share to Dina's share?",
       "marks": 1,
@@ -191,6 +222,66 @@
       ],
       "answer_key": {
         "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t285-5",
+      "stem_md": "Mona and Dina share some apples. Mona gets less than half of them.\n\nWhich could be the ratio of Mona's share to Dina's share?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Mona gets less than half when her part of the ratio is the smaller one. Her part comes first: $5 : 8$.\n\n$1 : 1$ gives her exactly half.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7 : 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3 : 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1 : 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 : 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t285-6",
+      "stem_md": "Mona and Dina share some apples. Mona gets less than half of them.\n\nWhich could be the ratio of Mona's share to Dina's share?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Mona gets less than half when her part of the ratio is the smaller one. Her part comes first: $2 : 7$.\n\n$1 : 1$ gives her exactly half.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 : 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 : 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2 : 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1 : 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
       }
     },
     {
@@ -458,6 +549,32 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["2:3:4"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "bank-t083-5",
+      "stem_md": "A box holds milk, white and dark chocolates. $\\frac{1}{3}$ are milk and $\\frac{4}{9}$ are white. The rest are dark.\n\nWork out the ratio milk : white : dark in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write the fractions with the same denominator: $\\frac{3}{9}$ and $\\frac{4}{9}$.\n\nThe rest is $1 - \\frac{3}{9} - \\frac{4}{9} = \\frac{2}{9}$.\n\nCompare the numerators: $3 : 4 : 2$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3:4:2"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "bank-t083-6",
+      "stem_md": "A box holds milk, white and dark chocolates. $\\frac{1}{2}$ are milk and $\\frac{2}{7}$ are white. The rest are dark.\n\nWork out the ratio milk : white : dark in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write the fractions with the same denominator: $\\frac{7}{14}$ and $\\frac{4}{14}$.\n\nThe rest is $1 - \\frac{7}{14} - \\frac{4}{14} = \\frac{3}{14}$.\n\nCompare the numerators: $7 : 4 : 3$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7:4:3"],
         "form": "ratio"
       }
     },
@@ -776,6 +893,18 @@
       "teaches": "year-8/12-ratio-and-proportion/12-3-0a-ratio-and-direct-proportion"
     },
     {
+      "ref": "bank-t284-5",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/12-ratio-and-proportion/12-3-0a-ratio-and-direct-proportion"
+    },
+    {
+      "ref": "bank-t284-6",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/12-ratio-and-proportion/12-3-0a-ratio-and-direct-proportion"
+    },
+    {
       "ref": "bank-t285-1",
       "slot": 12,
       "marks": 1,
@@ -795,6 +924,18 @@
     },
     {
       "ref": "bank-t285-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/12-ratio-and-proportion/12-3-0b-comparing-proportions"
+    },
+    {
+      "ref": "bank-t285-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/12-ratio-and-proportion/12-3-0b-comparing-proportions"
+    },
+    {
+      "ref": "bank-t285-6",
       "slot": 12,
       "marks": 1,
       "teaches": "year-8/12-ratio-and-proportion/12-3-0b-comparing-proportions"
@@ -897,25 +1038,25 @@
     },
     {
       "lesson": "12-1-0b-ratios-with-different-units",
-      "ref": "x12-un-time-1",
+      "ref": "x12-un-capacity-1",
       "slot": 18,
       "marks": 2
     },
     {
       "lesson": "12-1-0b-ratios-with-different-units",
-      "ref": "x12-un-time-2",
+      "ref": "x12-un-mass-1",
       "slot": 18,
       "marks": 2
     },
     {
       "lesson": "12-1-0b-ratios-with-different-units",
-      "ref": "x12-un-one-each-1",
+      "ref": "x12-un-three-1",
       "slot": 18,
       "marks": 2
     },
     {
       "lesson": "12-1-0b-ratios-with-different-units",
-      "ref": "x12-un-one-each-2",
+      "ref": "x12-un-three-2",
       "slot": 18,
       "marks": 2
     },
@@ -945,38 +1086,26 @@
     },
     {
       "lesson": "12-1-0b-ratios-with-different-units",
-      "ref": "x12-un-capacity-1",
+      "ref": "x12-un-time-1",
       "slot": 18,
       "marks": 2
     },
     {
       "lesson": "12-1-0b-ratios-with-different-units",
-      "ref": "x12-un-mass-1",
+      "ref": "x12-un-time-2",
       "slot": 18,
       "marks": 2
     },
     {
       "lesson": "12-1-0b-ratios-with-different-units",
-      "ref": "x12-un-three-1",
+      "ref": "x12-un-one-each-1",
       "slot": 18,
       "marks": 2
     },
     {
       "lesson": "12-1-0b-ratios-with-different-units",
-      "ref": "x12-un-three-2",
+      "ref": "x12-un-one-each-2",
       "slot": 18,
-      "marks": 2
-    },
-    {
-      "lesson": "12-2-0a-sharing-in-a-ratio",
-      "ref": "x12-sh-triangle-1",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "12-2-0a-sharing-in-a-ratio",
-      "ref": "x12-sh-triangle-2",
-      "slot": 19,
       "marks": 2
     },
     {
@@ -1004,6 +1133,18 @@
       "teaches": "year-8/12-ratio-and-proportion/12-2-0a-sharing-in-a-ratio"
     },
     {
+      "lesson": "12-2-0a-sharing-in-a-ratio",
+      "ref": "x12-sh-how-many-more-1",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "12-2-0a-sharing-in-a-ratio",
+      "ref": "x12-sh-how-many-more-2",
+      "slot": 19,
+      "marks": 2
+    },
+    {
       "ref": "bank-t084-1",
       "slot": 19,
       "marks": 2,
@@ -1029,6 +1170,18 @@
     },
     {
       "lesson": "12-2-0a-sharing-in-a-ratio",
+      "ref": "x12-sh-triangle-1",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "12-2-0a-sharing-in-a-ratio",
+      "ref": "x12-sh-triangle-2",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "12-2-0a-sharing-in-a-ratio",
       "ref": "x12-sh-three-people-1",
       "slot": 19,
       "marks": 2
@@ -1036,18 +1189,6 @@
     {
       "lesson": "12-2-0a-sharing-in-a-ratio",
       "ref": "x12-sh-three-people-2",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "12-2-0a-sharing-in-a-ratio",
-      "ref": "x12-sh-how-many-more-1",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "12-2-0a-sharing-in-a-ratio",
-      "ref": "x12-sh-how-many-more-2",
       "slot": 19,
       "marks": 2
     },
@@ -1095,6 +1236,18 @@
     },
     {
       "ref": "bank-t083-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/12-ratio-and-proportion/12-1-0a-simplifying-ratios"
+    },
+    {
+      "ref": "bank-t083-5",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/12-ratio-and-proportion/12-1-0a-simplifying-ratios"
+    },
+    {
+      "ref": "bank-t083-6",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/12-ratio-and-proportion/12-1-0a-simplifying-ratios"
