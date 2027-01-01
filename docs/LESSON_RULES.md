@@ -50,7 +50,8 @@ Model of the look and method: copy the `video-rich/` folder and `lab.src.html` o
 - **Our topic list decides what is taught**: topics, standard terms, notation, units, and what a quiz or exam may test (owner's
   decision, 31 Dec 2026, [ADR 0185](adr/0185-planned-from-our-topic-list.md)). Maths facts and standard methods belong to everybody.
 - **How** we teach it is ours: our own examples, stories, questions, explanations and order.
-- Never plan or write from a published book or an exam paper, and never copy one: not its sentences, data, worked examples,
+- Labs are the exception: they are planned with the books of their level ([ADR 0190](adr/0190-labs-planned-with-the-books.md)).
+- Never plan or write anything else from a published book or an exam paper, and never copy one: not its sentences, data, worked examples,
   exercises, pictures or names, and not its choice of questions or their order.
 - When a lesson is finished, the originality review compares it with published books ([`LESSON_PACK.md`](LESSON_PACK.md#original-work)).
   Change whatever is too close.
@@ -59,7 +60,7 @@ Model of the look and method: copy the `video-rich/` folder and `lab.src.html` o
   `video-rich/lib/data.js`, which stops the page if one differs from what the voice says; `check-numbers.mjs` prints them.
   Shapes must be possible too: a pyramid with base side 18 cm and face height 7 cm cannot stand.
 - Anything wrong that you find is fixed, not only noted. Cost and repeated work are no reason to leave a fault.
-- The owner's books are not in this public repository and never may be. They are for the review at the end, not for planning.
+- The owner's books are not in this public repository and never may be. They are for planning the labs and for the review at the end.
 - Content made up to #581 (31 December 2026) stays as it is. Many of its READMEs say which book pages it was checked against or planned
   from; keep those notes.
 
@@ -328,7 +329,7 @@ The lab is the most important thing in the app: elegant, exactly the lesson's to
 - **Every lesson has its own lab**, for that lesson only. A recap has one lab over all the lessons it covers (owner's rule, 1 Jan 2027): one step for each topic of its video, then practice with all of them mixed. The recap labs made before that day stay as they are; a recap without a lab gets one in the style of the lesson labs. A new lab replaces the lesson's old one; the old one stays in Git history.
 - **The model is "Area of a parallelogram" (L8-15.2a)**, in the style of the recap labs (owner's rule, 30 Dec 2026, [ADR 0156](adr/0156-plain-labs.md)). No story, no characters, no speech bubbles, no rewards to collect.
 - **One task on the screen**, in one short sentence at the top. A 12-year-old must know at once what to do. Then one drawing, the live numbers, one clear button.
-- **From the topic of the lesson** ([ADR 0185](adr/0185-planned-from-our-topic-list.md)): every skill on our own sheet, easy to hard, with our own tasks, numbers and words. Never from a workbook. The practice ends with the hard and special cases (a zero, a negative, mixed units, no solution, a mistake to find).
+- **From the books of the level** ([ADR 0190](adr/0190-labs-planned-with-the-books.md)): every kind of question of the section in the learner's book and the workbook, easy to hard, with our own tasks, numbers, words and order. The practice ends with the hard and special cases (a zero, a negative, mixed units, no solution, a mistake to find).
 - **Shape**: 3 or 4 steps, each with one idea the kid finds by moving something, then Practice with 6 to 10 questions.
 - **The picture answers.** A usual mistake gets its own reason, in one or two short sentences, and is shown in the drawing where it can be. Hint gives the next move, never the answer.
 - **On the phone**: zoom and swipe-back are off and only the X closes it. So everything must work at 360 points wide without zoom: targets of 44 points, no sideways scroll, no hidden button, a number pad in the page, nothing lost when the kid changes step, Reset asks first.
@@ -422,6 +423,7 @@ Newest first. Add one line per new rule, with its date.
 - 1 Jan 2027: a chapter exam holds every bank question of its lessons, next to the old ones, which stay; every chapter exam has 24 questions, 40 marks, 45 minutes and 2 attempts (ADR 0188)
 - 1 Jan 2027: a recap has one lab that teaches and asks everything of all the lessons it covers
 - 1 Jan 2027: a lesson quiz shows 10 questions a try, its bank holds any number, and each try asks other ones; the question bank of the training exams is in the quizzes too; an old quiz question is never removed or replaced (ADR 0187)
+- 1 Jan 2027: labs are always planned with the learner's book and the workbook of their level, not with the topic names only; all labs of Levels 7, 8 and 9 are compared with them (ADR 0190, replaces ADR 0185 for labs)
 - 31 Dec 2026: new lessons, labs and questions are planned from our own topic list, not from a book, workbook or exam paper; what exists stays as it is (ADR 0185). This replaces the older lines below that say to follow the books
 - 30 Dec 2026: every agent makes labs the same way, from `LAB_GUIDE.md`: same books, same kinds of question, same checks, same quality
 - 30 Dec 2026: every lesson's lab is plain, like the recap labs: no story, one clear task, every question type of the workbook exercise with the hard cases; it replaces the old lab

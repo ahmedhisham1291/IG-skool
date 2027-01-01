@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16 and of
-Level 9 chapters 1 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Level 9 chapters 1 to 15 were made with it, and since January 2027 Level 7, chapter by chapter (chapter 1 so far). The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions on the lesson's
@@ -13,8 +13,8 @@ topic, all the corner cases and difficult cases, and a kid who knows at once wha
 them. Use other numbers than the labs of these lessons and the video. Examples: the recap labs `5-6`, `6-3`, `7-9` and `9-3`
 (each `-part-2`) of Level 8; their touch test is `recaps.lesson-labs.spec.ts`.
 
-**Since 31 December 2026 a new lab is planned from our own topic list, not from a workbook** ([ADR 0185](adr/0185-planned-from-our-topic-list.md)).
-The labs up to #581 of that day were planned from the owner's workbooks, the last ones also from the learner's books, with our own numbers and words, and stay as they are.
+**A lab is planned with the books of its level** (owner's rule, 1 January 2027, [ADR 0190](adr/0190-labs-planned-with-the-books.md)): the books decide the topics, the kinds of
+question and how hard; the numbers, words, drawings and order are ours.
 
 ## 1. Before you start
 
@@ -22,17 +22,17 @@ The labs up to #581 of that day were planned from the owner's workbooks, the las
    - `15-2-0a-area-of-a-parallelogram`: the approved model of the look (its own code, older than the kit)
    - `12-2-0a-sharing-in-a-ratio`: the model of how to write one today
    - `16-4-0b-pie-charts-find-the-total`: a step built round a drawing
-2. **The topic list** is the only source: the lesson's `idea` in `content/year-8/lesson-map.json`, our own notes, video script and
-   quiz of the lesson, and the standard facts of mathematics. Keep published books and exam papers closed while you plan and write.
+2. **The learner's book and the workbook of the level**, which the owner attaches to the chat. Keep them outside the repository. Without
+   them, stop and ask. Read the whole section in both, and our own notes, video script and quiz of the lesson when they exist.
    Read the **title and summary in `pack.json`** before you write, not the folder's name: some lessons were renamed.
 3. **What to do next**: `node tooling/labs/make/progress.mjs` shows the chapters, `progress.mjs 2` the lessons of one. The
    order is the owner's (`docs/WORK_ITEMS.md`, W438). One chapter is one branch and one pull request.
-4. Level 9 is in the folders `101-` to `115-`. The old [workbook map](labs/WORKBOOK_MAP.md) is a record only; do not plan from it.
+4. Level 9 is in the folders `101-` to `115-`. The [workbook map](labs/WORKBOOK_MAP.md) says which pages belong to which lesson of Levels 8 and 9.
 
-## 2. Write the sheet from the topic
+## 2. Write the sheet from the two books
 
-Write the sheet in your own folder, before the draft. Ask what a kid must be able to do after this lesson, and break that into
-skills. One line for each:
+Write the sheet in your own folder, before the draft. Go through the section in the learner's book and the exercise in the workbook
+(all three parts of it) and write down **every kind of question**, in your own words, one line for each:
 
 | Column | What goes in |
 | --- | --- |
@@ -45,9 +45,9 @@ Every line of the sheet ends up in a lab: as a step, a task or a practice questi
 needs first. Then add the cases kids get wrong: a zero, a minus, mixed units, an answer that is not whole, a shape upside down,
 a length that is not needed, working backwards, a student's mistake to find.
 
-**Never follow a published book or paper**: not its text, numbers, names or drawings, and also not its choice of questions or
-their order. When the draft is finished, the originality review ([`LESSON_PACK.md`](LESSON_PACK.md#original-work)) compares it
-with published books. Change whatever is too close.
+**Never copy the book**: not its numbers, text, names or drawings, and do not walk through an exercise in its order. Several questions
+of one kind in the book become one or two of ours. When the draft is finished, the originality review
+([`LESSON_PACK.md`](LESSON_PACK.md#original-work)) compares it with both books, for what is missing and for what is too close.
 
 ## 3. The shape of every lab
 
@@ -159,6 +159,7 @@ write a space: `24 000`.
 | `with powers algebra sequences patterns` | `Patterns.nextStep`, `.buildStep`, `.seekStep`, `.matchStep` | the next terms one by one, patterns of matches and dots that grow, "is this number a term?" on a line, a function that fits a table of pairs; picture `grow`; it keeps the pictures of the sequences part |
 | `with powers changes percents` | `Percents.pieceStep`, `.riseStep`, `.shiftStep` | a percentage built from easy pieces, an increase or a decrease on a bar, a change until it is the percentage asked for |
 | `with powers plane moves` | `Moves.putStep`, `.halfStep` | the image of a shape, corner by corner, for every transformation of the grid part (the reason for a wrong place comes by itself); the middle of a line, or its other end |
+| `with powers integers` | `Integers.walkStep`, `.downStep`, `.meetStep`, `.pairStep`, `.commonStep`, `.testStep`, `.sideStep` | a walk on the number line for + and −, products that go down past zero, two lists of multiples that meet, factor pairs in order, the factors two numbers share, divisibility tests, a square or a cube that grows; pictures `square`, `cube` |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of
@@ -269,7 +270,7 @@ Say yes to each before the pull request. This is what makes two labs by two agen
 - [ ] Step 1 is something to move, and the kid finds the idea there
 - [ ] Every line of the sheet is in a lab; at least 3 special cases in each practice; one mistake to find
 - [ ] Every question has a hint, an ok line and reasons for its usual mistakes
-- [ ] Planned from the topic list; the originality review found no task, number, name, sentence, drawing or order of questions taken from a published book
+- [ ] Every kind of question of the section in both books has a place; the originality review found no task, number, name, sentence, drawing or order of questions taken from a published book
 - [ ] Every answer proved or worked out again; one changed number made the test fail
 - [ ] Played by touch at both sizes; every view looked at
 - [ ] Boxes without names pass in any order; the end of each step agrees with its text; the list above read once more

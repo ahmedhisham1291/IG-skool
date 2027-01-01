@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Lowest common multiples lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Lowest common multiples<small>Level 7, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers integers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Where two times tables meet',
+          intro:
+            'Write the multiples of both numbers. The first number in both lists is the lowest common multiple, the LCM.',
+          words: [
+            ['Product', 'the answer of a multiplication'],
+            ['Multiple of 6', '6, 12, 18, 24 …'],
+            ['Common multiple', 'it is in both lists'],
+            ['LCM', 'the smallest common multiple'],
+            ['More of them', '2 × LCM, 3 × LCM …'],
+          ],
+          meet: [
+            {
+              q: 'Make the lists longer until they meet.',
+              a: 6,
+              b: 8,
+              ok: 'The LCM of 6 and 8 is 24. It is smaller than 6 × 8.',
+            },
+            {
+              q: 'Do 5 and 7 meet before 24, or after 24?',
+              a: 5,
+              b: 7,
+              ok: 'The LCM of 5 and 7 is 35. Here it is 5 × 7.',
+            },
+            {
+              q: 'Look carefully at these two.',
+              a: 4,
+              b: 20,
+              ok: '20 is a multiple of 4, so the LCM is 20 itself.',
+            },
+          ],
+          work: [
+            {
+              q: 'Write the next multiples. Then find the LCM of 9 and 12.',
+              parts: ['9, 18, 27, ', 36, '\n12, 24, ', 36, '\nLCM: ', 36],
+              why: [
+                [[36, 36, 108], '108 is 9 × 12. There is a smaller one.'],
+                [[36, 36, 3], 'That is a factor. The LCM is a multiple.'],
+                [[35, 36, 36], '27 + 9 = 36.'],
+              ],
+              hint: '27 + 9 and 24 + 12.',
+              ok: 'The first number in both lists.',
+            },
+            {
+              q: 'The LCM of two numbers is 15. Write the next two common multiples.',
+              parts: ['Second: ', 30, '\nThird: ', 45],
+              why: [
+                [[16, 17], 'Common multiples go up by 15.'],
+                [[30, 60], 'After 30 comes 30 + 15.'],
+              ],
+              hint: '2 × 15 and 3 × 15.',
+              ok: 'They are the multiples of the LCM.',
+            },
+            {
+              q: 'Nada multiplies 4 by 14 to find the LCM. She gets 56. What is true?',
+              options: [
+                '56 is a common multiple, but the LCM is 28',
+                '56 is the LCM',
+                '56 is not a common multiple',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Is there a smaller number in both lists?',
+                '56 = 4 × 14, so it is in both lists.',
+              ],
+              hint: 'The multiples of 14 are 14, 28, 42, 56.',
+              ok: 'The product is always a common multiple, but not always the lowest one.',
+            },
+            {
+              q: 'Two of the factors of 40 add up to 13, and their LCM is 40. Which two?',
+              any: true,
+              parts: [5, ' and ', 8],
+              why: [
+                [[4, 9], '9 does not go into 40.'],
+                [[3, 10], '3 does not go into 40.'],
+                [[20, 2], 'Their sum is 22.'],
+              ],
+              hint: 'The factors of 40 are 1, 2, 4, 5, 8, 10, 20 and 40.',
+              ok: '5 + 8 = 13, and 5 and 8 meet at 40.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the LCM of 8 and 10.',
+              parts: [40, ''],
+              why: [
+                [[80], '80 is in both lists, but 40 comes first.'],
+                [[2], 'That is a common factor.'],
+                [[20], '8 does not go into 20.'],
+              ],
+              hint: '10, 20, 30, 40: is one in the 8 times table?',
+              ok: '8 × 5 and 10 × 4.',
+            },
+            {
+              q: 'Find the LCM of 9 and 21.',
+              parts: [63, ''],
+              why: [
+                [[189], 'That is 9 × 21. There is a smaller one.'],
+                [[3], 'That is a common factor.'],
+                [[42], '9 does not go into 42.'],
+              ],
+              hint: '21, 42, 63: which one is in the 9 times table?',
+              ok: '9 × 7 and 21 × 3.',
+            },
+            {
+              q: 'Find the LCM of 7 and 21.',
+              parts: [21, ''],
+              why: [
+                [[147], 'There is a smaller one. Is 21 a multiple of 7?'],
+                [[7], '7 is not a multiple of 21.'],
+              ],
+              hint: 'Is 21 in the 7 times table?',
+              ok: '21 is a multiple of both.',
+            },
+            {
+              q: 'Find the LCM of 12 and 16.',
+              parts: [48, ''],
+              why: [
+                [[192], 'That is 12 × 16. There is a smaller one.'],
+                [[96], '96 is in both lists, but 48 comes first.'],
+                [[4], 'That is a common factor.'],
+              ],
+              hint: '16, 32, 48: which one is in the 12 times table?',
+              ok: '12 × 4 and 16 × 3.',
+            },
+            {
+              q: 'Tap every common multiple of 6 and 8.',
+              cols: 3,
+              options: ['16', '24', '30', '40', '48', '72'],
+              a: ['24', '48', '72'],
+              why: {
+                16: '6 does not go into 16.',
+                30: '8 does not go into 30.',
+                40: '6 does not go into 40.',
+              },
+              hint: 'The LCM is 24.',
+              ok: 'They are the multiples of 24.',
+            },
+            {
+              q: 'Which pair has the LCM 36?',
+              cols: 2,
+              options: ['6 and 9', '12 and 18', '9 and 18', '18 and 24'],
+              a: 1,
+              why: ['Their LCM is 18.', '', 'Their LCM is 18.', 'Their LCM is 72.'],
+              hint: 'Write some multiples of the larger number.',
+              ok: '12 × 3 and 18 × 2.',
+            },
+            {
+              q: 'A red lamp flashes every 9 seconds, a blue one every 15 seconds. They flash together now. After how many seconds do they flash together again?',
+              parts: [45, ' seconds'],
+              why: [
+                [[24], 'Do not add. Look for a common multiple.'],
+                [[135], 'They flash together before that.'],
+                [[3], 'After 3 seconds no lamp flashes.'],
+              ],
+              hint: 'The LCM of 9 and 15.',
+              ok: '9 × 5 and 15 × 3.',
+            },
+            {
+              q: 'Find the LCM of 2, 3 and 8.',
+              parts: [24, ''],
+              why: [
+                [[48], '48 is in all three lists, but 24 comes first.'],
+                [[8], '3 does not go into 8.'],
+                [[6], '8 does not go into 6.'],
+              ],
+              hint: 'Go through the multiples of 8: 8, 16, 24.',
+              ok: '24 is the first multiple of 8 that 3 goes into.',
+            },
+            {
+              q: 'What is the third common multiple of 4 and 5?',
+              parts: [60, ''],
+              why: [
+                [[20], 'That is the first one.'],
+                [[40], 'That is the second one.'],
+                [[12], '5 does not go into 12.'],
+              ],
+              hint: 'The first one is 20.',
+              ok: '20, 40, 60.',
+            },
+            {
+              q: 'Hady says: "The LCM of 10 and 25 is 5." What did he find?',
+              options: [
+                'A common factor',
+                'A common multiple, but not the smallest',
+                'The right answer',
+                'A multiple of 10 only',
+              ],
+              a: 0,
+              why: [
+                '',
+                '5 is smaller than 10, so it is no multiple of 10.',
+                'A multiple of 25 is at least 25.',
+                '10 does not go into 5.',
+              ],
+              hint: 'Can a multiple of 25 be smaller than 25?',
+              ok: 'The LCM is 50.',
+            },
+          ],
+          end: 'You can find the LCM.',
+          how: [
+            'For every question',
+            'List the multiples of the larger number.',
+            'Stop when the other number goes into one.',
+            'That is the LCM.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Integers.pictures,
+            steps: [
+              Integers.meetStep(
+                {
+                  id: 'meet',
+                  tab: 'Lists',
+                  how: [
+                    'What to look for',
+                    'Which list is behind?',
+                    'Write its next multiple.',
+                    'Stop when a number is in both.',
+                  ],
+                },
+                DATA.meet,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'The LCM is never smaller than the two numbers.',
+                  'It is not always their product.',
+                  'All common multiples are multiples of the LCM.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

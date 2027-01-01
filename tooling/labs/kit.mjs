@@ -59,6 +59,7 @@ const EXTRAS = [
   'patterns',
   'percents',
   'moves',
+  'integers',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;
