@@ -274,9 +274,9 @@ export function poolItems(items, marksOf) {
 /**
  * The pool of a chapter exam (unit-test.json, docs/adr/0115): its items with their marks from the
  * unit's lesson packs (`packOf(folder)`) or its own questions. A slot needs equal marks and, once
- * the test uses slots, at least two alternatives so that both attempts can be fully different.
+ * the test uses slots, an alternative for every attempt, so that all of them ask different questions.
  */
-export function unitTestPool(test, packOf) {
+export function unitTestPool(test, packOf, training = false) {
   const own = new Map((test.questions ?? []).map((q) => [q.ref, q.marks ?? 1]));
   const items = (test.items ?? []).map((item, position) => {
     const lessonMarks = item.lesson
@@ -289,7 +289,7 @@ export function unitTestPool(test, packOf) {
       slot: item.slot ?? null,
     };
   });
-  return poolReport(items, 'chapterExam');
+  return poolReport(items, training ? 'trainingExam' : 'chapterExam');
 }
 
 const sizeText = (s) =>
@@ -463,9 +463,10 @@ function main() {
         failures.push(`${where} lesson.notes_md (revision card): ${p}`);
     }
     if (textsOf === unitTestTexts) {
-      const report = unitTestPool(parsed, (folder) => readPack(join(dirname(file), folder)));
-      for (const p of report.problems) failures.push(`${where}: ${p}`);
       const training = !packFiles.some((f) => f.startsWith(`${dirname(file)}/`));
+      const packOf = (folder) => readPack(join(dirname(file), folder));
+      const report = unitTestPool(parsed, packOf, training);
+      for (const p of report.problems) failures.push(`${where}: ${p}`);
       for (const p of unitTestSizeProblems(parsed, report, training))
         failures.push(`${where}: ${p}`);
       for (const w of report.warnings) warnings.push(`${where} ${w}`);

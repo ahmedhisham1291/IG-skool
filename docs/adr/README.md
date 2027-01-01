@@ -179,3 +179,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0189](0189-labs-check-in-parts.md) | The lab check runs in three parts at the same time; `web-build` is green only when all of them are |
 | [0190](0190-nothing-in-the-books-is-missing.md) | No topic in the learner's book of the level may be missing, more is fine; the questions are our own (adds to 0185) |
 | [0191](0191-exams-ask-what-was-not-met.md) | An exam asks first the questions the kid has met in no quiz, other exam, daily challenge or placement test |
+| [0192](0192-four-attempts-and-exam-mistakes.md) | A chapter exam has 4 attempts that share no question, and the questions missed in an exam wait in Master My Mistakes |

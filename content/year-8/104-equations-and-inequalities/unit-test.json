@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Chapter 4: Equations and inequalities exam",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
     {
       "ref": "exam-104-4-1-0a-k1-1",
@@ -188,6 +188,58 @@
       }
     },
     {
+      "ref": "exam-104-4-1-0b-k2-1",
+      "stem_md": "$\\dfrac{x}{3} + 2 = 7$\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $2$ from both sides: $\\frac{x}{3} = 5$.\n\nMultiply both sides by $3$.\n\nThe answer is **$15$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-1-0b-k2-2",
+      "stem_md": "$\\dfrac{x}{4} + 5 = 8$\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $5$ from both sides: $\\frac{x}{4} = 3$.\n\nMultiply both sides by $4$.\n\nThe answer is **$12$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-1-0b-k2-3",
+      "stem_md": "$\\dfrac{x}{5} + 1 = 7$\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $1$ from both sides: $\\frac{x}{5} = 6$.\n\nMultiply both sides by $5$.\n\nThe answer is **$30$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-1-0b-k2-4",
+      "stem_md": "$\\dfrac{x}{6} + 3 = 5$\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $3$ from both sides: $\\frac{x}{6} = 2$.\n\nMultiply both sides by $6$.\n\nThe answer is **$12$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "form": "number"
+      }
+    },
+    {
       "ref": "exam-104-4-2-0a-k1-1",
       "stem_md": "$x = 3$ and $x + 2y = 11$.\n\nWork out the value of $y$.",
       "marks": 1,
@@ -314,58 +366,6 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["x<6"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-1",
-      "stem_md": "$x$ is a whole number and $3x < 20$.\n\nWork out the largest possible value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Try multiples of $3$: $3 \\times 6 = 18$ is less than $20$.\n\nThe next one, $3 \\times 7 = 21$, is too large.\n\nThe answer is **$6$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 6,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-2",
-      "stem_md": "$x$ is a whole number and $4x < 30$.\n\nWork out the largest possible value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Try multiples of $4$: $4 \\times 7 = 28$ is less than $30$.\n\nThe next one, $4 \\times 8 = 32$, is too large.\n\nThe answer is **$7$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 7,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-3",
-      "stem_md": "$x$ is a whole number and $6x < 25$.\n\nWork out the largest possible value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Try multiples of $6$: $6 \\times 4 = 24$ is less than $25$.\n\nThe next one, $6 \\times 5 = 30$, is too large.\n\nThe answer is **$4$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-4",
-      "stem_md": "$x$ is a whole number and $7x < 60$.\n\nWork out the largest possible value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Try multiples of $7$: $7 \\times 8 = 56$ is less than $60$.\n\nThe next one, $7 \\times 9 = 63$, is too large.\n\nThe answer is **$8$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 8,
         "form": "number"
       }
     },
@@ -1004,6 +1004,110 @@
       }
     },
     {
+      "ref": "exam-104-4-3-0c-k1-1",
+      "stem_md": "$-1 < x - 2 \\le 4$, and $x$ is an integer.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add $2$ to all three parts: $1 < x \\le 6$.\n\nThe sign on the right allows its number too.\n\nThe answer is **$6$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-2",
+      "stem_md": "$-1 < x - 5 \\le 3$, and $x$ is an integer.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add $5$ to all three parts: $4 < x \\le 8$.\n\nThe sign on the right allows its number too.\n\nThe answer is **$8$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-3",
+      "stem_md": "$-1 < x - 1 \\le 9$, and $x$ is an integer.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add $1$ to all three parts: $0 < x \\le 10$.\n\nThe sign on the right allows its number too.\n\nThe answer is **$10$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-4",
+      "stem_md": "$-1 < x - 3 \\le 8$, and $x$ is an integer.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add $3$ to all three parts: $2 < x \\le 11$.\n\nThe sign on the right allows its number too.\n\nThe answer is **$11$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-1",
+      "stem_md": "$x$ is a whole number and $3x < 20$.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try multiples of $3$: $3 \\times 6 = 18$ is less than $20$.\n\nThe next one, $3 \\times 7 = 21$, is too large.\n\nThe answer is **$6$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-2",
+      "stem_md": "$x$ is a whole number and $4x < 30$.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try multiples of $4$: $4 \\times 7 = 28$ is less than $30$.\n\nThe next one, $4 \\times 8 = 32$, is too large.\n\nThe answer is **$7$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-3",
+      "stem_md": "$x$ is a whole number and $6x < 25$.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try multiples of $6$: $6 \\times 4 = 24$ is less than $25$.\n\nThe next one, $6 \\times 5 = 30$, is too large.\n\nThe answer is **$4$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-4",
+      "stem_md": "$x$ is a whole number and $7x < 60$.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try multiples of $7$: $7 \\times 8 = 56$ is less than $60$.\n\nThe next one, $7 \\times 9 = 63$, is too large.\n\nThe answer is **$8$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
       "ref": "own-104-4-2-0a-k1-1",
       "stem_md": "Solve the simultaneous equations.\n\n$x + y = 7$\n\n$x - y = 3$\n\nGive your answer in the form $x = \\ldots$, $y = \\ldots$",
       "marks": 2,
@@ -1206,80 +1310,162 @@
       }
     },
     {
-      "ref": "own-104-4-3-0b-k3-1",
-      "stem_md": "Solve $10 - 3x > 1$.",
+      "ref": "own-104-4-1-0b-k1-1",
+      "stem_md": "Solve $\\dfrac{5x + 3}{4} = 7$. Give your answer as a whole number, a fraction or a decimal.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Subtract $10$ from both sides: $-3x > -9$.\n\nThen divide by $-3$. It is negative, so turn the sign round.\n\nThe answer is **$x < 3$**.",
+      "solution_md": "The whole top is divided by $4$, so multiply both sides by $4$: $5x + 3 = 28$.\n\nThen $5x = 25$, and divide by $5$.\n\nThe answer is **$5$**.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["x<3"],
+        "value": 5,
+        "allow_fraction": true,
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-3-0b-k3-2",
-      "stem_md": "Solve $7 - 2x > 15$.",
+      "ref": "own-104-4-1-0b-k1-2",
+      "stem_md": "Solve $\\dfrac{2x + 9}{5} = 3$. Give your answer as a whole number, a fraction or a decimal.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Subtract $7$ from both sides: $-2x > 8$.\n\nThen divide by $-2$. It is negative, so turn the sign round.\n\nThe answer is **$x < -4$**.",
+      "solution_md": "The whole top is divided by $5$, so multiply both sides by $5$: $2x + 9 = 15$.\n\nThen $2x = 6$, and divide by $2$.\n\nThe answer is **$3$**.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["x<-4"],
+        "value": 3,
+        "allow_fraction": true,
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-3-0b-k3-3",
-      "stem_md": "Solve $4 - 5x > 29$.",
+      "ref": "own-104-4-1-0b-k1-3",
+      "stem_md": "Solve $\\dfrac{3x - 6}{2} = 9$. Give your answer as a whole number, a fraction or a decimal.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Subtract $4$ from both sides: $-5x > 25$.\n\nThen divide by $-5$. It is negative, so turn the sign round.\n\nThe answer is **$x < -5$**.",
+      "solution_md": "The whole top is divided by $2$, so multiply both sides by $2$: $3x - 6 = 18$.\n\nThen $3x = 24$, and divide by $3$.\n\nThe answer is **$8$**.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["x<-5"],
+        "value": 8,
+        "allow_fraction": true,
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-3-0b-k3-4",
-      "stem_md": "Solve $9 - 4x > -7$.",
+      "ref": "own-104-4-1-0b-k1-4",
+      "stem_md": "Solve $\\dfrac{4x - 1}{7} = 5$. Give your answer as a whole number, a fraction or a decimal.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Subtract $9$ from both sides: $-4x > -16$.\n\nThen divide by $-4$. It is negative, so turn the sign round.\n\nThe answer is **$x < 4$**.",
+      "solution_md": "The whole top is divided by $7$, so multiply both sides by $7$: $4x - 1 = 35$.\n\nThen $4x = 36$, and divide by $4$.\n\nThe answer is **$9$**.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["x<4"],
+        "value": 9,
+        "allow_fraction": true,
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-3-0b-k3-5",
-      "stem_md": "Solve $6 - 4x > 30$.",
+      "ref": "bank-t296-1",
+      "stem_md": "$4x = 12 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Subtract $6$ from both sides: $-4x > 24$.\n\nThen divide by $-4$. It is negative, so turn the sign round.\n\nThe answer is **$x < -6$**.",
+      "solution_md": "Collect the terms in $x$: $(4 + p)x = 12$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $4 + p = 12$ and $p = 8$.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["x<-6"],
+        "value": 8,
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-3-0b-k3-6",
-      "stem_md": "Solve $13 - 2x > 5$.",
+      "ref": "bank-t296-2",
+      "stem_md": "$3x = 10 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Subtract $13$ from both sides: $-2x > -8$.\n\nThen divide by $-2$. It is negative, so turn the sign round.\n\nThe answer is **$x < 4$**.",
+      "solution_md": "Collect the terms in $x$: $(3 + p)x = 10$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $3 + p = 10$ and $p = 7$.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["x<4"],
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t296-3",
+      "stem_md": "$5x = 18 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the terms in $x$: $(5 + p)x = 18$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $5 + p = 18$ and $p = 13$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t296-4",
+      "stem_md": "$2x = 14 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the terms in $x$: $(2 + p)x = 14$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $2 + p = 14$ and $p = 12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-1-0a-k1-1",
+      "stem_md": "Solve $7x - 3 = 3x + 17$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the letters on the side where there are more of them: subtract $3x$ from both sides.\n\n$4x - 3 = 17$.\n\nThen $4x = 20$, and divide by $4$.\n\nThe answer is **$5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-1-0a-k1-2",
+      "stem_md": "Solve $9x + 4 = 5x - 8$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the letters on the side where there are more of them: subtract $5x$ from both sides.\n\n$4x + 4 = -8$.\n\nThen $4x = -12$, and divide by $4$.\n\nThe answer is **$-3$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-1-0a-k1-3",
+      "stem_md": "Solve $6x - 8 = 2x + 20$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the letters on the side where there are more of them: subtract $2x$ from both sides.\n\n$4x - 8 = 20$.\n\nThen $4x = 28$, and divide by $4$.\n\nThe answer is **$7$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-1-0a-k1-4",
+      "stem_md": "Solve $8x + 5 = 3x + 35$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the letters on the side where there are more of them: subtract $3x$ from both sides.\n\n$5x + 5 = 35$.\n\nThen $5x = 30$, and divide by $5$.\n\nThe answer is **$6$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
         "form": "number"
       }
     },
@@ -1362,162 +1548,80 @@
       }
     },
     {
-      "ref": "own-104-4-1-0b-k1-1",
-      "stem_md": "Solve $\\dfrac{5x + 3}{4} = 7$. Give your answer as a whole number, a fraction or a decimal.",
+      "ref": "own-104-4-3-0b-k3-1",
+      "stem_md": "Solve $10 - 3x > 1$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The whole top is divided by $4$, so multiply both sides by $4$: $5x + 3 = 28$.\n\nThen $5x = 25$, and divide by $5$.\n\nThe answer is **$5$**.",
+      "solution_md": "Subtract $10$ from both sides: $-3x > -9$.\n\nThen divide by $-3$. It is negative, so turn the sign round.\n\nThe answer is **$x < 3$**.",
       "tags": ["level-2"],
-      "type": "numeric",
+      "type": "exact",
       "answer_key": {
-        "value": 5,
-        "allow_fraction": true,
+        "accepted": ["x<3"],
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-1-0b-k1-2",
-      "stem_md": "Solve $\\dfrac{2x + 9}{5} = 3$. Give your answer as a whole number, a fraction or a decimal.",
+      "ref": "own-104-4-3-0b-k3-2",
+      "stem_md": "Solve $7 - 2x > 15$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The whole top is divided by $5$, so multiply both sides by $5$: $2x + 9 = 15$.\n\nThen $2x = 6$, and divide by $2$.\n\nThe answer is **$3$**.",
+      "solution_md": "Subtract $7$ from both sides: $-2x > 8$.\n\nThen divide by $-2$. It is negative, so turn the sign round.\n\nThe answer is **$x < -4$**.",
       "tags": ["level-2"],
-      "type": "numeric",
+      "type": "exact",
       "answer_key": {
-        "value": 3,
-        "allow_fraction": true,
+        "accepted": ["x<-4"],
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-1-0b-k1-3",
-      "stem_md": "Solve $\\dfrac{3x - 6}{2} = 9$. Give your answer as a whole number, a fraction or a decimal.",
+      "ref": "own-104-4-3-0b-k3-3",
+      "stem_md": "Solve $4 - 5x > 29$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The whole top is divided by $2$, so multiply both sides by $2$: $3x - 6 = 18$.\n\nThen $3x = 24$, and divide by $3$.\n\nThe answer is **$8$**.",
+      "solution_md": "Subtract $4$ from both sides: $-5x > 25$.\n\nThen divide by $-5$. It is negative, so turn the sign round.\n\nThe answer is **$x < -5$**.",
       "tags": ["level-2"],
-      "type": "numeric",
+      "type": "exact",
       "answer_key": {
-        "value": 8,
-        "allow_fraction": true,
+        "accepted": ["x<-5"],
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-1-0b-k1-4",
-      "stem_md": "Solve $\\dfrac{4x - 1}{7} = 5$. Give your answer as a whole number, a fraction or a decimal.",
+      "ref": "own-104-4-3-0b-k3-4",
+      "stem_md": "Solve $9 - 4x > -7$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The whole top is divided by $7$, so multiply both sides by $7$: $4x - 1 = 35$.\n\nThen $4x = 36$, and divide by $4$.\n\nThe answer is **$9$**.",
+      "solution_md": "Subtract $9$ from both sides: $-4x > -16$.\n\nThen divide by $-4$. It is negative, so turn the sign round.\n\nThe answer is **$x < 4$**.",
       "tags": ["level-2"],
-      "type": "numeric",
+      "type": "exact",
       "answer_key": {
-        "value": 9,
-        "allow_fraction": true,
+        "accepted": ["x<4"],
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-1-0a-k1-1",
-      "stem_md": "Solve $7x - 3 = 3x + 17$.",
+      "ref": "own-104-4-3-0b-k3-5",
+      "stem_md": "Solve $6 - 4x > 30$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Collect the letters on the side where there are more of them: subtract $3x$ from both sides.\n\n$4x - 3 = 17$.\n\nThen $4x = 20$, and divide by $4$.\n\nThe answer is **$5$**.",
+      "solution_md": "Subtract $6$ from both sides: $-4x > 24$.\n\nThen divide by $-4$. It is negative, so turn the sign round.\n\nThe answer is **$x < -6$**.",
       "tags": ["level-2"],
-      "type": "numeric",
+      "type": "exact",
       "answer_key": {
-        "value": 5,
+        "accepted": ["x<-6"],
         "form": "number"
       }
     },
     {
-      "ref": "own-104-4-1-0a-k1-2",
-      "stem_md": "Solve $9x + 4 = 5x - 8$.",
+      "ref": "own-104-4-3-0b-k3-6",
+      "stem_md": "Solve $13 - 2x > 5$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Collect the letters on the side where there are more of them: subtract $5x$ from both sides.\n\n$4x + 4 = -8$.\n\nThen $4x = -12$, and divide by $4$.\n\nThe answer is **$-3$**.",
+      "solution_md": "Subtract $13$ from both sides: $-2x > -8$.\n\nThen divide by $-2$. It is negative, so turn the sign round.\n\nThe answer is **$x < 4$**.",
       "tags": ["level-2"],
-      "type": "numeric",
+      "type": "exact",
       "answer_key": {
-        "value": -3,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-104-4-1-0a-k1-3",
-      "stem_md": "Solve $6x - 8 = 2x + 20$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Collect the letters on the side where there are more of them: subtract $2x$ from both sides.\n\n$4x - 8 = 20$.\n\nThen $4x = 28$, and divide by $4$.\n\nThe answer is **$7$**.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 7,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-104-4-1-0a-k1-4",
-      "stem_md": "Solve $8x + 5 = 3x + 35$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Collect the letters on the side where there are more of them: subtract $3x$ from both sides.\n\n$5x + 5 = 35$.\n\nThen $5x = 30$, and divide by $5$.\n\nThe answer is **$6$**.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 6,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t296-1",
-      "stem_md": "$4x = 12 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Collect the terms in $x$: $(4 + p)x = 12$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $4 + p = 12$ and $p = 8$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 8,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t296-2",
-      "stem_md": "$3x = 10 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Collect the terms in $x$: $(3 + p)x = 10$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $3 + p = 10$ and $p = 7$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 7,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t296-3",
-      "stem_md": "$5x = 18 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Collect the terms in $x$: $(5 + p)x = 18$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $5 + p = 18$ and $p = 13$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 13,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t296-4",
-      "stem_md": "$2x = 14 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Collect the terms in $x$: $(2 + p)x = 14$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $2 + p = 14$ and $p = 12$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 12,
+        "accepted": ["x<4"],
         "form": "number"
       }
     },
@@ -1840,6 +1944,146 @@
       }
     },
     {
+      "ref": "bank-t152-1",
+      "stem_md": "Solve $\\dfrac{27}{4x - 3} = 5$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply both sides by the whole denominator, then divide by $5$: $4x - 3 = 5.4$.\n\nNow solve: $4x = 8.4$, so $x = 2.1$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.1,
+        "form": "number",
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t152-2",
+      "stem_md": "Solve $\\dfrac{12}{5 - 2x} = -3$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply both sides by the whole denominator, then divide by $-3$: $5 - 2x = -4$.\n\nNow solve: $-2x = -9$, so $x = 4.5$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.5,
+        "form": "number",
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t152-3",
+      "stem_md": "Solve $\\dfrac{56}{2x + 1} = 8$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply both sides by the whole denominator, then divide by $8$: $2x + 1 = 7$.\n\nNow solve: $2x = 6$, so $x = 3$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number",
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t152-4",
+      "stem_md": "Solve $\\dfrac{33}{5x + 4} = 3$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply both sides by the whole denominator, then divide by $3$: $5x + 4 = 11$.\n\nNow solve: $5x = 7$, so $x = 1.4$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.4,
+        "form": "number",
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t294-1",
+      "stem_md": "One box holds $(5x + 11)$ pencils. Another box holds $(7x - 3)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $5x + 11 = 7x - 3$.\n\n$14 = 2x$, so $x = 7$.\n\nThe question asks for the pencils: $5 \\times 7 + 11 = 46$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["pencils"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t294-2",
+      "stem_md": "One box holds $(4x + 9)$ pencils. Another box holds $(6x - 5)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $4x + 9 = 6x - 5$.\n\n$14 = 2x$, so $x = 7$.\n\nThe question asks for the pencils: $4 \\times 7 + 9 = 37$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37,
+        "units": ["pencils"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t294-3",
+      "stem_md": "One box holds $(3x + 14)$ pencils. Another box holds $(5x - 4)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $3x + 14 = 5x - 4$.\n\n$18 = 2x$, so $x = 9$.\n\nThe question asks for the pencils: $3 \\times 9 + 14 = 41$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41,
+        "units": ["pencils"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t294-4",
+      "stem_md": "One box holds $(6x + 5)$ pencils. Another box holds $(9x - 16)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $6x + 5 = 9x - 16$.\n\n$21 = 3x$, so $x = 7$.\n\nThe question asks for the pencils: $6 \\times 7 + 5 = 47$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 47,
+        "units": ["pencils"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t294-5",
+      "stem_md": "One box holds $(3x + 8)$ pencils. Another box holds $(5x - 6)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $3x + 8 = 5x - 6$.\n\n$14 = 2x$, so $x = 7$.\n\nThe question asks for the pencils: $3 \\times 7 + 8 = 29$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 29,
+        "units": ["pencils"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t294-6",
+      "stem_md": "One box holds $(5x + 7)$ pencils. Another box holds $(8x - 11)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $5x + 7 = 8x - 11$.\n\n$18 = 3x$, so $x = 6$.\n\nThe question asks for the pencils: $5 \\times 6 + 7 = 37$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37,
+        "units": ["pencils"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t295-1",
       "stem_md": "Taxi A costs $12$ pounds and $4.5$ pounds for each kilometre. Taxi B costs $20$ pounds and $2.5$ pounds for each kilometre. For one distance the two taxis cost the same.\n\nWork out this distance in kilometres.",
       "marks": 3,
@@ -1926,90 +2170,6 @@
         "value": 6,
         "units": ["km", "kilometres"],
         "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t294-1",
-      "stem_md": "One box holds $(5x + 11)$ pencils. Another box holds $(7x - 3)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Make the two expressions equal: $5x + 11 = 7x - 3$.\n\n$14 = 2x$, so $x = 7$.\n\nThe question asks for the pencils: $5 \\times 7 + 11 = 46$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 46,
-        "units": ["pencils"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t294-2",
-      "stem_md": "One box holds $(4x + 9)$ pencils. Another box holds $(6x - 5)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Make the two expressions equal: $4x + 9 = 6x - 5$.\n\n$14 = 2x$, so $x = 7$.\n\nThe question asks for the pencils: $4 \\times 7 + 9 = 37$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 37,
-        "units": ["pencils"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t294-3",
-      "stem_md": "One box holds $(3x + 14)$ pencils. Another box holds $(5x - 4)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Make the two expressions equal: $3x + 14 = 5x - 4$.\n\n$18 = 2x$, so $x = 9$.\n\nThe question asks for the pencils: $3 \\times 9 + 14 = 41$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 41,
-        "units": ["pencils"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t294-4",
-      "stem_md": "One box holds $(6x + 5)$ pencils. Another box holds $(9x - 16)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Make the two expressions equal: $6x + 5 = 9x - 16$.\n\n$21 = 3x$, so $x = 7$.\n\nThe question asks for the pencils: $6 \\times 7 + 5 = 47$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 47,
-        "units": ["pencils"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t294-5",
-      "stem_md": "One box holds $(3x + 8)$ pencils. Another box holds $(5x - 6)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Make the two expressions equal: $3x + 8 = 5x - 6$.\n\n$14 = 2x$, so $x = 7$.\n\nThe question asks for the pencils: $3 \\times 7 + 8 = 29$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 29,
-        "units": ["pencils"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t294-6",
-      "stem_md": "One box holds $(5x + 7)$ pencils. Another box holds $(8x - 11)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Make the two expressions equal: $5x + 7 = 8x - 11$.\n\n$18 = 3x$, so $x = 6$.\n\nThe question asks for the pencils: $5 \\times 6 + 7 = 37$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 37,
-        "units": ["pencils"],
         "form": "number"
       }
     },
@@ -2158,62 +2318,6 @@
       }
     },
     {
-      "ref": "bank-t152-1",
-      "stem_md": "Solve $\\dfrac{27}{4x - 3} = 5$. Give your answer as a whole number, a fraction or a decimal.",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Multiply both sides by the whole denominator, then divide by $5$: $4x - 3 = 5.4$.\n\nNow solve: $4x = 8.4$, so $x = 2.1$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 2.1,
-        "form": "number",
-        "allow_fraction": true
-      }
-    },
-    {
-      "ref": "bank-t152-2",
-      "stem_md": "Solve $\\dfrac{12}{5 - 2x} = -3$. Give your answer as a whole number, a fraction or a decimal.",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Multiply both sides by the whole denominator, then divide by $-3$: $5 - 2x = -4$.\n\nNow solve: $-2x = -9$, so $x = 4.5$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4.5,
-        "form": "number",
-        "allow_fraction": true
-      }
-    },
-    {
-      "ref": "bank-t152-3",
-      "stem_md": "Solve $\\dfrac{56}{2x + 1} = 8$. Give your answer as a whole number, a fraction or a decimal.",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Multiply both sides by the whole denominator, then divide by $8$: $2x + 1 = 7$.\n\nNow solve: $2x = 6$, so $x = 3$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 3,
-        "form": "number",
-        "allow_fraction": true
-      }
-    },
-    {
-      "ref": "bank-t152-4",
-      "stem_md": "Solve $\\dfrac{33}{5x + 4} = 3$. Give your answer as a whole number, a fraction or a decimal.",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Multiply both sides by the whole denominator, then divide by $3$: $5x + 4 = 11$.\n\nNow solve: $5x = 7$, so $x = 1.4$.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 1.4,
-        "form": "number",
-        "allow_fraction": true
-      }
-    },
-    {
       "ref": "bank-t297-1",
       "stem_md": "$y = 4x - 2$\n\n$3y = 7x + 14$\n\nWork out the value of $2x - y$.",
       "marks": 4,
@@ -2294,328 +2398,382 @@
   ],
   "items": [
     {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq10-x-over-four",
-      "marks": 1,
-      "slot": 1
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq12-x-underneath",
-      "marks": 1,
-      "slot": 1
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq23-denominator-mistake",
-      "marks": 1,
-      "slot": 2
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq36-fix-the-first-step",
-      "marks": 1,
-      "slot": 2
-    },
-    {
       "ref": "exam-104-4-1-0a-k1-1",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "exam-104-4-1-0a-k1-2",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "exam-104-4-1-0a-k1-3",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "exam-104-4-1-0a-k1-4",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "bank-t151-1",
-      "slot": 4,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "bank-t151-2",
-      "slot": 4,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "bank-t151-3",
-      "slot": 4,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "bank-t151-4",
-      "slot": 4,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "bank-t151-5",
-      "slot": 4,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "bank-t151-6",
-      "slot": 4,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "exam-104-4-1-0b-k1-1",
-      "slot": 5,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "exam-104-4-1-0b-k1-2",
-      "slot": 5,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "exam-104-4-1-0b-k1-3",
-      "slot": 5,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "exam-104-4-1-0b-k1-4",
-      "slot": 5,
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
+    },
+    {
+      "ref": "exam-104-4-1-0b-k2-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
+    },
+    {
+      "ref": "exam-104-4-1-0b-k2-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
+    },
+    {
+      "ref": "exam-104-4-1-0b-k2-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
+    },
+    {
+      "ref": "exam-104-4-1-0b-k2-4",
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "exam-104-4-2-0a-k1-1",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "exam-104-4-2-0a-k1-2",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "exam-104-4-2-0a-k1-3",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "exam-104-4-2-0a-k1-4",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "own-104-4-3-0a-k1-1",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
       "ref": "own-104-4-3-0a-k1-2",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
       "ref": "own-104-4-3-0a-k1-3",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
       "ref": "own-104-4-3-0a-k1-4",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
       "ref": "own-104-4-3-0a-k1-5",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
       "ref": "own-104-4-3-0a-k1-6",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-1",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-2",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-3",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-4",
-      "slot": 8,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
       "ref": "own-104-4-3-0b-k1-1",
-      "slot": 9,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k1-2",
-      "slot": 9,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k1-3",
-      "slot": 9,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k1-4",
-      "slot": 9,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k1-5",
-      "slot": 9,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k1-6",
-      "slot": 9,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k2-1",
-      "slot": 10,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k2-2",
-      "slot": 10,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k2-3",
-      "slot": 10,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k2-4",
-      "slot": 10,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k2-5",
-      "slot": 10,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0b-k2-6",
-      "slot": 10,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "exam-104-4-3-0b-k1-1",
-      "slot": 11,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "exam-104-4-3-0b-k1-2",
-      "slot": 11,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "exam-104-4-3-0b-k1-3",
-      "slot": 11,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "exam-104-4-3-0b-k1-4",
-      "slot": 11,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "own-104-4-3-0c-k3-1",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
     },
     {
       "ref": "own-104-4-3-0c-k3-2",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
     },
     {
       "ref": "own-104-4-3-0c-k3-3",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
     },
     {
       "ref": "own-104-4-3-0c-k3-4",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
     },
     {
       "ref": "own-104-4-3-0c-k3-5",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
     },
     {
       "ref": "own-104-4-3-0c-k3-6",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq10-x-over-four",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq12-x-underneath",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq23-denominator-mistake",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq36-fix-the-first-step",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
+    },
+    {
+      "lesson": "4-3-0a-solving-inequalities",
+      "ref": "ie04-add-six",
+      "marks": 1,
+      "slot": 13
     },
     {
       "lesson": "4-3-0a-solving-inequalities",
@@ -2626,12 +2784,6 @@
     {
       "lesson": "4-3-0a-solving-inequalities",
       "ref": "ie13-lift-inequality",
-      "marks": 1,
-      "slot": 13
-    },
-    {
-      "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie04-add-six",
       "marks": 1,
       "slot": 13
     },
@@ -2708,30 +2860,6 @@
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
-      "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie05-two-step",
-      "marks": 2,
-      "slot": 16
-    },
-    {
-      "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie07-fraction",
-      "marks": 2,
-      "slot": 16
-    },
-    {
-      "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie37-brackets",
-      "marks": 2,
-      "slot": 16
-    },
-    {
-      "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie08-largest-integer",
-      "marks": 2,
-      "slot": 16
-    },
-    {
       "ref": "bank-t154-1",
       "slot": 16,
       "marks": 2,
@@ -2757,195 +2885,219 @@
     },
     {
       "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie11-both-sides",
+      "ref": "ie05-two-step",
       "marks": 2,
       "slot": 16
     },
     {
       "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie14-lift-boxes",
+      "ref": "ie07-fraction",
       "marks": 2,
       "slot": 16
     },
     {
-      "ref": "own-104-4-3-0b-k3-1",
-      "slot": 17,
+      "lesson": "4-3-0a-solving-inequalities",
+      "ref": "ie37-brackets",
       "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+      "slot": 16
     },
     {
-      "ref": "own-104-4-3-0b-k3-2",
-      "slot": 17,
+      "lesson": "4-3-0a-solving-inequalities",
+      "ref": "ie08-largest-integer",
       "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k3-3",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k3-4",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k3-5",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k3-6",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "lesson": "4-3-0b-multiplying-by-a-negative",
-      "ref": "ie09-reverse",
-      "marks": 2,
-      "slot": 17
-    },
-    {
-      "ref": "bank-t155-1",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "bank-t155-2",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "bank-t155-3",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "bank-t155-4",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "bank-t155-5",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "bank-t155-6",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq13-numerator-two-step",
-      "marks": 2,
-      "slot": 18
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq16-bracket-underneath",
-      "marks": 2,
-      "slot": 18
+      "slot": 16
     },
     {
       "ref": "own-104-4-1-0b-k1-1",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "own-104-4-1-0b-k1-2",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "own-104-4-1-0b-k1-3",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
       "ref": "own-104-4-1-0b-k1-4",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
-      "ref": "own-104-4-1-0a-k1-1",
-      "slot": 19,
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq13-numerator-two-step",
       "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+      "slot": 17
     },
     {
-      "ref": "own-104-4-1-0a-k1-2",
-      "slot": 19,
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq16-bracket-underneath",
       "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+      "slot": 17
     },
     {
-      "ref": "own-104-4-1-0a-k1-3",
-      "slot": 19,
+      "lesson": "4-3-0a-solving-inequalities",
+      "ref": "ie11-both-sides",
       "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+      "slot": 17
     },
     {
-      "ref": "own-104-4-1-0a-k1-4",
-      "slot": 19,
+      "lesson": "4-3-0a-solving-inequalities",
+      "ref": "ie14-lift-boxes",
       "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
-    },
-    {
-      "ref": "bank-t296-1",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
-    },
-    {
-      "ref": "bank-t296-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
-    },
-    {
-      "ref": "bank-t296-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
-    },
-    {
-      "ref": "bank-t296-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+      "slot": 17
     },
     {
       "lesson": "4-1-0a-the-unknown-on-both-sides",
       "ref": "eq24-negative-answer",
       "marks": 2,
-      "slot": 19
+      "slot": 18
     },
     {
       "lesson": "4-1-0a-the-unknown-on-both-sides",
       "ref": "eq17-fraction-both-sides",
       "marks": 2,
-      "slot": 19
+      "slot": 18
+    },
+    {
+      "lesson": "4-3-0b-multiplying-by-a-negative",
+      "ref": "ie09-reverse",
+      "marks": 2,
+      "slot": 18
     },
     {
       "lesson": "4-1-0a-the-unknown-on-both-sides",
       "ref": "eq30-both-sides-subtract",
       "marks": 2,
-      "slot": 19
+      "slot": 18
+    },
+    {
+      "ref": "bank-t296-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t296-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t296-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t296-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "own-104-4-1-0a-k1-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "own-104-4-1-0a-k1-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "own-104-4-1-0a-k1-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "own-104-4-1-0a-k1-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t155-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "bank-t155-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "bank-t155-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "bank-t155-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "bank-t155-5",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "bank-t155-6",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-5",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k3-6",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
       "ref": "bank-t298-1",
@@ -3092,40 +3244,34 @@
       "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
     },
     {
-      "ref": "bank-t295-1",
+      "ref": "bank-t152-1",
       "slot": 21,
       "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
-      "ref": "bank-t295-2",
+      "ref": "bank-t152-2",
       "slot": 21,
       "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
-      "ref": "bank-t295-3",
+      "ref": "bank-t152-3",
       "slot": 21,
       "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
-      "ref": "bank-t295-4",
+      "ref": "bank-t152-4",
       "slot": 21,
       "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
-      "ref": "bank-t295-5",
-      "slot": 21,
+      "lesson": "4-3-0a-solving-inequalities",
+      "ref": "ie17-taxi",
       "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
-    },
-    {
-      "ref": "bank-t295-6",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+      "slot": 21
     },
     {
       "lesson": "4-1-0a-the-unknown-on-both-sides",
@@ -3134,148 +3280,154 @@
       "slot": 21
     },
     {
+      "lesson": "4-3-0b-multiplying-by-a-negative",
+      "ref": "ie15-brackets-negative",
+      "marks": 3,
+      "slot": 21
+    },
+    {
       "ref": "bank-t294-1",
-      "slot": 21,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "bank-t294-2",
-      "slot": 21,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "bank-t294-3",
-      "slot": 21,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "bank-t294-4",
-      "slot": 21,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "bank-t294-5",
-      "slot": 21,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "bank-t294-6",
-      "slot": 21,
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t295-1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t295-2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t295-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t295-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t295-5",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "bank-t295-6",
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
       "ref": "bank-t153-1",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "bank-t153-2",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "bank-t153-3",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "bank-t153-4",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "bank-t153-5",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "bank-t153-6",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "own-104-4-2-0a-k2-1",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "own-104-4-2-0a-k2-2",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "own-104-4-2-0a-k2-3",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "own-104-4-2-0a-k2-4",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "own-104-4-2-0a-k2-5",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "ref": "own-104-4-2-0a-k2-6",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
-    },
-    {
-      "ref": "bank-t152-1",
-      "slot": 23,
-      "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
-    },
-    {
-      "ref": "bank-t152-2",
-      "slot": 23,
-      "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
-    },
-    {
-      "ref": "bank-t152-3",
-      "slot": 23,
-      "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
-    },
-    {
-      "ref": "bank-t152-4",
-      "slot": 23,
-      "marks": 3,
-      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
-    },
-    {
-      "lesson": "4-3-0b-multiplying-by-a-negative",
-      "ref": "ie15-brackets-negative",
-      "marks": 3,
-      "slot": 23
-    },
-    {
-      "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie17-taxi",
-      "marks": 3,
-      "slot": 23
     },
     {
       "ref": "bank-t297-1",

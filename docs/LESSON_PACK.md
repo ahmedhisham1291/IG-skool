@@ -371,8 +371,8 @@ holds a spare question `circumference-spare`.
   "format": "ig-skool/unit-test",
   "version": 1,
   "title": "Circles: end-of-unit test",
-  "time_limit_s": 1500,
-  "max_attempts": 2,
+  "time_limit_s": 2700,
+  "max_attempts": 4,
   "questions": [
     {
       "ref": "u-sector",
@@ -425,7 +425,7 @@ check once a quiz or exam uses slots; the chapter exam's marks, minutes and atte
 | | Shown per try | Alternatives per slot |
 | --- | --- | --- |
 | Lesson quiz | 10 slots, or every question while it has fewer than 10 (docs/adr/0187) | at least 2, 3 preferred; 1 only while no other slot of the same marks has one to give |
-| Chapter exam (`unit-test.json`) | 40 marks, 45 minutes, 2 attempts | at least 2, so both attempts are fully different |
+| Chapter exam (`unit-test.json`) | 40 marks, 45 minutes, 4 attempts | at least 4, so all four attempts are different (docs/adr/0192) |
 
 The alternatives of a slot must carry the same marks (the pack schema, the content check and the
 database refuse otherwise). The quiz's size for the course rules is its number of slots.

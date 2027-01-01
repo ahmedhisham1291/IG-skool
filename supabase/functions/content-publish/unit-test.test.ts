@@ -259,6 +259,10 @@ Deno.test(
     assert.equal(data.published, true);
     assert.equal(w.content.examSections.size, 1);
     assert.deepEqual(w.unitTests.lessons.get(UNIT), { own1: Q(100) });
+    // A question of a lesson has the lesson it is from, by its own id (adr 0192).
+    const lessonItem = testText([{ lesson: '1-1-alpha', ref: 'spare2' }]);
+    await w.send(body({ test_text: lessonItem, test_hash: H2 }));
+    assert.deepEqual(w.unitTests.lessons.get(UNIT), { [Q(2)]: Q(100) });
     const wrong = await w.send(body({ section: { ...section, exams_only: 'yes' } }));
     assert.equal(wrong.code, 'bad_request');
   },

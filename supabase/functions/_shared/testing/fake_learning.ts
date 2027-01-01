@@ -198,6 +198,8 @@ export class FakeLearning implements LearningStore {
   /** practice_answers, by `<kid>:<question>`. */
   readonly practice = new Map<string, { is_correct: boolean; answered_at: string }>();
   /** open_mistakes(): the SQL itself is tested in supabase/tests/370_practice_mistakes.test.sql. */
+  /** Questions missed in an exam, by kid; which ones they are is tested in the same file. */
+  readonly examMistakes = new Map<string, Mistake[]>();
   async listMistakes(kidId: string): Promise<Mistake[]> {
     const latest = new Map<string, Mistake & { right: boolean }>();
     for (const a of this.answers) {
@@ -214,10 +216,14 @@ export class FakeLearning implements LearningStore {
         marks: link.marks,
         missed_at: a.answered_at,
         practised_at: this.practice.get(`${kidId}:${a.question_id}`)?.answered_at ?? null,
+        in_exam: false,
+        lesson_open: true,
         right: a.is_correct === true && !this.help.has(`${attempt.id}:${a.question_id}:false`),
       });
     }
-    const open: Mistake[] = [];
+    const open: Mistake[] = (this.examMistakes.get(kidId) ?? []).filter(
+      (m) => this.practice.get(`${kidId}:${m.question_id}`)?.is_correct !== true,
+    );
     for (const { right, ...m } of latest.values()) {
       const p = this.practice.get(`${kidId}:${m.question_id}`);
       const fixed = p?.is_correct === true && p.answered_at >= m.missed_at;

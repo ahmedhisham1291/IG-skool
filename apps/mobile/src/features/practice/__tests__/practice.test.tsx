@@ -72,6 +72,16 @@ it('asks a missed question, marks it and counts what was put right', async () =>
   expect(drawRound).toHaveBeenCalledTimes(2);
 });
 
+it('names the lesson of an exam question without a link while it cannot be opened', async () => {
+  jest.mocked(drawRound).mockResolvedValue({
+    ...drawn,
+    questions: [{ ...drawn.questions[0]!, lesson_open: false }],
+  });
+  await render(<PracticeScreen onOpenLesson={openLesson} />, { wrapper });
+  expect(await screen.findByTestId('practice-lesson-name')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: words.lesson('Circles') })).toBeNull();
+});
+
 it('does not count a question as put right when a hint was used', async () => {
   jest.mocked(markPractice).mockResolvedValue(marked(true));
   jest.mocked(askForHelp).mockResolvedValue({ text_md: null, removed: ['a'], more: false });

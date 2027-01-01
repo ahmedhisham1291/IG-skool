@@ -3,8 +3,360 @@
   "version": 1,
   "title": "Chapter 7: Shapes and measurements exam",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
+    {
+      "ref": "exam-107-7-1-0a-k1-1",
+      "stem_md": "A circle has a radius of $6$ cm. Its area is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area of a circle is $\\pi r^2$, so $k$ is the square of the radius.\n\nThe calculation is $6 \\times 6$.\n\nThe answer is **$36$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [6, 6],
+            "radius": 6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6^2"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0a-k1-2",
+      "stem_md": "A circle has a radius of $9$ cm. Its area is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area of a circle is $\\pi r^2$, so $k$ is the square of the radius.\n\nThe calculation is $9 \\times 9$.\n\nThe answer is **$81$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 81
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [9, 9],
+            "radius": 9
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9^2"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0a-k1-3",
+      "stem_md": "A circle has a radius of $11$ cm. Its area is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area of a circle is $\\pi r^2$, so $k$ is the square of the radius.\n\nThe calculation is $11 \\times 11$.\n\nThe answer is **$121$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 121
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [11, 11],
+            "radius": 11
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "11^2"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0a-k1-4",
+      "stem_md": "A circle has a radius of $4$ cm. Its area is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area of a circle is $\\pi r^2$, so $k$ is the square of the radius.\n\nThe calculation is $4 \\times 4$.\n\nThe answer is **$16$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [4, 4],
+            "radius": 4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4^2"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0c-k1-1",
+      "stem_md": "The area of a whole circle is $84$ cm$^2$.\n\nWork out the area of a quarter-circle with the same radius, in cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$4$ of these parts make the whole circle.\n\nDivide $84$ by $4$.\n\nThe answer is **$21$** cm^2.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm^2"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 90,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": -90,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "84 / 4"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0c-k1-2",
+      "stem_md": "The area of a whole circle is $90$ cm$^2$.\n\nWork out the area of a semicircle with the same radius, in cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$2$ of these parts make the whole circle.\n\nDivide $90$ by $2$.\n\nThe answer is **$45$** cm^2.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["cm^2"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "90 / 2"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0c-k1-3",
+      "stem_md": "The area of a whole circle is $124$ cm$^2$.\n\nWork out the area of a quarter-circle with the same radius, in cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$4$ of these parts make the whole circle.\n\nDivide $124$ by $4$.\n\nThe answer is **$31$** cm^2.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 31,
+        "units": ["cm^2"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 90,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": -90,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "124 / 4"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0c-k1-4",
+      "stem_md": "The area of a whole circle is $57$ cm$^2$.\n\nWork out the area of a semicircle with the same radius, in cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$2$ of these parts make the whole circle.\n\nDivide $57$ by $2$.\n\nThe answer is **$28.5$** cm^2.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28.5,
+        "units": ["cm^2"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "57 / 2"
+      }
+    },
+    {
+      "ref": "exam-107-7-2-0b-k1-1",
+      "stem_md": "A round plate has an area of $50\\pi$ cm$^2$. A round hole with an area of $18\\pi$ cm$^2$ is cut out of it. The area that is left is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract the area of the hole from the area of the plate. Both are a number of $\\pi$, so $\\pi$ stays as it is.\n\nThe calculation is $50 - 18$.\n\nThe answer is **$32$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32
+      }
+    },
+    {
+      "ref": "exam-107-7-2-0b-k1-2",
+      "stem_md": "A round plate has an area of $81\\pi$ cm$^2$. A round hole with an area of $36\\pi$ cm$^2$ is cut out of it. The area that is left is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract the area of the hole from the area of the plate. Both are a number of $\\pi$, so $\\pi$ stays as it is.\n\nThe calculation is $81 - 36$.\n\nThe answer is **$45$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45
+      }
+    },
+    {
+      "ref": "exam-107-7-2-0b-k1-3",
+      "stem_md": "A round plate has an area of $100\\pi$ cm$^2$. A round hole with an area of $64\\pi$ cm$^2$ is cut out of it. The area that is left is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract the area of the hole from the area of the plate. Both are a number of $\\pi$, so $\\pi$ stays as it is.\n\nThe calculation is $100 - 64$.\n\nThe answer is **$36$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36
+      }
+    },
+    {
+      "ref": "exam-107-7-2-0b-k1-4",
+      "stem_md": "A round plate has an area of $36\\pi$ cm$^2$. A round hole with an area of $11\\pi$ cm$^2$ is cut out of it. The area that is left is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract the area of the hole from the area of the plate. Both are a number of $\\pi$, so $\\pi$ stays as it is.\n\nThe calculation is $36 - 11$.\n\nThe answer is **$25$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25
+      }
+    },
     {
       "ref": "bank-t192-1",
       "stem_md": "Which is the largest amount of computer memory?",
@@ -366,6 +718,66 @@
       }
     },
     {
+      "ref": "exam-107-7-3-0a-k1-1",
+      "stem_md": "A lorry carries $4.2$ tonnes of sand.\n\nHow many kilograms is this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A tonne is $1000$ kg.\n\nMultiply $4.2$ by $1000$.\n\nThe answer is **$4200$** kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4200,
+        "units": ["kg", "kilograms"],
+        "unit_asked": true,
+        "units_strict": true
+      }
+    },
+    {
+      "ref": "exam-107-7-3-0a-k1-2",
+      "stem_md": "A lorry carries $0.75$ tonnes of sand.\n\nHow many kilograms is this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A tonne is $1000$ kg.\n\nMultiply $0.75$ by $1000$.\n\nThe answer is **$750$** kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 750,
+        "units": ["kg", "kilograms"],
+        "unit_asked": true,
+        "units_strict": true
+      }
+    },
+    {
+      "ref": "exam-107-7-3-0a-k1-3",
+      "stem_md": "A lorry carries $13$ tonnes of sand.\n\nHow many kilograms is this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A tonne is $1000$ kg.\n\nMultiply $13$ by $1000$.\n\nThe answer is **$13000$** kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13000,
+        "units": ["kg", "kilograms"],
+        "unit_asked": true,
+        "units_strict": true
+      }
+    },
+    {
+      "ref": "exam-107-7-3-0a-k1-4",
+      "stem_md": "A lorry carries $2.06$ tonnes of sand.\n\nHow many kilograms is this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A tonne is $1000$ kg.\n\nMultiply $2.06$ by $1000$.\n\nThe answer is **$2060$** kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2060,
+        "units": ["kg", "kilograms"],
+        "unit_asked": true,
+        "units_strict": true
+      }
+    },
+    {
       "ref": "bank-t193-1",
       "stem_md": "Which length is the shortest?",
       "marks": 1,
@@ -636,59 +1048,319 @@
       }
     },
     {
-      "ref": "bank-t191-1",
-      "stem_md": "Two circles have the same centre. Their radii are $7$ cm and $11$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
-      "marks": 2,
+      "ref": "exam-107-7-1-0b-k1-1",
+      "stem_md": "The area of a circle is $49\\pi$ cm$^2$.\n\nWork out its radius, in cm.",
+      "marks": 1,
       "calculator": false,
-      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 11 = 22\\pi$ and $2 \\times \\pi \\times 7 = 14\\pi$.\n\nThe difference is $22\\pi - 14\\pi = 8\\pi$ cm.",
-      "tags": ["level-2"],
-      "type": "exact",
+      "solution_md": "The area is $\\pi r^2$, so $r^2 = 49$.\n\nThe radius is the positive square root of $49$.\n\nThe answer is **$7$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["8pi"],
-        "form": "in_terms_of_pi",
-        "units": ["cm"]
+        "value": 7,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(49)"
       }
     },
     {
-      "ref": "bank-t191-2",
-      "stem_md": "Two circles have the same centre. Their radii are $5$ cm and $12$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
-      "marks": 2,
+      "ref": "exam-107-7-1-0b-k1-2",
+      "stem_md": "The area of a circle is $64\\pi$ cm$^2$.\n\nWork out its radius, in cm.",
+      "marks": 1,
       "calculator": false,
-      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 12 = 24\\pi$ and $2 \\times \\pi \\times 5 = 10\\pi$.\n\nThe difference is $24\\pi - 10\\pi = 14\\pi$ cm.",
-      "tags": ["level-2"],
-      "type": "exact",
+      "solution_md": "The area is $\\pi r^2$, so $r^2 = 64$.\n\nThe radius is the positive square root of $64$.\n\nThe answer is **$8$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["14pi"],
-        "form": "in_terms_of_pi",
-        "units": ["cm"]
+        "value": 8,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(64)"
       }
     },
     {
-      "ref": "bank-t191-3",
-      "stem_md": "Two circles have the same centre. Their radii are $3$ cm and $13$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
-      "marks": 2,
+      "ref": "exam-107-7-1-0b-k1-3",
+      "stem_md": "The area of a circle is $144\\pi$ cm$^2$.\n\nWork out its radius, in cm.",
+      "marks": 1,
       "calculator": false,
-      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 13 = 26\\pi$ and $2 \\times \\pi \\times 3 = 6\\pi$.\n\nThe difference is $26\\pi - 6\\pi = 20\\pi$ cm.",
-      "tags": ["level-2"],
-      "type": "exact",
+      "solution_md": "The area is $\\pi r^2$, so $r^2 = 144$.\n\nThe radius is the positive square root of $144$.\n\nThe answer is **$12$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["20pi"],
-        "form": "in_terms_of_pi",
-        "units": ["cm"]
+        "value": 12,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(144)"
       }
     },
     {
-      "ref": "bank-t191-4",
-      "stem_md": "Two circles have the same centre. Their radii are $8$ cm and $15$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
-      "marks": 2,
+      "ref": "exam-107-7-1-0b-k1-4",
+      "stem_md": "The area of a circle is $25\\pi$ cm$^2$.\n\nWork out its radius, in cm.",
+      "marks": 1,
       "calculator": false,
-      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 15 = 30\\pi$ and $2 \\times \\pi \\times 8 = 16\\pi$.\n\nThe difference is $30\\pi - 16\\pi = 14\\pi$ cm.",
-      "tags": ["level-2"],
-      "type": "exact",
+      "solution_md": "The area is $\\pi r^2$, so $r^2 = 25$.\n\nThe radius is the positive square root of $25$.\n\nThe answer is **$5$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["14pi"],
-        "form": "in_terms_of_pi",
-        "units": ["cm"]
+        "value": 5,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(25)"
+      }
+    },
+    {
+      "ref": "bank-t189-1",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 8.7^2 = 237.787\\ldots$, which is $237.8$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 237.78714795021142,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 8.7
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t189-2",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 11.4^2 = 408.281\\ldots$, which is $408.3$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 408.28138126052954,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 11.4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t189-3",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 5.3^2 = 88.247\\ldots$, which is $88.2$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 88.24733763933727,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 5.3
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t189-4",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 9.6^2 = 289.529\\ldots$, which is $289.5$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 289.52917895483534,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 9.6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t189-5",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 7.6^2 = 181.458\\ldots$, which is $181.5$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 181.45839167134645,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 7.6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t189-6",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 10.3^2 = 333.292\\ldots$, which is $333.3$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 333.2915646193412,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 10.3
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
       }
     },
     {
@@ -1052,142 +1724,6 @@
       }
     },
     {
-      "ref": "bank-t189-1",
-      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "marks": 2,
-      "calculator": true,
-      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 8.7^2 = 237.787\\ldots$, which is $237.8$ cm². $2 \\pi r$ is the circumference, not the area.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 237.78714795021142,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [0, 0],
-            "radius": 8.7
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "radius"
-          }
-        ]
-      },
-      "figure_check": {
-        "measure": "area"
-      }
-    },
-    {
-      "ref": "bank-t189-2",
-      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "marks": 2,
-      "calculator": true,
-      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 11.4^2 = 408.281\\ldots$, which is $408.3$ cm². $2 \\pi r$ is the circumference, not the area.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 408.28138126052954,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [0, 0],
-            "radius": 11.4
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "radius"
-          }
-        ]
-      },
-      "figure_check": {
-        "measure": "area"
-      }
-    },
-    {
-      "ref": "bank-t189-3",
-      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "marks": 2,
-      "calculator": true,
-      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 5.3^2 = 88.247\\ldots$, which is $88.2$ cm². $2 \\pi r$ is the circumference, not the area.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 88.24733763933727,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [0, 0],
-            "radius": 5.3
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "radius"
-          }
-        ]
-      },
-      "figure_check": {
-        "measure": "area"
-      }
-    },
-    {
-      "ref": "bank-t189-4",
-      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "marks": 2,
-      "calculator": true,
-      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 9.6^2 = 289.529\\ldots$, which is $289.5$ cm². $2 \\pi r$ is the circumference, not the area.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 289.52917895483534,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [0, 0],
-            "radius": 9.6
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "radius"
-          }
-        ]
-      },
-      "figure_check": {
-        "measure": "area"
-      }
-    },
-    {
       "ref": "bank-t322-1",
       "stem_md": "Work out the area of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "marks": 2,
@@ -1317,6 +1853,166 @@
       },
       "figure_check": {
         "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t191-1",
+      "stem_md": "Two circles have the same centre. Their radii are $7$ cm and $11$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 11 = 22\\pi$ and $2 \\times \\pi \\times 7 = 14\\pi$.\n\nThe difference is $22\\pi - 14\\pi = 8\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t191-2",
+      "stem_md": "Two circles have the same centre. Their radii are $5$ cm and $12$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 12 = 24\\pi$ and $2 \\times \\pi \\times 5 = 10\\pi$.\n\nThe difference is $24\\pi - 10\\pi = 14\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["14pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t191-3",
+      "stem_md": "Two circles have the same centre. Their radii are $3$ cm and $13$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 13 = 26\\pi$ and $2 \\times \\pi \\times 3 = 6\\pi$.\n\nThe difference is $26\\pi - 6\\pi = 20\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["20pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t191-4",
+      "stem_md": "Two circles have the same centre. Their radii are $8$ cm and $15$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 15 = 30\\pi$ and $2 \\times \\pi \\times 8 = 16\\pi$.\n\nThe difference is $30\\pi - 16\\pi = 14\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["14pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0b-k2-1",
+      "stem_md": "The circumference of a circle is $18\\pi$ cm. Its area is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The circumference is $\\pi d$, so the diameter is $18$ cm.\n\nThe radius is half of it, $9$ cm.\n\nThe area is $\\pi r^2$, so $k$ is $9 \\times 9$.\n\nThe answer is **$81$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 81
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(18 / 2)^2"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0b-k2-2",
+      "stem_md": "The circumference of a circle is $14\\pi$ cm. Its area is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The circumference is $\\pi d$, so the diameter is $14$ cm.\n\nThe radius is half of it, $7$ cm.\n\nThe area is $\\pi r^2$, so $k$ is $7 \\times 7$.\n\nThe answer is **$49$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(14 / 2)^2"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0b-k2-3",
+      "stem_md": "The circumference of a circle is $24\\pi$ cm. Its area is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The circumference is $\\pi d$, so the diameter is $24$ cm.\n\nThe radius is half of it, $12$ cm.\n\nThe area is $\\pi r^2$, so $k$ is $12 \\times 12$.\n\nThe answer is **$144$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(24 / 2)^2"
+      }
+    },
+    {
+      "ref": "exam-107-7-1-0b-k2-4",
+      "stem_md": "The circumference of a circle is $10\\pi$ cm. Its area is $k\\pi$ cm$^2$.\n\nWork out the value of $k$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The circumference is $\\pi d$, so the diameter is $10$ cm.\n\nThe radius is half of it, $5$ cm.\n\nThe area is $\\pi r^2$, so $k$ is $5 \\times 5$.\n\nThe answer is **$25$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(10 / 2)^2"
       }
     },
     {
@@ -1846,267 +2542,423 @@
   ],
   "items": [
     {
-      "lesson": "7-1-0b-exact-answers-and-working-backwards",
-      "ref": "e02-area-mm-in-pi",
+      "ref": "exam-107-7-1-0a-k1-1",
       "slot": 1,
-      "marks": 1
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
     },
     {
-      "lesson": "7-1-0b-exact-answers-and-working-backwards",
-      "ref": "x7-area-in-pi",
+      "ref": "exam-107-7-1-0a-k1-2",
       "slot": 1,
-      "marks": 1
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
     },
     {
-      "lesson": "7-1-0b-exact-answers-and-working-backwards",
-      "ref": "e06-radius-from-area-pi",
+      "ref": "exam-107-7-1-0a-k1-3",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "exam-107-7-1-0a-k1-4",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "exam-107-7-1-0c-k1-1",
       "slot": 2,
-      "marks": 1
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
     },
     {
-      "lesson": "7-1-0b-exact-answers-and-working-backwards",
-      "ref": "x7-radius-from-area-pi",
+      "ref": "exam-107-7-1-0c-k1-2",
       "slot": 2,
-      "marks": 1
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
     },
     {
-      "lesson": "7-1-0b-exact-answers-and-working-backwards",
-      "ref": "e07-circumference-in-pi",
+      "ref": "exam-107-7-1-0c-k1-3",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
+    },
+    {
+      "ref": "exam-107-7-1-0c-k1-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
+    },
+    {
+      "ref": "exam-107-7-2-0b-k1-1",
       "slot": 3,
-      "marks": 1
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0b-shaded-areas-in-terms-of-pi"
     },
     {
-      "lesson": "7-1-0b-exact-answers-and-working-backwards",
-      "ref": "x7-circumference-in-pi",
+      "ref": "exam-107-7-2-0b-k1-2",
       "slot": 3,
-      "marks": 1
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0b-shaded-areas-in-terms-of-pi"
     },
     {
-      "lesson": "7-1-0c-area-of-part-of-a-circle",
-      "ref": "e05-quarter-in-pi",
-      "slot": 4,
-      "marks": 1
+      "ref": "exam-107-7-2-0b-k1-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0b-shaded-areas-in-terms-of-pi"
     },
     {
-      "lesson": "7-1-0c-area-of-part-of-a-circle",
-      "ref": "x7-quarter-in-pi",
-      "slot": 4,
-      "marks": 1
-    },
-    {
-      "lesson": "7-1-0c-area-of-part-of-a-circle",
-      "ref": "e08-semicircle-perimeter-formula",
-      "slot": 5,
-      "marks": 1
-    },
-    {
-      "lesson": "7-1-0c-area-of-part-of-a-circle",
-      "ref": "x7-quarter-area-formula",
-      "slot": 5,
-      "marks": 1
-    },
-    {
-      "lesson": "7-3-0a-large-and-small-units",
-      "ref": "x7-unit-power-a",
-      "slot": 6,
-      "marks": 1
-    },
-    {
-      "lesson": "7-3-0a-large-and-small-units",
-      "ref": "x7-unit-power-b",
-      "slot": 6,
-      "marks": 1
-    },
-    {
-      "lesson": "7-3-0a-large-and-small-units",
-      "ref": "x7-unit-order-a",
-      "slot": 7,
-      "marks": 1
-    },
-    {
-      "lesson": "7-3-0a-large-and-small-units",
-      "ref": "x7-unit-order-b",
-      "slot": 7,
-      "marks": 1
-    },
-    {
-      "lesson": "7-3-0b-converting-large-and-small-units",
-      "ref": "x7-to-base-a",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "7-3-0b-converting-large-and-small-units",
-      "ref": "x7-to-base-b",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "7-3-0b-converting-large-and-small-units",
-      "ref": "x7-bytes-a",
-      "slot": 9,
-      "marks": 1
-    },
-    {
-      "lesson": "7-3-0b-converting-large-and-small-units",
-      "ref": "x7-bytes-b",
-      "slot": 9,
-      "marks": 1
+      "ref": "exam-107-7-2-0b-k1-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0b-shaded-areas-in-terms-of-pi"
     },
     {
       "ref": "bank-t192-1",
-      "slot": 10,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t192-2",
-      "slot": 10,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t192-3",
-      "slot": 10,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t192-4",
-      "slot": 10,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t192-5",
-      "slot": 10,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t192-6",
-      "slot": 10,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t328-1",
-      "slot": 11,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t328-2",
-      "slot": 11,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t328-3",
-      "slot": 11,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t328-4",
-      "slot": 11,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t328-5",
-      "slot": 11,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t328-6",
-      "slot": 11,
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "exam-107-7-3-0a-k1-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "exam-107-7-3-0a-k1-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "exam-107-7-3-0a-k1-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "exam-107-7-3-0a-k1-4",
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
       "ref": "bank-t193-1",
-      "slot": 12,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t193-2",
-      "slot": 12,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t193-3",
-      "slot": 12,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t193-4",
-      "slot": 12,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t193-5",
-      "slot": 12,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t193-6",
-      "slot": 12,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t327-1",
-      "slot": 13,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t327-2",
-      "slot": 13,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t327-3",
-      "slot": 13,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t327-4",
-      "slot": 13,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t327-5",
-      "slot": 13,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
       "ref": "bank-t327-6",
-      "slot": 13,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
+      "lesson": "7-1-0b-exact-answers-and-working-backwards",
+      "ref": "e02-area-mm-in-pi",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "7-1-0b-exact-answers-and-working-backwards",
+      "ref": "x7-area-in-pi",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "7-1-0b-exact-answers-and-working-backwards",
+      "ref": "e06-radius-from-area-pi",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "7-1-0b-exact-answers-and-working-backwards",
+      "ref": "x7-radius-from-area-pi",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "7-3-0b-converting-large-and-small-units",
+      "ref": "x7-to-base-a",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "7-3-0b-converting-large-and-small-units",
+      "ref": "x7-to-base-b",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "7-3-0b-converting-large-and-small-units",
+      "ref": "x7-bytes-a",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "7-3-0b-converting-large-and-small-units",
+      "ref": "x7-bytes-b",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "7-1-0c-area-of-part-of-a-circle",
+      "ref": "e05-quarter-in-pi",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "7-1-0c-area-of-part-of-a-circle",
+      "ref": "x7-quarter-in-pi",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "7-1-0c-area-of-part-of-a-circle",
+      "ref": "e08-semicircle-perimeter-formula",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "7-1-0c-area-of-part-of-a-circle",
+      "ref": "x7-quarter-area-formula",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "7-3-0a-large-and-small-units",
+      "ref": "x7-unit-power-a",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "7-3-0a-large-and-small-units",
+      "ref": "x7-unit-power-b",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "7-3-0a-large-and-small-units",
+      "ref": "x7-unit-order-a",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "7-3-0a-large-and-small-units",
+      "ref": "x7-unit-order-b",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "7-1-0b-exact-answers-and-working-backwards",
+      "ref": "e07-circumference-in-pi",
+      "slot": 13,
+      "marks": 1
+    },
+    {
+      "lesson": "7-1-0b-exact-answers-and-working-backwards",
+      "ref": "x7-circumference-in-pi",
+      "slot": 13,
+      "marks": 1
+    },
+    {
+      "ref": "exam-107-7-1-0b-k1-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "exam-107-7-1-0b-k1-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "exam-107-7-1-0b-k1-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "exam-107-7-1-0b-k1-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "bank-t189-1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "bank-t189-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "bank-t189-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "bank-t189-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "bank-t189-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "bank-t189-6",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
       "lesson": "7-2-0b-shaded-areas-in-terms-of-pi",
       "ref": "x7-tile-k-a",
-      "slot": 14,
+      "slot": 15,
       "marks": 2
     },
     {
       "lesson": "7-2-0b-shaded-areas-in-terms-of-pi",
       "ref": "x7-tile-k-b",
-      "slot": 14,
+      "slot": 15,
       "marks": 2
     },
     {
@@ -2134,87 +2986,51 @@
       "marks": 2
     },
     {
-      "ref": "bank-t191-1",
+      "lesson": "7-1-0a-the-area-of-a-circle",
+      "ref": "x7-area-diameter-a",
       "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
-    },
-    {
-      "ref": "bank-t191-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
-    },
-    {
-      "ref": "bank-t191-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
-    },
-    {
-      "ref": "bank-t191-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
-    },
-    {
-      "lesson": "7-3-0b-converting-large-and-small-units",
-      "ref": "x7-small-base-a",
-      "slot": 17,
       "marks": 2
     },
     {
-      "lesson": "7-3-0b-converting-large-and-small-units",
-      "ref": "x7-small-base-b",
-      "slot": 17,
-      "marks": 2
-    },
-    {
-      "lesson": "7-3-0b-converting-large-and-small-units",
-      "ref": "x7-two-steps-a",
-      "slot": 17,
-      "marks": 2
-    },
-    {
-      "lesson": "7-3-0b-converting-large-and-small-units",
-      "ref": "x7-two-steps-b",
-      "slot": 17,
+      "lesson": "7-1-0a-the-area-of-a-circle",
+      "ref": "x7-area-diameter-b",
+      "slot": 16,
       "marks": 2
     },
     {
       "ref": "bank-t323-1",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
     },
     {
       "ref": "bank-t323-2",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
     },
     {
       "ref": "bank-t323-3",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
     },
     {
       "ref": "bank-t323-4",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
     },
     {
       "lesson": "7-2-0a-areas-of-compound-shapes",
-      "ref": "x7-l-shape-a",
-      "slot": 18,
+      "ref": "x7-hole-a",
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "7-2-0a-areas-of-compound-shapes",
-      "ref": "x7-l-shape-b",
-      "slot": 18,
+      "ref": "x7-hole-b",
+      "slot": 17,
       "marks": 2
     },
     {
@@ -2243,6 +3059,18 @@
     },
     {
       "lesson": "7-2-0a-areas-of-compound-shapes",
+      "ref": "x7-l-shape-a",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "7-2-0a-areas-of-compound-shapes",
+      "ref": "x7-l-shape-b",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "7-2-0a-areas-of-compound-shapes",
       "ref": "x7-compound-in-pi-a",
       "slot": 18,
       "marks": 2
@@ -2254,111 +3082,135 @@
       "marks": 2
     },
     {
-      "lesson": "7-2-0a-areas-of-compound-shapes",
-      "ref": "x7-hole-a",
-      "slot": 18,
-      "marks": 2
-    },
-    {
-      "lesson": "7-2-0a-areas-of-compound-shapes",
-      "ref": "x7-hole-b",
-      "slot": 18,
-      "marks": 2
-    },
-    {
-      "lesson": "7-1-0a-the-area-of-a-circle",
-      "ref": "x7-area-diameter-a",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "7-1-0a-the-area-of-a-circle",
-      "ref": "x7-area-diameter-b",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "ref": "bank-t189-1",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
-    },
-    {
-      "ref": "bank-t189-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
-    },
-    {
-      "ref": "bank-t189-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
-    },
-    {
-      "ref": "bank-t189-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
-    },
-    {
       "ref": "bank-t322-1",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
     },
     {
       "ref": "bank-t322-2",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
     },
     {
       "ref": "bank-t322-3",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
     },
     {
       "ref": "bank-t322-4",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
     },
     {
       "lesson": "7-1-0c-area-of-part-of-a-circle",
       "ref": "e11-semicircle-perimeter-radius",
-      "slot": 20,
+      "slot": 19,
       "marks": 2
     },
     {
       "lesson": "7-1-0c-area-of-part-of-a-circle",
       "ref": "x7-semicircle-perimeter",
-      "slot": 20,
+      "slot": 19,
       "marks": 2
     },
     {
       "lesson": "7-1-0c-area-of-part-of-a-circle",
       "ref": "x7-semicircle-area-a",
-      "slot": 20,
+      "slot": 19,
       "marks": 2
     },
     {
       "lesson": "7-1-0c-area-of-part-of-a-circle",
       "ref": "x7-semicircle-area-b",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t191-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "bank-t191-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "bank-t191-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "bank-t191-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "lesson": "7-3-0b-converting-large-and-small-units",
+      "ref": "x7-small-base-a",
       "slot": 20,
       "marks": 2
     },
     {
+      "lesson": "7-3-0b-converting-large-and-small-units",
+      "ref": "x7-small-base-b",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "7-3-0b-converting-large-and-small-units",
+      "ref": "x7-two-steps-a",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "7-3-0b-converting-large-and-small-units",
+      "ref": "x7-two-steps-b",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "ref": "exam-107-7-1-0b-k2-1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "exam-107-7-1-0b-k2-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "exam-107-7-1-0b-k2-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "exam-107-7-1-0b-k2-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
       "lesson": "7-1-0a-the-area-of-a-circle",
       "ref": "e17-pizza-compare",
-      "slot": 21,
+      "slot": 22,
       "marks": 3
     },
     {
       "lesson": "7-1-0a-the-area-of-a-circle",
       "ref": "x7-beds-compare",
-      "slot": 21,
+      "slot": 22,
       "marks": 3
     },
     {

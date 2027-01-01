@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { practiceDrawn, practiceMarked } from '@ig-skool/shared';
 import { abuseTests } from '../_shared/testing/abuse.ts';
-import { call, setup, type TestEnv } from '../_shared/testing/fakes.ts';
+import { call, IDS, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
 import { answer, KID1, KID3, registerKid3, start } from '../_shared/testing/learning_calls.ts';
 import { spec as help } from '../question-help/logic.ts';
@@ -106,3 +106,29 @@ Deno.test('practice-mistakes: a lesson that is closed to the kid asks nothing', 
   assert.deepEqual(await draw(env), { total: 0, questions: [] });
   assert.equal((await practise(env, LEARN.qMcq, { choice: 'b' })).body.error?.code, 'not_found');
 });
+
+Deno.test(
+  'practice-mistakes: a question missed in an exam is asked, marked and closed (adr 0192)',
+  async () => {
+    const env = setup();
+    env.learning.examMistakes.set(IDS.kid1, [
+      {
+        question_id: LEARN.qExact,
+        lesson_id: LEARN.lesson1,
+        attempt_id: LEARN.exam1,
+        marks: 3,
+        missed_at: '2026-12-01T10:00:00.000Z',
+        practised_at: null,
+        in_exam: true,
+        lesson_open: false,
+      },
+    ]);
+    const drawn = await draw(env);
+    assert.equal(drawn.total, 1);
+    assert.equal(drawn.questions[0]!.question_id, LEARN.qExact);
+    assert.equal(drawn.questions[0]!.lesson_open, false, 'its lesson is not open yet');
+    const wrong = await practise(env, LEARN.qExact, { text: 'no' });
+    assert.equal(practiceMarked.parse(wrong.body.data).result.is_correct, false);
+    assert.equal((await draw(env)).total, 1, 'it stays');
+  },
+);

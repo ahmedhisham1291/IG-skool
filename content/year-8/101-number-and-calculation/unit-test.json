@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Chapter 1: Number and calculation exam",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
     {
       "ref": "bank-t101-1",
@@ -2711,106 +2711,6 @@
       }
     },
     {
-      "ref": "bank-t286-1",
-      "stem_md": "$x$ is a whole number and $1 < \\sqrt[3]{x} < 2$.\n\nHow many possible values of $x$ are there?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Cube all three parts: $1 < x < 8$.\n\nThe whole numbers go from $2$ to $7$. That is $7 - 1 = 6$ numbers. $1$ and $8$ are not included.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 6,
-        "units": ["values"]
-      }
-    },
-    {
-      "ref": "bank-t286-2",
-      "stem_md": "$x$ is a whole number and $2 < \\sqrt[3]{x} < 3$.\n\nHow many possible values of $x$ are there?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Cube all three parts: $8 < x < 27$.\n\nThe whole numbers go from $9$ to $26$. That is $26 - 8 = 18$ numbers. $8$ and $27$ are not included.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 18,
-        "units": ["values"]
-      }
-    },
-    {
-      "ref": "bank-t286-3",
-      "stem_md": "$x$ is a whole number and $3 < \\sqrt[3]{x} < 4$.\n\nHow many possible values of $x$ are there?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Cube all three parts: $27 < x < 64$.\n\nThe whole numbers go from $28$ to $63$. That is $63 - 27 = 36$ numbers. $27$ and $64$ are not included.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 36,
-        "units": ["values"]
-      }
-    },
-    {
-      "ref": "bank-t286-4",
-      "stem_md": "$x$ is a whole number and $4 < \\sqrt[3]{x} < 5$.\n\nHow many possible values of $x$ are there?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Cube all three parts: $64 < x < 125$.\n\nThe whole numbers go from $65$ to $124$. That is $124 - 64 = 60$ numbers. $64$ and $125$ are not included.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 60,
-        "units": ["values"]
-      }
-    },
-    {
-      "ref": "exam-101-1-1-0b-k1-1",
-      "stem_md": "$\\sqrt{90}$ lies between two whole numbers that are next to each other.\n\nWork out the sum of these two numbers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Look for the square numbers on each side of $90$: $9^2 = 81$ and $10^2 = 100$.\n\nSo $\\sqrt{90}$ lies between $9$ and $10$. Add them.\n\nThe answer is **$19$**.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 19
-      }
-    },
-    {
-      "ref": "exam-101-1-1-0b-k1-2",
-      "stem_md": "$\\sqrt{30}$ lies between two whole numbers that are next to each other.\n\nWork out the sum of these two numbers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Look for the square numbers on each side of $30$: $5^2 = 25$ and $6^2 = 36$.\n\nSo $\\sqrt{30}$ lies between $5$ and $6$. Add them.\n\nThe answer is **$11$**.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 11
-      }
-    },
-    {
-      "ref": "exam-101-1-1-0b-k1-3",
-      "stem_md": "$\\sqrt{150}$ lies between two whole numbers that are next to each other.\n\nWork out the sum of these two numbers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Look for the square numbers on each side of $150$: $12^2 = 144$ and $13^2 = 169$.\n\nSo $\\sqrt{150}$ lies between $12$ and $13$. Add them.\n\nThe answer is **$25$**.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 25
-      }
-    },
-    {
-      "ref": "exam-101-1-1-0b-k1-4",
-      "stem_md": "$\\sqrt{55}$ lies between two whole numbers that are next to each other.\n\nWork out the sum of these two numbers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Look for the square numbers on each side of $55$: $7^2 = 49$ and $8^2 = 64$.\n\nSo $\\sqrt{55}$ lies between $7$ and $8$. Add them.\n\nThe answer is **$15$**.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 15
-      }
-    },
-    {
       "ref": "bank-t113-1",
       "stem_md": "$7 \\times 7^y \\div 7^{-4} = 7^{13}$\n\nWork out the value of $y$.",
       "marks": 2,
@@ -2919,6 +2819,106 @@
         "value": 0.3,
         "allow_fraction": true,
         "form": "fraction"
+      }
+    },
+    {
+      "ref": "exam-101-1-1-0b-k1-1",
+      "stem_md": "$\\sqrt{90}$ lies between two whole numbers that are next to each other.\n\nWork out the sum of these two numbers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look for the square numbers on each side of $90$: $9^2 = 81$ and $10^2 = 100$.\n\nSo $\\sqrt{90}$ lies between $9$ and $10$. Add them.\n\nThe answer is **$19$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19
+      }
+    },
+    {
+      "ref": "exam-101-1-1-0b-k1-2",
+      "stem_md": "$\\sqrt{30}$ lies between two whole numbers that are next to each other.\n\nWork out the sum of these two numbers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look for the square numbers on each side of $30$: $5^2 = 25$ and $6^2 = 36$.\n\nSo $\\sqrt{30}$ lies between $5$ and $6$. Add them.\n\nThe answer is **$11$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "exam-101-1-1-0b-k1-3",
+      "stem_md": "$\\sqrt{150}$ lies between two whole numbers that are next to each other.\n\nWork out the sum of these two numbers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look for the square numbers on each side of $150$: $12^2 = 144$ and $13^2 = 169$.\n\nSo $\\sqrt{150}$ lies between $12$ and $13$. Add them.\n\nThe answer is **$25$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25
+      }
+    },
+    {
+      "ref": "exam-101-1-1-0b-k1-4",
+      "stem_md": "$\\sqrt{55}$ lies between two whole numbers that are next to each other.\n\nWork out the sum of these two numbers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look for the square numbers on each side of $55$: $7^2 = 49$ and $8^2 = 64$.\n\nSo $\\sqrt{55}$ lies between $7$ and $8$. Add them.\n\nThe answer is **$15$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "bank-t286-1",
+      "stem_md": "$x$ is a whole number and $1 < \\sqrt[3]{x} < 2$.\n\nHow many possible values of $x$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Cube all three parts: $1 < x < 8$.\n\nThe whole numbers go from $2$ to $7$. That is $7 - 1 = 6$ numbers. $1$ and $8$ are not included.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t286-2",
+      "stem_md": "$x$ is a whole number and $2 < \\sqrt[3]{x} < 3$.\n\nHow many possible values of $x$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Cube all three parts: $8 < x < 27$.\n\nThe whole numbers go from $9$ to $26$. That is $26 - 8 = 18$ numbers. $8$ and $27$ are not included.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t286-3",
+      "stem_md": "$x$ is a whole number and $3 < \\sqrt[3]{x} < 4$.\n\nHow many possible values of $x$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Cube all three parts: $27 < x < 64$.\n\nThe whole numbers go from $28$ to $63$. That is $63 - 27 = 36$ numbers. $27$ and $64$ are not included.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t286-4",
+      "stem_md": "$x$ is a whole number and $4 < \\sqrt[3]{x} < 5$.\n\nHow many possible values of $x$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Cube all three parts: $64 < x < 125$.\n\nThe whole numbers go from $65$ to $124$. That is $124 - 64 = 60$ numbers. $64$ and $125$ are not included.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["values"]
       }
     },
     {
@@ -3951,12 +3951,6 @@
       "teaches": "year-8/101-number-and-calculation/1-3-0b-index-laws"
     },
     {
-      "lesson": "1-3-0b-index-laws",
-      "ref": "q16-minus-one",
-      "slot": 17,
-      "marks": 2
-    },
-    {
       "ref": "bank-t117-1",
       "slot": 18,
       "marks": 2,
@@ -4005,100 +3999,106 @@
       "teaches": "year-8/101-number-and-calculation/1-2-0a-standard-form-for-large-numbers"
     },
     {
-      "ref": "bank-t286-1",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
-    },
-    {
-      "ref": "bank-t286-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
-    },
-    {
-      "ref": "bank-t286-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
-    },
-    {
-      "ref": "bank-t286-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
-    },
-    {
-      "ref": "exam-101-1-1-0b-k1-1",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
-    },
-    {
-      "ref": "exam-101-1-1-0b-k1-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
-    },
-    {
-      "ref": "exam-101-1-1-0b-k1-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
-    },
-    {
-      "ref": "exam-101-1-1-0b-k1-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
-    },
-    {
       "ref": "bank-t113-1",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
       "ref": "bank-t113-2",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
       "ref": "bank-t113-3",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
       "ref": "bank-t113-4",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
       "ref": "exam-101-1-3-0a-k1-1",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
       "ref": "exam-101-1-3-0a-k1-2",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
       "ref": "exam-101-1-3-0a-k1-3",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
       "ref": "exam-101-1-3-0a-k1-4",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
+      "ref": "exam-101-1-1-0b-k1-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "exam-101-1-1-0b-k1-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "exam-101-1-1-0b-k1-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "exam-101-1-1-0b-k1-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "bank-t286-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "bank-t286-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "bank-t286-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "bank-t286-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "lesson": "1-3-0b-index-laws",
+      "ref": "q16-minus-one",
+      "slot": 20,
+      "marks": 2
     },
     {
       "ref": "exam-101-1-1-0b-k2-1",

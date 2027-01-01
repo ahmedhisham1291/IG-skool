@@ -195,9 +195,9 @@ describe('poolReport', () => {
     expect(poolReport(pool(4, 1), 'quiz').problems).toEqual([]);
   });
 
-  it('checks a chapter exam: two alternatives, 40 marks', () => {
+  it('checks a chapter exam: four alternatives for its four attempts, 40 marks', () => {
     const items = Array.from({ length: 20 }, (_, n) =>
-      [1, 2].map((k) => ({ id: `e${n}-${k}`, position: n * 2 + k, marks: 2, slot: n + 1 })),
+      [1, 2, 3, 4].map((k) => ({ id: `e${n}-${k}`, position: n * 4 + k, marks: 2, slot: n + 1 })),
     ).flat();
     expect(poolReport(items, 'chapterExam')).toMatchObject({
       pooled: true,
@@ -205,6 +205,9 @@ describe('poolReport', () => {
       problems: [],
       warnings: [],
     });
+    const two = items.filter((_, i) => i % 4 < 2);
+    expect(poolReport(two, 'chapterExam').problems).toHaveLength(20);
+    expect(poolReport(two, 'trainingExam').problems).toEqual([]);
   });
 
   it('refuses uneven marks in a slot', () => {

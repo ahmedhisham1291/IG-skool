@@ -68,7 +68,7 @@ export async function quizTemplates() {
 }
 /** Every template written for the chapter exams alone. */
 export async function examTemplates() {
-  for (const name of ['small-chapters', 'level-8', 'level-9'])
+  for (const name of ['small-chapters', 'level-8', 'level-9', 'four-attempts'])
     await import(`../chapter-exams/bank-${name}.mjs`);
   return bank.filter((t) => t.id.startsWith('exam-'));
 }

@@ -190,7 +190,7 @@ A question:
   21 Dec; docs/adr/0115 and docs/LESSON_PACK.md, "Fresh questions on each try"). Alternatives of a
   slot test the same skill at the same difficulty and carry the same marks. A lesson quiz shows 10
   slots with at least 2 alternatives each (3 preferred, so 20 to 30 quiz questions; docs/adr/0187); a chapter
-  exam totals 40 marks a try with at least 2 alternatives a slot (80 marks of exam questions).
+  exam totals 40 marks a try with at least 4 alternatives a slot (docs/adr/0192).
 - Quiz title: `"<Lesson title>: practice"` (the four lessons).
 - Question figures: a pack can carry them as data (`figure`, `solution_figure`, `figure_check`,
   `figure_reads_answer`; docs/adr/0135), but **not yet**: while `feature.question_figures` is off, a pack
@@ -279,7 +279,7 @@ section "End-of-unit tests"; docs/adr/0112). Do not write an `exam` in a lesson 
 | | Lesson quiz | Chapter exam (`unit-test.json`) |
 | --- | --- | --- |
 | Purpose | practice; the lesson's grade (best quiz percentage) | the chapter's grade (best exam percentage) |
-| Tries | unlimited | `max_attempts`: `2` |
+| Tries | unlimited | `max_attempts`: `4` |
 | Time | none | `time_limit_s`: `2700` (45 minutes) |
 | Feedback | right or wrong and the worked solution after each answer | score and which answers were wrong; solutions only after the last attempt or a full-marks attempt |
 | Questions | at least 3 (`LESSON_MIN_QUIZ`); 10 slots of 2 to 3 alternatives (section 3, `slot`) | **24 questions and 40 marks** a try, in every chapter |
@@ -292,7 +292,7 @@ section "End-of-unit tests"; docs/adr/0112). Do not write an `exam` in a lesson 
   true }` with the map's title and idea, and no quiz or exam (docs/adr/0117; the schema refuses
   one). It is published and shown as coming soon. Remove the flag in the same change that adds a
   quiz of at least 3 questions; until then keep any questions you have as spares.
-- The chapter exam size (24 questions, 40 marks, 45 minutes, 2 attempts) is the owner's rule.
+- The chapter exam size (24 questions, 40 marks, 45 minutes, 4 attempts) is the owner's rule.
   Write `"time_limit_s"` and `"max_attempts"` in every `unit-test.json`; never rely on the default.
 - Enforced: the content check (`node tooling/content-check/check.mjs`, CI) fails a one-topic pack
   that is not coming soon and whose quiz has fewer than 3 questions (`LESSON_MIN_QUIZ` in
@@ -798,7 +798,7 @@ check) and the publish run.
 | `title` | plain text | 1 to 160 characters: `"Chapter <n>: <Unit title> exam"` (every file under `content/` today) |
 | `withdrawn` | `{ "reason", "date" }` | optional: takes the exam off (docs/CONTENT_PIPELINE.md, "Withdraw a lesson") |
 | `time_limit_s` | whole number | 60 to 14 400. Left out: the admin's exam default (30 minutes until changed). Always set it: `2700`, or `2100` for a smaller chapter (below) |
-| `max_attempts` | whole number | 1 to 10. Left out: the admin's default (2 until changed). Always set it: `2` |
+| `max_attempts` | whole number | 1 to 10. Left out: the admin's default (2 until changed). Always set it: `4` |
 | `questions` | list | optional: the test's own questions, written exactly like a pack's questions (section 3), refs unique in the file |
 | `items` | list | 1 to 200, in the order kids see them |
 
@@ -862,7 +862,7 @@ in the same pull request.
 | 24 questions and 40 marks a try | the content check (`CHAPTER_EXAM_SIZES`; a slot counts once) |
 | Every lesson of the unit represented, in balance | by eye |
 | Ordered easier to harder (`level-1` first, `level-3` last) | by eye |
-| `"max_attempts": 2` | the content check |
+| `"max_attempts": 4` | the content check |
 | `time_limit_s`: `2700` (45 minutes) | the content check |
 | No "always, sometimes or never true" questions | by eye |
 
@@ -878,7 +878,7 @@ one own question to show that form (the real file has none; today it is "Chapter
   "version": 1,
   "title": "Integers: end-of-unit test",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
     {
       "ref": "u-product-of-negatives",
@@ -917,7 +917,7 @@ Unit: content/year-__/__-__________/unit-test.json
 [ ] format, version, title "Chapter <n>: <Unit title> exam"
 [ ] 40 marks a try (30 for a smaller chapter), every lesson in balance, easier to harder
 [ ] Spare questions only; no "reuse" without the owner's word
-[ ] max_attempts 2; time_limit_s 2700; 24 questions and 40 marks a try
+[ ] max_attempts 4; time_limit_s 2700; 24 questions and 40 marks a try
 [ ] No "always, sometimes or never true" question
 [ ] Own questions (if any): worked solution, level tag, unit-test-checks.json
 [ ] Key check, content check and dry run pass; the unit folder was not renamed

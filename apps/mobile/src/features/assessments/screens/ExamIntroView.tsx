@@ -2,6 +2,7 @@
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Arc, Button, Card, Notice, Screen, Text, colors, space } from '@/ui';
+import { AttemptGrades } from '../components/AttemptGrades';
 import { minutesOf } from '../model/clock';
 import { attemptsLeft, isLastAttempt, type IntroAction } from '../model/intro';
 import type { ExamIntro } from '../model/types';
@@ -34,6 +35,7 @@ export function ExamIntroView({
     ...words.rules,
     isLastAttempt(intro, action) ? words.solutionsLast : words.solutionsLater,
     ...(fresh ? [words.fresh] : []),
+    words.mistakes,
   ];
   const footer =
     action === 'none_left' ? (
@@ -87,6 +89,7 @@ export function ExamIntroView({
       </Card>
       {action === 'resume' ? <Notice message={words.resumeNote} /> : null}
       {action === 'none_left' ? <Notice message={words.noneLeft} /> : null}
+      <AttemptGrades grades={intro.grades} onOpen={onSeeResults} />
       {action !== 'none_left' ? (
         <View>
           {rules.map((rule, i) => (

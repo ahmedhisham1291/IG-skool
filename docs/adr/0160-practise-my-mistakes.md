@@ -3,7 +3,7 @@
 - Status: accepted
 - Date: 2026-12-30
 - Work item: W450
-- Changed by: 0168 (its name, now "Master My Mistakes", and its card on the home)
+- Changed by: 0168 (its name, now "Master My Mistakes", and its card on the home), 0192 (exam questions are in the list too)
 
 ## Context
 

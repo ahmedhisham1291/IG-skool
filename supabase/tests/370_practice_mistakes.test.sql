@@ -13,7 +13,7 @@ insert into public.attempt_answers (attempt_id, question_id, answer, is_correct,
 
 select is((select count(*)::int from public.open_mistakes(tests.uid('kid1'))), 1, 'a wrong quiz answer is an open mistake');
 select is((select attempt_id from public.open_mistakes(tests.uid('kid1'))), '70000000-0000-4000-8000-000000000001'::uuid, 'with the attempt it was made in');
-select is((select count(*)::int from public.open_mistakes(tests.uid('kid3'))), 0, 'a wrong exam answer is not');
+select is((select count(*)::int from public.open_mistakes(tests.uid('kid3'))), 0, 'a wrong answer in the exam of a lesson is not (391 has the exams of chapters)');
 
 insert into public.practice_answers (kid_id, question_id, is_correct, answered_at) values
   (tests.uid('kid1'), tests.uid('question2'), false, now() - interval '2 hours');

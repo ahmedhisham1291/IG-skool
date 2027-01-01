@@ -3,56 +3,8 @@
   "version": 1,
   "title": "Chapter 2: Expressions, formulae and equations exam",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
-    {
-      "ref": "bank-t011-1",
-      "stem_md": "Work out the value of $10x^2$ when $x = -8$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $10$.\n\n$(-8)^2 = 64$ and $10 \\times 64 = 640$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 640
-      }
-    },
-    {
-      "ref": "bank-t011-2",
-      "stem_md": "Work out the value of $5x^2$ when $x = -6$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $5$.\n\n$(-6)^2 = 36$ and $5 \\times 36 = 180$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 180
-      }
-    },
-    {
-      "ref": "bank-t011-3",
-      "stem_md": "Work out the value of $3x^2$ when $x = -9$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $3$.\n\n$(-9)^2 = 81$ and $3 \\times 81 = 243$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 243
-      }
-    },
-    {
-      "ref": "bank-t011-4",
-      "stem_md": "Work out the value of $4x^2$ when $x = -7$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $4$.\n\n$(-7)^2 = 49$ and $4 \\times 49 = 196$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 196
-      }
-    },
     {
       "ref": "bank-t256-1",
       "stem_md": "$\\pi d h + 2 \\pi r^2 = A$\n\nWhich letter is the subject of the formula?",
@@ -226,119 +178,81 @@
       }
     },
     {
-      "ref": "bank-t259-1",
-      "stem_md": "Which expression is factorised correctly and fully?",
+      "ref": "exam-2-2-5-0a-k1-1",
+      "stem_md": "$4x - 7 = 21$\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Expand each bracket to check. $7b(2b - 3) = 14b^2 - 21b$ is right. $4a(2a + 8)$ gives $32a$, and $6y(y + 3)$ gives $18y$. In the last one $c$ is still a common factor.",
+      "solution_md": "Add $7$ to both sides: $4x = 28$.\n\nDivide both sides by $4$.\n\nThe answer is **$7$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$14b^2 - 21b = 7b(2b - 3)$"
-        },
-        {
-          "id": "b",
-          "text_md": "$10c^2 + 15c = 5(2c^2 + 3c)$"
-        },
-        {
-          "id": "c",
-          "text_md": "$8a^2 + 24a = 4a(2a + 8)$"
-        },
-        {
-          "id": "d",
-          "text_md": "$6y^2 + 9y = 6y(y + 3)$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "a"
+        "value": 7,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t259-2",
-      "stem_md": "Which expression is factorised correctly and fully?",
+      "ref": "exam-2-2-5-0a-k1-2",
+      "stem_md": "$6x - 5 = 13$\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Expand each bracket to check. $6n(2n + 3) = 12n^2 + 18n$ is right. $3m(3m + 3)$ gives $9m$ and $5t(t + 10)$ gives $50t$. In $2p(4p - 10)$ there is still a common factor $2$.",
+      "solution_md": "Add $5$ to both sides: $6x = 18$.\n\nDivide both sides by $6$.\n\nThe answer is **$3$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$9m^2 + 6m = 3m(3m + 3)$"
-        },
-        {
-          "id": "b",
-          "text_md": "$8p^2 - 20p = 2p(4p - 10)$"
-        },
-        {
-          "id": "c",
-          "text_md": "$5t^2 + 10t = 5t(t + 10)$"
-        },
-        {
-          "id": "d",
-          "text_md": "$12n^2 + 18n = 6n(2n + 3)$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "d"
+        "value": 3,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t259-3",
-      "stem_md": "Which expression is factorised correctly and fully?",
+      "ref": "exam-2-2-5-0a-k1-3",
+      "stem_md": "$3x - 11 = 13$\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Expand each bracket to check. $4k(5k - 2) = 20k^2 - 8k$ is right. $3a(2a + 15)$ gives $45a$, and $4d(d + 2)$ gives $8d$. In the second one $x$ is still a common factor.",
+      "solution_md": "Add $11$ to both sides: $3x = 24$.\n\nDivide both sides by $3$.\n\nThe answer is **$8$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$6a^2 + 15a = 3a(2a + 15)$"
-        },
-        {
-          "id": "b",
-          "text_md": "$4d^2 + 6d = 4d(d + 2)$"
-        },
-        {
-          "id": "c",
-          "text_md": "$20k^2 - 8k = 4k(5k - 2)$"
-        },
-        {
-          "id": "d",
-          "text_md": "$9x^2 - 12x = 3(3x^2 - 4x)$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "c"
+        "value": 8,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t259-4",
-      "stem_md": "Which expression is factorised correctly and fully?",
+      "ref": "exam-2-2-5-0a-k1-4",
+      "stem_md": "$9x - 4 = 14$\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Expand each bracket to check. $5w(3w + 5) = 15w^2 + 25w$ is right. $7r(r + 14)$ gives $98r$, and $3e(2e - 9)$ gives $27e$. In $4h(4h - 6)$ there is still a common factor $2$.",
+      "solution_md": "Add $4$ to both sides: $9x = 18$.\n\nDivide both sides by $9$.\n\nThe answer is **$2$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-1",
+      "stem_md": "Why can $x > 5$ and $x < 3$ not be joined into one inequality?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$16h^2 - 24h = 4h(4h - 6)$"
+          "text_md": "Every number makes one of them true"
         },
         {
           "id": "b",
-          "text_md": "$15w^2 + 25w = 5w(3w + 5)$"
+          "text_md": "No number is greater than $5$ and less than $3$"
         },
         {
           "id": "c",
-          "text_md": "$6e^2 - 9e = 3e(2e - 9)$"
+          "text_md": "The signs must have a line under them"
         },
         {
           "id": "d",
-          "text_md": "$7r^2 + 14r = 7r(r + 14)$"
+          "text_md": "The letter is on the wrong side"
         }
       ],
       "answer_key": {
@@ -346,145 +260,29 @@
       }
     },
     {
-      "ref": "bank-t260-1",
-      "stem_md": "$8 - x + y = 20$\n\nHow much greater is $y$ than $x$?",
+      "ref": "own-2-2-6-0c-k4-2",
+      "stem_md": "Why can $y < -4$ and $y > 1$ not be joined into one inequality?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Subtract $8$ from both sides: $y - x = 12$.\n\nSo $y$ is $12$ greater than $x$. You do not need to know $x$ or $y$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 12,
-        "form": "number",
-        "comparatives": ["greater"]
-      }
-    },
-    {
-      "ref": "bank-t260-2",
-      "stem_md": "$15 - x + y = 24$\n\nHow much greater is $y$ than $x$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Subtract $15$ from both sides: $y - x = 9$.\n\nSo $y$ is $9$ greater than $x$. You do not need to know $x$ or $y$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 9,
-        "form": "number",
-        "comparatives": ["greater"]
-      }
-    },
-    {
-      "ref": "bank-t260-3",
-      "stem_md": "$7 - x + y = 31$\n\nHow much greater is $y$ than $x$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Subtract $7$ from both sides: $y - x = 24$.\n\nSo $y$ is $24$ greater than $x$. You do not need to know $x$ or $y$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 24,
-        "form": "number",
-        "comparatives": ["greater"]
-      }
-    },
-    {
-      "ref": "bank-t260-4",
-      "stem_md": "$12 - x + y = 19$\n\nHow much greater is $y$ than $x$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Subtract $12$ from both sides: $y - x = 7$.\n\nSo $y$ is $7$ greater than $x$. You do not need to know $x$ or $y$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 7,
-        "form": "number",
-        "comparatives": ["greater"]
-      }
-    },
-    {
-      "ref": "bank-t016-1",
-      "stem_md": "Which inequality is equivalent to $x \\le 4$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $1$ to both sides of $x \\le 4$ gives $x + 1 \\le 5$. The sign $<$ leaves out $4$ itself, and $\\ge$ points the other way.",
+      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$x - 1 \\ge 3$"
+          "text_md": "The letter must be $x$"
         },
         {
           "id": "b",
-          "text_md": "$x - 1 \\le 5$"
+          "text_md": "The signs must have a line under them"
         },
         {
           "id": "c",
-          "text_md": "$x + 1 \\le 5$"
+          "text_md": "Negative numbers cannot be used"
         },
         {
           "id": "d",
-          "text_md": "$2x < 8$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "bank-t016-2",
-      "stem_md": "Which inequality is equivalent to $x \\le 6$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $2$ to both sides of $x \\le 6$ gives $x + 2 \\le 8$. The sign $<$ leaves out $6$ itself, and $\\ge$ points the other way.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$x - 2 \\le 8$"
-        },
-        {
-          "id": "b",
-          "text_md": "$2x < 12$"
-        },
-        {
-          "id": "c",
-          "text_md": "$x + 2 \\le 8$"
-        },
-        {
-          "id": "d",
-          "text_md": "$x - 2 \\ge 4$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "bank-t016-3",
-      "stem_md": "Which inequality is equivalent to $x \\le 3$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $4$ to both sides of $x \\le 3$ gives $x + 4 \\le 7$. The sign $<$ leaves out $3$ itself, and $\\ge$ points the other way.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$2x < 6$"
-        },
-        {
-          "id": "b",
-          "text_md": "$x - 4 \\le 7$"
-        },
-        {
-          "id": "c",
-          "text_md": "$x - 4 \\ge -1$"
-        },
-        {
-          "id": "d",
-          "text_md": "$x + 4 \\le 7$"
+          "text_md": "No number is less than $-4$ and greater than $1$"
         }
       ],
       "answer_key": {
@@ -492,33 +290,303 @@
       }
     },
     {
-      "ref": "bank-t016-4",
-      "stem_md": "Which inequality is equivalent to $x \\le 7$?",
+      "ref": "own-2-2-6-0c-k4-3",
+      "stem_md": "Why can $n \\ge 9$ and $n \\le 2$ not be joined into one inequality?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $3$ to both sides of $x \\le 7$ gives $x + 3 \\le 10$. The sign $<$ leaves out $7$ itself, and $\\ge$ points the other way.",
+      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$2x < 14$"
+          "text_md": "No number is at least $9$ and at most $2$"
         },
         {
           "id": "b",
-          "text_md": "$x - 3 \\ge 4$"
+          "text_md": "Both signs have a line under them"
         },
         {
           "id": "c",
-          "text_md": "$x - 3 \\le 10$"
+          "text_md": "The letter is on the wrong side"
         },
         {
           "id": "d",
-          "text_md": "$x + 3 \\le 10$"
+          "text_md": "The numbers must be equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-4",
+      "stem_md": "Why can $t > 12$ and $t < 12$ not be joined into one inequality?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The letter is on the wrong side"
+        },
+        {
+          "id": "b",
+          "text_md": "Every number except $12$ works"
+        },
+        {
+          "id": "c",
+          "text_md": "No number is greater than $12$ and less than $12$"
+        },
+        {
+          "id": "d",
+          "text_md": "The signs must point the same way"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-1",
+      "stem_md": "Write $y > 3$ and $y \\le 11$ as one inequality.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3 \\le y < 11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3 < y < 11$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3 < y \\le 11$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11 \\le y < 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-2",
+      "stem_md": "Write $x \\ge -5$ and $x < 2$ as one inequality.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 \\le x < -5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-5 \\le x < 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-5 < x \\le 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-5 \\le x \\le 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-3",
+      "stem_md": "Write $n < 20$ and $n > 8$ as one inequality.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 < n < 20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20 < n < 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8 < n \\le 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8 \\le n \\le 20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-4",
+      "stem_md": "Write $t \\le 0$ and $t \\ge -9$ as one inequality.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-9 < t \\le 0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-9 < t < 0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0 \\le t \\le -9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-9 \\le t \\le 0$"
         }
       ],
       "answer_key": {
         "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-1",
+      "stem_md": "Which inequality means the same as $10 > y \\ge 4$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4 \\ge y > 10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 \\le y < 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10 \\le y < 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4 < y \\le 10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-2",
+      "stem_md": "Which inequality means the same as $7 \\ge x > -1$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1 < x \\le 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-1 > x \\ge 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-1 \\le x < 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7 < x \\le -1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-3",
+      "stem_md": "Which inequality means the same as $2 > n > -6$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 < n < -6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-6 \\le n \\le 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-6 > n > 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-6 < n < 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-4",
+      "stem_md": "Which inequality means the same as $15 \\ge t \\ge 9$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9 \\le t \\le 15$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15 \\le t \\le 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9 \\ge t \\ge 15$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9 < t < 15$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
       }
     },
     {
@@ -803,6 +871,486 @@
         {
           "id": "d",
           "text_md": "$-5 < x \\le 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-1",
+      "stem_md": "Which words describe the expression $3a + 7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nThe multiplication is done before the addition, because there is no bracket.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply $a$ by $3$, then add $7$"
+        },
+        {
+          "id": "b",
+          "text_md": "Add $3$ to $a$, then add $7$"
+        },
+        {
+          "id": "c",
+          "text_md": "Add $7$ to $a$, then multiply by $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $a$ by $7$, then add $3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-2",
+      "stem_md": "Which words describe the expression $5(b - 2)$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nThe bracket is worked out first.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Subtract $2$ from $b$, then multiply by $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract $b$ from $2$, then multiply by $5$"
+        },
+        {
+          "id": "c",
+          "text_md": "Subtract $5$ from $b$, then multiply by $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $b$ by $5$, then subtract $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-3",
+      "stem_md": "Which words describe the expression $\\dfrac{c}{4} + 9$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nOnly $c$ stands above the line, so the division comes before the addition.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide $c$ by $9$, then add $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "Add $9$ to $c$, then divide by $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Divide $4$ by $c$, then add $9$"
+        },
+        {
+          "id": "d",
+          "text_md": "Divide $c$ by $4$, then add $9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-4",
+      "stem_md": "Which words describe the expression $10 - 2d$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nThe multiplication comes before the subtraction. Then $2d$ is taken away from $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Subtract $2$ from $10$, then multiply by $d$"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract $d$ from $10$, then multiply by $2$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply $d$ by $2$, then subtract $10$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $d$ by $2$, then subtract the result from $10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-1",
+      "stem_md": "Nour thinks of a number, $n$. She adds $3$, and then she multiplies the result by $5$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The addition comes first, so it needs a bracket.\n\nThe bracket holds $n$ plus $3$, and the $5$ multiplies the whole bracket. Without the bracket only $n$ is multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5(n + 3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n + 15$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5n + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3(n + 5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-2",
+      "stem_md": "Nour thinks of a number, $k$. She adds $7$, and then she multiplies the result by $4$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The addition comes first, so it needs a bracket.\n\nThe bracket holds $k$ plus $7$, and the $4$ multiplies the whole bracket. Without the bracket only $k$ is multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4k + 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$k + 28$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7(k + 4)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4(k + 7)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-3",
+      "stem_md": "Nour thinks of a number, $w$. She adds $2$, and then she multiplies the result by $6$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The addition comes first, so it needs a bracket.\n\nThe bracket holds $w$ plus $2$, and the $6$ multiplies the whole bracket. Without the bracket only $w$ is multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$w + 12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6w + 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6(w + 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2(w + 6)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-4",
+      "stem_md": "Nour thinks of a number, $y$. She adds $4$, and then she multiplies the result by $9$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The addition comes first, so it needs a bracket.\n\nThe bracket holds $y$ plus $4$, and the $9$ multiplies the whole bracket. Without the bracket only $y$ is multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9y + 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y + 36$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4(y + 9)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9(y + 4)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k2-1",
+      "stem_md": "Subtract $5$ from $x$, then divide the result by $8$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subtraction comes first. The fraction line works like a bracket, so the whole subtraction stands above it.\n\nUnder the line stands only $8$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\dfrac{x}{8} - 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8(x - 5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\dfrac{x - 5}{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\dfrac{5 - x}{8}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k2-2",
+      "stem_md": "Subtract $10$ from $m$, then divide the result by $3$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subtraction comes first. The fraction line works like a bracket, so the whole subtraction stands above it.\n\nUnder the line stands only $3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\dfrac{m - 10}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\dfrac{10 - m}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3(m - 10)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\dfrac{m}{3} - 10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k2-3",
+      "stem_md": "Subtract $1$ from $t$, then divide the result by $6$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subtraction comes first. The fraction line works like a bracket, so the whole subtraction stands above it.\n\nUnder the line stands only $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\dfrac{t - 1}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6(t - 1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\dfrac{1 - t}{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\dfrac{t}{6} - 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k2-4",
+      "stem_md": "Subtract $9$ from $p$, then divide the result by $4$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subtraction comes first. The fraction line works like a bracket, so the whole subtraction stands above it.\n\nUnder the line stands only $4$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\dfrac{p}{4} - 9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4(p - 9)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\dfrac{9 - p}{4}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\dfrac{p - 9}{4}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t016-1",
+      "stem_md": "Which inequality is equivalent to $x \\le 4$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $1$ to both sides of $x \\le 4$ gives $x + 1 \\le 5$. The sign $<$ leaves out $4$ itself, and $\\ge$ points the other way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x - 1 \\ge 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x - 1 \\le 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x + 1 \\le 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2x < 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t016-2",
+      "stem_md": "Which inequality is equivalent to $x \\le 6$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $2$ to both sides of $x \\le 6$ gives $x + 2 \\le 8$. The sign $<$ leaves out $6$ itself, and $\\ge$ points the other way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x - 2 \\le 8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2x < 12$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x + 2 \\le 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x - 2 \\ge 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t016-3",
+      "stem_md": "Which inequality is equivalent to $x \\le 3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $4$ to both sides of $x \\le 3$ gives $x + 4 \\le 7$. The sign $<$ leaves out $3$ itself, and $\\ge$ points the other way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2x < 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x - 4 \\le 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x - 4 \\ge -1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x + 4 \\le 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t016-4",
+      "stem_md": "Which inequality is equivalent to $x \\le 7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $3$ to both sides of $x \\le 7$ gives $x + 3 \\le 10$. The sign $<$ leaves out $7$ itself, and $\\ge$ points the other way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2x < 14$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x - 3 \\ge 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x - 3 \\le 10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x + 3 \\le 10$"
         }
       ],
       "answer_key": {
@@ -1102,55 +1650,287 @@
       }
     },
     {
-      "ref": "bank-t012-1",
-      "stem_md": "$y = \\dfrac{x + 7}{2p + 3}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
-      "marks": 2,
+      "ref": "bank-t011-1",
+      "stem_md": "Work out the value of $10x^2$ when $x = -8$.",
+      "marks": 1,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(2p + 3) = x + 7$\n\nThen subtract $7$: $x = y(2p + 3) - 7$. The bracket is needed, because all of the denominator is multiplied.",
-      "tags": ["level-2"],
-      "type": "exact",
+      "solution_md": "Square $x$ first, then multiply by $10$.\n\n$(-8)^2 = 64$ and $10 \\times 64 = 640$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["y(2p+3)-7", "2py+3y-7"],
-        "form": "formula"
+        "value": 640
       }
     },
     {
-      "ref": "bank-t012-2",
-      "stem_md": "$y = \\dfrac{x + 4}{3p + 5}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
-      "marks": 2,
+      "ref": "bank-t011-2",
+      "stem_md": "Work out the value of $5x^2$ when $x = -6$.",
+      "marks": 1,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(3p + 5) = x + 4$\n\nThen subtract $4$: $x = y(3p + 5) - 4$. The bracket is needed, because all of the denominator is multiplied.",
-      "tags": ["level-2"],
-      "type": "exact",
+      "solution_md": "Square $x$ first, then multiply by $5$.\n\n$(-6)^2 = 36$ and $5 \\times 36 = 180$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["y(3p+5)-4", "3py+5y-4"],
-        "form": "formula"
+        "value": 180
       }
     },
     {
-      "ref": "bank-t012-3",
-      "stem_md": "$y = \\dfrac{x + 9}{5p + 2}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
-      "marks": 2,
+      "ref": "bank-t011-3",
+      "stem_md": "Work out the value of $3x^2$ when $x = -9$.",
+      "marks": 1,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(5p + 2) = x + 9$\n\nThen subtract $9$: $x = y(5p + 2) - 9$. The bracket is needed, because all of the denominator is multiplied.",
-      "tags": ["level-2"],
-      "type": "exact",
+      "solution_md": "Square $x$ first, then multiply by $3$.\n\n$(-9)^2 = 81$ and $3 \\times 81 = 243$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["y(5p+2)-9", "5py+2y-9"],
-        "form": "formula"
+        "value": 243
       }
     },
     {
-      "ref": "bank-t012-4",
-      "stem_md": "$y = \\dfrac{x + 6}{4p + 7}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "ref": "bank-t011-4",
+      "stem_md": "Work out the value of $4x^2$ when $x = -7$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $4$.\n\n$(-7)^2 = 49$ and $4 \\times 49 = 196$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 196
+      }
+    },
+    {
+      "ref": "bank-t259-1",
+      "stem_md": "Which expression is factorised correctly and fully?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Expand each bracket to check. $7b(2b - 3) = 14b^2 - 21b$ is right. $4a(2a + 8)$ gives $32a$, and $6y(y + 3)$ gives $18y$. In the last one $c$ is still a common factor.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$14b^2 - 21b = 7b(2b - 3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$10c^2 + 15c = 5(2c^2 + 3c)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8a^2 + 24a = 4a(2a + 8)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6y^2 + 9y = 6y(y + 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t259-2",
+      "stem_md": "Which expression is factorised correctly and fully?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Expand each bracket to check. $6n(2n + 3) = 12n^2 + 18n$ is right. $3m(3m + 3)$ gives $9m$ and $5t(t + 10)$ gives $50t$. In $2p(4p - 10)$ there is still a common factor $2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9m^2 + 6m = 3m(3m + 3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8p^2 - 20p = 2p(4p - 10)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5t^2 + 10t = 5t(t + 10)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12n^2 + 18n = 6n(2n + 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t259-3",
+      "stem_md": "Which expression is factorised correctly and fully?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Expand each bracket to check. $4k(5k - 2) = 20k^2 - 8k$ is right. $3a(2a + 15)$ gives $45a$, and $4d(d + 2)$ gives $8d$. In the second one $x$ is still a common factor.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6a^2 + 15a = 3a(2a + 15)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4d^2 + 6d = 4d(d + 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20k^2 - 8k = 4k(5k - 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9x^2 - 12x = 3(3x^2 - 4x)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t259-4",
+      "stem_md": "Which expression is factorised correctly and fully?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Expand each bracket to check. $5w(3w + 5) = 15w^2 + 25w$ is right. $7r(r + 14)$ gives $98r$, and $3e(2e - 9)$ gives $27e$. In $4h(4h - 6)$ there is still a common factor $2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$16h^2 - 24h = 4h(4h - 6)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15w^2 + 25w = 5w(3w + 5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6e^2 - 9e = 3e(2e - 9)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7r^2 + 14r = 7r(r + 14)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t260-1",
+      "stem_md": "$8 - x + y = 20$\n\nHow much greater is $y$ than $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $8$ from both sides: $y - x = 12$.\n\nSo $y$ is $12$ greater than $x$. You do not need to know $x$ or $y$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "form": "number",
+        "comparatives": ["greater"]
+      }
+    },
+    {
+      "ref": "bank-t260-2",
+      "stem_md": "$15 - x + y = 24$\n\nHow much greater is $y$ than $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $15$ from both sides: $y - x = 9$.\n\nSo $y$ is $9$ greater than $x$. You do not need to know $x$ or $y$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number",
+        "comparatives": ["greater"]
+      }
+    },
+    {
+      "ref": "bank-t260-3",
+      "stem_md": "$7 - x + y = 31$\n\nHow much greater is $y$ than $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $7$ from both sides: $y - x = 24$.\n\nSo $y$ is $24$ greater than $x$. You do not need to know $x$ or $y$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "form": "number",
+        "comparatives": ["greater"]
+      }
+    },
+    {
+      "ref": "bank-t260-4",
+      "stem_md": "$12 - x + y = 19$\n\nHow much greater is $y$ than $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $12$ from both sides: $y - x = 7$.\n\nSo $y$ is $7$ greater than $x$. You do not need to know $x$ or $y$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number",
+        "comparatives": ["greater"]
+      }
+    },
+    {
+      "ref": "bank-t010-1",
+      "stem_md": "A rectangle is $(x + 3)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(4p + 7) = x + 6$\n\nThen subtract $6$: $x = y(4p + 7) - 6$. The bracket is needed, because all of the denominator is multiplied.",
+      "solution_md": "The length is $2(x + 3) = 2x + 6$.\n\nAdd two widths and two lengths: $2(x + 3) + 2(2x + 6) = 6x + 18$. Adding one width and one length gives only half of the perimeter.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["y(4p+7)-6", "4py+7y-6"],
-        "form": "formula"
+        "accepted": ["6x+18", "6(x+3)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t010-2",
+      "stem_md": "A rectangle is $(x + 5)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length is $2(x + 5) = 2x + 10$.\n\nAdd two widths and two lengths: $2(x + 5) + 2(2x + 10) = 6x + 30$. Adding one width and one length gives only half of the perimeter.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x+30", "6(x+5)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t010-3",
+      "stem_md": "A rectangle is $(x + 7)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length is $2(x + 7) = 2x + 14$.\n\nAdd two widths and two lengths: $2(x + 7) + 2(2x + 14) = 6x + 42$. Adding one width and one length gives only half of the perimeter.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x+42", "6(x+7)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t010-4",
+      "stem_md": "A rectangle is $(x + 4)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length is $2(x + 4) = 2x + 8$.\n\nAdd two widths and two lengths: $2(x + 4) + 2(2x + 8) = 6x + 24$. Adding one width and one length gives only half of the perimeter.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x+24", "6(x+4)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
       }
     },
     {
@@ -1202,6 +1982,162 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["24x"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "exam-2-2-6-0b-k1-1",
+      "stem_md": "How many integers $x$ satisfy $-3 < x \\le 5$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$-3$ itself is not allowed, so the smallest integer is $-2$.\n\n$5$ is allowed, so it is the largest. Count the integers from $-2$ to $5$, and do not forget $0$.\n\nThe answer is **$8$** integers.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["integers"]
+      }
+    },
+    {
+      "ref": "exam-2-2-6-0b-k1-2",
+      "stem_md": "How many integers $x$ satisfy $-7 < x \\le 2$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$-7$ itself is not allowed, so the smallest integer is $-6$.\n\n$2$ is allowed, so it is the largest. Count the integers from $-6$ to $2$, and do not forget $0$.\n\nThe answer is **$9$** integers.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["integers"]
+      }
+    },
+    {
+      "ref": "exam-2-2-6-0b-k1-3",
+      "stem_md": "How many integers $x$ satisfy $4 < x \\le 15$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$4$ itself is not allowed, so the smallest integer is $5$.\n\n$15$ is allowed, so it is the largest. Count the integers from $5$ to $15$.\n\nThe answer is **$11$** integers.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "units": ["integers"]
+      }
+    },
+    {
+      "ref": "exam-2-2-6-0b-k1-4",
+      "stem_md": "How many integers $x$ satisfy $-12 < x \\le -4$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$-12$ itself is not allowed, so the smallest integer is $-11$.\n\n$-4$ is allowed, so it is the largest. Count the integers from $-11$ to $-4$.\n\nThe answer is **$8$** integers.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["integers"]
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k3-1",
+      "stem_md": "$4 < x < 12$ and $9 < x < 15$, and $x$ is an integer.\n\nHow many values of $x$ make both inequalities true?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Both must be true at once. So $x$ is greater than the greater of the two lower ends, and less than the smaller of the two upper ends.\n\nThat gives $9 < x < 12$. Count the integers between them, without the ends.\n\nThe answer is **$2$** values.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k3-2",
+      "stem_md": "$-3 < x < 6$ and $0 < x < 8$, and $x$ is an integer.\n\nHow many values of $x$ make both inequalities true?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Both must be true at once. So $x$ is greater than the greater of the two lower ends, and less than the smaller of the two upper ends.\n\nThat gives $0 < x < 6$. Count the integers between them, without the ends.\n\nThe answer is **$5$** values.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k3-3",
+      "stem_md": "$10 < x < 25$ and $18 < x < 30$, and $x$ is an integer.\n\nHow many values of $x$ make both inequalities true?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Both must be true at once. So $x$ is greater than the greater of the two lower ends, and less than the smaller of the two upper ends.\n\nThat gives $18 < x < 25$. Count the integers between them, without the ends.\n\nThe answer is **$6$** values.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k3-4",
+      "stem_md": "$-7 < x < 2$ and $-4 < x < 5$, and $x$ is an integer.\n\nHow many values of $x$ make both inequalities true?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Both must be true at once. So $x$ is greater than the greater of the two lower ends, and less than the smaller of the two upper ends.\n\nThat gives $-4 < x < 2$. Count the integers between them, without the ends.\n\nThe answer is **$5$** values.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t009-1",
+      "stem_md": "Mariam has $p$ stickers. Omar has $3$ fewer than Mariam. Laila has $4$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 3$ and Laila has $4(p - 3) = 4p - 12$.\n\nThe total is $p + p - 3 + 4p - 12 = 6p - 15$. Remember to multiply the $3$ by $4$ too.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6p-15"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t009-2",
+      "stem_md": "Mariam has $p$ stickers. Omar has $5$ fewer than Mariam. Laila has $3$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 5$ and Laila has $3(p - 5) = 3p - 15$.\n\nThe total is $p + p - 5 + 3p - 15 = 5p - 20$. Remember to multiply the $5$ by $3$ too.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5p-20"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t009-3",
+      "stem_md": "Mariam has $p$ stickers. Omar has $2$ fewer than Mariam. Laila has $6$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 2$ and Laila has $6(p - 2) = 6p - 12$.\n\nThe total is $p + p - 2 + 6p - 12 = 8p - 14$. Remember to multiply the $2$ by $6$ too.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8p-14"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t009-4",
+      "stem_md": "Mariam has $p$ stickers. Omar has $7$ fewer than Mariam. Laila has $2$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 7$ and Laila has $2(p - 7) = 2p - 14$.\n\nThe total is $p + p - 7 + 2p - 14 = 4p - 21$. Remember to multiply the $7$ by $2$ too.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4p-21"],
         "form": "simplest"
       }
     },
@@ -1318,115 +2254,107 @@
       }
     },
     {
-      "ref": "bank-t009-1",
-      "stem_md": "Mariam has $p$ stickers. Omar has $3$ fewer than Mariam. Laila has $4$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "ref": "own-2-2-1-0b-k4-1",
+      "stem_md": "Start with $x$. Divide it by $3$. Then add $8$. Then multiply the result by $2$.\n\nWrite an expression for the result. You may use a bracket.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 3$ and Laila has $4(p - 3) = 4p - 12$.\n\nThe total is $p + p - 3 + 4p - 12 = 6p - 15$. Remember to multiply the $3$ by $4$ too.",
+      "solution_md": "Write each step round the one before.\n\nFirst $\\frac{x}{3}$, then $\\frac{x}{3} + 8$.\n\nThe last step multiplies all of it, so it needs a bracket with the $2$ in front.\n\nThe answer is **$2(\\dfrac{x}{3} + 8)$**.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["6p-15"],
-        "form": "simplest"
+        "accepted": ["2*(x/3+8)"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t009-2",
-      "stem_md": "Mariam has $p$ stickers. Omar has $5$ fewer than Mariam. Laila has $3$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "ref": "own-2-2-1-0b-k4-2",
+      "stem_md": "Start with $x$. Divide it by $2$. Then add $5$. Then multiply the result by $7$.\n\nWrite an expression for the result. You may use a bracket.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 5$ and Laila has $3(p - 5) = 3p - 15$.\n\nThe total is $p + p - 5 + 3p - 15 = 5p - 20$. Remember to multiply the $5$ by $3$ too.",
+      "solution_md": "Write each step round the one before.\n\nFirst $\\frac{x}{2}$, then $\\frac{x}{2} + 5$.\n\nThe last step multiplies all of it, so it needs a bracket with the $7$ in front.\n\nThe answer is **$7(\\dfrac{x}{2} + 5)$**.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["5p-20"],
-        "form": "simplest"
+        "accepted": ["7*(x/2+5)"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t009-3",
-      "stem_md": "Mariam has $p$ stickers. Omar has $2$ fewer than Mariam. Laila has $6$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "ref": "own-2-2-1-0b-k4-3",
+      "stem_md": "Start with $x$. Divide it by $4$. Then add $6$. Then multiply the result by $9$.\n\nWrite an expression for the result. You may use a bracket.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 2$ and Laila has $6(p - 2) = 6p - 12$.\n\nThe total is $p + p - 2 + 6p - 12 = 8p - 14$. Remember to multiply the $2$ by $6$ too.",
+      "solution_md": "Write each step round the one before.\n\nFirst $\\frac{x}{4}$, then $\\frac{x}{4} + 6$.\n\nThe last step multiplies all of it, so it needs a bracket with the $9$ in front.\n\nThe answer is **$9(\\dfrac{x}{4} + 6)$**.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["8p-14"],
-        "form": "simplest"
+        "accepted": ["9*(x/4+6)"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t009-4",
-      "stem_md": "Mariam has $p$ stickers. Omar has $7$ fewer than Mariam. Laila has $2$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "ref": "own-2-2-1-0b-k4-4",
+      "stem_md": "Start with $x$. Divide it by $5$. Then add $4$. Then multiply the result by $3$.\n\nWrite an expression for the result. You may use a bracket.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 7$ and Laila has $2(p - 7) = 2p - 14$.\n\nThe total is $p + p - 7 + 2p - 14 = 4p - 21$. Remember to multiply the $7$ by $2$ too.",
+      "solution_md": "Write each step round the one before.\n\nFirst $\\frac{x}{5}$, then $\\frac{x}{5} + 4$.\n\nThe last step multiplies all of it, so it needs a bracket with the $3$ in front.\n\nThe answer is **$3(\\dfrac{x}{5} + 4)$**.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["4p-21"],
-        "form": "simplest"
+        "accepted": ["3*(x/5+4)"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t010-1",
-      "stem_md": "A rectangle is $(x + 3)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "ref": "bank-t012-1",
+      "stem_md": "$y = \\dfrac{x + 7}{2p + 3}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The length is $2(x + 3) = 2x + 6$.\n\nAdd two widths and two lengths: $2(x + 3) + 2(2x + 6) = 6x + 18$. Adding one width and one length gives only half of the perimeter.",
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(2p + 3) = x + 7$\n\nThen subtract $7$: $x = y(2p + 3) - 7$. The bracket is needed, because all of the denominator is multiplied.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["6x+18", "6(x+3)"],
-        "form": "simplest",
-        "units": ["cm"],
-        "unit_asked": true
+        "accepted": ["y(2p+3)-7", "2py+3y-7"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t010-2",
-      "stem_md": "A rectangle is $(x + 5)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "ref": "bank-t012-2",
+      "stem_md": "$y = \\dfrac{x + 4}{3p + 5}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The length is $2(x + 5) = 2x + 10$.\n\nAdd two widths and two lengths: $2(x + 5) + 2(2x + 10) = 6x + 30$. Adding one width and one length gives only half of the perimeter.",
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(3p + 5) = x + 4$\n\nThen subtract $4$: $x = y(3p + 5) - 4$. The bracket is needed, because all of the denominator is multiplied.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["6x+30", "6(x+5)"],
-        "form": "simplest",
-        "units": ["cm"],
-        "unit_asked": true
+        "accepted": ["y(3p+5)-4", "3py+5y-4"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t010-3",
-      "stem_md": "A rectangle is $(x + 7)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "ref": "bank-t012-3",
+      "stem_md": "$y = \\dfrac{x + 9}{5p + 2}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The length is $2(x + 7) = 2x + 14$.\n\nAdd two widths and two lengths: $2(x + 7) + 2(2x + 14) = 6x + 42$. Adding one width and one length gives only half of the perimeter.",
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(5p + 2) = x + 9$\n\nThen subtract $9$: $x = y(5p + 2) - 9$. The bracket is needed, because all of the denominator is multiplied.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["6x+42", "6(x+7)"],
-        "form": "simplest",
-        "units": ["cm"],
-        "unit_asked": true
+        "accepted": ["y(5p+2)-9", "5py+2y-9"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t010-4",
-      "stem_md": "A rectangle is $(x + 4)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "ref": "bank-t012-4",
+      "stem_md": "$y = \\dfrac{x + 6}{4p + 7}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The length is $2(x + 4) = 2x + 8$.\n\nAdd two widths and two lengths: $2(x + 4) + 2(2x + 8) = 6x + 24$. Adding one width and one length gives only half of the perimeter.",
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(4p + 7) = x + 6$\n\nThen subtract $6$: $x = y(4p + 7) - 6$. The bracket is needed, because all of the denominator is multiplied.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["6x+24", "6(x+4)"],
-        "form": "simplest",
-        "units": ["cm"],
-        "unit_asked": true
+        "accepted": ["y(4p+7)-6", "4py+7y-6"],
+        "form": "formula"
       }
     },
     {
@@ -1475,6 +2403,54 @@
       "type": "numeric",
       "answer_key": {
         "value": 68
+      }
+    },
+    {
+      "ref": "exam-2-2-2-0a-k2-1",
+      "stem_md": "$v = u + at$\n\nWork out the value of $a$ when $v = 34$, $u = 10$ and $t = 6$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the values into the formula: $34 = 10 + 6a$.\n\nSubtract $10$ from both sides: $6a = 24$.\n\nDivide both sides by $6$.\n\nThe answer is **$4$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "exam-2-2-2-0a-k2-2",
+      "stem_md": "$v = u + at$\n\nWork out the value of $a$ when $v = 51$, $u = 6$ and $t = 9$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the values into the formula: $51 = 6 + 9a$.\n\nSubtract $6$ from both sides: $9a = 45$.\n\nDivide both sides by $9$.\n\nThe answer is **$5$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "exam-2-2-2-0a-k2-3",
+      "stem_md": "$v = u + at$\n\nWork out the value of $a$ when $v = 20$, $u = -4$ and $t = 8$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the values into the formula: $20 = -4 + 8a$.\n\nAdd $4$ to both sides: $8a = 24$.\n\nDivide both sides by $8$.\n\nThe answer is **$3$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "exam-2-2-2-0a-k2-4",
+      "stem_md": "$v = u + at$\n\nWork out the value of $a$ when $v = 9$, $u = -33$ and $t = 7$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the values into the formula: $9 = -33 + 7a$.\n\nAdd $33$ to both sides: $7a = 42$.\n\nDivide both sides by $7$.\n\nThe answer is **$6$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
       }
     },
     {
@@ -1584,212 +2560,362 @@
   ],
   "items": [
     {
-      "ref": "bank-t011-1",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
-      "ref": "bank-t011-2",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
-      "ref": "bank-t011-3",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
-      "ref": "bank-t011-4",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
       "ref": "bank-t256-1",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-2",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-3",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-4",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t013-1",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-2",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-3",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-4",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
-      "ref": "bank-t259-1",
-      "slot": 4,
+      "ref": "exam-2-2-5-0a-k1-1",
+      "slot": 3,
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
-      "ref": "bank-t259-2",
-      "slot": 4,
+      "ref": "exam-2-2-5-0a-k1-2",
+      "slot": 3,
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
-      "ref": "bank-t259-3",
-      "slot": 4,
+      "ref": "exam-2-2-5-0a-k1-3",
+      "slot": 3,
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
-      "ref": "bank-t259-4",
-      "slot": 4,
+      "ref": "exam-2-2-5-0a-k1-4",
+      "slot": 3,
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
-    },
-    {
-      "ref": "bank-t260-1",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
-    },
-    {
-      "ref": "bank-t260-2",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
-    },
-    {
-      "ref": "bank-t260-3",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
-    },
-    {
-      "ref": "bank-t260-4",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
       "lesson": "2-1-0a-writing-expressions",
       "ref": "e08-square-perimeter",
       "marks": 1,
-      "slot": 6
+      "slot": 4
     },
     {
       "lesson": "2-1-0a-writing-expressions",
       "ref": "e01-twice-plus",
       "marks": 1,
-      "slot": 6
-    },
-    {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e02-divide-then-subtract",
-      "marks": 1,
-      "slot": 6
-    },
-    {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie28-not-equivalent",
-      "marks": 1,
-      "slot": 7
-    },
-    {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie18-write-closed",
-      "marks": 1,
-      "slot": 7
-    },
-    {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie21-equivalent-add",
-      "marks": 1,
-      "slot": 7
-    },
-    {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e19-fraction-then-add",
-      "marks": 1,
-      "slot": 8
-    },
-    {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e22-equivalent-order",
-      "marks": 1,
-      "slot": 8
+      "slot": 4
     },
     {
       "lesson": "2-5-0a-solving-equations",
       "ref": "eq42-which-is-formula",
       "marks": 1,
-      "slot": 9
+      "slot": 4
     },
     {
       "lesson": "2-5-0a-solving-equations",
       "ref": "eq02-subtract-first",
       "marks": 1,
-      "slot": 9
+      "slot": 4
+    },
+    {
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e02-divide-then-subtract",
+      "marks": 1,
+      "slot": 5
+    },
+    {
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie21-equivalent-add",
+      "marks": 1,
+      "slot": 5
     },
     {
       "lesson": "2-5-0a-solving-equations",
       "ref": "eq08-which-solution",
       "marks": 1,
-      "slot": 9
+      "slot": 5
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie06-count-integers",
+      "marks": 1,
+      "slot": 5
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie19-smallest-integer",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie26-same-meaning",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie23-decimal-list",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie03-list-integers",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "ref": "bank-t261-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t261-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t261-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t261-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t262-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t262-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t262-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t262-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k2-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k2-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k2-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k2-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "bank-t016-1",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
       "ref": "bank-t016-2",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
       "ref": "bank-t016-3",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
       "ref": "bank-t016-4",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
@@ -1797,199 +2923,217 @@
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie01-at-most",
       "marks": 1,
-      "slot": 10
+      "slot": 9
     },
     {
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie02-open-right",
       "marks": 1,
-      "slot": 10
+      "slot": 9
     },
     {
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie22-which-line",
       "marks": 1,
-      "slot": 10
+      "slot": 9
     },
     {
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie30-read-two-ends",
       "marks": 1,
-      "slot": 10
-    },
-    {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie19-smallest-integer",
-      "marks": 1,
-      "slot": 11
-    },
-    {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie26-same-meaning",
-      "marks": 1,
-      "slot": 11
-    },
-    {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie23-decimal-list",
-      "marks": 1,
-      "slot": 11
-    },
-    {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie03-list-integers",
-      "marks": 1,
-      "slot": 11
-    },
-    {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie06-count-integers",
-      "marks": 1,
-      "slot": 11
-    },
-    {
-      "ref": "bank-t261-1",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t261-2",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t261-3",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t261-4",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t262-1",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t262-2",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t262-3",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t262-4",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+      "slot": 9
     },
     {
       "ref": "bank-t255-1",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-2",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-3",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-4",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-1",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-2",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-3",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-4",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-1",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-2",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-3",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-4",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
-      "ref": "bank-t012-1",
-      "slot": 13,
-      "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+      "ref": "bank-t011-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
     },
     {
-      "ref": "bank-t012-2",
-      "slot": 13,
-      "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+      "ref": "bank-t011-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
     },
     {
-      "ref": "bank-t012-3",
-      "slot": 13,
-      "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+      "ref": "bank-t011-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
     },
     {
-      "ref": "bank-t012-4",
+      "ref": "bank-t011-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t259-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t259-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t259-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t259-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t260-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "bank-t260-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "bank-t260-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "bank-t260-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e19-fraction-then-add",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e22-equivalent-order",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie28-not-equivalent",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie18-write-closed",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "ref": "bank-t010-1",
       "slot": 13,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t010-2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t010-3",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t010-4",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
     },
     {
       "ref": "bank-t257-1",
@@ -2016,62 +3160,62 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0b-expanding-and-simplifying"
     },
     {
-      "ref": "bank-t014-1",
+      "ref": "exam-2-2-6-0b-k1-1",
       "slot": 15,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
-      "ref": "bank-t014-2",
+      "ref": "exam-2-2-6-0b-k1-2",
       "slot": 15,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
-      "ref": "bank-t014-3",
+      "ref": "exam-2-2-6-0b-k1-3",
       "slot": 15,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
-      "ref": "bank-t014-4",
+      "ref": "exam-2-2-6-0b-k1-4",
       "slot": 15,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
-      "ref": "bank-t258-1",
+      "ref": "own-2-2-6-0c-k3-1",
       "slot": 16,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
-      "ref": "bank-t258-2",
+      "ref": "own-2-2-6-0c-k3-2",
       "slot": 16,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
-      "ref": "bank-t258-3",
+      "ref": "own-2-2-6-0c-k3-3",
       "slot": 16,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
-      "ref": "bank-t258-4",
+      "ref": "own-2-2-6-0c-k3-4",
       "slot": 16,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e09-subtract-then-multiply",
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e07-collect-two-and-number",
       "marks": 2,
       "slot": 17
     },
     {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e15-ages",
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e10-taxi",
       "marks": 2,
       "slot": 17
     },
@@ -2079,11 +3223,47 @@
       "lesson": "2-5-0b-equations-with-brackets",
       "ref": "eq07-bracket-subtract",
       "marks": 2,
-      "slot": 18
+      "slot": 17
     },
     {
       "lesson": "2-5-0c-writing-equations",
       "ref": "eq18-pens-money",
+      "marks": 2,
+      "slot": 17
+    },
+    {
+      "ref": "bank-t009-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t009-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t009-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t009-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e09-subtract-then-multiply",
+      "marks": 2,
+      "slot": 18
+    },
+    {
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e15-ages",
       "marks": 2,
       "slot": 18
     },
@@ -2091,67 +3271,103 @@
       "lesson": "2-6-0c-joining-inequalities",
       "ref": "ie27-join",
       "marks": 2,
-      "slot": 19
+      "slot": 18
     },
     {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e07-collect-two-and-number",
+      "ref": "bank-t014-1",
+      "slot": 19,
       "marks": 2,
-      "slot": 19
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
     },
     {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e10-taxi",
+      "ref": "bank-t014-2",
+      "slot": 19,
       "marks": 2,
-      "slot": 19
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
     },
     {
-      "ref": "bank-t009-1",
+      "ref": "bank-t014-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t014-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t258-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t258-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t258-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t258-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "own-2-2-1-0b-k4-1",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
-      "ref": "bank-t009-2",
+      "ref": "own-2-2-1-0b-k4-2",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
-      "ref": "bank-t009-3",
+      "ref": "own-2-2-1-0b-k4-3",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
-      "ref": "bank-t009-4",
+      "ref": "own-2-2-1-0b-k4-4",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
-      "ref": "bank-t010-1",
+      "ref": "bank-t012-1",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
-      "ref": "bank-t010-2",
+      "ref": "bank-t012-2",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
-      "ref": "bank-t010-3",
+      "ref": "bank-t012-3",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
-      "ref": "bank-t010-4",
+      "ref": "bank-t012-4",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "exam-2-2-2-0a-k1-1",
@@ -2178,52 +3394,52 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
     },
     {
-      "ref": "bank-t015-1",
+      "ref": "exam-2-2-2-0a-k2-1",
       "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "exam-2-2-2-0a-k2-2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "exam-2-2-2-0a-k2-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "exam-2-2-2-0a-k2-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t015-1",
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0b-equations-with-brackets"
     },
     {
       "ref": "bank-t015-2",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0b-equations-with-brackets"
     },
     {
       "ref": "bank-t015-3",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0b-equations-with-brackets"
     },
     {
       "ref": "bank-t015-4",
-      "slot": 22,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0b-equations-with-brackets"
-    },
-    {
-      "ref": "exam-2-2-5-0c-k1-1",
-      "slot": 23,
-      "marks": 3,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
-    },
-    {
-      "ref": "exam-2-2-5-0c-k1-2",
-      "slot": 23,
-      "marks": 3,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
-    },
-    {
-      "ref": "exam-2-2-5-0c-k1-3",
-      "slot": 23,
-      "marks": 3,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
-    },
-    {
-      "ref": "exam-2-2-5-0c-k1-4",
-      "slot": 23,
-      "marks": 3,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
     },
     {
       "lesson": "2-5-0c-writing-equations",
@@ -2236,6 +3452,30 @@
       "ref": "eq21-ages",
       "marks": 3,
       "slot": 24
+    },
+    {
+      "ref": "exam-2-2-5-0c-k1-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "exam-2-2-5-0c-k1-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "exam-2-2-5-0c-k1-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "exam-2-2-5-0c-k1-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
     }
   ]
 }

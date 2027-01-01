@@ -1,4 +1,4 @@
-// practice-mistakes (docs/adr/0160): a kid tries again the quiz questions they last answered wrong. And
+// practice-mistakes (docs/adr/0160): a kid tries again the quiz and exam questions they did not solve. And
 // kid_mistakes() in SQL: how many each lesson has.
 import { z } from 'zod';
 import { answerInputSchema, attemptQuestion, markedAnswer } from './attempts.ts';
@@ -16,6 +16,8 @@ export const practiceQuestion = attemptQuestion.extend({
   lesson_title: z.string(),
   /** The attempt it was missed in: image-url renews its picture through it. */
   attempt_id: z.uuid(),
+  /** False while kids cannot open the lesson yet: a question of a training exam (docs/adr/0192). */
+  lesson_open: z.boolean().optional(),
 });
 /** The answer of `draw`. */
 export const practiceDrawn = z.object({

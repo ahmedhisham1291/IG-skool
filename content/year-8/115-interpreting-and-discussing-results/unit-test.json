@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Chapter 15: Interpreting and discussing results exam",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
     {
       "ref": "bank-t239-1",
@@ -282,6 +282,360 @@
       "figure_reads_answer": true
     },
     {
+      "ref": "bank-t241-1",
+      "stem_md": "The table shows information about $70$ boxes.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $70$ values, at about position $35$.\n\nAdd the frequencies from the top until you reach it: there are $30$ values before $20 \\le m < 22$ and $50$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (kg)", "Frequency"],
+          ["14 ≤ m < 16", "10"],
+          ["16 ≤ m < 18", "7"],
+          ["18 ≤ m < 20", "13"],
+          ["20 ≤ m < 22", "20"],
+          ["22 ≤ m < 24", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 70 is 35; before the class 30, with it 50"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$14 \\le m < 16$"
+        },
+        {
+          "id": "b",
+          "text_md": "$16 \\le m < 18$"
+        },
+        {
+          "id": "c",
+          "text_md": "$18 \\le m < 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20 \\le m < 22$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t241-2",
+      "stem_md": "The table shows information about $100$ runners.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $100$ values, at about position $50$.\n\nAdd the frequencies from the top until you reach it: there are $34$ values before $30 \\le a < 40$ and $52$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Age, a (years)", "Frequency"],
+          ["20 ≤ a < 30", "34"],
+          ["30 ≤ a < 40", "18"],
+          ["40 ≤ a < 50", "28"],
+          ["50 ≤ a < 60", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 100 is 50; before the class 34, with it 52"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30 \\le a < 40$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20 \\le a < 30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$50 \\le a < 60$"
+        },
+        {
+          "id": "d",
+          "text_md": "$40 \\le a < 50$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t241-3",
+      "stem_md": "The table shows information about $50$ chicks.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $24$ values before $40 \\le m < 50$ and $36$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (g)", "Frequency"],
+          ["30 ≤ m < 40", "24"],
+          ["40 ≤ m < 50", "12"],
+          ["50 ≤ m < 60", "9"],
+          ["60 ≤ m < 70", "5"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 50 is 25; before the class 24, with it 36"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$50 \\le m < 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$40 \\le m < 50$"
+        },
+        {
+          "id": "c",
+          "text_md": "$30 \\le m < 40$"
+        },
+        {
+          "id": "d",
+          "text_md": "$60 \\le m < 70$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t241-4",
+      "stem_md": "The table shows information about $40$ students.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $40$ values, at about position $20$.\n\nAdd the frequencies from the top until you reach it: there are $14$ values before $8 \\le t < 12$ and $28$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (minutes)", "Frequency"],
+          ["0 ≤ t < 4", "5"],
+          ["4 ≤ t < 8", "9"],
+          ["8 ≤ t < 12", "14"],
+          ["12 ≤ t < 16", "8"],
+          ["16 ≤ t < 20", "4"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 40 is 20; before the class 14, with it 28"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12 \\le t < 16$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0 \\le t < 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4 \\le t < 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8 \\le t < 12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t377-1",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $24$. That is $30 \\le m < 40$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (g)", "Frequency"],
+          ["30 ≤ m < 40", "24"],
+          ["40 ≤ m < 50", "12"],
+          ["50 ≤ m < 60", "9"],
+          ["60 ≤ m < 70", "5"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 24: 30 to 40"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$50 \\le m < 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$30 \\le m < 40$"
+        },
+        {
+          "id": "c",
+          "text_md": "$60 \\le m < 70$"
+        },
+        {
+          "id": "d",
+          "text_md": "$40 \\le m < 50$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t377-2",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $13$. That is $120 \\le h < 140$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Height, h (cm)", "Frequency"],
+          ["100 ≤ h < 120", "7"],
+          ["120 ≤ h < 140", "13"],
+          ["140 ≤ h < 160", "10"],
+          ["160 ≤ h < 180", "4"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 13: 120 to 140"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$100 \\le h < 120$"
+        },
+        {
+          "id": "b",
+          "text_md": "$160 \\le h < 180$"
+        },
+        {
+          "id": "c",
+          "text_md": "$140 \\le h < 160$"
+        },
+        {
+          "id": "d",
+          "text_md": "$120 \\le h < 140$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t377-3",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $17$. That is $30 \\le t < 35$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (s)", "Frequency"],
+          ["20 ≤ t < 25", "6"],
+          ["25 ≤ t < 30", "9"],
+          ["30 ≤ t < 35", "17"],
+          ["35 ≤ t < 40", "11"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 17: 30 to 35"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30 \\le t < 35$"
+        },
+        {
+          "id": "b",
+          "text_md": "$35 \\le t < 40$"
+        },
+        {
+          "id": "c",
+          "text_md": "$25 \\le t < 30$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20 \\le t < 25$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t377-4",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $12$. That is $12 \\le l < 16$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Length, l (m)", "Frequency"],
+          ["0 ≤ l < 4", "3"],
+          ["4 ≤ l < 8", "8"],
+          ["8 ≤ l < 12", "5"],
+          ["12 ≤ l < 16", "12"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 12: 12 to 16"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 \\le l < 12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 \\le l < 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0 \\le l < 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12 \\le l < 16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "bank-t243-1",
       "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
       "marks": 1,
@@ -526,357 +880,231 @@
       }
     },
     {
-      "ref": "bank-t377-1",
-      "stem_md": "Which is the modal class in the table?",
-      "marks": 1,
+      "ref": "bank-t242-1",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $100$ cm to $110$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $120$ cm?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The modal class is the class with the highest frequency: $24$. That is $30 \\le m < 40$. The answer is the class, not the frequency.",
-      "tags": ["level-1"],
-      "type": "mcq",
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $120$ cm are the first two: $5 + 8 = 13$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
+        "units": ["ribbons"]
+      },
       "figure": {
-        "kind": "table",
-        "rows": [
-          ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "24"],
-          ["40 ≤ m < 50", "12"],
-          ["50 ≤ m < 60", "9"],
-          ["60 ≤ m < 70", "5"]
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 90,
+          "max": 160,
+          "step": 10,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [100, 110, 120, 130, 140, 150],
+        "polygons": [
+          {
+            "values": [5, 8, 4, 2, 3]
+          }
         ]
       },
       "figure_check": {
-        "by_eye": "highest frequency 24: 30 to 40"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$50 \\le m < 60$"
-        },
-        {
-          "id": "b",
-          "text_md": "$30 \\le m < 40$"
-        },
-        {
-          "id": "c",
-          "text_md": "$60 \\le m < 70$"
-        },
-        {
-          "id": "d",
-          "text_md": "$40 \\le m < 50$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
+        "by_eye": "5 + 8 = 13"
       }
     },
     {
-      "ref": "bank-t377-2",
-      "stem_md": "Which is the modal class in the table?",
-      "marks": 1,
+      "ref": "bank-t242-2",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $20$ cm to $21$ cm, and all the classes are $1$ cm wide.\n\nHow many ribbons are shorter than $22$ cm?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The modal class is the class with the highest frequency: $13$. That is $120 \\le h < 140$. The answer is the class, not the frequency.",
-      "tags": ["level-1"],
-      "type": "mcq",
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $22$ cm are the first two: $5 + 12 = 17$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 17,
+        "units": ["ribbons"]
+      },
       "figure": {
-        "kind": "table",
-        "rows": [
-          ["Height, h (cm)", "Frequency"],
-          ["100 ≤ h < 120", "7"],
-          ["120 ≤ h < 140", "13"],
-          ["140 ≤ h < 160", "10"],
-          ["160 ≤ h < 180", "4"]
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 19,
+          "max": 26,
+          "step": 1,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [20, 21, 22, 23, 24, 25],
+        "polygons": [
+          {
+            "values": [5, 12, 9, 10, 2]
+          }
         ]
       },
       "figure_check": {
-        "by_eye": "highest frequency 13: 120 to 140"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$100 \\le h < 120$"
-        },
-        {
-          "id": "b",
-          "text_md": "$160 \\le h < 180$"
-        },
-        {
-          "id": "c",
-          "text_md": "$140 \\le h < 160$"
-        },
-        {
-          "id": "d",
-          "text_md": "$120 \\le h < 140$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
+        "by_eye": "5 + 12 = 17"
       }
     },
     {
-      "ref": "bank-t377-3",
-      "stem_md": "Which is the modal class in the table?",
-      "marks": 1,
+      "ref": "bank-t242-3",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $0$ cm to $10$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $20$ cm?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The modal class is the class with the highest frequency: $17$. That is $30 \\le t < 35$. The answer is the class, not the frequency.",
-      "tags": ["level-1"],
-      "type": "mcq",
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $20$ cm are the first two: $4 + 7 = 11$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "units": ["ribbons"]
+      },
       "figure": {
-        "kind": "table",
-        "rows": [
-          ["Time, t (s)", "Frequency"],
-          ["20 ≤ t < 25", "6"],
-          ["25 ≤ t < 30", "9"],
-          ["30 ≤ t < 35", "17"],
-          ["35 ≤ t < 40", "11"]
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "step": 10,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [0, 10, 20, 30, 40, 50],
+        "polygons": [
+          {
+            "values": [4, 7, 12, 6, 3]
+          }
         ]
       },
       "figure_check": {
-        "by_eye": "highest frequency 17: 30 to 35"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$30 \\le t < 35$"
-        },
-        {
-          "id": "b",
-          "text_md": "$35 \\le t < 40$"
-        },
-        {
-          "id": "c",
-          "text_md": "$25 \\le t < 30$"
-        },
-        {
-          "id": "d",
-          "text_md": "$20 \\le t < 25$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
+        "by_eye": "4 + 7 = 11"
       }
     },
     {
-      "ref": "bank-t377-4",
-      "stem_md": "Which is the modal class in the table?",
-      "marks": 1,
+      "ref": "bank-t242-4",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $4$ cm to $8$ cm, and all the classes are $4$ cm wide.\n\nHow many ribbons are shorter than $12$ cm?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The modal class is the class with the highest frequency: $12$. That is $12 \\le l < 16$. The answer is the class, not the frequency.",
-      "tags": ["level-1"],
-      "type": "mcq",
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $12$ cm are the first two: $8 + 7 = 15$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["ribbons"]
+      },
       "figure": {
-        "kind": "table",
-        "rows": [
-          ["Length, l (m)", "Frequency"],
-          ["0 ≤ l < 4", "3"],
-          ["4 ≤ l < 8", "8"],
-          ["8 ≤ l < 12", "5"],
-          ["12 ≤ l < 16", "12"]
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 0,
+          "max": 28,
+          "step": 4,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [4, 8, 12, 16, 20, 24],
+        "polygons": [
+          {
+            "values": [8, 7, 3, 2, 5]
+          }
         ]
       },
       "figure_check": {
-        "by_eye": "highest frequency 12: 12 to 16"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$8 \\le l < 12$"
-        },
-        {
-          "id": "b",
-          "text_md": "$4 \\le l < 8$"
-        },
-        {
-          "id": "c",
-          "text_md": "$0 \\le l < 4$"
-        },
-        {
-          "id": "d",
-          "text_md": "$12 \\le l < 16$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
+        "by_eye": "8 + 7 = 15"
       }
     },
     {
-      "ref": "bank-t241-1",
-      "stem_md": "The table shows information about $70$ boxes.\n\nWhich class contains the median?",
-      "marks": 1,
+      "ref": "bank-t242-5",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $30$ cm to $35$ cm, and all the classes are $5$ cm wide.\n\nHow many ribbons are shorter than $40$ cm?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The median is in the middle of the $70$ values, at about position $35$.\n\nAdd the frequencies from the top until you reach it: there are $30$ values before $20 \\le m < 22$ and $50$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
-      "tags": ["level-1"],
-      "type": "mcq",
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $40$ cm are the first two: $6 + 9 = 15$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["ribbons"]
+      },
       "figure": {
-        "kind": "table",
-        "rows": [
-          ["Mass, m (kg)", "Frequency"],
-          ["14 ≤ m < 16", "10"],
-          ["16 ≤ m < 18", "7"],
-          ["18 ≤ m < 20", "13"],
-          ["20 ≤ m < 22", "20"],
-          ["22 ≤ m < 24", "20"]
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 25,
+          "max": 60,
+          "step": 5,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [30, 35, 40, 45, 50, 55],
+        "polygons": [
+          {
+            "values": [6, 9, 11, 4, 2]
+          }
         ]
       },
       "figure_check": {
-        "by_eye": "half of 70 is 35; before the class 30, with it 50"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$14 \\le m < 16$"
-        },
-        {
-          "id": "b",
-          "text_md": "$16 \\le m < 18$"
-        },
-        {
-          "id": "c",
-          "text_md": "$18 \\le m < 20$"
-        },
-        {
-          "id": "d",
-          "text_md": "$20 \\le m < 22$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
+        "by_eye": "6 + 9 = 15"
       }
     },
     {
-      "ref": "bank-t241-2",
-      "stem_md": "The table shows information about $100$ runners.\n\nWhich class contains the median?",
-      "marks": 1,
+      "ref": "bank-t242-6",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $50$ cm to $60$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $70$ cm?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The median is in the middle of the $100$ values, at about position $50$.\n\nAdd the frequencies from the top until you reach it: there are $34$ values before $30 \\le a < 40$ and $52$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
-      "tags": ["level-1"],
-      "type": "mcq",
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $70$ cm are the first two: $3 + 11 = 14$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["ribbons"]
+      },
       "figure": {
-        "kind": "table",
-        "rows": [
-          ["Age, a (years)", "Frequency"],
-          ["20 ≤ a < 30", "34"],
-          ["30 ≤ a < 40", "18"],
-          ["40 ≤ a < 50", "28"],
-          ["50 ≤ a < 60", "20"]
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 40,
+          "max": 110,
+          "step": 10,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [50, 60, 70, 80, 90, 100],
+        "polygons": [
+          {
+            "values": [3, 11, 8, 5, 4]
+          }
         ]
       },
       "figure_check": {
-        "by_eye": "half of 100 is 50; before the class 34, with it 52"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$30 \\le a < 40$"
-        },
-        {
-          "id": "b",
-          "text_md": "$20 \\le a < 30$"
-        },
-        {
-          "id": "c",
-          "text_md": "$50 \\le a < 60$"
-        },
-        {
-          "id": "d",
-          "text_md": "$40 \\le a < 50$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "bank-t241-3",
-      "stem_md": "The table shows information about $50$ chicks.\n\nWhich class contains the median?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $24$ values before $40 \\le m < 50$ and $36$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "table",
-        "rows": [
-          ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "24"],
-          ["40 ≤ m < 50", "12"],
-          ["50 ≤ m < 60", "9"],
-          ["60 ≤ m < 70", "5"]
-        ]
-      },
-      "figure_check": {
-        "by_eye": "half of 50 is 25; before the class 24, with it 36"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$50 \\le m < 60$"
-        },
-        {
-          "id": "b",
-          "text_md": "$40 \\le m < 50$"
-        },
-        {
-          "id": "c",
-          "text_md": "$30 \\le m < 40$"
-        },
-        {
-          "id": "d",
-          "text_md": "$60 \\le m < 70$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "bank-t241-4",
-      "stem_md": "The table shows information about $40$ students.\n\nWhich class contains the median?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The median is in the middle of the $40$ values, at about position $20$.\n\nAdd the frequencies from the top until you reach it: there are $14$ values before $8 \\le t < 12$ and $28$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "table",
-        "rows": [
-          ["Time, t (minutes)", "Frequency"],
-          ["0 ≤ t < 4", "5"],
-          ["4 ≤ t < 8", "9"],
-          ["8 ≤ t < 12", "14"],
-          ["12 ≤ t < 16", "8"],
-          ["16 ≤ t < 20", "4"]
-        ]
-      },
-      "figure_check": {
-        "by_eye": "half of 40 is 20; before the class 14, with it 28"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$12 \\le t < 16$"
-        },
-        {
-          "id": "b",
-          "text_md": "$0 \\le t < 4$"
-        },
-        {
-          "id": "c",
-          "text_md": "$4 \\le t < 8$"
-        },
-        {
-          "id": "d",
-          "text_md": "$8 \\le t < 12$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
+        "by_eye": "3 + 11 = 14"
       }
     },
     {
@@ -1156,6 +1384,58 @@
       "figure_reads_answer": true
     },
     {
+      "ref": "exam-115-15-4-0a-k2-1",
+      "stem_md": "The masses of some apples, $m$ grams, are in three classes. $8$ apples are in $100 \\le m < 110$, $12$ in $110 \\le m < 120$ and $20$ in $120 \\le m < 130$.\n\nWhat percentage of the apples have a mass of less than $120$ g?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first two classes are below $120$ g: $8 + 12 = 20$ apples.\n\nThere are $40$ apples altogether. Work out $20 \\div 40 \\times 100$.\n\nThe answer is **$50$** %.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "exam-115-15-4-0a-k2-2",
+      "stem_md": "The masses of some apples, $m$ grams, are in three classes. $6$ apples are in $100 \\le m < 110$, $9$ in $110 \\le m < 120$ and $10$ in $120 \\le m < 130$.\n\nWhat percentage of the apples have a mass of less than $120$ g?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first two classes are below $120$ g: $6 + 9 = 15$ apples.\n\nThere are $25$ apples altogether. Work out $15 \\div 25 \\times 100$.\n\nThe answer is **$60$** %.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "exam-115-15-4-0a-k2-3",
+      "stem_md": "The masses of some apples, $m$ grams, are in three classes. $14$ apples are in $100 \\le m < 110$, $8$ in $110 \\le m < 120$ and $28$ in $120 \\le m < 130$.\n\nWhat percentage of the apples have a mass of less than $120$ g?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first two classes are below $120$ g: $14 + 8 = 22$ apples.\n\nThere are $50$ apples altogether. Work out $22 \\div 50 \\times 100$.\n\nThe answer is **$44$** %.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "exam-115-15-4-0a-k2-4",
+      "stem_md": "The masses of some apples, $m$ grams, are in three classes. $5$ apples are in $100 \\le m < 110$, $9$ in $110 \\le m < 120$ and $6$ in $120 \\le m < 130$.\n\nWhat percentage of the apples have a mass of less than $120$ g?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first two classes are below $120$ g: $5 + 9 = 14$ apples.\n\nThere are $20$ apples altogether. Work out $14 \\div 20 \\times 100$.\n\nThe answer is **$70$** %.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
+        "units": ["%"]
+      }
+    },
+    {
       "ref": "bank-t378-1",
       "stem_md": "The table shows the times of some runners. The slowest time was $24.1$ seconds.\n\nWhich of these could be the range of the times?",
       "marks": 2,
@@ -1332,155 +1612,55 @@
       }
     },
     {
-      "ref": "bank-t242-1",
-      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $100$ cm to $110$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $120$ cm?",
-      "marks": 2,
+      "ref": "exam-115-15-3-0a-k1-1",
+      "stem_md": "These are the marks of five students from each of two classes.\n\nClass A: $14, 23, 31, 28, 19$\n\nClass B: $22, 9, 35, 27, 16$\n\nWork out the difference between the ranges of the two classes.",
+      "marks": 3,
       "calculator": false,
-      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $120$ cm are the first two: $5 + 8 = 13$ ribbons.",
-      "tags": ["level-2"],
+      "solution_md": "The range is the largest mark minus the smallest.\n\nClass A: $31 - 14 = 17$. Class B: $35 - 9 = 26$.\n\nSubtract the smaller range from the larger one.\n\nThe answer is **$9$** marks.",
+      "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 13,
-        "units": ["ribbons"]
-      },
-      "figure": {
-        "kind": "frequency",
-        "title": "Lengths of ribbons",
-        "x": {
-          "min": 90,
-          "max": 160,
-          "step": 10,
-          "label": "Length (cm)"
-        },
-        "y": {
-          "min": 0,
-          "max": 14,
-          "step": 1,
-          "label": "Frequency"
-        },
-        "edges": [100, 110, 120, 130, 140, 150],
-        "polygons": [
-          {
-            "values": [5, 8, 4, 2, 3]
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "5 + 8 = 13"
+        "value": 9,
+        "units": ["marks"]
       }
     },
     {
-      "ref": "bank-t242-2",
-      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $20$ cm to $21$ cm, and all the classes are $1$ cm wide.\n\nHow many ribbons are shorter than $22$ cm?",
-      "marks": 2,
+      "ref": "exam-115-15-3-0a-k1-2",
+      "stem_md": "These are the marks of five students from each of two classes.\n\nClass A: $41, 38, 52, 47, 60$\n\nClass B: $33, 45, 49, 36, 39$\n\nWork out the difference between the ranges of the two classes.",
+      "marks": 3,
       "calculator": false,
-      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $22$ cm are the first two: $5 + 12 = 17$ ribbons.",
-      "tags": ["level-2"],
+      "solution_md": "The range is the largest mark minus the smallest.\n\nClass A: $60 - 38 = 22$. Class B: $49 - 33 = 16$.\n\nSubtract the smaller range from the larger one.\n\nThe answer is **$6$** marks.",
+      "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 17,
-        "units": ["ribbons"]
-      },
-      "figure": {
-        "kind": "frequency",
-        "title": "Lengths of ribbons",
-        "x": {
-          "min": 19,
-          "max": 26,
-          "step": 1,
-          "label": "Length (cm)"
-        },
-        "y": {
-          "min": 0,
-          "max": 14,
-          "step": 1,
-          "label": "Frequency"
-        },
-        "edges": [20, 21, 22, 23, 24, 25],
-        "polygons": [
-          {
-            "values": [5, 12, 9, 10, 2]
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "5 + 12 = 17"
+        "value": 6,
+        "units": ["marks"]
       }
     },
     {
-      "ref": "bank-t242-3",
-      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $0$ cm to $10$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $20$ cm?",
-      "marks": 2,
+      "ref": "exam-115-15-3-0a-k1-3",
+      "stem_md": "These are the marks of five students from each of two classes.\n\nClass A: $7, 18, 12, 25, 10$\n\nClass B: $15, 8, 21, 19, 11$\n\nWork out the difference between the ranges of the two classes.",
+      "marks": 3,
       "calculator": false,
-      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $20$ cm are the first two: $4 + 7 = 11$ ribbons.",
-      "tags": ["level-2"],
+      "solution_md": "The range is the largest mark minus the smallest.\n\nClass A: $25 - 7 = 18$. Class B: $21 - 8 = 13$.\n\nSubtract the smaller range from the larger one.\n\nThe answer is **$5$** marks.",
+      "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 11,
-        "units": ["ribbons"]
-      },
-      "figure": {
-        "kind": "frequency",
-        "title": "Lengths of ribbons",
-        "x": {
-          "min": 0,
-          "max": 60,
-          "step": 10,
-          "label": "Length (cm)"
-        },
-        "y": {
-          "min": 0,
-          "max": 14,
-          "step": 1,
-          "label": "Frequency"
-        },
-        "edges": [0, 10, 20, 30, 40, 50],
-        "polygons": [
-          {
-            "values": [4, 7, 12, 6, 3]
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "4 + 7 = 11"
+        "value": 5,
+        "units": ["marks"]
       }
     },
     {
-      "ref": "bank-t242-4",
-      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $4$ cm to $8$ cm, and all the classes are $4$ cm wide.\n\nHow many ribbons are shorter than $12$ cm?",
-      "marks": 2,
+      "ref": "exam-115-15-3-0a-k1-4",
+      "stem_md": "These are the marks of five students from each of two classes.\n\nClass A: $55, 62, 48, 75, 66$\n\nClass B: $50, 58, 44, 61, 53$\n\nWork out the difference between the ranges of the two classes.",
+      "marks": 3,
       "calculator": false,
-      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $12$ cm are the first two: $8 + 7 = 15$ ribbons.",
-      "tags": ["level-2"],
+      "solution_md": "The range is the largest mark minus the smallest.\n\nClass A: $75 - 48 = 27$. Class B: $61 - 44 = 17$.\n\nSubtract the smaller range from the larger one.\n\nThe answer is **$10$** marks.",
+      "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 15,
-        "units": ["ribbons"]
-      },
-      "figure": {
-        "kind": "frequency",
-        "title": "Lengths of ribbons",
-        "x": {
-          "min": 0,
-          "max": 28,
-          "step": 4,
-          "label": "Length (cm)"
-        },
-        "y": {
-          "min": 0,
-          "max": 14,
-          "step": 1,
-          "label": "Frequency"
-        },
-        "edges": [4, 8, 12, 16, 20, 24],
-        "polygons": [
-          {
-            "values": [8, 7, 3, 2, 5]
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "8 + 7 = 15"
+        "value": 10,
+        "units": ["marks"]
       }
     },
     {
@@ -1940,568 +2120,616 @@
   ],
   "items": [
     {
-      "lesson": "15-1-0a-frequency-polygons",
-      "ref": "x15-fp-mid-wait",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "15-1-0a-frequency-polygons",
-      "ref": "x15-fp-mid-goals",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "15-1-0a-frequency-polygons",
-      "ref": "x15-fp-total-cyclists",
-      "slot": 2,
-      "marks": 1
-    },
-    {
-      "lesson": "15-1-0a-frequency-polygons",
-      "ref": "x15-fp-total-concert",
-      "slot": 2,
-      "marks": 1
-    },
-    {
-      "lesson": "15-1-0a-frequency-polygons",
-      "ref": "x15-fp-compare-banks",
-      "slot": 3,
-      "marks": 1
-    },
-    {
-      "lesson": "15-1-0a-frequency-polygons",
-      "ref": "x15-fp-compare-calls",
-      "slot": 3,
-      "marks": 1
-    },
-    {
-      "lesson": "15-1-0a-frequency-polygons",
-      "ref": "x15-fp-mistake-age",
-      "slot": 4,
-      "marks": 1
-    },
-    {
-      "lesson": "15-1-0a-frequency-polygons",
-      "ref": "x15-fp-mistake-sprint",
-      "slot": 4,
-      "marks": 1
-    },
-    {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-consistent-bank",
-      "slot": 5,
-      "marks": 1
-    },
-    {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-consistent-swim",
-      "slot": 5,
-      "marks": 1
-    },
-    {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-over-bank",
-      "slot": 6,
-      "marks": 1
-    },
-    {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-over-swim",
-      "slot": 6,
-      "marks": 1
-    },
-    {
       "ref": "bank-t239-1",
-      "slot": 7,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-2",
-      "slot": 7,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-3",
-      "slot": 7,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-4",
-      "slot": 7,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-5",
-      "slot": 7,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-6",
-      "slot": 7,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "rd24-dual-drinks",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "x15-ct-dual-snacks",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "rd33-compound-totals",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "x15-ct-compound-tickets",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "rd35-two-cities",
-      "slot": 9,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "x15-ct-time-visitors",
-      "slot": 9,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "rd42-audience-runners",
-      "slot": 9,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "x15-ct-b2b-ages",
-      "slot": 9,
-      "marks": 1
-    },
-    {
-      "ref": "bank-t243-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
-    },
-    {
-      "ref": "bank-t243-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
-    },
-    {
-      "ref": "bank-t243-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
-    },
-    {
-      "ref": "bank-t243-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-data-study",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-data-sales",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-outlier-taxi",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-outlier-revision",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "rd45-choose-scatter",
-      "slot": 11,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "x15-ct-scatter-fuel",
-      "slot": 11,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "x15-ct-wrong-pies",
-      "slot": 11,
-      "marks": 1
-    },
-    {
-      "lesson": "15-5-0a-comparing-two-sets-of-data",
-      "ref": "x15-ct-wrong-mixed",
-      "slot": 11,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-describe-age-value",
-      "slot": 12,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-describe-arm-height",
-      "slot": 12,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-strength-a",
-      "slot": 12,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-strength-b",
-      "slot": 12,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-outside-a",
-      "slot": 12,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-outside-b",
-      "slot": 12,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-cause-a",
-      "slot": 12,
-      "marks": 1
-    },
-    {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-cause-b",
-      "slot": 12,
-      "marks": 1
-    },
-    {
-      "ref": "bank-t377-1",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
-    },
-    {
-      "ref": "bank-t377-2",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
-    },
-    {
-      "ref": "bank-t377-3",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
-    },
-    {
-      "ref": "bank-t377-4",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-modal-gym",
-      "slot": 13,
-      "marks": 1
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-modal-data",
-      "slot": 13,
-      "marks": 1
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-median-fish",
-      "slot": 13,
-      "marks": 1
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-median-calls",
-      "slot": 13,
-      "marks": 1
-    },
-    {
       "lesson": "15-4-0a-statistics-for-grouped-data",
       "ref": "x15-gd-range-fish",
-      "slot": 13,
+      "slot": 2,
       "marks": 1
     },
     {
       "lesson": "15-4-0a-statistics-for-grouped-data",
       "ref": "x15-gd-range-data",
-      "slot": 13,
+      "slot": 2,
       "marks": 1
     },
     {
       "lesson": "15-4-0a-statistics-for-grouped-data",
       "ref": "x15-gd-compare-planes",
-      "slot": 13,
+      "slot": 2,
       "marks": 1
     },
     {
       "lesson": "15-4-0a-statistics-for-grouped-data",
       "ref": "x15-gd-compare-calls",
-      "slot": 13,
+      "slot": 2,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-describe-age-value",
+      "slot": 3,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-describe-arm-height",
+      "slot": 3,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-strength-a",
+      "slot": 3,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-strength-b",
+      "slot": 3,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "rd24-dual-drinks",
+      "slot": 4,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "x15-ct-dual-snacks",
+      "slot": 4,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "rd33-compound-totals",
+      "slot": 4,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "x15-ct-compound-tickets",
+      "slot": 4,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-outside-a",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-outside-b",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-cause-a",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-cause-b",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "rd35-two-cities",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "x15-ct-time-visitors",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "rd42-audience-runners",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "x15-ct-b2b-ages",
+      "slot": 6,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "rd45-choose-scatter",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "x15-ct-scatter-fuel",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "x15-ct-wrong-pies",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "15-5-0a-comparing-two-sets-of-data",
+      "ref": "x15-ct-wrong-mixed",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "15-1-0a-frequency-polygons",
+      "ref": "x15-fp-mid-wait",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "15-1-0a-frequency-polygons",
+      "ref": "x15-fp-mid-goals",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "15-1-0a-frequency-polygons",
+      "ref": "x15-fp-total-cyclists",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "15-1-0a-frequency-polygons",
+      "ref": "x15-fp-total-concert",
+      "slot": 8,
+      "marks": 1
+    },
+    {
+      "lesson": "15-1-0a-frequency-polygons",
+      "ref": "x15-fp-compare-banks",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "15-1-0a-frequency-polygons",
+      "ref": "x15-fp-compare-calls",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "15-1-0a-frequency-polygons",
+      "ref": "x15-fp-mistake-age",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "15-1-0a-frequency-polygons",
+      "ref": "x15-fp-mistake-sprint",
+      "slot": 9,
+      "marks": 1
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-consistent-bank",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-consistent-swim",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-over-bank",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-over-swim",
+      "slot": 10,
       "marks": 1
     },
     {
       "ref": "bank-t241-1",
-      "slot": 13,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
     },
     {
       "ref": "bank-t241-2",
-      "slot": 13,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
     },
     {
       "ref": "bank-t241-3",
-      "slot": 13,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
     },
     {
       "ref": "bank-t241-4",
-      "slot": 13,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
     },
     {
       "lesson": "15-4-0a-statistics-for-grouped-data",
       "ref": "x15-gd-mistake-fish",
-      "slot": 13,
+      "slot": 11,
       "marks": 1
     },
     {
       "lesson": "15-4-0a-statistics-for-grouped-data",
       "ref": "x15-gd-mistake-data",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t377-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t377-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t377-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t377-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-modal-gym",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-modal-data",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-median-fish",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-median-calls",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t243-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
+    },
+    {
+      "ref": "bank-t243-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
+    },
+    {
+      "ref": "bank-t243-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
+    },
+    {
+      "ref": "bank-t243-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-data-study",
       "slot": 13,
       "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-est-run",
-      "slot": 14,
-      "marks": 2
+      "ref": "x15-sg-data-sales",
+      "slot": 13,
+      "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-est-phone",
-      "slot": 14,
-      "marks": 2
+      "ref": "x15-sg-outlier-taxi",
+      "slot": 13,
+      "marks": 1
     },
     {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-mean-bank",
-      "slot": 15,
-      "marks": 2
-    },
-    {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-mean-swim",
-      "slot": 15,
-      "marks": 2
-    },
-    {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-mediandiff-bank",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-mediandiff-swim",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-frac-bank",
-      "slot": 17,
-      "marks": 2
-    },
-    {
-      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
-      "ref": "x15-bb-frac-swim",
-      "slot": 17,
-      "marks": 2
-    },
-    {
-      "ref": "bank-t238-1",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
-    },
-    {
-      "ref": "bank-t238-2",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
-    },
-    {
-      "ref": "bank-t238-3",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
-    },
-    {
-      "ref": "bank-t238-4",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
-    },
-    {
-      "ref": "bank-t238-5",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
-    },
-    {
-      "ref": "bank-t238-6",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-meandiff-hospitals",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-meandiff-cafes",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "ref": "bank-t378-1",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
-    },
-    {
-      "ref": "bank-t378-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
-    },
-    {
-      "ref": "bank-t378-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
-    },
-    {
-      "ref": "bank-t378-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-outlier-revision",
+      "slot": 13,
+      "marks": 1
     },
     {
       "ref": "bank-t242-1",
-      "slot": 20,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
     },
     {
       "ref": "bank-t242-2",
-      "slot": 20,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
     },
     {
       "ref": "bank-t242-3",
-      "slot": 20,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
     },
     {
       "ref": "bank-t242-4",
-      "slot": 20,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
     },
     {
+      "ref": "bank-t242-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
+    },
+    {
+      "ref": "bank-t242-6",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
+    },
+    {
+      "ref": "bank-t238-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t238-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t238-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t238-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t238-5",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t238-6",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "exam-115-15-4-0a-k2-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "exam-115-15-4-0a-k2-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "exam-115-15-4-0a-k2-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "exam-115-15-4-0a-k2-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-frac-travel",
-      "slot": 20,
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-frac-delivery",
-      "slot": 20,
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-below-gyms",
-      "slot": 20,
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-below-taxis",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-mean-bank",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-mean-swim",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-mediandiff-bank",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-mediandiff-swim",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-est-run",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-est-phone",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-frac-bank",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
+      "ref": "x15-bb-frac-swim",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-meandiff-hospitals",
       "slot": 20,
       "marks": 2
     },
     {
       "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-mean-gym",
-      "slot": 21,
-      "marks": 3
+      "ref": "x15-gd-meandiff-cafes",
+      "slot": 20,
+      "marks": 2
     },
     {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-mean-calls",
+      "ref": "bank-t378-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t378-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t378-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t378-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "exam-115-15-3-0a-k1-1",
       "slot": 21,
-      "marks": 3
+      "marks": 3,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "exam-115-15-3-0a-k1-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "exam-115-15-3-0a-k1-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "exam-115-15-3-0a-k1-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t240-1",
@@ -2538,6 +2766,18 @@
       "slot": 22,
       "marks": 3,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-mean-gym",
+      "slot": 23,
+      "marks": 3
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-mean-calls",
+      "slot": 23,
+      "marks": 3
     },
     {
       "ref": "exam-115-15-4-0a-k1-1",

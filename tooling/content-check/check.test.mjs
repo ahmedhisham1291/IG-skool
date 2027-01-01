@@ -254,10 +254,15 @@ test('a chapter exam pool reads marks from the lesson packs and checks its slots
   const report = unitTestPool(test1, (f) => packs[f]);
   assert.equal(report.marks, 5);
   assert.deepEqual(report.problems, [
-    'slot 2 has 1 question(s); a chapter exam slot needs at least 2',
+    'slot 1 has 2 question(s); a chapter exam slot needs at least 4',
+    'slot 2 has 1 question(s); a chapter exam slot needs at least 4',
+  ]);
+  // A training exam has two attempts, so two questions in a slot are enough.
+  assert.deepEqual(unitTestPool(test1, (f) => packs[f], true).problems, [
+    'slot 2 has 1 question(s); a training exam slot needs at least 2',
   ]);
   const uneven = { items: [...test1.items.slice(0, 1), { lesson: 'l1', ref: 'z', slot: 1 }] };
-  assert.match(unitTestPool(uneven, (f) => packs[f]).problems[0], /different marks/);
+  assert.match(unitTestPool(uneven, (f) => packs[f]).problems.join(), /different marks/);
   const old = {
     items: [
       { lesson: 'l1', ref: 'x' },
@@ -267,8 +272,8 @@ test('a chapter exam pool reads marks from the lesson packs and checks its slots
   assert.deepEqual(unitTestPool(old, (f) => packs[f]).problems, []);
 });
 
-test('every chapter exam is 40 marks, 24 questions, 45 minutes and 2 attempts (CLAUDE.md)', () => {
-  const exam = { time_limit_s: 2700, max_attempts: 2 };
+test('every chapter exam is 40 marks, 24 questions, 45 minutes and 4 attempts (CLAUDE.md)', () => {
+  const exam = { time_limit_s: 2700, max_attempts: 4 };
   const full = { marks: 40, slots: 24 };
   assert.deepEqual(unitTestSizeProblems(exam, full), []);
   const refused = (test, report) => {
@@ -279,7 +284,7 @@ test('every chapter exam is 40 marks, 24 questions, 45 minutes and 2 attempts (C
   };
   assert.equal(
     refused({ ...exam, time_limit_s: 2100 }, { marks: 30, slots: 20 }),
-    'the chapter exam has 30 marks, 20 questions, 2100 s (35 minutes) and 2 attempts; a chapter exam has 40 marks, 24 questions, 2700 s (45 minutes) and 2 attempts (CHAPTER_EXAM_SIZES)',
+    'the chapter exam has 30 marks, 20 questions, 2100 s (35 minutes) and 4 attempts; a chapter exam has 40 marks, 24 questions, 2700 s (45 minutes) and 4 attempts (CHAPTER_EXAM_SIZES)',
   );
   refused({ ...exam, max_attempts: 3 }, full);
   refused({ ...exam, time_limit_s: 3000 }, full);
@@ -306,7 +311,7 @@ test('the size of a pooled chapter exam counts one question per slot', () => {
     slot: Math.floor(n / 2) + 1,
     marks: n < 16 ? 1 : 2,
   }));
-  const test1 = { time_limit_s: 2700, max_attempts: 2, items };
+  const test1 = { time_limit_s: 2700, max_attempts: 4, items };
   const report = unitTestPool(test1, (f) => packs[f]);
   assert.equal(report.marks, 40);
   assert.equal(report.slots, 24);

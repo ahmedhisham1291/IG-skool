@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Chapter 14: Volume, surface area and symmetry exam",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
     {
       "ref": "bank-t208-1",
@@ -414,62 +414,6 @@
       }
     },
     {
-      "ref": "exam-114-14-1-0a-k1-1",
-      "stem_md": "The area of the cross-section of a prism is $15$ cm$^2$. The prism is $8$ cm long.\n\nWork out its volume, in cm$^3$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The volume of any prism is the area of its cross-section times its length.\n\nThe calculation is $15 \\times 8$.\n\nThe answer is **$120$** cm^3.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 120,
-        "units": ["cm^3"],
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "exam-114-14-1-0a-k1-2",
-      "stem_md": "The area of the cross-section of a prism is $22$ cm$^2$. The prism is $5$ cm long.\n\nWork out its volume, in cm$^3$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The volume of any prism is the area of its cross-section times its length.\n\nThe calculation is $22 \\times 5$.\n\nThe answer is **$110$** cm^3.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 110,
-        "units": ["cm^3"],
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "exam-114-14-1-0a-k1-3",
-      "stem_md": "The area of the cross-section of a prism is $9.5$ cm$^2$. The prism is $10$ cm long.\n\nWork out its volume, in cm$^3$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The volume of any prism is the area of its cross-section times its length.\n\nThe calculation is $9.5 \\times 10$.\n\nThe answer is **$95$** cm^3.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 95,
-        "units": ["cm^3"],
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "exam-114-14-1-0a-k1-4",
-      "stem_md": "The area of the cross-section of a prism is $36$ cm$^2$. The prism is $2.5$ cm long.\n\nWork out its volume, in cm$^3$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The volume of any prism is the area of its cross-section times its length.\n\nThe calculation is $36 \\times 2.5$.\n\nThe answer is **$90$** cm^3.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 90,
-        "units": ["cm^3"],
-        "unit_asked": true
-      }
-    },
-    {
       "ref": "exam-114-14-1-0a-k2-1",
       "stem_md": "A prism has a volume of $96$ cm$^3$ and a length of $12$ cm.\n\nWork out the area of its cross-section, in cm$^2$.",
       "marks": 1,
@@ -630,6 +574,118 @@
       }
     },
     {
+      "ref": "exam-114-14-1-0b-k3-1",
+      "stem_md": "A cylinder has a volume of $320$ cm$^3$. Its circular end has an area of $40$ cm$^2$.\n\nWork out its height, in cm.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area of the end times the height is the volume: $40 \\times$ height $= 320$.\n\nDivide $320$ by $40$.\n\nThe answer is **$8$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.5682482323,
+          "height": 8
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "320 / 40"
+      }
+    },
+    {
+      "ref": "exam-114-14-1-0b-k3-2",
+      "stem_md": "A cylinder has a volume of $175$ cm$^3$. Its circular end has an area of $25$ cm$^2$.\n\nWork out its height, in cm.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area of the end times the height is the volume: $25 \\times$ height $= 175$.\n\nDivide $175$ by $25$.\n\nThe answer is **$7$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2.8209479177,
+          "height": 7
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "175 / 25"
+      }
+    },
+    {
+      "ref": "exam-114-14-1-0b-k3-3",
+      "stem_md": "A cylinder has a volume of $150$ cm$^3$. Its circular end has an area of $12.5$ cm$^2$.\n\nWork out its height, in cm.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area of the end times the height is the volume: $12.5 \\times$ height $= 150$.\n\nDivide $150$ by $12.5$.\n\nThe answer is **$12$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 1.994711402,
+          "height": 12
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "150 / 12.5"
+      }
+    },
+    {
+      "ref": "exam-114-14-1-0b-k3-4",
+      "stem_md": "A cylinder has a volume of $540$ cm$^3$. Its circular end has an area of $60$ cm$^2$.\n\nWork out its height, in cm.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area of the end times the height is the volume: $60 \\times$ height $= 540$.\n\nDivide $540$ by $60$.\n\nThe answer is **$9$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4.3701937224,
+          "height": 9
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "540 / 60"
+      }
+    },
+    {
       "ref": "exam-114-14-2-0a-k1-1",
       "stem_md": "A cylinder has a circumference of $20$ cm and a height of $6$ cm.\n\nWork out the area of its curved surface, in cm$^2$.",
       "marks": 1,
@@ -739,6 +795,114 @@
         "value": 260,
         "units": ["cm^2"],
         "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-114-14-2-0c-k2-1",
+      "stem_md": "A pyramid has a surface area of $96$ cm$^2$. Its square base has an area of $36$ cm$^2$, and its four triangles are equal.\n\nWork out the area of one triangle, in cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The four triangles have $96 - 36 = 60$ cm$^2$ together.\n\nDivide this by $4$.\n\nThe answer is **$15$** cm^2.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["cm^2"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 6,
+          "slant": 5
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "(96 - 36) / 4"
+      }
+    },
+    {
+      "ref": "exam-114-14-2-0c-k2-2",
+      "stem_md": "A pyramid has a surface area of $360$ cm$^2$. Its square base has an area of $100$ cm$^2$, and its four triangles are equal.\n\nWork out the area of one triangle, in cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The four triangles have $360 - 100 = 260$ cm$^2$ together.\n\nDivide this by $4$.\n\nThe answer is **$65$** cm^2.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 65,
+        "units": ["cm^2"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 10,
+          "slant": 13
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "(360 - 100) / 4"
+      }
+    },
+    {
+      "ref": "exam-114-14-2-0c-k2-3",
+      "stem_md": "A pyramid has a surface area of $145$ cm$^2$. Its square base has an area of $25$ cm$^2$, and its four triangles are equal.\n\nWork out the area of one triangle, in cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The four triangles have $145 - 25 = 120$ cm$^2$ together.\n\nDivide this by $4$.\n\nThe answer is **$30$** cm^2.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["cm^2"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 5,
+          "slant": 12
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "(145 - 25) / 4"
+      }
+    },
+    {
+      "ref": "exam-114-14-2-0c-k2-4",
+      "stem_md": "A pyramid has a surface area of $208$ cm$^2$. Its square base has an area of $64$ cm$^2$, and its four triangles are equal.\n\nWork out the area of one triangle, in cm$^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The four triangles have $208 - 64 = 144$ cm$^2$ together.\n\nDivide this by $4$.\n\nThe answer is **$36$** cm^2.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["cm^2"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 8,
+          "slant": 9
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "(208 - 64) / 4"
       }
     },
     {
@@ -869,6 +1033,174 @@
       "answer_key": {
         "value": 11,
         "units": ["planes"]
+      }
+    },
+    {
+      "ref": "exam-114-14-1-0a-k1-1",
+      "stem_md": "The area of the cross-section of a prism is $15$ cm$^2$. The prism is $8$ cm long.\n\nWork out its volume, in cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The volume of any prism is the area of its cross-section times its length.\n\nThe calculation is $15 \\times 8$.\n\nThe answer is **$120$** cm^3.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 120,
+        "units": ["cm^3"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-114-14-1-0a-k1-2",
+      "stem_md": "The area of the cross-section of a prism is $22$ cm$^2$. The prism is $5$ cm long.\n\nWork out its volume, in cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The volume of any prism is the area of its cross-section times its length.\n\nThe calculation is $22 \\times 5$.\n\nThe answer is **$110$** cm^3.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
+        "units": ["cm^3"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-114-14-1-0a-k1-3",
+      "stem_md": "The area of the cross-section of a prism is $9.5$ cm$^2$. The prism is $10$ cm long.\n\nWork out its volume, in cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The volume of any prism is the area of its cross-section times its length.\n\nThe calculation is $9.5 \\times 10$.\n\nThe answer is **$95$** cm^3.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 95,
+        "units": ["cm^3"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-114-14-1-0a-k1-4",
+      "stem_md": "The area of the cross-section of a prism is $36$ cm$^2$. The prism is $2.5$ cm long.\n\nWork out its volume, in cm$^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The volume of any prism is the area of its cross-section times its length.\n\nThe calculation is $36 \\times 2.5$.\n\nThe answer is **$90$** cm^3.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["cm^3"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-114-14-2-0a-k3-1",
+      "stem_md": "The total surface area of a closed cylinder is $200$ cm$^2$. Each of its circles has an area of $30$ cm$^2$ and a circumference of $20$ cm.\n\nWork out the height of the cylinder, in cm.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take the two circles away: $200 - 2 \\times 30 = 140$ cm$^2$ is the curved surface.\n\nThe curved surface is the circumference times the height. Divide $140$ by $20$.\n\nThe answer is **$7$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.1830988618,
+          "height": 7
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "(200 - 2 * 30) / 20"
+      }
+    },
+    {
+      "ref": "exam-114-14-2-0a-k3-2",
+      "stem_md": "The total surface area of a closed cylinder is $150$ cm$^2$. Each of its circles has an area of $27$ cm$^2$ and a circumference of $12$ cm.\n\nWork out the height of the cylinder, in cm.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take the two circles away: $150 - 2 \\times 27 = 96$ cm$^2$ is the curved surface.\n\nThe curved surface is the circumference times the height. Divide $96$ by $12$.\n\nThe answer is **$8$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 1.9098593171,
+          "height": 8
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "(150 - 2 * 27) / 12"
+      }
+    },
+    {
+      "ref": "exam-114-14-2-0a-k3-3",
+      "stem_md": "The total surface area of a closed cylinder is $310$ cm$^2$. Each of its circles has an area of $50$ cm$^2$ and a circumference of $21$ cm.\n\nWork out the height of the cylinder, in cm.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take the two circles away: $310 - 2 \\times 50 = 210$ cm$^2$ is the curved surface.\n\nThe curved surface is the circumference times the height. Divide $210$ by $21$.\n\nThe answer is **$10$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.3422538049,
+          "height": 10
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "(310 - 2 * 50) / 21"
+      }
+    },
+    {
+      "ref": "exam-114-14-2-0a-k3-4",
+      "stem_md": "The total surface area of a closed cylinder is $96$ cm$^2$. Each of its circles has an area of $16$ cm$^2$ and a circumference of $16$ cm.\n\nWork out the height of the cylinder, in cm.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take the two circles away: $96 - 2 \\times 16 = 64$ cm$^2$ is the curved surface.\n\nThe curved surface is the circumference times the height. Divide $64$ by $16$.\n\nThe answer is **$4$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["cm"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2.5464790895,
+          "height": 4
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "(96 - 2 * 16) / 16"
       }
     },
     {
@@ -1104,126 +1436,6 @@
       }
     },
     {
-      "ref": "bank-t209-1",
-      "stem_md": "A solid cylinder has a height of $18$ cm. The area of its curved surface is $845$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "marks": 3,
-      "calculator": true,
-      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 845 \\div (2 \\times \\pi \\times 18) = 7.471\\ldots$ cm.\n\nTop: $\\pi r^2 = 175.371\\ldots$, which is $175.4$ cm². Keep the full value of $r$ on the calculator.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 175.37130901418297,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "figure": {
-        "kind": "solid",
-        "unit": "cm",
-        "scale": "sketch",
-        "solid": {
-          "form": "cylinder",
-          "radius": 7.5,
-          "height": 18
-        },
-        "show": {
-          "height": true
-        }
-      },
-      "figure_check": {
-        "by_eye": "r = 845/(2*pi*18), pi*r^2 = 175.4"
-      }
-    },
-    {
-      "ref": "bank-t209-2",
-      "stem_md": "A solid cylinder has a height of $12$ cm. The area of its curved surface is $520$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "marks": 3,
-      "calculator": true,
-      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 520 \\div (2 \\times \\pi \\times 12) = 6.897\\ldots$ cm.\n\nTop: $\\pi r^2 = 149.429\\ldots$, which is $149.4$ cm². Keep the full value of $r$ on the calculator.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 149.42880768072396,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "figure": {
-        "kind": "solid",
-        "unit": "cm",
-        "scale": "sketch",
-        "solid": {
-          "form": "cylinder",
-          "radius": 6.9,
-          "height": 12
-        },
-        "show": {
-          "height": true
-        }
-      },
-      "figure_check": {
-        "by_eye": "r = 520/(2*pi*12), pi*r^2 = 149.4"
-      }
-    },
-    {
-      "ref": "bank-t209-3",
-      "stem_md": "A solid cylinder has a height of $15$ cm. The area of its curved surface is $930$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "marks": 3,
-      "calculator": true,
-      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 930 \\div (2 \\times \\pi \\times 15) = 9.868\\ldots$ cm.\n\nTop: $\\pi r^2 = 305.896\\ldots$, which is $305.9$ cm². Keep the full value of $r$ on the calculator.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 305.89580062262286,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "figure": {
-        "kind": "solid",
-        "unit": "cm",
-        "scale": "sketch",
-        "solid": {
-          "form": "cylinder",
-          "radius": 9.9,
-          "height": 15
-        },
-        "show": {
-          "height": true
-        }
-      },
-      "figure_check": {
-        "by_eye": "r = 930/(2*pi*15), pi*r^2 = 305.9"
-      }
-    },
-    {
-      "ref": "bank-t209-4",
-      "stem_md": "A solid cylinder has a height of $20$ cm. The area of its curved surface is $1100$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "marks": 3,
-      "calculator": true,
-      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 1100 \\div (2 \\times \\pi \\times 20) = 8.754\\ldots$ cm.\n\nTop: $\\pi r^2 = 240.722\\ldots$, which is $240.7$ cm². Keep the full value of $r$ on the calculator.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 240.72185142649164,
-        "decimal_places": 1,
-        "units": ["cm^2"]
-      },
-      "figure": {
-        "kind": "solid",
-        "unit": "cm",
-        "scale": "sketch",
-        "solid": {
-          "form": "cylinder",
-          "radius": 8.8,
-          "height": 20
-        },
-        "show": {
-          "height": true
-        }
-      },
-      "figure_check": {
-        "by_eye": "r = 1100/(2*pi*20), pi*r^2 = 240.7"
-      }
-    },
-    {
       "ref": "bank-t207-1",
       "stem_md": "A metal cylinder has a radius of $4.1$ cm and a height of $7$ cm. It is melted and made into cubes with sides of $2$ cm.\n\nHow many whole cubes can be made?",
       "marks": 3,
@@ -1454,403 +1666,619 @@
       "figure_check": {
         "by_eye": "floor(pi*8^2*25/270) = 18"
       }
+    },
+    {
+      "ref": "bank-t209-1",
+      "stem_md": "A solid cylinder has a height of $18$ cm. The area of its curved surface is $845$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 845 \\div (2 \\times \\pi \\times 18) = 7.471\\ldots$ cm.\n\nTop: $\\pi r^2 = 175.371\\ldots$, which is $175.4$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 175.37130901418297,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 7.5,
+          "height": 18
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 845/(2*pi*18), pi*r^2 = 175.4"
+      }
+    },
+    {
+      "ref": "bank-t209-2",
+      "stem_md": "A solid cylinder has a height of $12$ cm. The area of its curved surface is $520$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 520 \\div (2 \\times \\pi \\times 12) = 6.897\\ldots$ cm.\n\nTop: $\\pi r^2 = 149.429\\ldots$, which is $149.4$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 149.42880768072396,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6.9,
+          "height": 12
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 520/(2*pi*12), pi*r^2 = 149.4"
+      }
+    },
+    {
+      "ref": "bank-t209-3",
+      "stem_md": "A solid cylinder has a height of $15$ cm. The area of its curved surface is $930$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 930 \\div (2 \\times \\pi \\times 15) = 9.868\\ldots$ cm.\n\nTop: $\\pi r^2 = 305.896\\ldots$, which is $305.9$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 305.89580062262286,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 9.9,
+          "height": 15
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 930/(2*pi*15), pi*r^2 = 305.9"
+      }
+    },
+    {
+      "ref": "bank-t209-4",
+      "stem_md": "A solid cylinder has a height of $20$ cm. The area of its curved surface is $1100$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 1100 \\div (2 \\times \\pi \\times 20) = 8.754\\ldots$ cm.\n\nTop: $\\pi r^2 = 240.722\\ldots$, which is $240.7$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 240.72185142649164,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 8.8,
+          "height": 20
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 1100/(2*pi*20), pi*r^2 = 240.7"
+      }
     }
   ],
   "items": [
     {
-      "lesson": "14-1-0a-volume-of-any-prism",
-      "ref": "x14-pr-area",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "14-1-0a-volume-of-any-prism",
-      "ref": "x14-pr-area-two",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-planes-of-symmetry",
-      "ref": "e15-cuboid-planes",
-      "slot": 2,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-planes-of-symmetry",
-      "ref": "x14-ps-cuboid-three",
-      "slot": 2,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-planes-of-symmetry",
-      "ref": "x14-ps-describe",
-      "slot": 3,
-      "marks": 1
-    },
-    {
-      "lesson": "14-3-0a-planes-of-symmetry",
-      "ref": "x14-ps-describe-two",
-      "slot": 3,
-      "marks": 1
-    },
-    {
       "ref": "bank-t208-1",
-      "slot": 4,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t208-2",
-      "slot": 4,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t208-3",
-      "slot": 4,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t208-4",
-      "slot": 4,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t208-5",
-      "slot": 4,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t208-6",
-      "slot": 4,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t352-1",
-      "slot": 5,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t352-2",
-      "slot": 5,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t352-3",
-      "slot": 5,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t352-4",
-      "slot": 5,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t352-5",
-      "slot": 5,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "bank-t352-6",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
-    },
-    {
-      "ref": "exam-114-14-1-0a-k1-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
-    },
-    {
-      "ref": "exam-114-14-1-0a-k1-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
-    },
-    {
-      "ref": "exam-114-14-1-0a-k1-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
-    },
-    {
-      "ref": "exam-114-14-1-0a-k1-4",
-      "slot": 6,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "exam-114-14-1-0a-k2-1",
-      "slot": 7,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "exam-114-14-1-0a-k2-2",
-      "slot": 7,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "exam-114-14-1-0a-k2-3",
-      "slot": 7,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "exam-114-14-1-0a-k2-4",
-      "slot": 7,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
     },
     {
       "ref": "exam-114-14-1-0b-k1-1",
-      "slot": 8,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-1-0b-k1-2",
-      "slot": 8,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-1-0b-k1-3",
-      "slot": 8,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-1-0b-k1-4",
-      "slot": 8,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-1-0b-k2-1",
-      "slot": 9,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-1-0b-k2-2",
-      "slot": 9,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-1-0b-k2-3",
-      "slot": 9,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-1-0b-k2-4",
-      "slot": 9,
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    },
+    {
+      "ref": "exam-114-14-1-0b-k3-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    },
+    {
+      "ref": "exam-114-14-1-0b-k3-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    },
+    {
+      "ref": "exam-114-14-1-0b-k3-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    },
+    {
+      "ref": "exam-114-14-1-0b-k3-4",
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-2-0a-k1-1",
-      "slot": 10,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-2-0a-k1-2",
-      "slot": 10,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-2-0a-k1-3",
-      "slot": 10,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-2-0a-k1-4",
-      "slot": 10,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-2-0a-k2-1",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-2-0a-k2-2",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-2-0a-k2-3",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-2-0a-k2-4",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
+      "ref": "exam-114-14-2-0c-k2-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
+    },
+    {
+      "ref": "exam-114-14-2-0c-k2-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
+    },
+    {
+      "ref": "exam-114-14-2-0c-k2-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
+    },
+    {
+      "ref": "exam-114-14-2-0c-k2-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
+    },
+    {
       "ref": "bank-t210-1",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
       "ref": "bank-t210-2",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
       "ref": "bank-t210-3",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
       "ref": "bank-t210-4",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
       "ref": "bank-t210-5",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
       "ref": "bank-t210-6",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
       "ref": "exam-114-14-3-0a-k1-1",
-      "slot": 13,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
       "ref": "exam-114-14-3-0a-k1-2",
-      "slot": 13,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
       "ref": "exam-114-14-3-0a-k1-3",
-      "slot": 13,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
       "ref": "exam-114-14-3-0a-k1-4",
-      "slot": 13,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
     },
     {
+      "lesson": "14-3-0a-planes-of-symmetry",
+      "ref": "e15-cuboid-planes",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-planes-of-symmetry",
+      "ref": "x14-ps-cuboid-three",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-planes-of-symmetry",
+      "ref": "x14-ps-describe",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "14-3-0a-planes-of-symmetry",
+      "ref": "x14-ps-describe-two",
+      "slot": 12,
+      "marks": 1
+    },
+    {
       "lesson": "14-1-0a-volume-of-any-prism",
-      "ref": "e08-trapezium-prism",
-      "slot": 14,
-      "marks": 2
+      "ref": "x14-pr-area",
+      "slot": 13,
+      "marks": 1
     },
     {
       "lesson": "14-1-0a-volume-of-any-prism",
-      "ref": "x14-vp-trapezium",
+      "ref": "x14-pr-area-two",
+      "slot": 13,
+      "marks": 1
+    },
+    {
+      "ref": "exam-114-14-1-0a-k1-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "exam-114-14-1-0a-k1-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "exam-114-14-1-0a-k1-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "exam-114-14-1-0a-k1-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "exam-114-14-2-0a-k3-1",
       "slot": 14,
-      "marks": 2
+      "marks": 2,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
-      "lesson": "14-3-0a-planes-of-symmetry",
-      "ref": "x14-ps-nine",
-      "slot": 15,
-      "marks": 2
+      "ref": "exam-114-14-2-0a-k3-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
-      "lesson": "14-3-0a-planes-of-symmetry",
-      "ref": "x14-ps-twenty-sided-prism",
-      "slot": 15,
-      "marks": 2
+      "ref": "exam-114-14-2-0a-k3-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
-      "lesson": "14-3-0a-planes-of-symmetry",
-      "ref": "x14-ps-letter-m",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "lesson": "14-3-0a-planes-of-symmetry",
-      "ref": "x14-ps-letter-i",
-      "slot": 16,
-      "marks": 2
+      "ref": "exam-114-14-2-0a-k3-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
     },
     {
       "ref": "exam-114-14-2-0b-k1-1",
-      "slot": 17,
+      "slot": 15,
       "marks": 2,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0b-surface-area-of-a-triangular-prism"
     },
     {
       "ref": "exam-114-14-2-0b-k1-2",
-      "slot": 17,
+      "slot": 15,
       "marks": 2,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0b-surface-area-of-a-triangular-prism"
     },
     {
       "ref": "exam-114-14-2-0b-k1-3",
-      "slot": 17,
+      "slot": 15,
       "marks": 2,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0b-surface-area-of-a-triangular-prism"
     },
     {
       "ref": "exam-114-14-2-0b-k1-4",
-      "slot": 17,
+      "slot": 15,
       "marks": 2,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0b-surface-area-of-a-triangular-prism"
     },
     {
+      "ref": "exam-114-14-2-0c-k1-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
+    },
+    {
+      "ref": "exam-114-14-2-0c-k1-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
+    },
+    {
+      "ref": "exam-114-14-2-0c-k1-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
+    },
+    {
+      "ref": "exam-114-14-2-0c-k1-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
+    },
+    {
       "lesson": "14-2-0a-surface-area-of-a-cylinder",
       "ref": "x14-su-pattern",
-      "slot": 18,
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "14-2-0a-surface-area-of-a-cylinder",
       "ref": "x14-su-pattern-two",
-      "slot": 18,
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "14-2-0a-surface-area-of-a-cylinder",
       "ref": "x14-su-tube",
-      "slot": 18,
+      "slot": 17,
       "marks": 2
     },
     {
       "lesson": "14-2-0a-surface-area-of-a-cylinder",
       "ref": "x14-su-tube-two",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "lesson": "14-3-0a-planes-of-symmetry",
+      "ref": "x14-ps-nine",
       "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "14-3-0a-planes-of-symmetry",
+      "ref": "x14-ps-twenty-sided-prism",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "14-3-0a-planes-of-symmetry",
+      "ref": "x14-ps-letter-m",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "14-3-0a-planes-of-symmetry",
+      "ref": "x14-ps-letter-i",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "14-1-0a-volume-of-any-prism",
+      "ref": "e08-trapezium-prism",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "14-1-0a-volume-of-any-prism",
+      "ref": "x14-vp-trapezium",
+      "slot": 19,
       "marks": 2
     },
     {
@@ -1864,30 +2292,6 @@
       "ref": "x14-py-total-two",
       "slot": 19,
       "marks": 2
-    },
-    {
-      "ref": "exam-114-14-2-0c-k1-1",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
-    },
-    {
-      "ref": "exam-114-14-2-0c-k1-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
-    },
-    {
-      "ref": "exam-114-14-2-0c-k1-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
-    },
-    {
-      "ref": "exam-114-14-2-0c-k1-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0c-surface-area-of-a-pyramid"
     },
     {
       "lesson": "14-1-0b-volume-of-a-cylinder",
@@ -1926,88 +2330,40 @@
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
-      "lesson": "14-2-0a-surface-area-of-a-cylinder",
-      "ref": "x14-su-total",
-      "slot": 21,
-      "marks": 3
-    },
-    {
-      "lesson": "14-2-0a-surface-area-of-a-cylinder",
-      "ref": "x14-su-total-two",
-      "slot": 21,
-      "marks": 3
-    },
-    {
-      "ref": "bank-t209-1",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
-    },
-    {
-      "ref": "bank-t209-2",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
-    },
-    {
-      "ref": "bank-t209-3",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
-    },
-    {
-      "ref": "bank-t209-4",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
-    },
-    {
-      "lesson": "14-1-0b-volume-of-a-cylinder",
-      "ref": "x14-cl-radius",
-      "slot": 22,
-      "marks": 3
-    },
-    {
-      "lesson": "14-1-0b-volume-of-a-cylinder",
-      "ref": "x14-cl-radius-two",
-      "slot": 22,
-      "marks": 3
-    },
-    {
-      "lesson": "14-1-0b-volume-of-a-cylinder",
-      "ref": "x14-cl-mixed",
-      "slot": 22,
-      "marks": 3
-    },
-    {
-      "lesson": "14-1-0b-volume-of-a-cylinder",
-      "ref": "x14-cl-mixed-two",
-      "slot": 22,
-      "marks": 3
-    },
-    {
       "ref": "bank-t207-1",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "bank-t207-2",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "bank-t207-3",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
       "ref": "bank-t207-4",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    },
+    {
+      "lesson": "14-1-0a-volume-of-any-prism",
+      "ref": "x14-pr-height",
+      "slot": 21,
+      "marks": 3
+    },
+    {
+      "lesson": "14-1-0a-volume-of-any-prism",
+      "ref": "x14-pr-height-two",
+      "slot": 21,
+      "marks": 3
     },
     {
       "ref": "bank-t335-1",
@@ -2034,6 +2390,66 @@
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
+      "lesson": "14-1-0b-volume-of-a-cylinder",
+      "ref": "x14-cl-radius",
+      "slot": 22,
+      "marks": 3
+    },
+    {
+      "lesson": "14-1-0b-volume-of-a-cylinder",
+      "ref": "x14-cl-radius-two",
+      "slot": 22,
+      "marks": 3
+    },
+    {
+      "lesson": "14-1-0b-volume-of-a-cylinder",
+      "ref": "x14-cl-mixed",
+      "slot": 22,
+      "marks": 3
+    },
+    {
+      "lesson": "14-1-0b-volume-of-a-cylinder",
+      "ref": "x14-cl-mixed-two",
+      "slot": 22,
+      "marks": 3
+    },
+    {
+      "ref": "bank-t209-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
+    },
+    {
+      "ref": "bank-t209-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
+    },
+    {
+      "ref": "bank-t209-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
+    },
+    {
+      "ref": "bank-t209-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
+    },
+    {
+      "lesson": "14-2-0a-surface-area-of-a-cylinder",
+      "ref": "x14-su-total",
+      "slot": 23,
+      "marks": 3
+    },
+    {
+      "lesson": "14-2-0a-surface-area-of-a-cylinder",
+      "ref": "x14-su-total-two",
+      "slot": 23,
+      "marks": 3
+    },
+    {
       "lesson": "14-2-0b-surface-area-of-a-triangular-prism",
       "ref": "x14-tp-total",
       "slot": 23,
@@ -2042,18 +2458,6 @@
     {
       "lesson": "14-2-0b-surface-area-of-a-triangular-prism",
       "ref": "x14-tp-total-two",
-      "slot": 23,
-      "marks": 3
-    },
-    {
-      "lesson": "14-1-0a-volume-of-any-prism",
-      "ref": "x14-pr-height",
-      "slot": 23,
-      "marks": 3
-    },
-    {
-      "lesson": "14-1-0a-volume-of-any-prism",
-      "ref": "x14-pr-height-two",
       "slot": 23,
       "marks": 3
     },

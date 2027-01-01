@@ -21,7 +21,7 @@ export const MONEY_UNITS = ['pounds', 'EGP', 'LE', '£', 'L.E.', 'L.E', 'egyptia
  * enforces it.
  */
 export const CHAPTER_EXAM_SIZES = [
-  { marks: 40, questions: 24, time_limit_s: 45 * 60, max_attempts: 2 },
+  { marks: 40, questions: 24, time_limit_s: 45 * 60, max_attempts: 4 },
 ] as const;
 /** The one size of a training exam (docs/adr/0183): the owner gives it more time to type answers. */
 export const TRAINING_EXAM_SIZE = { marks: 40, time_limit_s: 50 * 60, max_attempts: 2 } as const;
