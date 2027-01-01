@@ -10,8 +10,9 @@ with worked solutions, an 11-question practice quiz, a 21-question exam (30 mark
 attempts) and 1 spare question. Ten questions moved here from part 1 with their refs unchanged,
 because this part now teaches them. `diagrams/` holds 4 SVG pictures with their PNGs (the
 perpendicular from a point, the perpendicular at a point, an RHS triangle, and 60° with a hexagon
-in a circle). There is no lab: the part 1 lab already has a Perpendiculars stage, and a lab for
-angles and polygons is left for later. `video/script.md` and `video/scenes.js` are a narrated
+in a circle). `lab.src.html` is one lab over everything this video
+teaches: right angles, the right-angled triangle, 30° and 135°, regular polygons, then mixed
+practice. `video/script.md` and `video/scenes.js` are a narrated
 animation in 8 scenes.
 
 ## Coverage

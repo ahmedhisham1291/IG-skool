@@ -5,8 +5,8 @@ and fractions. `pack.json` is the lesson pack: notes in seven steps with 8 worke
 questions with worked solutions, a 12-question practice quiz, a 19-question exam of other questions
 (30 marks, 30 minutes and 2 attempts) and 6 spare questions for the end-of-unit test. `diagrams/`
 holds the 2 SVG pictures the notes use (decimals that are easy fractions, and two methods for one
-product). There is no lab: the part 1 lab covers the fraction strategies, and a lab would add
-little to these written methods. `video/script.md` is the plan for a narrated animation in 8 scenes
+product). `lab.src.html` is one lab over everything this video teaches: the order of
+operations, a decimal as a part of a bar, two ways for one product, a formula, then mixed practice. `video/script.md` is the plan for a narrated animation in 8 scenes
 (3 566 narrated characters): in a power cut, Hossam's sister Aya does a decimal sum before the candle
 is lit. Part 1 (`7-9-making-fraction-calculations-easier`) comes first.
 

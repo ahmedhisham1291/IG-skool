@@ -325,7 +325,7 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
 
 The lab is the most important thing in the app: elegant, exactly the lesson's topic, and a kid wants one more go. The kid moves the maths and sees it answer at once.
 
-- **Every lesson has its own lab**, for that lesson only. Recap labs stay as they are. A new lab replaces the lesson's old one; the old one stays in Git history.
+- **Every lesson has its own lab**, for that lesson only. A recap has one lab over all the lessons it covers (owner's rule, 1 Jan 2027): one step for each topic of its video, then practice with all of them mixed. The recap labs made before that day stay as they are; a recap without a lab gets one in the style of the lesson labs. A new lab replaces the lesson's old one; the old one stays in Git history.
 - **The model is "Area of a parallelogram" (L8-15.2a)**, in the style of the recap labs (owner's rule, 30 Dec 2026, [ADR 0156](adr/0156-plain-labs.md)). No story, no characters, no speech bubbles, no rewards to collect.
 - **One task on the screen**, in one short sentence at the top. A 12-year-old must know at once what to do. Then one drawing, the live numbers, one clear button.
 - **From the topic of the lesson** ([ADR 0185](adr/0185-planned-from-our-topic-list.md)): every skill on our own sheet, easy to hard, with our own tasks, numbers and words. Never from a workbook. The practice ends with the hard and special cases (a zero, a negative, mixed units, no solution, a mistake to find).
@@ -420,6 +420,7 @@ Before you merge:
 Newest first. Add one line per new rule, with its date.
 
 - 1 Jan 2027: a chapter exam holds every bank question of its lessons, next to the old ones, which stay; every chapter exam has 24 questions, 40 marks, 45 minutes and 2 attempts (ADR 0188)
+- 1 Jan 2027: a recap has one lab that teaches and asks everything of all the lessons it covers
 - 1 Jan 2027: a lesson quiz shows 10 questions a try, its bank holds any number, and each try asks other ones; the question bank of the training exams is in the quizzes too; an old quiz question is never removed or replaced (ADR 0187)
 - 31 Dec 2026: new lessons, labs and questions are planned from our own topic list, not from a book, workbook or exam paper; what exists stays as it is (ADR 0185). This replaces the older lines below that say to follow the books
 - 30 Dec 2026: every agent makes labs the same way, from `LAB_GUIDE.md`: same books, same kinds of question, same checks, same quality

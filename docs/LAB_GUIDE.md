@@ -8,6 +8,11 @@ wins, and you correct this page in the same pull request.
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions on the lesson's
 topic, all the corner cases and difficult cases, and a kid who knows at once what to do.
 
+**A recap has one lab over all the lessons it covers** (owner's rule, 1 January 2027). Read the captions of its video and the
+`covers` list of its `pack.json`: each topic the video teaches gets one step (3 or 4 steps), and the ten practice questions mix
+them. Use other numbers than the labs of these lessons and the video. Examples: the recap labs `5-6`, `6-3`, `7-9` and `9-3`
+(each `-part-2`) of Level 8; their touch test is `recaps.lesson-labs.spec.ts`.
+
 **Since 31 December 2026 a new lab is planned from our own topic list, not from a workbook** ([ADR 0185](adr/0185-planned-from-our-topic-list.md)).
 The labs up to #581 of that day were planned from the owner's workbooks, the last ones also from the learner's books, with our own numbers and words, and stay as they are.
 
@@ -287,7 +292,7 @@ Say yes to each before the pull request. This is what makes two labs by two agen
 ## 10. Never
 
 - Never plan or write from a published book or an exam paper, and never commit or paste anything from one
-- Never change a recap lab; never delete an old lab from history: a new one replaces the file
+- Never change a recap lab that is there (a recap without one gets one lab over all its lessons, see the top of this page); never delete an old lab from history: a new one replaces the file
 - Never edit `lab.html` or a `*.generated.ts` file, and never print one
 - Never bring back a story, a character, a timer, points or confetti
 - Never say a lab is finished when its views were not looked at

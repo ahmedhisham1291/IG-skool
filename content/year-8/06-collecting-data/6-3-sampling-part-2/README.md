@@ -9,8 +9,8 @@ quiz and a 24-question exam of other questions (30 marks, 30 minutes and 2 attem
 questions for the end-of-unit test. Two exam questions (`e16-volunteers`, `e17-arrive-first`)
 moved here from lesson 6.2 with their refs unchanged, because this part teaches volunteers and
 easy-to-reach samples as sources of bias. `diagrams/misleading-axis.svg` draws the same votes with
-an axis from 80 and from 0, to scale. There is no lab: part 1's lab already lets students drag a
-biased "ask only here" box over the population. `video/script.md` is the plan for a narrated
+an axis from 80 and from 0, to scale. `lab.src.html` is one lab over everything this
+video teaches: choose a sample, find the bias, mend a question, share a sample, then mixed practice. `video/script.md` is the plan for a narrated
 animation in 8 scenes of about 4 minutes 10 seconds in the lively style: an advert says "9 out of
 10 people prefer our mango juice", Seif buys a crate, and Habiba asks who was asked.
 

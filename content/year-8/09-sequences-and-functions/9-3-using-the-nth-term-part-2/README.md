@@ -11,8 +11,8 @@ examples, common mistakes, check yourself and summary), 36 questions with keys a
 solutions, an 11-question practice quiz and a different 22-question exam of 30 marks, 30 minutes
 and 2 attempts, and 3 spare questions for the end-of-unit test. `diagrams/` holds the one SVG
 picture the notes use (square numbers with their first and second differences, n² + 2 and 2n²),
-with its PNG. There is no lab: lesson 9.3 part 1 has the unit's nth-term lab, and a graph lab for
-non-linear terms would add little to the worked tables here. `video/script.md` is the plan for a
+with its PNG. `lab.src.html` is one lab over everything this video teaches: two rows of
+differences, rules with squares and cubes, "is it a term?", then mixed practice. `video/script.md` is the plan for a
 narrated animation in 8 scenes, about 4 minutes 20 seconds, in the "lively lessons" style: Salma
 tiles a mosaic (pattern n uses n² + 8 tiles) and wants one pattern to use all 233 of her tiles,
 while her brother Youssef builds every pattern tile by tile.
