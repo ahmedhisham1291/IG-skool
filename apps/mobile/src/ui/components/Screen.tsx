@@ -5,6 +5,7 @@ import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, isDark, layout, space } from '../theme';
 import { HeaderButton } from './HeaderButton';
+import { ScrollTargetProvider, useScrollTarget } from './ScrollTarget';
 import { Text } from './Text';
 
 export interface ScreenProps {
@@ -56,6 +57,7 @@ export function Screen({
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
   const scrollRef = useScrollPlace(page, typed);
+  const { contentRef, bring, ...scrolling } = useScrollTarget(scrollRef);
   const top = hero ? 0 : insets.top;
   const head =
     onBack || title ? (
@@ -98,8 +100,11 @@ export function Screen({
             contentContainerStyle={styles.scrollContent}
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="interactive"
+            {...scrolling}
           >
-            {body}
+            <ScrollTargetProvider value={bring}>
+              <View ref={contentRef}>{body}</View>
+            </ScrollTargetProvider>
           </ScrollView>
         ) : (
           <View style={styles.flex}>{body}</View>

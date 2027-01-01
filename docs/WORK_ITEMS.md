@@ -636,3 +636,7 @@ Asked by the owner on 1 January 2027: publish the newest build on the App Store.
 ## W524 The question bank in the lesson quizzes
 
 Asked by the owner on 1 January 2027: the questions of the bank (docs/adr/0183) join the quiz of the lesson they teach, a lesson without a quiz gets one, no old quiz question is removed or replaced, and each try shows 10 questions that change (docs/adr/0187). The same day he asked for new questions for the 121 lessons that still had fewer than 20. Done when: every question of the bank is in its lesson's quiz, every Year 8 lesson that is not withdrawn has 20 questions or more and shows 10, the old questions are unchanged, and CI is green.
+
+## W528 A mistake in an exam report opens its own question
+
+Reported by the owner on 1 January 2027: in a parent's report of an exam, "Question 7" under "Mistakes to learn from" opened question 6, the first of its page; a mistake of the first page did not move at all. Done when: a tapped mistake is at the top of the screen and stays there while the maths above it is drawn, for parents and kids, with a test, and CI is green.

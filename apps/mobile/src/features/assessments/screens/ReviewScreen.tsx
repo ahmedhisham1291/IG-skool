@@ -15,6 +15,7 @@ import {
   ErrorState,
   Notice,
   Screen,
+  ScrollTarget,
   Segmented,
   Skeleton,
   SkeletonGroup,
@@ -66,20 +67,27 @@ export function ReviewView({
   startPage = 0,
 }: ReviewViewProps) {
   const [page, setPage] = useState(startPage);
+  // The mistake that was tapped in the report; `tap` tells a second tap on the same one.
+  const [opened, setOpened] = useState<{ index: number; tap: number } | null>(null);
   const shown = filterReview(questions, filter);
   const onPage = pageOf(shown, page);
   const locked = !solutionsOpen;
+  const turn = (next: number) => {
+    setOpened(null);
+    setPage(next);
+  };
   const choose = (next: ReviewFilter) => {
-    setPage(0);
+    turn(0);
     onFilter(next);
   };
   const openQuestion = (index: number) => {
     onFilter('all');
     setPage(pageWith(index));
+    setOpened((before) => ({ index, tap: (before?.tap ?? 0) + 1 }));
   };
   return (
     <Screen
-      // A new page starts at its top.
+      // A new page starts at its top, or at the mistake that was tapped.
       key={`page-${page}`}
       testID="review"
       title={report ? strings.assessments.report.title : words.title}
@@ -122,18 +130,22 @@ export function ReviewView({
       ) : (
         <View style={styles.list}>
           {onPage.map((q, i) => (
-            <ReviewItem
+            <ScrollTarget
               key={q.question_id}
-              question={q}
-              number={questions.indexOf(q) + 1}
-              total={questions.length}
-              last={i === onPage.length - 1}
-              onOpenLesson={onOpenLesson}
-            />
+              request={q === questions[opened?.index ?? -1] ? opened?.tap : undefined}
+            >
+              <ReviewItem
+                question={q}
+                number={questions.indexOf(q) + 1}
+                total={questions.length}
+                last={i === onPage.length - 1}
+                onOpenLesson={onOpenLesson}
+              />
+            </ScrollTarget>
           ))}
         </View>
       )}
-      <Pages page={page} total={shown.length} onPage={setPage} />
+      <Pages page={page} total={shown.length} onPage={turn} />
     </Screen>
   );
 }
