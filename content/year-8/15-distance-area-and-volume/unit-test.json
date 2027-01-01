@@ -66,6 +66,36 @@
       }
     },
     {
+      "ref": "bank-t329-5",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\nHow many kilometres are about the same as $25$ miles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$25 \\div 5 = 5$, so there are $5$ lots of $5$ miles.\n\n$5 \\times 8 = 40$ km. The number of kilometres is larger, because a kilometre is shorter than a mile.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["km", "kilometres"],
+        "unit_asked": true,
+        "units_strict": false
+      }
+    },
+    {
+      "ref": "bank-t329-6",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\nHow many kilometres are about the same as $70$ miles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$70 \\div 5 = 14$, so there are $14$ lots of $5$ miles.\n\n$14 \\times 8 = 112$ km. The number of kilometres is larger, because a kilometre is shorter than a mile.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 112,
+        "units": ["km", "kilometres"],
+        "unit_asked": true,
+        "units_strict": false
+      }
+    },
+    {
       "ref": "exam-15-15-1-0a-k1-1",
       "stem_md": "$5$ miles is about $8$ km.\n\nWork out how many kilometres $35$ miles is.",
       "marks": 1,
@@ -276,6 +306,94 @@
           {
             "shape": "parallelogram",
             "base": 8.5,
+            "height": 6,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "6 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t324-5",
+      "stem_md": "Work out the area of the parallelogram.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area $=$ base $\\times$ height, and the height is at right angles to the base.\n\n$5.5 \\times 4 = 22$ cm². The sloping side is not the height.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 5.5,
+            "height": 4,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "4 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t324-6",
+      "stem_md": "Work out the area of the parallelogram.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area $=$ base $\\times$ height, and the height is at right angles to the base.\n\n$10.5 \\times 6 = 63$ cm². The sloping side is not the height.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 10.5,
             "height": 6,
             "shift": 2,
             "fill": "shaded"
@@ -1272,6 +1390,70 @@
       }
     },
     {
+      "ref": "bank-t331-5",
+      "stem_md": "The end of the prism is a right-angled triangle. The sloping side of the triangle is $15$ cm.\n\nWork out the total surface area of the prism.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The two ends: $2 \\times \\frac{1}{2} \\times 9 \\times 12 = 108$.\n\nThe three rectangles: $9 \\times 6 = 54$, $12 \\times 6 = 72$ and $15 \\times 6 = 90$.\n\nTotal: $108 + 54 + 72 + 90 = 324$ cm².",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 324,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 9,
+          "height": 12,
+          "apex": 0,
+          "length": 6
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "bank-t331-6",
+      "stem_md": "The end of the prism is a right-angled triangle. The sloping side of the triangle is $20$ cm.\n\nWork out the total surface area of the prism.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The two ends: $2 \\times \\frac{1}{2} \\times 16 \\times 12 = 192$.\n\nThe three rectangles: $16 \\times 5 = 80$, $12 \\times 5 = 60$ and $20 \\times 5 = 100$.\n\nTotal: $192 + 80 + 60 + 100 = 432$ cm².",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 432,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 16,
+          "height": 12,
+          "apex": 0,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
       "ref": "bank-t333-1",
       "stem_md": "The container is a prism, and its end is a right-angled triangle. It is full of water. All the water is poured into a tray in the shape of a cuboid. The tray is $21$ cm long and $20$ cm wide, and the water fills it exactly.\n\nWork out the height of the tray.",
       "marks": 4,
@@ -1397,6 +1579,38 @@
       },
       "figure_check": {
         "by_eye": "9*16/2*20 / (18*10) = 8"
+      }
+    },
+    {
+      "ref": "bank-t333-5",
+      "stem_md": "The container is a prism, and its end is a right-angled triangle. It is full of water. All the water is poured into a tray in the shape of a cuboid. The tray is $30$ cm long and $14$ cm wide, and the water fills it exactly.\n\nWork out the height of the tray.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The volume of the water stays the same.\n\nPrism: $\\frac{1}{2} \\times 12 \\times 14 \\times 25 = 2100$ cm³.\n\nTray: $30 \\times 14 = 420$, so the height is $2100 \\div 420 = 5$ cm. Do not forget the half for the triangle.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 14,
+          "apex": 0,
+          "length": 25
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "12*14/2*25 / (30*14) = 5"
       }
     },
     {
@@ -1533,6 +1747,42 @@
       "figure_check": {
         "by_eye": "4*4*3 / (12*10*2/2) = 48/120"
       }
+    },
+    {
+      "ref": "bank-t334-5",
+      "stem_md": "A box is a cuboid with edges of $5$ cm, $2$ cm and $3$ cm. It is full of water. All the water is poured into the empty prism. The end of the prism is a right-angled triangle.\n\nWhat fraction of the prism is filled? Give your answer in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Water: $5 \\times 2 \\times 3 = 30$ cm³.\n\nPrism: $\\frac{1}{2} \\times 7 \\times 10 \\times 2 = 70$ cm³.\n\n$\\frac{30}{70} = \\frac{3}{7}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.42857142857142855,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 10,
+          "apex": 0,
+          "length": 2
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "5*2*3 / (7*10*2/2) = 30/70"
+      }
     }
   ],
   "items": [
@@ -1657,6 +1907,18 @@
       "teaches": "year-8/15-distance-area-and-volume/15-1-0a-miles-and-kilometres"
     },
     {
+      "ref": "bank-t329-5",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/15-distance-area-and-volume/15-1-0a-miles-and-kilometres"
+    },
+    {
+      "ref": "bank-t329-6",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/15-distance-area-and-volume/15-1-0a-miles-and-kilometres"
+    },
+    {
       "ref": "exam-15-15-1-0a-k1-1",
       "slot": 10,
       "marks": 1,
@@ -1700,6 +1962,18 @@
     },
     {
       "ref": "bank-t324-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/15-distance-area-and-volume/15-2-0a-area-of-a-parallelogram"
+    },
+    {
+      "ref": "bank-t324-5",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/15-distance-area-and-volume/15-2-0a-area-of-a-parallelogram"
+    },
+    {
+      "ref": "bank-t324-6",
       "slot": 11,
       "marks": 1,
       "teaches": "year-8/15-distance-area-and-volume/15-2-0a-area-of-a-parallelogram"
@@ -1993,18 +2267,6 @@
       "marks": 2
     },
     {
-      "lesson": "15-3-0c-compound-prisms-and-equal-volumes",
-      "ref": "x15-cp-a",
-      "slot": 20,
-      "marks": 2
-    },
-    {
-      "lesson": "15-3-0c-compound-prisms-and-equal-volumes",
-      "ref": "x15-cp-b",
-      "slot": 20,
-      "marks": 2
-    },
-    {
       "ref": "bank-t332-1",
       "slot": 20,
       "marks": 2,
@@ -2027,6 +2289,18 @@
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"
+    },
+    {
+      "lesson": "15-3-0c-compound-prisms-and-equal-volumes",
+      "ref": "x15-cp-a",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "15-3-0c-compound-prisms-and-equal-volumes",
+      "ref": "x15-cp-b",
+      "slot": 20,
+      "marks": 2
     },
     {
       "lesson": "15-2-0a-area-of-a-parallelogram",
@@ -2101,6 +2375,18 @@
       "teaches": "year-8/15-distance-area-and-volume/15-4-0a-surface-area-of-a-triangular-prism"
     },
     {
+      "ref": "bank-t331-5",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/15-distance-area-and-volume/15-4-0a-surface-area-of-a-triangular-prism"
+    },
+    {
+      "ref": "bank-t331-6",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/15-distance-area-and-volume/15-4-0a-surface-area-of-a-triangular-prism"
+    },
+    {
       "ref": "bank-t333-1",
       "slot": 24,
       "marks": 4,
@@ -2125,6 +2411,12 @@
       "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"
     },
     {
+      "ref": "bank-t333-5",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"
+    },
+    {
       "ref": "bank-t334-1",
       "slot": 24,
       "marks": 4,
@@ -2144,6 +2436,12 @@
     },
     {
       "ref": "bank-t334-4",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"
+    },
+    {
+      "ref": "bank-t334-5",
       "slot": 24,
       "marks": 4,
       "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"

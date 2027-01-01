@@ -190,6 +190,98 @@
       "figure_reads_answer": true
     },
     {
+      "ref": "bank-t239-5",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of two groups in a test.\n\nWork out the range of the marks for group P.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Group P is on the left. Its leaves are read from the stem outwards.\n\nHighest: $65$. Lowest: $33$. The range is $65 - 33 = 32$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [3, 6, 9],
+          [2, 5, 7],
+          [1, 4, 8],
+          [0, 5]
+        ],
+        "right": [
+          [1, 8],
+          [0, 4, 6],
+          [3, 5, 8, 9],
+          [2, 7]
+        ],
+        "left_name": "Group P",
+        "right_name": "Group Q",
+        "key": {
+          "stem": 3,
+          "leaf": 1,
+          "means": "31 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 3,
+          "means": "33 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "65 - 33 = 32"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t239-6",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of two groups in a test.\n\nWork out the range of the marks for group P.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Group P is on the left. Its leaves are read from the stem outwards.\n\nHighest: $69$. Lowest: $30$. The range is $69 - 30 = 39$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 39,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [0, 5],
+          [2, 3, 7, 9],
+          [4, 6, 8],
+          [1, 9]
+        ],
+        "right": [
+          [2, 9],
+          [5, 8],
+          [3, 4, 6, 9],
+          [0, 4, 8]
+        ],
+        "left_name": "Group P",
+        "right_name": "Group Q",
+        "key": {
+          "stem": 3,
+          "leaf": 2,
+          "means": "32 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 0,
+          "means": "30 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "69 - 30 = 39"
+      },
+      "figure_reads_answer": true
+    },
+    {
       "ref": "bank-t243-1",
       "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
       "marks": 1,
@@ -972,6 +1064,98 @@
       "figure_reads_answer": true
     },
     {
+      "ref": "bank-t238-5",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of class A and class B in a test.\n\nWork out the difference between the two median marks.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each class has $11$ marks, so the median is the $6$th mark, counted from the smallest.\n\nClass A: $47$. Class B: $53$. In class A the leaves start beside the stem and go to the left.\n\nThe difference is $6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [3, 6, 9],
+          [2, 5, 7],
+          [1, 4, 8],
+          [0, 5]
+        ],
+        "right": [
+          [1, 8],
+          [0, 4, 6],
+          [3, 5, 8, 9],
+          [2, 7]
+        ],
+        "left_name": "Class A",
+        "right_name": "Class B",
+        "key": {
+          "stem": 3,
+          "leaf": 1,
+          "means": "31 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 3,
+          "means": "33 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "medians 47 and 53, difference 6"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t238-6",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of class A and class B in a test.\n\nWork out the difference between the two median marks.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each class has $11$ marks, so the median is the $6$th mark, counted from the smallest.\n\nClass A: $49$. Class B: $54$. In class A the leaves start beside the stem and go to the left.\n\nThe difference is $5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [0, 5],
+          [2, 3, 7, 9],
+          [4, 6, 8],
+          [1, 9]
+        ],
+        "right": [
+          [2, 9],
+          [5, 8],
+          [3, 4, 6, 9],
+          [0, 4, 8]
+        ],
+        "left_name": "Class A",
+        "right_name": "Class B",
+        "key": {
+          "stem": 3,
+          "leaf": 2,
+          "means": "32 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 0,
+          "means": "30 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "medians 49 and 54, difference 5"
+      },
+      "figure_reads_answer": true
+    },
+    {
       "ref": "bank-t378-1",
       "stem_md": "The table shows the times of some runners. The slowest time was $24.1$ seconds.\n\nWhich of these could be the range of the times?",
       "marks": 2,
@@ -1410,6 +1594,60 @@
       }
     },
     {
+      "ref": "bank-t240-5",
+      "stem_md": "The table shows information about $39$ drivers.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Use the middle of each class: $2.5, 7.5, 12.5, 17.5$.\n\nMultiply each by its frequency and add: $392.5$.\n\nDivide by the total frequency: $392.5 \\div 39 = 10.064\\ldots$, which is $10.1$ minutes. Divide by $39$, not by the number of classes.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10.064102564102564,
+        "decimal_places": 1,
+        "units": ["minutes"]
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (minutes)", "Frequency"],
+          ["0 ≤ t < 5", "6"],
+          ["5 ≤ t < 10", "14"],
+          ["10 ≤ t < 15", "12"],
+          ["15 ≤ t < 20", "7"]
+        ]
+      },
+      "figure_check": {
+        "measure": "grouped_mean"
+      }
+    },
+    {
+      "ref": "bank-t240-6",
+      "stem_md": "The table shows information about $55$ plants.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Use the middle of each class: $110, 130, 150, 170$.\n\nMultiply each by its frequency and add: $7770$.\n\nDivide by the total frequency: $7770 \\div 55 = 141.273\\ldots$, which is $141.3$ cm. Divide by $55$, not by the number of classes.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 141.27272727272728,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Height, h (cm)", "Frequency"],
+          ["100 ≤ h < 120", "8"],
+          ["120 ≤ h < 140", "17"],
+          ["140 ≤ h < 160", "21"],
+          ["160 ≤ h < 180", "9"]
+        ]
+      },
+      "figure_check": {
+        "measure": "grouped_mean"
+      }
+    },
+    {
       "ref": "exam-115-15-4-0a-k1-1",
       "stem_md": "The waiting times of some people, $t$ minutes, are in three classes. $4$ people are in $0 \\le t < 10$, $6$ in $10 \\le t < 20$ and $10$ in $20 \\le t < 30$.\n\nWork out an estimate of the mean time, in minutes.",
       "marks": 3,
@@ -1620,6 +1858,84 @@
       "figure_check": {
         "by_eye": "272 / 32 = 8.5"
       }
+    },
+    {
+      "ref": "bank-t379-5",
+      "stem_md": "The frequency polygon shows the masses of some strawberries. The first class starts at $8$ g, and all the classes are $4$ g wide.\n\nWork out an estimate of the mean mass. Give your answer correct to $1$ decimal place.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The points stand above the middle of each class: $10, 14, 18, 22$. Their heights are the frequencies: $5, 13, 9, 4$.\n\n$5 \\times 10 + 13 \\times 14 + 9 \\times 18 + 4 \\times 22 = 482$.\n\nThere are $31$ strawberries: $482 \\div 31 = 15.548\\ldots$, so the estimate is $15.5$ g.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15.548387096774194,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of strawberries",
+        "x": {
+          "min": 4,
+          "max": 28,
+          "step": 2,
+          "label": "Mass (g)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [8, 12, 16, 20, 24],
+        "polygons": [
+          {
+            "values": [5, 13, 9, 4]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "482 / 31 = 15.5"
+      }
+    },
+    {
+      "ref": "bank-t379-6",
+      "stem_md": "The frequency polygon shows the masses of some strawberries. The first class starts at $15$ g, and all the classes are $10$ g wide.\n\nWork out an estimate of the mean mass. Give your answer correct to $1$ decimal place.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The points stand above the middle of each class: $20, 30, 40, 50$. Their heights are the frequencies: $6, 8, 15, 9$.\n\n$6 \\times 20 + 8 \\times 30 + 15 \\times 40 + 9 \\times 50 = 1410$.\n\nThere are $38$ strawberries: $1410 \\div 38 = 37.105\\ldots$, so the estimate is $37.1$ g.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37.10526315789474,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of strawberries",
+        "x": {
+          "min": 5,
+          "max": 65,
+          "step": 5,
+          "label": "Mass (g)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [15, 25, 35, 45, 55],
+        "polygons": [
+          {
+            "values": [6, 8, 15, 9]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1410 / 38 = 37.1"
+      }
     }
   ],
   "items": [
@@ -1715,6 +2031,18 @@
     },
     {
       "ref": "bank-t239-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t239-5",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t239-6",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
@@ -1960,18 +2288,6 @@
       "marks": 1
     },
     {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-mistake-fish",
-      "slot": 13,
-      "marks": 1
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-mistake-data",
-      "slot": 13,
-      "marks": 1
-    },
-    {
       "ref": "bank-t241-1",
       "slot": 13,
       "marks": 1,
@@ -1994,6 +2310,18 @@
       "slot": 13,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-mistake-fish",
+      "slot": 13,
+      "marks": 1
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-mistake-data",
+      "slot": 13,
+      "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
@@ -2063,6 +2391,18 @@
     },
     {
       "ref": "bank-t238-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t238-5",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "bank-t238-6",
       "slot": 18,
       "marks": 2,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
@@ -2188,6 +2528,18 @@
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
     },
     {
+      "ref": "bank-t240-5",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t240-6",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
       "ref": "exam-115-15-4-0a-k1-1",
       "slot": 23,
       "marks": 3,
@@ -2231,6 +2583,18 @@
     },
     {
       "ref": "bank-t379-4",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t379-5",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t379-6",
       "slot": 24,
       "marks": 4,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"

@@ -655,3 +655,7 @@ Asked by the owner on 1 January 2027: after making a code the parent sees a 10-m
 ## W543 An exam asks first what the kid has not met
 
 From the review of 1 January 2027, started by the owner the same day: chapter and training exams share their questions with the quizzes, which show the answers. Done when: a new exam attempt draws in each slot a question the kid met in no quiz, other exam, daily challenge or placement test, as long as there is one (docs/adr/0190), with tests in the shared package, the function and the database, and CI is green.
+
+## W544 Questions that stand in exams only, for the complete chapters
+
+Approved by the owner on 1 January 2027, after W543: new number sets that no quiz holds, for the kids who repeat the quizzes, starting with the chapters that are complete. Done when: every slot of the exams of Level 8 Chapters 15 and 16 and Level 9 Chapters 7 and 15 has two questions that no quiz holds, no old question has changed, each answer is worked out by its template, the pictures have been looked at, and CI is green.

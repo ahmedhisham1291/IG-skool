@@ -90,3 +90,29 @@ test('no exam asks the same question twice', () => {
     assert.deepEqual(twice, [], folder);
   }
 });
+
+test('an exam of a complete chapter has two questions in each slot that no quiz holds', () => {
+  const inQuiz = new Set(
+    all.flatMap(({ lessons }) =>
+      lessons.flatMap(({ pack }) => {
+        const refs = new Set((pack.quiz?.questions ?? []).map((i) => i.ref));
+        return pack.questions.filter((q) => refs.has(q.ref)).map(face);
+      }),
+    ),
+  );
+  // docs/adr/0190: add a chapter here once its slots are filled (tooling/chapter-exams/more-sets.mjs).
+  for (const number of [15, 16, 107, 115]) {
+    const { exam, folder, lessons } = all.find((c) => c.number === number);
+    const own = new Map(exam.questions.map((q) => [q.ref, q]));
+    const read = (i) =>
+      i.lesson
+        ? lessons
+            .find((l) => l.key.endsWith(`/${i.lesson}`))
+            .pack.questions.find((q) => q.ref === i.ref)
+        : own.get(i.ref);
+    slotsOf(exam).forEach((slot, n) => {
+      const only = slot.filter((i) => !inQuiz.has(face(read(i))));
+      assert.ok(only.length >= 2, `${folder} slot ${n + 1}: ${only.length}`);
+    });
+  }
+});
