@@ -50,6 +50,7 @@ const NAMES = {
   patterns: 'Patterns',
   percents: 'Percents',
   moves: 'Moves',
+  integers: 'Integers',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))

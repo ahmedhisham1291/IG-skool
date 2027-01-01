@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Highest common factors lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Highest common factors<small>Level 7, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers integers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The largest number that goes into both',
+          intro:
+            'List the factors of both numbers. The largest one in both lists is the highest common factor, the HCF.',
+          words: [
+            ['Factor of 20', 'it divides 20 with nothing left'],
+            ['Factor pair', '4 × 5 = 20'],
+            ['Common factor', 'it is in both lists'],
+            ['HCF', 'the largest common factor'],
+          ],
+          pair: [
+            {
+              q: 'Find all factor pairs of 28.',
+              n: 28,
+              ok: 'The factors of 28 are 1, 2, 4, 7, 14 and 28. After 4 × 7 the same pairs come back.',
+            },
+            {
+              q: 'Find all factor pairs of 36.',
+              n: 36,
+              ok: '6 × 6 is a pair too. So 36 has nine factors: 1, 2, 3, 4, 6, 9, 12, 18 and 36.',
+            },
+          ],
+          common: [
+            {
+              q: 'Which factors do 28 and 42 share?',
+              a: 28,
+              b: 42,
+              ok: '1, 2, 7 and 14. The HCF is 14.',
+            },
+            { q: 'Now 15 and 16.', a: 15, b: 16, ok: 'They share only 1, so the HCF is 1.' },
+          ],
+          work: [
+            {
+              q: 'Fill in the missing factors. Then find the HCF of 18 and 30.',
+              parts: ['18: 1, 2, 3, ', 6, ', 9, 18\n30: 1, 2, 3, 5, 6, ', 10, ', 15, 30\nHCF: ', 6],
+              why: [
+                [[6, 10, 3], '3 is in both lists, but there is a larger one.'],
+                [[6, 10, 90], 'That is a multiple. The HCF is a factor.'],
+                [[4, 10, 6], '4 does not go into 18.'],
+              ],
+              hint: '3 × 6 = 18 and 3 × 10 = 30.',
+              ok: '6 is the largest number in both lists.',
+            },
+            {
+              q: 'Divide both numbers by their HCF. What do you get?',
+              eq: '[[24/40]]',
+              parts: ['HCF: ', 8, '\nSimplest form: ', 3, { v: 5, low: 1 }],
+              why: [
+                [[4, 6, 10], '4 goes into both, but 8 is larger.'],
+                [[2, 12, 20], '2 goes into both, but 8 is larger.'],
+                [[8, 5, 3], 'The top stays the top.'],
+              ],
+              hint: 'The factors of 24 from the top: 24, 12, 8 …',
+              ok: 'With the HCF you need only one step.',
+            },
+          ],
+          practice: [
+            {
+              q: 'How many factors does 24 have?',
+              parts: [8, ''],
+              why: [
+                [[4], 'That is the number of pairs.'],
+                [[6], 'Did you find 1 × 24 and 3 × 8?'],
+                [[7], 'Count 24 itself too, and 1.'],
+              ],
+              hint: '1 × 24, 2 × 12, 3 × 8, 4 × 6.',
+              ok: '1, 2, 3, 4, 6, 8, 12 and 24.',
+            },
+            {
+              q: 'Find the HCF of 20 and 32.',
+              parts: [4, ''],
+              why: [
+                [[2], '2 goes into both, but 4 does too.'],
+                [[160], 'That is the LCM.'],
+                [[8], '8 does not go into 20.'],
+              ],
+              hint: 'The factors of 20 are 1, 2, 4, 5, 10 and 20.',
+              ok: '4 × 5 and 4 × 8.',
+            },
+            {
+              q: 'Find the HCF of 27 and 45.',
+              parts: [9, ''],
+              why: [
+                [[3], '3 goes into both, but 9 does too.'],
+                [[135], 'That is the LCM.'],
+              ],
+              hint: 'The factors of 27 are 1, 3, 9 and 27.',
+              ok: '9 × 3 and 9 × 5.',
+            },
+            {
+              q: 'Find the HCF of 13 and 39.',
+              parts: [13, ''],
+              why: [
+                [[1], '13 goes into 39.'],
+                [[39], '39 does not go into 13.'],
+                [[3], '3 does not go into 13.'],
+              ],
+              hint: 'Is 39 in the 13 times table?',
+              ok: '13 goes into itself and into 39.',
+            },
+            {
+              q: 'Find the HCF of 48 and 60.',
+              parts: [12, ''],
+              why: [
+                [[6], '6 goes into both, but 12 does too.'],
+                [[4], '4 goes into both, but there is a larger one.'],
+                [[240], 'That is the LCM.'],
+              ],
+              hint: 'Try the factors of 48 from the top: 48, 24, 16, 12.',
+              ok: '12 × 4 and 12 × 5.',
+            },
+            {
+              q: 'Tap every common factor of 30 and 45.',
+              cols: 3,
+              options: ['1', '2', '3', '5', '9', '15'],
+              a: ['1', '3', '5', '15'],
+              why: { 2: '2 does not go into 45.', 9: '9 does not go into 30.' },
+              hint: 'The HCF is 15.',
+              ok: 'They are the factors of 15.',
+            },
+            {
+              q: 'Which two numbers have the HCF 1?',
+              cols: 2,
+              options: ['8 and 15', '9 and 15', '14 and 21', '10 and 24'],
+              a: 0,
+              why: ['', '3 goes into both.', '7 goes into both.', '2 goes into both.'],
+              hint: 'Look for a number larger than 1 that goes into both.',
+              ok: 'The factors of 8 are 1, 2, 4, 8. Only 1 goes into 15.',
+            },
+            {
+              q: 'You have 36 apples and 54 dates. Every bag gets the same number of apples and the same number of dates. Nothing is left. What is the largest number of bags?',
+              parts: [18, ' bags'],
+              why: [
+                [[9], '9 bags work, but you can make more.'],
+                [[108], 'That is more bags than apples.'],
+                [[90], 'Do not add. The number of bags must go into both.'],
+              ],
+              hint: 'The HCF of 36 and 54.',
+              ok: '2 apples and 3 dates in each bag.',
+            },
+            {
+              q: 'Find the HCF of 24, 32 and 56.',
+              parts: [8, ''],
+              why: [
+                [[4], '4 goes into all three, but 8 does too.'],
+                [[2], '2 goes into all three, but 8 does too.'],
+                [[24], '24 does not go into 32.'],
+              ],
+              hint: 'Try the factors of 24 from the top: 24, 12, 8.',
+              ok: '8 × 3, 8 × 4 and 8 × 7.',
+            },
+            {
+              q: 'Salma finds the HCF of 16 and 24. She writes 48. How do you see at once that this is wrong?',
+              options: [
+                '48 is even',
+                '48 is not in the 24 times table',
+                'A factor of 16 cannot be larger than 16',
+                '16 and 24 have no common factor',
+              ],
+              a: 2,
+              why: ['An HCF can be even.', '2 × 24 = 48.', '', '2, 4 and 8 go into both.'],
+              hint: 'How large can a factor of 16 be?',
+              ok: 'She found the LCM. The HCF is 8.',
+            },
+          ],
+          end: 'You can find the HCF.',
+          how: [
+            'For every question',
+            'List the factors of the smaller number, in pairs.',
+            'Start with the largest.',
+            'Which one goes into the other number?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Integers.pictures,
+            steps: [
+              Integers.pairStep(
+                {
+                  id: 'pair',
+                  tab: 'Pairs',
+                  how: [
+                    'What to look for',
+                    'Try 1, 2, 3 in order.',
+                    'Each yes gives two factors.',
+                    'Stop when the pairs meet.',
+                  ],
+                },
+                DATA.pair,
+              ),
+              Integers.commonStep(
+                {
+                  id: 'common',
+                  tab: 'Compare',
+                  how: [
+                    'What to look for',
+                    'Is this factor in the other list too?',
+                    '1 is always in both.',
+                    'The largest one is the HCF.',
+                  ],
+                },
+                DATA.common,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'The HCF is never larger than the smaller number.',
+                  'It can be the smaller number itself.',
+                  'It can be 1.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

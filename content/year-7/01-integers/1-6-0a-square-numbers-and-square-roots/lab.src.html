@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Square numbers and square roots lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Square numbers and square roots<small>Level 7, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers integers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'From the side to the square, and back',
+          intro:
+            'A square with side 7 has 7 × 7 = 49 small squares. So 7^{2} = 49, and the square root of 49 is 7.',
+          words: [
+            ['7^{2}', '7 × 7 = 49, not 7 × 2'],
+            ['Square number', '1, 4, 9, 16, 25 …'],
+            ['√49', 'the number that gives 49 when you square it: 7'],
+            ['Undo', '√ goes back from the square to the side'],
+          ],
+          side: [
+            {
+              q: 'Make a square with 64 small squares.',
+              dim: 2,
+              want: 8,
+              from: 5,
+              ok: '8 × 8 = 64, so √64 = 8.',
+            },
+            {
+              q: 'Which side gives 121?',
+              dim: 2,
+              want: 11,
+              from: 8,
+              ok: '11 × 11 = 121, so √121 = 11.',
+            },
+            {
+              q: 'And which side gives 196?',
+              dim: 2,
+              want: 14,
+              from: 11,
+              ok: '14 × 14 = 196, so √196 = 14.',
+            },
+          ],
+          kind: [
+            {
+              q: 'What is each number?',
+              groups: ['Square number', 'Not a square number'],
+              items: [
+                ['81', 0, '9 × 9 = 81.'],
+                ['50', 1, '7 × 7 = 49 and 8 × 8 = 64.'],
+                ['144', 0, '12 × 12 = 144.'],
+                ['1', 0, '1 × 1 = 1.'],
+                ['200', 1, '14 × 14 = 196 and 15 × 15 = 225.'],
+              ],
+              ok: 'Look for the two squares around it.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out both.',
+              parts: ['13^{2} = ', 169, '\n√169 = ', 13],
+              why: [
+                [[26, 13], '13^{2} is 13 × 13, not 13 × 2.'],
+                [[169, 84.5], 'Find the side. Do not halve.'],
+              ],
+              hint: '13 × 10 + 13 × 3.',
+              ok: 'The root undoes the square.',
+            },
+            {
+              q: 'Work out both. Is it the same?',
+              parts: ['√81 + √144 = ', 21, '\n√(81 + 144) = ', 15],
+              why: [
+                [[21, 21], 'First add: 81 + 144 = 225.'],
+                [[225, 15], '√81 = 9 and √144 = 12.'],
+                [[15, 15], '9 + 12 is not 15.'],
+              ],
+              hint: '9 + 12, and √225.',
+              ok: 'No: first look where the root begins and ends.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work it out.',
+              eq: '9^{2}',
+              parts: [81, ''],
+              why: [
+                [[18], '9^{2} is 9 × 9, not 9 × 2.'],
+                [[11], '9^{2} is 9 × 9.'],
+              ],
+              hint: '9 × 9.',
+              ok: 'A square with side 9.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '√100',
+              parts: [10, ''],
+              why: [
+                [[50], 'Do not halve. Which side gives 100?'],
+                [[10000], 'That is 100^{2}. Go back to the side.'],
+              ],
+              hint: '? × ? = 100.',
+              ok: '10 × 10 = 100.',
+            },
+            {
+              q: 'The square has 36 small squares. Find its side. How many more small squares do you need for a square with side 7?',
+              pic: ['square', 6],
+              parts: ['Side: ', 6, '\nMore small squares: ', 13],
+              why: [
+                [[6, 1], 'The side grows by 1, but the square grows from 36 to 49.'],
+                [[6, 49], '49 is the whole new square. You have 36 already.'],
+                [[9, 13], '4 × 9 = 36, but a square is side × side.'],
+              ],
+              hint: '√36, then 7 × 7 − 36.',
+              ok: '6 × 6 = 36 and 49 − 36 = 13.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '15^{2}',
+              parts: [225, ''],
+              why: [
+                [[30], '15^{2} is 15 × 15, not 15 × 2.'],
+                [[125], '10 × 15 = 150, and 5 × 15 = 75.'],
+              ],
+              hint: '150 + 75.',
+              ok: '15 × 15 = 225.',
+            },
+            {
+              q: 'Between which two square numbers is 110?',
+              cols: 2,
+              options: ['81 and 100', '121 and 144', '100 and 121', '10 and 11'],
+              a: 2,
+              why: [
+                '110 is larger than 100.',
+                '110 is smaller than 121.',
+                '',
+                'These are the sides, not the squares.',
+              ],
+              hint: '10^{2} and 11^{2}.',
+              ok: 'So √110 is between 10 and 11.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '√49 + 5^{2}',
+              parts: [32, ''],
+              why: [
+                [[74], '√49 is 7, not 49.'],
+                [[17], '5^{2} is 25, not 10.'],
+                [[144], 'First 7, then 25. Then add.'],
+              ],
+              hint: '7 + 25.',
+              ok: '7 + 25 = 32.',
+            },
+            {
+              q: 'Find the missing number.',
+              eq: '√? = 12',
+              parts: ['? = ', 144],
+              why: [
+                [[24], 'Square it: 12 × 12.'],
+                [[6], 'The number under the root is larger than 12.'],
+              ],
+              hint: 'Go back: 12^{2}.',
+              ok: '√144 = 12.',
+            },
+            {
+              q: 'Write 29 as the sum of two square numbers.',
+              any: true,
+              parts: [4, ' + ', 25],
+              why: [
+                [[9, 20], '9 is a square number, but 20 is not.'],
+                [[2, 5], 'Square them: 2^{2} + 5^{2}.'],
+                [[14, 15], 'Use square numbers: 1, 4, 9, 16, 25.'],
+              ],
+              hint: '29 − 1, 29 − 4, 29 − 9 …',
+              ok: '2^{2} + 5^{2} = 4 + 25 = 29.',
+            },
+            {
+              q: 'How many square numbers are there from 1 to 80?',
+              parts: [8, ''],
+              why: [
+                [[9], '9 × 9 = 81. That is too large.'],
+                [[7], 'Did you count 1 and 64?'],
+                [[40], 'Count 1, 4, 9, 16 …'],
+              ],
+              hint: 'The largest one is 64.',
+              ok: '1, 4, 9, 16, 25, 36, 49 and 64.',
+            },
+            {
+              q: 'You double the side of a square from 3 to 6. What happens to the number of small squares?',
+              options: [
+                'It is 2 times as large',
+                'It is 3 more',
+                'It is 4 times as large',
+                'It is 6 times as large',
+              ],
+              a: 2,
+              why: [
+                '2 × 9 = 18, but 6 × 6 = 36.',
+                '36 is 27 more than 9.',
+                '',
+                '6 × 9 = 54, but 6 × 6 = 36.',
+              ],
+              hint: '3^{2} = 9 and 6^{2} = 36.',
+              ok: '4 × 9 = 36: twice as long and twice as high.',
+            },
+          ],
+          end: 'You can work with squares and square roots.',
+          how: [
+            'For every question',
+            '*n*^{2} is *n* × *n*.',
+            '√ asks for the side.',
+            'Know 1^{2} to 15^{2} by heart.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Integers.pictures,
+            steps: [
+              Integers.sideStep(
+                {
+                  id: 'side',
+                  tab: 'Build',
+                  how: [
+                    'What to look for',
+                    'Change the side.',
+                    'How many small squares are there?',
+                    'The side is the square root.',
+                  ],
+                },
+                DATA.side,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'kind',
+                  tab: 'Square or not',
+                  how: [
+                    'What to look for',
+                    'Is there a side that fits exactly?',
+                    'Try the two squares around it.',
+                    '1 is a square number.',
+                  ],
+                },
+                DATA.kind,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Square: times itself.',
+                  'Root: back to the side.',
+                  'Work out what is under the root first.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

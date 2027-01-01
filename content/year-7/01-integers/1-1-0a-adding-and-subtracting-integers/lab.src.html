@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Adding and subtracting integers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Adding and subtracting integers<small>Level 7, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers integers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Left or right on the number line?',
+          intro:
+            'Start at the first number. Then look at the sign and at the second number: they tell you which way to go.',
+          words: [
+            ['+ 4', 'go 4 right'],
+            ['− 4', 'go 4 left'],
+            ['+ (−4)', 'the same as − 4: go 4 left'],
+            ['− (−4)', 'the same as + 4: go 4 right'],
+          ],
+          walk: [
+            {
+              q: 'Walk to the answer.',
+              from: 3,
+              op: '+',
+              n: -8,
+              lo: -8,
+              hi: 6,
+              ok: '3 + (−8) is the same as 3 − 8 = −5.',
+            },
+            {
+              q: 'You start below zero. Which way now?',
+              from: -2,
+              op: '−',
+              n: 6,
+              lo: -10,
+              hi: 4,
+              ok: '−2 − 6 = −8: further left.',
+            },
+            {
+              q: 'Two minus signs. Which way now?',
+              from: -4,
+              op: '−',
+              n: -7,
+              lo: -7,
+              hi: 7,
+              ok: '−4 − (−7) is the same as −4 + 7 = 3.',
+            },
+          ],
+          way: [
+            {
+              q: 'Which way do you go from the first number?',
+              groups: ['Left', 'Right'],
+              items: [
+                ['6 + (−2)', 0, 'To add a negative number, go left.'],
+                ['6 − 9', 0, 'To subtract a positive number, go left.'],
+                ['−3 − (−5)', 1, 'To subtract a negative number, go right.'],
+                ['−7 + 4', 1, 'To add a positive number, go right.'],
+                ['0 − 1', 0, 'To subtract a positive number, go left.'],
+              ],
+              ok: 'One sign before the second number: + right, − left. Two signs side by side: different left, the same right.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work it out.',
+              eq: '−13 + 9',
+              neg: true,
+              parts: [-4, ''],
+              why: [
+                [[4], 'You do not get past zero.'],
+                [[-22], 'Go right, not left.'],
+                [[22], 'You start at −13, not at 13.'],
+              ],
+              hint: 'From −13 go 9 right.',
+              ok: '13 − 9 = 4, and you are still left of zero.',
+            },
+            {
+              q: 'First write it without the brackets.',
+              eq: '7 − (−6)',
+              neg: true,
+              parts: ['7 + ', 6, ' = ', 13],
+              why: [
+                [[-6, 1], '− (−6) becomes + 6.'],
+                [[6, 1], '7 + 6 is more than 7.'],
+              ],
+              hint: 'Minus and minus become plus.',
+              ok: 'To take away −6 is to add 6.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work it out.',
+              eq: '5 − 12',
+              neg: true,
+              parts: [-7, ''],
+              why: [
+                [[7], 'You start at 5 and go 12 left: below zero.'],
+                [[17], 'Go left, not right.'],
+              ],
+              hint: '5 steps to zero, then 7 more.',
+              ok: '5 − 12 = −7.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−15 + 6',
+              neg: true,
+              parts: [-9, ''],
+              why: [
+                [[9], 'You are still left of zero.'],
+                [[-21], 'Go right, not left.'],
+              ],
+              hint: 'From −15 go 6 right.',
+              ok: '15 − 6 = 9, below zero.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−8 − 5',
+              neg: true,
+              parts: [-13, ''],
+              why: [
+                [[-3], 'Go left, away from zero.'],
+                [[13], 'You start below zero and go further down.'],
+                [[3], 'You start at −8, not at 8.'],
+              ],
+              hint: 'From −8 go 5 left.',
+              ok: 'Further left: −13.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '4 + (−10)',
+              neg: true,
+              parts: [-6, ''],
+              why: [
+                [[14], '+ (−10) is the same as − 10.'],
+                [[6], 'You go past zero.'],
+                [[-14], 'You start at 4, not at −4.'],
+              ],
+              hint: '4 − 10.',
+              ok: '4 − 10 = −6.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−9 − (−9)',
+              neg: true,
+              parts: [0, ''],
+              why: [
+                [[-18], '− (−9) is the same as + 9.'],
+                [[18], 'You start at −9, not at 9.'],
+              ],
+              hint: '−9 + 9.',
+              ok: 'A number minus itself is 0.',
+            },
+            {
+              q: 'Tap every calculation with the same answer as 2 − 11.',
+              cols: 2,
+              options: ['2 + (−11)', '−11 + 2', '11 − 2', '2 − (−11)'],
+              a: ['2 + (−11)', '−11 + 2'],
+              why: { '11 − 2': 'That is 9, not −9.', '2 − (−11)': 'That is 2 + 11 = 13.' },
+              hint: '2 − 11 = −9.',
+              ok: 'You can change the order of an addition, but not of a subtraction.',
+            },
+            {
+              q: 'Find the missing number.',
+              eq: '−6 + ? = 8',
+              neg: true,
+              parts: ['? = ', 14],
+              why: [
+                [[2], 'From −6 to 0 is 6 steps, and then 8 more.'],
+                [[-14], 'You go right: a positive number.'],
+              ],
+              hint: 'How many steps from −6 to 8?',
+              ok: '6 + 8 = 14 steps.',
+            },
+            {
+              q: 'Find the missing number.',
+              eq: '3 − ? = 10',
+              neg: true,
+              parts: ['? = ', -7],
+              why: [
+                [[7], '3 − 7 = −4. You must go right.'],
+                [[13], '3 − 13 = −10.'],
+              ],
+              hint: 'The answer is larger than 3. What do you subtract then?',
+              ok: '3 − (−7) = 3 + 7 = 10.',
+            },
+            {
+              q: 'Go from left to right.',
+              eq: '−25 + 40 + (−30)',
+              neg: true,
+              parts: [-15, ''],
+              why: [
+                [[45], '+ (−30) is the same as − 30.'],
+                [[15], '15 − 30 is below zero.'],
+                [[-95], '+ 40 goes right.'],
+              ],
+              hint: '−25 + 40 = 15.',
+              ok: '15 − 30 = −15.',
+            },
+            {
+              q: 'Malak writes −6 − (−2) = −8. What is right?',
+              cols: 2,
+              options: ['−8', '8', '−4', '4'],
+              a: 2,
+              why: [
+                'She went left. − (−2) goes right.',
+                '−6 is below zero, and you move only 2 steps.',
+                '',
+                'You do not get past zero.',
+              ],
+              hint: '−6 + 2.',
+              ok: '− (−2) is + 2: 2 steps right.',
+            },
+          ],
+          end: 'You can add and subtract integers.',
+          how: [
+            'For every question',
+            'Start at the first number.',
+            'Two signs side by side? Make them one.',
+            'Plus goes right, minus goes left.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Integers.pictures,
+            steps: [
+              Integers.walkStep(
+                {
+                  id: 'walk',
+                  tab: 'Walk',
+                  how: [
+                    'What to look for',
+                    'The white dot is the start.',
+                    'Choose the direction.',
+                    'Count the steps.',
+                  ],
+                },
+                DATA.walk,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'way',
+                  tab: 'Which way',
+                  how: [
+                    'What to look for',
+                    'Look at the sign or signs before the second number.',
+                    'Two different signs: minus.',
+                    'Two signs the same: plus.',
+                  ],
+                },
+                DATA.way,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '+ (−6) becomes − 6.',
+                  '− (−6) becomes + 6.',
+                  'Left of zero: write the minus.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

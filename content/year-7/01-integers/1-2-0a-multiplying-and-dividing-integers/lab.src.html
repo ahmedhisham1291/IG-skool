@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Multiplying and dividing integers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Multiplying and dividing integers<small>Level 7, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers integers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Which sign does the answer have?',
+          intro:
+            'First multiply or divide as if there were no signs. Then find the sign: two signs the same give plus, two different signs give minus.',
+          words: [
+            ['3 × (−5)', 'different signs: −15'],
+            ['−3 × (−5)', 'two signs the same: 15'],
+            ['−15 ÷ 5', 'different signs: −3'],
+            ['−15 ÷ (−5)', 'two signs the same: 3'],
+          ],
+          down: [
+            {
+              q: 'The first number goes down by 1 each time. Find the next answers.',
+              top: 3,
+              low: -2,
+              by: 5,
+              ok: 'Below zero the answers are negative: −2 × 5 = −10.',
+            },
+            {
+              q: 'Now with −7. What happens below zero?',
+              top: 3,
+              low: -3,
+              by: -7,
+              ok: 'The answers go up by 7, past zero: −3 × (−7) = 21.',
+            },
+          ],
+          sign: [
+            {
+              q: 'Do not work it out. Which answer is it?',
+              groups: ['Positive', 'Negative', 'Zero'],
+              items: [
+                ['−7 × 8', 1, 'The signs are different.'],
+                ['−9 × (−3)', 0, 'The signs are the same.'],
+                ['40 ÷ (−8)', 1, 'The signs are different.'],
+                ['0 × (−6)', 2, 'Zero times any number is zero.'],
+                ['−27 ÷ (−9)', 0, 'The signs are the same.'],
+              ],
+              ok: 'The rule for × and for ÷ is the same.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out both.',
+              neg: true,
+              parts: ['−8 × 7 = ', -56, '\n−8 × (−7) = ', 56],
+              why: [
+                [[56, -56], 'It is the other way round.'],
+                [[-56, -56], 'In the second one the signs are the same.'],
+                [[-1, -15], 'Multiply, do not add.'],
+              ],
+              hint: '8 × 7 = 56. Then the signs.',
+              ok: 'The same numbers, another sign.',
+            },
+            {
+              q: 'One multiplication gives two divisions.',
+              eq: '−6 × 9 = −54',
+              neg: true,
+              parts: ['−54 ÷ 9 = ', -6, '\n−54 ÷ (−6) = ', 9],
+              why: [
+                [[6, 9], 'In the first one the signs are different.'],
+                [[-6, -9], 'In the second one the signs are the same.'],
+                [[9, -6], 'Divide by 9 first: which number is left?'],
+              ],
+              hint: 'Cover one number and find it.',
+              ok: 'Check: −6 × 9 = −54.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work it out.',
+              eq: '12 × (−3)',
+              neg: true,
+              parts: [-36, ''],
+              why: [
+                [[36], 'The signs are different.'],
+                [[9], 'Multiply, do not add.'],
+              ],
+              hint: '12 × 3 = 36.',
+              ok: 'Different signs: negative.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−11 × (−6)',
+              neg: true,
+              parts: [66, ''],
+              why: [
+                [[-66], 'The signs are the same.'],
+                [[-17], 'Multiply, do not add.'],
+              ],
+              hint: '11 × 6 = 66.',
+              ok: 'Two signs the same: positive.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−72 ÷ 8',
+              neg: true,
+              parts: [-9, ''],
+              why: [
+                [[9], 'The signs are different.'],
+                [[-64], 'Divide, do not add.'],
+              ],
+              hint: '72 ÷ 8 = 9.',
+              ok: 'Different signs: negative.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−45 ÷ (−15)',
+              neg: true,
+              parts: [3, ''],
+              why: [
+                [[-3], 'The signs are the same.'],
+                [[-60], 'Divide, do not add.'],
+              ],
+              hint: '45 ÷ 15 = 3.',
+              ok: '−15 goes into −45 three times.',
+            },
+            {
+              q: 'Find the missing number.',
+              eq: '? × (−7) = 42',
+              neg: true,
+              parts: ['? = ', -6],
+              why: [
+                [[6], '6 × (−7) = −42.'],
+                [[49], 'Divide 42 by −7.'],
+              ],
+              hint: 'The answer is positive, so the signs are the same.',
+              ok: '−6 × (−7) = 42.',
+            },
+            {
+              q: 'Find the missing number.',
+              eq: '−80 ÷ ? = 10',
+              neg: true,
+              parts: ['? = ', -8],
+              why: [
+                [[8], '−80 ÷ 8 = −10.'],
+                [[-90], 'What times 10 makes −80?'],
+              ],
+              hint: '−80 and ? have the same sign.',
+              ok: '−80 ÷ (−8) = 10.',
+            },
+            {
+              q: 'Tap every calculation with the answer −32.',
+              cols: 2,
+              options: ['−4 × 8', '−64 ÷ 2', '−2 × (−16)', '96 ÷ (−3)'],
+              a: ['−4 × 8', '−64 ÷ 2', '96 ÷ (−3)'],
+              why: { '−2 × (−16)': 'The signs are the same: 32.' },
+              hint: 'The signs must be different.',
+              ok: 'All three have different signs.',
+            },
+            {
+              q: 'Go from left to right.',
+              eq: '−2 × 5 × (−4)',
+              neg: true,
+              parts: [40, ''],
+              why: [
+                [[-40], '−10 × (−4): the signs are the same.'],
+                [[-14], 'Multiply −10 by −4, do not add.'],
+              ],
+              hint: '−2 × 5 = −10.',
+              ok: '−10 × (−4) = 40.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−60 ÷ 5 × (−2)',
+              neg: true,
+              parts: [24, ''],
+              why: [
+                [[-24], '−12 × (−2) has two signs the same.'],
+                [[6], 'Go from left to right: first ÷ 5, then × (−2).'],
+              ],
+              hint: '−60 ÷ 5 = −12.',
+              ok: '−12 × (−2) = 24.',
+            },
+            {
+              q: 'Karim says: "Two minus signs always give plus." He writes −5 + (−3) = 8. What is the right answer?',
+              cols: 2,
+              options: ['8', '−8', '−2', '2'],
+              a: 1,
+              why: [
+                'You start at −5 and go 3 left. That is not above zero.',
+                '',
+                '−5 + 3 = −2, but here you add −3.',
+                'You start at −5 and go left, not right.',
+              ],
+              hint: 'Is this a multiplication? Use the number line.',
+              ok: '−5 + (−3) = −5 − 3 = −8. His rule works for × and ÷, not for this addition.',
+            },
+          ],
+          end: 'You can multiply and divide integers.',
+          how: [
+            'For every question',
+            'Work it out without the signs.',
+            'Two signs the same: positive.',
+            'Different signs: negative.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Integers.pictures,
+            steps: [
+              Integers.downStep(
+                {
+                  id: 'down',
+                  tab: 'Pattern',
+                  how: [
+                    'What to look for',
+                    'How much does the answer change?',
+                    'Go on in the same way.',
+                    'Watch what happens at zero.',
+                  ],
+                },
+                DATA.down,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'sign',
+                  tab: 'Sign',
+                  how: [
+                    'What to look for',
+                    'Look only at the signs.',
+                    'The same: positive.',
+                    'Is one number zero?',
+                  ],
+                },
+                DATA.sign,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '× and ÷ have the same rule.',
+                  'Check a division with a multiplication.',
+                  'For + and − use the number line.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

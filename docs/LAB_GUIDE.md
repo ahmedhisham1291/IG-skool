@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16 and of
-Level 9 chapters 1 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Level 9 chapters 1 to 15 were made with it, and since January 2027 Level 7, chapter by chapter (chapter 1 so far). The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions on the lesson's
@@ -159,6 +159,7 @@ write a space: `24 000`.
 | `with powers algebra sequences patterns` | `Patterns.nextStep`, `.buildStep`, `.seekStep`, `.matchStep` | the next terms one by one, patterns of matches and dots that grow, "is this number a term?" on a line, a function that fits a table of pairs; picture `grow`; it keeps the pictures of the sequences part |
 | `with powers changes percents` | `Percents.pieceStep`, `.riseStep`, `.shiftStep` | a percentage built from easy pieces, an increase or a decrease on a bar, a change until it is the percentage asked for |
 | `with powers plane moves` | `Moves.putStep`, `.halfStep` | the image of a shape, corner by corner, for every transformation of the grid part (the reason for a wrong place comes by itself); the middle of a line, or its other end |
+| `with powers integers` | `Integers.walkStep`, `.downStep`, `.meetStep`, `.pairStep`, `.commonStep`, `.testStep`, `.sideStep` | a walk on the number line for + and −, products that go down past zero, two lists of multiples that meet, factor pairs in order, the factors two numbers share, divisibility tests, a square or a cube that grows; pictures `square`, `cube` |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of
