@@ -13,15 +13,20 @@ const value = (text) => {
 const hand = {
   'work 1': [-13 + 9],
   'work 2': [6, 7 - -6],
+  'work 3': [60, -40 + 60],
+  'work 4': (o) => {
+    const row = [-2, 6, Number(o.replace('−', '-'))].sort((a, b) => a - b);
+    return row[1] - row[0] === row[2] - row[1];
+  },
   'practice 1': [5 - 12],
   'practice 2': [-15 + 6],
   'practice 3': [-8 - 5],
-  'practice 4': [4 + -10],
+  'practice 4': [-3 - 6],
   'practice 5': [-9 - -9],
   'practice 6': (o) => value(o) === 2 - 11,
-  'practice 7': [8 - -6],
+  'practice 7': [-12 + 5],
   'practice 8': [3 - 10],
-  'practice 9': [-25 + 40 + -30],
+  'practice 9': [-38 + 45 + 38],
   'practice 10': '−4',
 };
 

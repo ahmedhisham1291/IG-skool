@@ -13,6 +13,8 @@ const value = (text) => {
 const hand = {
   'work 1': [-8 * 7, -8 * -7],
   'work 2': [-54 / 9, -54 / -6],
+  'work 3': [3 + -9, -4 * (3 + -9)],
+  'work 4': [Math.round(6.1), Math.round(-4.8) * Math.round(6.1)],
   'practice 1': [12 * -3],
   'practice 2': [-11 * -6],
   'practice 3': [-72 / 8],
@@ -20,8 +22,8 @@ const hand = {
   'practice 5': [42 / -7],
   'practice 6': [-80 / 10],
   'practice 7': (o) => value(o) === -32,
-  'practice 8': [-2 * 5 * -4],
-  'practice 9': [(-60 / 5) * -2],
+  'practice 8': [Math.max((-3 + 2) * 6, (-3 + 6) * 2, (2 + 6) * -3)],
+  'practice 9': [7, 4 - 7],
   'practice 10': '−8',
 };
 
@@ -33,5 +35,5 @@ test('every answer of the lab is right', () => {
   }
   for (const [text, group] of data.sign[0].items)
     assert.equal(group, value(text) > 0 ? 0 : value(text) < 0 ? 1 : 2, text);
-  assert.equal(-5 + -3, -8);
+  assert.ok(-5 + -3 === -8 && 7 * -3 === -21);
 });

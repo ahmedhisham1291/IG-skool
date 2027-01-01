@@ -2,20 +2,21 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
+import { checkLab, factors } from '../../../../tooling/labs/plain-check.mjs';
 
 const hand = {
   'work 1': [13 ** 2, Math.sqrt(169)],
   'work 2': [Math.sqrt(81) + Math.sqrt(144), Math.sqrt(81 + 144)],
+  'work 3': [22 ** 2 - 21 ** 2, 22 ** 2],
   'practice 1': [9 ** 2],
-  'practice 2': [Math.sqrt(100)],
+  'practice 2': [Math.round(Math.sqrt(60))],
   'practice 3': (q) => [q.pic[1], 7 ** 2 - q.pic[1] ** 2],
-  'practice 4': [15 ** 2],
+  'practice 4': [12 ** 2],
   'practice 5': '100 and 121',
   'practice 6': [Math.sqrt(49) + 5 ** 2],
-  'practice 7': [12 ** 2],
+  'practice 7': [5, 10, 15, 20].map((x) => x ** 2).filter((n) => n > 200 && n < 300),
   'practice 8': [2 ** 2, 5 ** 2],
-  'practice 9': [Math.floor(Math.sqrt(80))],
+  'practice 9': (o) => factors(Number(o)).length % 2 === 1,
   'practice 10': 'It is 4 times as large',
 };
 

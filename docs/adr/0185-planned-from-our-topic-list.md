@@ -1,6 +1,6 @@
 # 0185 New content is planned from our own topic list
 
-- Status: accepted
+- Status: accepted; for labs replaced by [0190](0190-labs-planned-with-the-books.md)
 - Date: 2026-12-31
 - Work item: W512
 - Replaces for new content: the workbook rule of 0156, and "Match the book" in the content brief
