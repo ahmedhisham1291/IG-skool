@@ -1272,6 +1272,126 @@
       "answer_key": {
         "correct": "a"
       }
+    },
+    {
+      "ref": "bank-t365-1",
+      "stem_md": "Nour asks the first $50$ students who come into school. What is one advantage of this method?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She only has to stand at the door, so it is quick. Students who come later have no chance, so it is not random.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every student has the same chance"
+        },
+        {
+          "id": "b",
+          "text_md": "It gives a larger sample than any other method"
+        },
+        {
+          "id": "c",
+          "text_md": "It is quick and easy"
+        },
+        {
+          "id": "d",
+          "text_md": "It includes students who come late"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t365-2",
+      "stem_md": "Ali puts the names of all the students in a box and takes out $30$ without looking. What is one advantage of this method?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every name can come out with the same chance, so the sample is random. He needs all the names first, and the numbers of boys and girls can differ.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every student has the same chance"
+        },
+        {
+          "id": "b",
+          "text_md": "It needs no list of names"
+        },
+        {
+          "id": "c",
+          "text_md": "He can choose his friends"
+        },
+        {
+          "id": "d",
+          "text_md": "It always has equal numbers of boys and girls"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t365-3",
+      "stem_md": "Hana asks only the students of her own class about the school canteen. What is one problem with this method?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Students of one class are about the same age and may like the same things. The sample does not stand for the whole school.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Her class is the whole school"
+        },
+        {
+          "id": "b",
+          "text_md": "It takes too long"
+        },
+        {
+          "id": "c",
+          "text_md": "Other classes may have different opinions"
+        },
+        {
+          "id": "d",
+          "text_md": "The answers are not data"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t365-4",
+      "stem_md": "Samir stands outside a gym and asks people how often they exercise. What is one problem with this method?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The place makes the sample biased: people who never exercise are not there. Asking more people at the same place does not help.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The answers are all words"
+        },
+        {
+          "id": "b",
+          "text_md": "People at a gym exercise more than most people"
+        },
+        {
+          "id": "c",
+          "text_md": "He asks too many people"
+        },
+        {
+          "id": "d",
+          "text_md": "The question has no answer"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
@@ -1298,152 +1418,172 @@
         "slot": 1
       },
       {
-        "ref": "q04-random-meaning",
+        "ref": "bank-t365-1",
         "marks": 1,
         "slot": 2
+      },
+      {
+        "ref": "bank-t365-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t365-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t365-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "q04-random-meaning",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "cs01-random-spot",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "cs02-random-not",
         "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "cs24-three-ways-photos",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "cs25-three-ways-tests",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "cs26-three-ways-shells",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "q05-names-in-box",
-        "marks": 1,
         "slot": 3
-      },
-      {
-        "ref": "cs27-stops-random",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "cs28-random-school",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "cs03-adv-first-museum",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "cs04-adv-first-page",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "cs05-adv-first-friends",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "cs06-dis-first-park",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "cs07-dis-first-pages",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "cs08-dis-one-day",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "cs09-adv-random-times",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "cs10-adv-each-class",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "cs11-adv-each-shelf",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "cs12-dis-random-times",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "cs13-dis-each-class",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "cs14-dis-age-groups",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "cs15-factor-park",
-        "marks": 1,
-        "slot": 8
-      },
-      {
-        "ref": "cs16-factor-bus",
-        "marks": 1,
-        "slot": 8
-      },
-      {
-        "ref": "cs17-factor-heat",
-        "marks": 1,
-        "slot": 8
-      },
-      {
-        "ref": "cs18-account-men-women",
-        "marks": 1,
-        "slot": 9
-      },
-      {
-        "ref": "cs19-account-ages",
-        "marks": 1,
-        "slot": 9
-      },
-      {
-        "ref": "cs20-account-times",
-        "marks": 1,
-        "slot": 9
       },
       {
         "ref": "cs21-better-app",
         "marks": 1,
-        "slot": 10
+        "slot": 3
       },
       {
         "ref": "cs22-better-street",
         "marks": 1,
-        "slot": 10
+        "slot": 3
       },
       {
         "ref": "cs23-better-school",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "q05-names-in-box",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cs27-stops-random",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cs28-random-school",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cs24-three-ways-photos",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cs25-three-ways-tests",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cs26-three-ways-shells",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cs03-adv-first-museum",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "cs04-adv-first-page",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "cs05-adv-first-friends",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "cs06-dis-first-park",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cs07-dis-first-pages",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cs08-dis-one-day",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cs09-adv-random-times",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cs10-adv-each-class",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cs11-adv-each-shelf",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cs12-dis-random-times",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cs13-dis-each-class",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cs14-dis-age-groups",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cs15-factor-park",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cs16-factor-bus",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cs17-factor-heat",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cs18-account-men-women",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "cs19-account-ages",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "cs20-account-times",
         "marks": 1,
         "slot": 10
       }

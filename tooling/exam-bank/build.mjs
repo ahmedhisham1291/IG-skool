@@ -50,6 +50,8 @@ const TAUGHT_IN = {
   t174: '11:11-2-0c', // a conversion graph
   t190: '8:8-2-0d', // the perimeter of a semicircle
   t308: '5:5-1-0a', // vertically opposite angles
+  t365: '6:6-2-0b', // the good and bad sides of a sample; 6.2d is withdrawn
+  t367: '16:16-1-0b', // classes of measured data; 6.1d is withdrawn
 };
 /** The content key of the lesson that teaches a template. */
 export const lessonOf = (t) => lessonKey(TAUGHT_IN[t.id] ?? t.lesson);

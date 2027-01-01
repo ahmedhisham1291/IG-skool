@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { build } from '../exam-bank/build.mjs';
 import { bankKinds, filled, isBank, lessonPacks, missing } from './fill.mjs';
 import { share } from './slots.mjs';
 
@@ -34,5 +35,15 @@ test('adding the bank keeps the old questions, and adding it twice changes nothi
     assert.deepEqual(again.questions.slice(0, own.length), own, key);
     const refs = (p) => p.quiz.questions.map((i) => i.ref).sort();
     assert.deepEqual(refs(again), refs(pack), key);
+  }
+});
+
+test('every link of a training exam goes to a lesson that kids can have', async () => {
+  const lessons = new Map(packs.map((p) => [p.key, p.pack.lesson]));
+  const links = (await build()).flatMap((exam) => exam.items);
+  assert.equal(links.length, 1196);
+  for (const { ref, teaches } of links) {
+    assert.ok(lessons.has(teaches), `${ref}: no lesson ${teaches}`);
+    assert.equal(lessons.get(teaches).withdrawn, undefined, `${ref}: ${teaches} is withdrawn`);
   }
 });

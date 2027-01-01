@@ -819,137 +819,309 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-2", "multi-step", "frequency tables", "frequency diagrams"]
+    },
+    {
+      "ref": "bank-t367-1",
+      "stem_md": "A table groups the lengths of leaves, $l$ cm, in the classes $l < 10$, $10 < l < 20$, $20 < l < 30$ and $l > 30$.\n\nWhat is wrong with the classes?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The classes leave out $10$, $20$ and $30$ exactly. With $10 \\le l < 20$ and $20 \\le l < 30$ every length has one class.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There are too many classes"
+        },
+        {
+          "id": "b",
+          "text_md": "A leaf of $35$ cm has no class"
+        },
+        {
+          "id": "c",
+          "text_md": "A leaf of $15$ cm is in two classes"
+        },
+        {
+          "id": "d",
+          "text_md": "A leaf of exactly $20$ cm has no class"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t367-2",
+      "stem_md": "A table groups masses, $m$ kg, in the classes $0 \\le m \\le 5$, $5 \\le m \\le 10$ and $10 \\le m \\le 15$.\n\nWhat is wrong with the classes?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$5$ belongs to the first and to the second class. With $0 \\le m < 5$ and $5 \\le m < 10$ every mass has one class.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A mass of $12$ kg is in two classes"
+        },
+        {
+          "id": "b",
+          "text_md": "The classes are not equally wide"
+        },
+        {
+          "id": "c",
+          "text_md": "A mass of $7$ kg has no class"
+        },
+        {
+          "id": "d",
+          "text_md": "A mass of exactly $5$ kg is in two classes"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t367-3",
+      "stem_md": "Test marks go from $45$ to $74$. A table groups them in the classes $20$ to $39$, $40$ to $59$, $60$ to $79$ and $80$ to $99$.\n\nWhy are the classes not a good choice?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "All the marks are in only two classes. Smaller classes, such as $45$ to $49$ and $50$ to $54$, show how the marks are spread.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A mark of $59$ is in two classes"
+        },
+        {
+          "id": "b",
+          "text_md": "A mark of $50$ has no class"
+        },
+        {
+          "id": "c",
+          "text_md": "Two classes are empty, so the table shows little"
+        },
+        {
+          "id": "d",
+          "text_md": "The classes are not equally wide"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t367-4",
+      "stem_md": "A table groups times, $t$ minutes, in the classes $0 \\le t < 10$, $10 \\le t < 20$ and $25 \\le t < 35$.\n\nWhat is wrong with the classes?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There is a gap between $20$ and $25$. Every possible time must have exactly one class.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A time of $30$ minutes has no class"
+        },
+        {
+          "id": "b",
+          "text_md": "A time of $10$ minutes is in two classes"
+        },
+        {
+          "id": "c",
+          "text_md": "The first class is too wide"
+        },
+        {
+          "id": "d",
+          "text_md": "A time of $22$ minutes has no class"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Frequency diagrams: measured data: quiz",
     "questions": [
       {
-        "ref": "rd28-bars-touch",
+        "ref": "bank-t367-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t367-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t367-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t367-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "rd28-bars-touch",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "fd00-gaps-heights",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "fm01-touch-why",
-        "slot": 1
-      },
-      {
-        "ref": "fd03-more-screen",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "fd04-more-bus",
-        "slot": 2
-      },
-      {
-        "ref": "fm02-more-homework",
-        "slot": 2
-      },
-      {
-        "ref": "fd05-total-padel",
-        "slot": 3
-      },
-      {
-        "ref": "fd06-total-level",
-        "slot": 3
-      },
-      {
-        "ref": "fm03-total-melons",
-        "slot": 3
-      },
-      {
-        "ref": "fm07-sign-in",
-        "slot": 4
-      },
-      {
-        "ref": "fm08-sign-low",
-        "slot": 4
-      },
-      {
-        "ref": "fm09-sign-words",
-        "slot": 4
-      },
-      {
-        "ref": "fd08-class-speed",
-        "slot": 5
-      },
-      {
-        "ref": "fd09-class-age",
-        "slot": 5
-      },
-      {
-        "ref": "fd10-class-height",
-        "slot": 5
-      },
-      {
-        "ref": "fd15-tally-bus",
-        "slot": 6
-      },
-      {
-        "ref": "fd16-tally-bags",
-        "slot": 6
-      },
-      {
-        "ref": "fm04-tally-boil",
-        "slot": 6
-      },
-      {
-        "ref": "fd18-classes-continuous",
-        "slot": 7
-      },
-      {
-        "ref": "fd19-classes-mass",
-        "slot": 7
-      },
-      {
-        "ref": "fm05-crack",
-        "slot": 7
-      },
-      {
-        "ref": "fd11-over-limit",
-        "slot": 8
-      },
-      {
-        "ref": "fd12-at-least-height",
-        "slot": 8
-      },
-      {
-        "ref": "fd13-under-sprint",
-        "slot": 8
-      },
-      {
-        "ref": "x16-fd-battery",
-        "slot": 8
-      },
-      {
-        "ref": "x16-fd-padel-ages",
-        "slot": 8
       },
       {
         "ref": "fd20-mistake-slowest",
-        "slot": 9
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "fd22-mistake-fastest",
-        "slot": 9
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "fm06-exact-lightest",
-        "slot": 9
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "fd03-more-screen",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "fd04-more-bus",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "fm02-more-homework",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "fm10-compare-bus",
-        "slot": 10
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "fm11-percent-tall",
-        "slot": 10
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "fm12-compare-sleep",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "fd05-total-padel",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "fd06-total-level",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "fm03-total-melons",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "fm07-sign-in",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fm08-sign-low",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fm09-sign-words",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fd08-class-speed",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "fd09-class-age",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "fd10-class-height",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "fd15-tally-bus",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fd16-tally-bags",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fm04-tally-boil",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fd18-classes-continuous",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "fd19-classes-mass",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "fm05-crack",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "fd11-over-limit",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fd12-at-least-height",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fd13-under-sprint",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "x16-fd-battery",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "x16-fd-padel-ages",
+        "marks": 2,
         "slot": 10
       }
     ]
