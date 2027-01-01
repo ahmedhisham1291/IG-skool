@@ -1,6 +1,6 @@
 // Level 9, chapters 5, 6 and 12: angles, statistics and probability.
 import { R, fr, frac } from '../../exam-bank/lib.mjs';
-import { DEG_UNITS } from '../figures.mjs';
+import { bars, DEG_UNITS } from '../figures.mjs';
 import { lesson, mc, num } from '../template.mjs';
 
 const r = String.raw;
@@ -947,13 +947,6 @@ num(
   ],
 );
 
-const bars = (title, cats, values, min, max, step, label) => ({
-  kind: 'bars',
-  title,
-  categories: cats,
-  y: { min, max, step, label, ...(min > 0 ? { zigzag: false } : {}) },
-  series: [{ values }],
-});
 lesson('106:6-2-0d');
 mc(
   1,

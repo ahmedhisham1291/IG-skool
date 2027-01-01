@@ -86,3 +86,10 @@ export const interval = (min, max, from, to) => {
     reads: true,
   };
 };
+export const bars = (title, cats, values, min, max, step, label) => ({
+  kind: 'bars',
+  title,
+  categories: cats,
+  y: { min, max, step, label, ...(min > 0 ? { zigzag: false } : {}) },
+  series: [{ values }],
+});

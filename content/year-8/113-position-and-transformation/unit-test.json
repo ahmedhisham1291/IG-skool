@@ -4,342 +4,2368 @@
   "title": "Chapter 13: Position and transformation exam",
   "time_limit_s": 2700,
   "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "bank-t205-1",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $250^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$250 - 180 = 70$, written with three figures: $070^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 250,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
+      "ref": "bank-t205-2",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $235^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$235 - 180 = 55$, written with three figures: $055^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 235,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
+      "ref": "bank-t205-3",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $198^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$198 - 180 = 18$, written with three figures: $018^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 198,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
+      "ref": "bank-t205-4",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $214^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$214 - 180 = 34$, written with three figures: $034^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 34,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 214,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
+      "ref": "bank-t198-1",
+      "stem_md": "Triangle $Q$ is the image of triangle $P$.\n\nWhich transformation takes $P$ to $Q$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The triangle has turned, and it has not been turned over, so this is a rotation.\n\nFollow one corner: $(2, 1)$ goes to $(-1, 2)$. That is a quarter turn to the left about the origin.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [5, 1],
+              [2, 3]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [-1, 2],
+              [-1, 5],
+              [-3, 2]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "rotation",
+        "of": "P",
+        "to": "Q",
+        "centre": [0, 0],
+        "angle": 90
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t198-2",
+      "stem_md": "Triangle $Q$ is the image of triangle $P$.\n\nWhich transformation takes $P$ to $Q$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The triangle has turned, and it has not been turned over, so this is a rotation.\n\nFollow one corner: $(3, 2)$ goes to $(-2, 3)$. That is a quarter turn to the left about the origin.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [3, 2],
+              [6, 2],
+              [3, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [-2, 3],
+              [-2, 6],
+              [-4, 3]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "rotation",
+        "of": "P",
+        "to": "Q",
+        "centre": [0, 0],
+        "angle": 90
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise about $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t198-3",
+      "stem_md": "Triangle $Q$ is the image of triangle $P$.\n\nWhich transformation takes $P$ to $Q$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The triangle has turned, and it has not been turned over, so this is a rotation.\n\nFollow one corner: $(1, 3)$ goes to $(-3, 1)$. That is a quarter turn to the left about the origin.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 3],
+              [4, 3],
+              [1, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [-3, 1],
+              [-3, 4],
+              [-5, 1]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "rotation",
+        "of": "P",
+        "to": "Q",
+        "centre": [0, 0],
+        "angle": 90
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise about $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t198-4",
+      "stem_md": "Triangle $Q$ is the image of triangle $P$.\n\nWhich transformation takes $P$ to $Q$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The triangle has turned, and it has not been turned over, so this is a rotation.\n\nFollow one corner: $(2, 2)$ goes to $(-2, 2)$. That is a quarter turn to the left about the origin.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 2],
+              [5, 2],
+              [2, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [-2, 2],
+              [-2, 5],
+              [-4, 2]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "rotation",
+        "of": "P",
+        "to": "Q",
+        "centre": [0, 0],
+        "angle": 90
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t350-1",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(12, 4)$. The point $B(x, 1)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$B$ is $\\frac{1}{4}$ of the way up from $A$ to $C$, so it is also $\\frac{1}{4}$ of the way across.\n\n$\\frac{1}{4} \\times 12 = 3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t350-2",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(20, 5)$. The point $B(x, 2)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$B$ is $\\frac{2}{5}$ of the way up from $A$ to $C$, so it is also $\\frac{2}{5}$ of the way across.\n\n$\\frac{2}{5} \\times 20 = 8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t350-3",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(18, 6)$. The point $B(x, 5)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$B$ is $\\frac{5}{6}$ of the way up from $A$ to $C$, so it is also $\\frac{5}{6}$ of the way across.\n\n$\\frac{5}{6} \\times 18 = 15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t350-4",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(14, 7)$. The point $B(x, 3)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$B$ is $\\frac{3}{7}$ of the way up from $A$ to $C$, so it is also $\\frac{3}{7}$ of the way across.\n\n$\\frac{3}{7} \\times 14 = 6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t196-1",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -3 \\\\ 7 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$2 + (-3) = -1$ across and $1 + (7) = 8$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ -6 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 1 \\\\ -8 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -1 \\\\ 8 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t196-2",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 1 \\\\ 5 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$4 + (1) = 5$ across and $-2 + (5) = 3$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ -1 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ -7 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t196-3",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} -5 \\\\ 3 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$-5 + (2) = -3$ across and $3 + (-8) = -5$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -13 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -7 \\\\ 11 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ -5 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t196-4",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 6 \\\\ 1 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -9 \\\\ -4 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$6 + (-9) = -3$ across and $1 + (-4) = -3$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 15 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t197-1",
+      "stem_md": "A triangle is changed by a reflection, then a translation.\n\nWhich statement about the image is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Reflections, rotations and translations move a shape or turn it over. They do not change its lengths or its angles, so the image has the same size and shape.\n\nOnly an enlargement changes the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is always congruent to the first triangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Its angles are different"
+        },
+        {
+          "id": "c",
+          "text_md": "It is larger than the first triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "Its sides are shorter"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t197-2",
+      "stem_md": "A triangle is changed by a rotation, then a reflection.\n\nWhich statement about the image is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Reflections, rotations and translations move a shape or turn it over. They do not change its lengths or its angles, so the image has the same size and shape.\n\nOnly an enlargement changes the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Its angles are different"
+        },
+        {
+          "id": "b",
+          "text_md": "It is larger than the first triangle"
+        },
+        {
+          "id": "c",
+          "text_md": "It is always congruent to the first triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "Its sides are shorter"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t197-3",
+      "stem_md": "A triangle is changed by a translation, then a rotation.\n\nWhich statement about the image is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Reflections, rotations and translations move a shape or turn it over. They do not change its lengths or its angles, so the image has the same size and shape.\n\nOnly an enlargement changes the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is larger than the first triangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Its sides are shorter"
+        },
+        {
+          "id": "c",
+          "text_md": "It is always congruent to the first triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "Its angles are different"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t197-4",
+      "stem_md": "A triangle is changed by two reflections, one after the other.\n\nWhich statement about the image is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Reflections, rotations and translations move a shape or turn it over. They do not change its lengths or its angles, so the image has the same size and shape.\n\nOnly an enlargement changes the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Its sides are shorter"
+        },
+        {
+          "id": "b",
+          "text_md": "Its angles are different"
+        },
+        {
+          "id": "c",
+          "text_md": "It is always congruent to the first triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "It is larger than the first triangle"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t199-1",
+      "stem_md": "A rectangle has an area of $2$ m². It is enlarged, and the image has an area of $72$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$72 \\div 2 = 36$, so the scale factor is $\\sqrt{36} = 6$. $36$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t199-2",
+      "stem_md": "A rectangle has an area of $5$ m². It is enlarged, and the image has an area of $80$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$80 \\div 5 = 16$, so the scale factor is $\\sqrt{16} = 4$. $16$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t199-3",
+      "stem_md": "A rectangle has an area of $3$ m². It is enlarged, and the image has an area of $147$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$147 \\div 3 = 49$, so the scale factor is $\\sqrt{49} = 7$. $49$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t199-4",
+      "stem_md": "A rectangle has an area of $4$ m². It is enlarged, and the image has an area of $100$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$100 \\div 4 = 25$, so the scale factor is $\\sqrt{25} = 5$. $25$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t202-1",
+      "stem_md": "A square has a perimeter of $8$ cm. It is enlarged so that the image has a perimeter of $88$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$88 \\div 8 = 11$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t202-2",
+      "stem_md": "A square has a perimeter of $12$ cm. It is enlarged so that the image has a perimeter of $60$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$60 \\div 12 = 5$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t202-3",
+      "stem_md": "A square has a perimeter of $20$ cm. It is enlarged so that the image has a perimeter of $140$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$140 \\div 20 = 7$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t202-4",
+      "stem_md": "A square has a perimeter of $16$ cm. It is enlarged so that the image has a perimeter of $48$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$48 \\div 16 = 3$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t203-1",
+      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(5, 4)$. One corner of the shape is the point $(7, 5)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the step from the centre to the corner: $2$ across and $1$ up.\n\nMultiply it by $3$: $6$ across and $3$ up.\n\nStart again from the centre: $(11, 7)$. Count from the centre, not from the corner.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(11, 7)"]
+      }
+    },
+    {
+      "ref": "bank-t203-2",
+      "stem_md": "A shape is enlarged by scale factor $2$ with centre $(3, 2)$. One corner of the shape is the point $(5, 3)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the step from the centre to the corner: $2$ across and $1$ up.\n\nMultiply it by $2$: $4$ across and $2$ up.\n\nStart again from the centre: $(7, 4)$. Count from the centre, not from the corner.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, 4)"]
+      }
+    },
+    {
+      "ref": "bank-t203-3",
+      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(4, 6)$. One corner of the shape is the point $(3, 8)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the step from the centre to the corner: $-1$ across and $2$ up.\n\nMultiply it by $3$: $-3$ across and $6$ up.\n\nStart again from the centre: $(1, 12)$. Count from the centre, not from the corner.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 12)"]
+      }
+    },
+    {
+      "ref": "bank-t203-4",
+      "stem_md": "A shape is enlarged by scale factor $2$ with centre $(7, 4)$. One corner of the shape is the point $(6, 1)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the step from the centre to the corner: $-1$ across and $-3$ up.\n\nMultiply it by $2$: $-2$ across and $-6$ up.\n\nStart again from the centre: $(5, -2)$. Count from the centre, not from the corner.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, -2)"]
+      }
+    },
+    {
+      "ref": "bank-t200-1",
+      "stem_md": "A shape has an area of $5$ cm². It is enlarged by scale factor $4$.\n\nWork out the area of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every length is multiplied by $4$, so the area is multiplied by $4^2 = 16$.\n\n$5 \\times 16 = 80$ cm². Multiplying by $4$ only once is the usual mistake.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "bank-t200-2",
+      "stem_md": "A shape has an area of $7$ cm². It is enlarged by scale factor $3$.\n\nWork out the area of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every length is multiplied by $3$, so the area is multiplied by $3^2 = 9$.\n\n$7 \\times 9 = 63$ cm². Multiplying by $3$ only once is the usual mistake.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "bank-t200-3",
+      "stem_md": "A shape has an area of $3$ cm². It is enlarged by scale factor $6$.\n\nWork out the area of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every length is multiplied by $6$, so the area is multiplied by $6^2 = 36$.\n\n$3 \\times 36 = 108$ cm². Multiplying by $6$ only once is the usual mistake.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "bank-t200-4",
+      "stem_md": "A shape has an area of $6$ cm². It is enlarged by scale factor $5$.\n\nWork out the area of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every length is multiplied by $5$, so the area is multiplied by $5^2 = 25$.\n\n$6 \\times 25 = 150$ cm². Multiplying by $5$ only once is the usual mistake.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "bank-t201-1",
+      "stem_md": "Each side of a square is increased by $200\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $3$, so the area is multiplied by $3^2 = 9$.\n\nThat is $900\\%$ of the old area, an increase of $800\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 800,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t201-2",
+      "stem_md": "Each side of a square is increased by $100\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $2$, so the area is multiplied by $2^2 = 4$.\n\nThat is $400\\%$ of the old area, an increase of $300\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 300,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t201-3",
+      "stem_md": "Each side of a square is increased by $50\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $1.5$, so the area is multiplied by $1.5^2 = 2.25$.\n\nThat is $225\\%$ of the old area, an increase of $125\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 125,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t201-4",
+      "stem_md": "Each side of a square is increased by $300\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $4$, so the area is multiplied by $4^2 = 16$.\n\nThat is $1600\\%$ of the old area, an increase of $1500\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1500,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t204-1",
+      "stem_md": "On a map, $1$ cm represents $50$ m. A restaurant is $220$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every $50$ m is $1$ cm on the map, so divide.\n\n$220 \\div 50 = 4.4$ cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.4,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t204-2",
+      "stem_md": "On a map, $1$ cm represents $20$ m. A restaurant is $170$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every $20$ m is $1$ cm on the map, so divide.\n\n$170 \\div 20 = 8.5$ cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.5,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t204-3",
+      "stem_md": "On a map, $1$ cm represents $25$ m. A restaurant is $160$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every $25$ m is $1$ cm on the map, so divide.\n\n$160 \\div 25 = 6.4$ cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.4,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t204-4",
+      "stem_md": "On a map, $1$ cm represents $40$ m. A restaurant is $260$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every $40$ m is $1$ cm on the map, so divide.\n\n$260 \\div 40 = 6.5$ cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.5,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t348-1",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(1, 2)$.\n\nCheck: every corner of $Q$ is $3$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 2)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 3],
+              [4, 3],
+              [2, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [4, 5],
+              [10, 5],
+              [4, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (1, 2), factor 3"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t348-2",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(2, 1)$.\n\nCheck: every corner of $Q$ is $2$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 1)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [4, 2],
+              [6, 2],
+              [4, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [6, 3],
+              [10, 3],
+              [6, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (2, 1), factor 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t348-3",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(0, 3)$.\n\nCheck: every corner of $Q$ is $3$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 3)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 4],
+              [3, 4],
+              [3, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [3, 6],
+              [9, 6],
+              [9, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (0, 3), factor 3"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t348-4",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(1, 0)$.\n\nCheck: every corner of $Q$ is $4$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 0)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [3, 1],
+              [2, 2]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [5, 4],
+              [9, 4],
+              [5, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (1, 0), factor 4"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t195-1",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(60, 11)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $60$, so $B$ is at $60 \\div 3 \\times 4 = 80$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $11 \\times 4 = 44$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 44), (80, 0)", "(0, 44) and (80, 0)", "A(0, 44), B(80, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t195-2",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(45, 6)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $45$, so $B$ is at $45 \\div 3 \\times 4 = 60$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $6 \\times 4 = 24$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 24), (60, 0)", "(0, 24) and (60, 0)", "A(0, 24), B(60, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t195-3",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(36, 9)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $36$, so $B$ is at $36 \\div 3 \\times 4 = 48$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $9 \\times 4 = 36$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 36), (48, 0)", "(0, 36) and (48, 0)", "A(0, 36), B(48, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t195-4",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(27, 13)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $27$, so $B$ is at $27 \\div 3 \\times 4 = 36$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $13 \\times 4 = 52$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 52), (36, 0)", "(0, 52) and (36, 0)", "A(0, 52), B(36, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t345-1",
+      "stem_md": "The point $P(2, 5)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -3)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-2, -5)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-2) = 2$ and $-6 - (-5) = -1$. $Q$ is $(2, -1)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, -1)"]
+      }
+    },
+    {
+      "ref": "bank-t345-2",
+      "stem_md": "The point $P(4, 1)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -2)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-4, -1)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-4) = 4$ and $-4 - (-1) = -3$. $Q$ is $(4, -3)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, -3)"]
+      }
+    },
+    {
+      "ref": "bank-t345-3",
+      "stem_md": "The point $P(-3, 6)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -4)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(3, -6)$.\n\nFor the second half turn the centre is the midpoint: $0 - (3) = -3$ and $-8 - (-6) = -2$. $Q$ is $(-3, -2)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, -2)"]
+      }
+    },
+    {
+      "ref": "bank-t345-4",
+      "stem_md": "The point $P(5, -2)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -1)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-5, 2)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-5) = 5$ and $-2 - (2) = -4$. $Q$ is $(5, -4)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, -4)"]
+      }
+    },
+    {
+      "ref": "bank-t346-1",
+      "stem_md": "The point $P(1, 5)$ is reflected in the line $y = 2$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(1, -1)$.\n\nThen translate: $(1 + 0, -1 - 3) = (1, -4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, -4)"]
+      }
+    },
+    {
+      "ref": "bank-t346-2",
+      "stem_md": "The point $P(3, 7)$ is reflected in the line $y = 4$. Its image is then translated by $\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(3, 1)$.\n\nThen translate: $(3 - 5, 1 + 2) = (-2, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t346-3",
+      "stem_md": "The point $P(-2, 1)$ is reflected in the line $y = 3$. Its image is then translated by $\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $2$ below the line, so the image is $2$ above it: $(-2, 5)$.\n\nThen translate: $(-2 + 4, 5 - 6) = (2, -1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, -1)"]
+      }
+    },
+    {
+      "ref": "bank-t346-4",
+      "stem_md": "The point $P(6, 4)$ is reflected in the line $y = 1$. Its image is then translated by $\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(6, -2)$.\n\nThen translate: $(6 - 3, -2 + 5) = (3, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t194-1",
+      "stem_md": "$A$ is the point $(-9, -4)$ and $C$ is the point $(21, 11)$. $B$ is on the line segment $AC$, and $AB : BC = 2 : 3$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "There are $5$ parts, so $B$ is $\\frac{2}{5}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{2}{5} \\times 30 = 12$. Up: $\\frac{2}{5} \\times 15 = 6$.\n\nAdd these to $A$: $B = (3, 2)$. The fraction is not $\\frac{2}{3}$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 2)"]
+      }
+    },
+    {
+      "ref": "bank-t194-2",
+      "stem_md": "$A$ is the point $(-6, -1)$ and $C$ is the point $(9, 14)$. $B$ is on the line segment $AC$, and $AB : BC = 1 : 4$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "There are $5$ parts, so $B$ is $\\frac{1}{5}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{1}{5} \\times 15 = 3$. Up: $\\frac{1}{5} \\times 15 = 3$.\n\nAdd these to $A$: $B = (-3, 2)$. The fraction is not $\\frac{1}{4}$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, 2)"]
+      }
+    },
+    {
+      "ref": "bank-t194-3",
+      "stem_md": "$A$ is the point $(-4, 7)$ and $C$ is the point $(10, -7)$. $B$ is on the line segment $AC$, and $AB : BC = 3 : 4$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "There are $7$ parts, so $B$ is $\\frac{3}{7}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{3}{7} \\times 14 = 6$. Up: $\\frac{3}{7} \\times (-14) = -6$.\n\nAdd these to $A$: $B = (2, 1)$. The fraction is not $\\frac{3}{4}$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 1)"]
+      }
+    },
+    {
+      "ref": "bank-t194-4",
+      "stem_md": "$A$ is the point $(2, -8)$ and $C$ is the point $(14, 10)$. $B$ is on the line segment $AC$, and $AB : BC = 1 : 2$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "There are $3$ parts, so $B$ is $\\frac{1}{3}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{1}{3} \\times 12 = 4$. Up: $\\frac{1}{3} \\times 18 = 6$.\n\nAdd these to $A$: $B = (6, -2)$. The fraction is not $\\frac{1}{2}$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(6, -2)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-3-0a-k1-1",
+      "stem_md": "The point $P(2, -3)$ is reflected in the $x$-axis. Then it is rotated $90^\\circ$ anticlockwise about $(0, 0)$. Then it moves $1$ right.\n\nWork out the coordinates of its last position.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "A reflection in the $x$-axis changes the sign of the second coordinate: $(2, 3)$.\n\nA turn of $90^\\circ$ anticlockwise about $(0, 0)$ takes $(a, b)$ to $(-b, a)$: $(-3, 2)$.\n\nThe last move changes only the first coordinate, by $1$.\n\nThe answer is **$(-2,\\; 2)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, 2)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-3-0a-k1-2",
+      "stem_md": "The point $P(4, -1)$ is reflected in the $x$-axis. Then it is rotated $90^\\circ$ anticlockwise about $(0, 0)$. Then it moves $5$ right.\n\nWork out the coordinates of its last position.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "A reflection in the $x$-axis changes the sign of the second coordinate: $(4, 1)$.\n\nA turn of $90^\\circ$ anticlockwise about $(0, 0)$ takes $(a, b)$ to $(-b, a)$: $(-1, 4)$.\n\nThe last move changes only the first coordinate, by $5$.\n\nThe answer is **$(4,\\; 4)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 4)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-3-0a-k1-3",
+      "stem_md": "The point $P(5, -2)$ is reflected in the $x$-axis. Then it is rotated $90^\\circ$ anticlockwise about $(0, 0)$. Then it moves $3$ left.\n\nWork out the coordinates of its last position.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "A reflection in the $x$-axis changes the sign of the second coordinate: $(5, 2)$.\n\nA turn of $90^\\circ$ anticlockwise about $(0, 0)$ takes $(a, b)$ to $(-b, a)$: $(-2, 5)$.\n\nThe last move changes only the first coordinate, by $-3$.\n\nThe answer is **$(-5,\\; 5)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-5, 5)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-3-0a-k1-4",
+      "stem_md": "The point $P(1, -6)$ is reflected in the $x$-axis. Then it is rotated $90^\\circ$ anticlockwise about $(0, 0)$. Then it moves $2$ right.\n\nWork out the coordinates of its last position.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "A reflection in the $x$-axis changes the sign of the second coordinate: $(1, 6)$.\n\nA turn of $90^\\circ$ anticlockwise about $(0, 0)$ takes $(a, b)$ to $(-b, a)$: $(-6, 1)$.\n\nThe last move changes only the first coordinate, by $2$.\n\nThe answer is **$(-4,\\; 1)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-4, 1)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-4-0a-k1-1",
+      "stem_md": "A shape is enlarged with a scale factor of $3$ from the centre $(-1, 1)$. One of its corners is $(1, 2)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Go from the centre to the corner: $x$ changes by $1 - (-1) = 2$ and $y$ changes by $2 - 1 = 1$.\n\nMultiply both changes by $3$: $6$ and $3$.\n\nMake these changes from the centre, not from the corner.\n\nThe answer is **$(5,\\; 4)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, 4)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-4-0a-k1-2",
+      "stem_md": "A shape is enlarged with a scale factor of $2$ from the centre $(1, 2)$. One of its corners is $(3, 5)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Go from the centre to the corner: $x$ changes by $3 - 1 = 2$ and $y$ changes by $5 - 2 = 3$.\n\nMultiply both changes by $2$: $4$ and $6$.\n\nMake these changes from the centre, not from the corner.\n\nThe answer is **$(5,\\; 8)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, 8)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-4-0a-k1-3",
+      "stem_md": "A shape is enlarged with a scale factor of $3$ from the centre $(4, 0)$. One of its corners is $(2, -1)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Go from the centre to the corner: $x$ changes by $2 - 4 = -2$ and $y$ changes by $-1 - 0 = -1$.\n\nMultiply both changes by $3$: $-6$ and $-3$.\n\nMake these changes from the centre, not from the corner.\n\nThe answer is **$(-2,\\; -3)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, -3)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-4-0a-k1-4",
+      "stem_md": "A shape is enlarged with a scale factor of $4$ from the centre $(2, 3)$. One of its corners is $(0, 4)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Go from the centre to the corner: $x$ changes by $0 - 2 = -2$ and $y$ changes by $4 - 3 = 1$.\n\nMultiply both changes by $4$: $-8$ and $4$.\n\nMake these changes from the centre, not from the corner.\n\nThe answer is **$(-6,\\; 7)$**.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-6, 7)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-4-0b-k1-1",
+      "stem_md": "A shape has an area of $12$ cm$^2$ and a perimeter of $16$ cm. After an enlargement its area is $108$ cm$^2$.\n\nWork out its new perimeter, in cm.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The area is multiplied by $108 \\div 12 = 9$.\n\nThis is the square of the scale factor, so the scale factor is $\\sqrt{9} = 3$.\n\nThe perimeter is a length. Multiply it by the scale factor: $16 \\times 3$.\n\nThe answer is **$48$** cm.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-113-13-4-0b-k1-2",
+      "stem_md": "A shape has an area of $7$ cm$^2$ and a perimeter of $15$ cm. After an enlargement its area is $112$ cm$^2$.\n\nWork out its new perimeter, in cm.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The area is multiplied by $112 \\div 7 = 16$.\n\nThis is the square of the scale factor, so the scale factor is $\\sqrt{16} = 4$.\n\nThe perimeter is a length. Multiply it by the scale factor: $15 \\times 4$.\n\nThe answer is **$60$** cm.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-113-13-4-0b-k1-3",
+      "stem_md": "A shape has an area of $20$ cm$^2$ and a perimeter of $23$ cm. After an enlargement its area is $80$ cm$^2$.\n\nWork out its new perimeter, in cm.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The area is multiplied by $80 \\div 20 = 4$.\n\nThis is the square of the scale factor, so the scale factor is $\\sqrt{4} = 2$.\n\nThe perimeter is a length. Multiply it by the scale factor: $23 \\times 2$.\n\nThe answer is **$46$** cm.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-113-13-4-0b-k1-4",
+      "stem_md": "A shape has an area of $6$ cm$^2$ and a perimeter of $11$ cm. After an enlargement its area is $150$ cm$^2$.\n\nWork out its new perimeter, in cm.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The area is multiplied by $150 \\div 6 = 25$.\n\nThis is the square of the scale factor, so the scale factor is $\\sqrt{25} = 5$.\n\nThe perimeter is a length. Multiply it by the scale factor: $11 \\times 5$.\n\nThe answer is **$55$** cm.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    }
+  ],
   "items": [
     {
       "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "x13-sd-drawing-a",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "x13-sd-drawing-b",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "x13-sd-real-a",
-      "slot": 2,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "x13-sd-real-b",
-      "slot": 2,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "e24-ratio-scale",
-      "slot": 3,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "x13-sd-ratio-real",
-      "slot": 3,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
       "ref": "x13-sd-second-a",
-      "slot": 4,
+      "slot": 1,
       "marks": 1
     },
     {
       "lesson": "13-1-0a-bearings-on-a-scale-drawing",
       "ref": "x13-sd-second-b",
-      "slot": 4,
+      "slot": 1,
       "marks": 1
     },
     {
       "lesson": "13-1-0b-finding-a-position-from-two-bearings",
       "ref": "x13-tb-meet-a",
-      "slot": 5,
+      "slot": 2,
       "marks": 1
     },
     {
       "lesson": "13-1-0b-finding-a-position-from-two-bearings",
       "ref": "x13-tb-meet-b",
-      "slot": 5,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0c-the-return-journey",
-      "ref": "x13-rj-dist-a",
-      "slot": 6,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0c-the-return-journey",
-      "ref": "x13-rj-dist-b",
-      "slot": 6,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-origin-a",
-      "slot": 7,
-      "marks": 1
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-origin-b",
-      "slot": 7,
-      "marks": 1
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-start-a",
-      "slot": 8,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-start-b",
-      "slot": 8,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-part-a",
-      "slot": 9,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-part-c",
-      "slot": 9,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-ratio-a",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-ratio-b",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-spaced-a",
-      "slot": 11,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-spaced-b",
-      "slot": 11,
-      "marks": 2
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-tr-then-ry",
-      "slot": 12,
-      "marks": 2
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-tr-then-rx",
-      "slot": 12,
-      "marks": 2
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-cw-then-tr",
-      "slot": 13,
-      "marks": 2
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-acw-then-tr",
-      "slot": 13,
-      "marks": 2
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-single-a",
-      "slot": 14,
-      "marks": 1
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-single-b",
-      "slot": 14,
+      "slot": 2,
       "marks": 1
     },
     {
       "lesson": "13-3-0b-describing-transformations",
       "ref": "x13-ct-describe-reflection",
-      "slot": 15,
+      "slot": 3,
       "marks": 1
     },
     {
       "lesson": "13-3-0b-describing-transformations",
       "ref": "x13-ct-describe-rotation",
-      "slot": 15,
+      "slot": 3,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t205-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
+    },
+    {
+      "ref": "bank-t205-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
+    },
+    {
+      "ref": "bank-t205-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
+    },
+    {
+      "ref": "bank-t205-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
+    },
+    {
+      "ref": "bank-t198-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
+    },
+    {
+      "ref": "bank-t198-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
+    },
+    {
+      "ref": "bank-t198-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
+    },
+    {
+      "ref": "bank-t198-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-single-a",
+      "slot": 6,
       "marks": 1
     },
     {
       "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-order-a",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-order-b",
-      "slot": 16,
-      "marks": 2
+      "ref": "x13-ct-single-b",
+      "slot": 6,
+      "marks": 1
     },
     {
       "lesson": "13-3-0a-combining-transformations",
       "ref": "x13-ct-congruent-a",
-      "slot": 17,
+      "slot": 6,
       "marks": 1
     },
     {
       "lesson": "13-3-0a-combining-transformations",
       "ref": "x13-ct-congruent-b",
-      "slot": 17,
+      "slot": 6,
       "marks": 1
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-de-inside-a",
-      "slot": 18,
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "x13-sd-drawing-a",
+      "slot": 7,
       "marks": 1
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-de-inside-b",
-      "slot": 18,
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "x13-sd-drawing-b",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "x13-sd-real-a",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "x13-sd-real-b",
+      "slot": 7,
       "marks": 1
     },
     {
       "lesson": "13-4-0a-describing-an-enlargement",
       "ref": "x13-de-sf-a",
-      "slot": 19,
+      "slot": 8,
       "marks": 1
     },
     {
       "lesson": "13-4-0a-describing-an-enlargement",
       "ref": "x13-de-sf-b",
-      "slot": 19,
+      "slot": 8,
       "marks": 1
-    },
-    {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-ei-vertex-a",
-      "slot": 20,
-      "marks": 2
-    },
-    {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-ei-vertex-b",
-      "slot": 20,
-      "marks": 2
     },
     {
       "lesson": "13-4-0a-describing-an-enlargement",
       "ref": "x13-de-describe-a",
-      "slot": 21,
+      "slot": 8,
       "marks": 1
     },
     {
       "lesson": "13-4-0a-describing-an-enlargement",
       "ref": "x13-de-describe-b",
-      "slot": 21,
+      "slot": 8,
       "marks": 1
     },
     {
-      "lesson": "13-4-0a-describing-an-enlargement",
-      "ref": "x13-de-rect-centre-a",
-      "slot": 22,
-      "marks": 2
+      "ref": "bank-t350-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
     },
     {
-      "lesson": "13-4-0a-describing-an-enlargement",
-      "ref": "x13-de-rect-centre-b",
-      "slot": 22,
-      "marks": 2
+      "ref": "bank-t350-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-ei-place-a",
-      "slot": 23,
+      "ref": "bank-t350-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t350-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-origin-a",
+      "slot": 9,
       "marks": 1
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-ei-place-b",
-      "slot": 23,
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-origin-b",
+      "slot": 9,
       "marks": 1
     },
     {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "e07-perimeter-k2",
-      "slot": 24,
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-ratio-a",
+      "slot": 9,
       "marks": 1
     },
     {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-perimeter",
-      "slot": 24,
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-ratio-b",
+      "slot": 9,
       "marks": 1
     },
     {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-rectangle",
-      "slot": 25,
-      "marks": 2
+      "ref": "bank-t196-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-rectangle-b",
-      "slot": 25,
-      "marks": 2
+      "ref": "bank-t196-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "e12-area-k3",
-      "slot": 26,
-      "marks": 2
+      "ref": "bank-t196-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-area-b",
-      "slot": 26,
-      "marks": 2
+      "ref": "bank-t196-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-area-ratio-a",
-      "slot": 27,
-      "marks": 1
+      "ref": "bank-t197-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-area-ratio-b",
-      "slot": 27,
-      "marks": 1
+      "ref": "bank-t197-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t197-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t197-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
       "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
       "ref": "x13-pa-claim-a",
-      "slot": 28,
+      "slot": 11,
       "marks": 1
     },
     {
       "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
       "ref": "x13-pa-claim-b",
-      "slot": 28,
+      "slot": 11,
       "marks": 1
+    },
+    {
+      "ref": "bank-t199-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t199-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t199-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t199-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t202-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t202-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t202-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t202-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "e07-perimeter-k2",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-perimeter",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-area-ratio-a",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-area-ratio-b",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-de-inside-a",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-de-inside-b",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-ei-place-a",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-ei-place-b",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "13-1-0c-the-return-journey",
+      "ref": "x13-rj-dist-a",
+      "slot": 13,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-the-return-journey",
+      "ref": "x13-rj-dist-b",
+      "slot": 13,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-ei-vertex-a",
+      "slot": 14,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-ei-vertex-b",
+      "slot": 14,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t203-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
+    },
+    {
+      "ref": "bank-t203-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
+    },
+    {
+      "ref": "bank-t203-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
+    },
+    {
+      "ref": "bank-t203-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-rectangle",
+      "slot": 16,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-rectangle-b",
+      "slot": 16,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "e12-area-k3",
+      "slot": 16,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-area-b",
+      "slot": 16,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t200-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t200-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t200-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t200-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t201-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t201-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t201-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t201-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "e24-ratio-scale",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "x13-sd-ratio-real",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t204-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
+    },
+    {
+      "ref": "bank-t204-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
+    },
+    {
+      "ref": "bank-t204-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
+    },
+    {
+      "ref": "bank-t204-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
+    },
+    {
+      "lesson": "13-4-0a-describing-an-enlargement",
+      "ref": "x13-de-rect-centre-a",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0a-describing-an-enlargement",
+      "ref": "x13-de-rect-centre-b",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t348-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "bank-t348-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "bank-t348-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "bank-t348-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-start-a",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-start-b",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-part-a",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-part-c",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-spaced-a",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-spaced-b",
+      "slot": 19,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t195-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t195-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t195-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t195-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-order-a",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-order-b",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t345-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t345-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t345-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t345-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t346-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t346-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t346-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t346-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-tr-then-ry",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-tr-then-rx",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-cw-then-tr",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-acw-then-tr",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t194-1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t194-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t194-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t194-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "exam-113-13-3-0a-k1-1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "exam-113-13-3-0a-k1-2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "exam-113-13-3-0a-k1-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "exam-113-13-3-0a-k1-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "exam-113-13-4-0a-k1-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "exam-113-13-4-0a-k1-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "exam-113-13-4-0a-k1-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "exam-113-13-4-0a-k1-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "exam-113-13-4-0b-k1-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "exam-113-13-4-0b-k1-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "exam-113-13-4-0b-k1-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "exam-113-13-4-0b-k1-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
     }
   ]
 }

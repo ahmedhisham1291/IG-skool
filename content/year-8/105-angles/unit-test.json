@@ -1,0 +1,5193 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Chapter 5: Angles exam",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "bank-t176-1",
+      "stem_md": "The two lines with arrows are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The corresponding angle at the second line is also $112^\\circ$.\n\nIt makes a straight line with $x$, so $x = 180 - 112 = 68$. The two angles are not equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 68,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 112,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      }
+    },
+    {
+      "ref": "bank-t176-2",
+      "stem_md": "The two lines with arrows are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The corresponding angle at the second line is also $47^\\circ$.\n\nIt makes a straight line with $x$, so $x = 180 - 47 = 133$. The two angles are not equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 133,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 47,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      }
+    },
+    {
+      "ref": "bank-t176-3",
+      "stem_md": "The two lines with arrows are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The corresponding angle at the second line is also $136^\\circ$.\n\nIt makes a straight line with $x$, so $x = 180 - 136 = 44$. The two angles are not equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 136,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      }
+    },
+    {
+      "ref": "bank-t176-4",
+      "stem_md": "The two lines with arrows are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The corresponding angle at the second line is also $63^\\circ$.\n\nIt makes a straight line with $x$, so $x = 180 - 63 = 117$. The two angles are not equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 117,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 63,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      }
+    },
+    {
+      "ref": "bank-t312-1",
+      "stem_md": "A regular polygon tessellates on its own. Which could be the size of one interior angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles that meet at a point must add up to $360^\\circ$, so the angle must divide $360$. $360 \\div 120 = 3$. The others do not divide $360$ exactly.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$120^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$135^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$108^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$140^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t312-2",
+      "stem_md": "One interior angle of a regular polygon is given. Which regular polygon does not tessellate on its own?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angle must divide $360$ exactly. $360 \\div 60 = 6$, $360 \\div 90 = 4$ and $360 \\div 120 = 3$, but $360 \\div 108$ is not a whole number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One with an angle of $90^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "One with an angle of $108^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "One with an angle of $120^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "One with an angle of $60^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t312-3",
+      "stem_md": "Which regular polygon tessellates on its own?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One interior angle of a regular hexagon is $120^\\circ$, and three of them make $360^\\circ$. The angles of the others are $108^\\circ$, $135^\\circ$ and $144^\\circ$, which do not divide $360$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pentagon"
+        },
+        {
+          "id": "b",
+          "text_md": "A decagon"
+        },
+        {
+          "id": "c",
+          "text_md": "A hexagon"
+        },
+        {
+          "id": "d",
+          "text_md": "An octagon"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t312-4",
+      "stem_md": "Six identical regular polygons meet at a point with no gap. Which polygon is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$360 \\div 6 = 60$, so one interior angle is $60^\\circ$. That is an equilateral triangle. Only three hexagons fit around a point.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A square"
+        },
+        {
+          "id": "b",
+          "text_md": "A hexagon"
+        },
+        {
+          "id": "c",
+          "text_md": "An equilateral triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "A pentagon"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-2-0a-k1-1",
+      "stem_md": "Work out the sum of the interior angles of a polygon with $8$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Draw all the lines from one corner to the others. They cut the polygon into triangles, two fewer than its sides.\n\n$(8 - 2) \\times 180 = 6 \\times 180 = 1080$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1080,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-2-0a-k1-2",
+      "stem_md": "Work out the sum of the interior angles of a polygon with $9$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Draw all the lines from one corner to the others. They cut the polygon into triangles, two fewer than its sides.\n\n$(9 - 2) \\times 180 = 7 \\times 180 = 1260$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1260,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-2-0a-k1-3",
+      "stem_md": "Work out the sum of the interior angles of a polygon with $11$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Draw all the lines from one corner to the others. They cut the polygon into triangles, two fewer than its sides.\n\n$(11 - 2) \\times 180 = 9 \\times 180 = 1620$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1620,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-2-0a-k1-4",
+      "stem_md": "Work out the sum of the interior angles of a polygon with $12$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Draw all the lines from one corner to the others. They cut the polygon into triangles, two fewer than its sides.\n\n$(12 - 2) \\times 180 = 10 \\times 180 = 1800$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1800,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t181-1",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $10$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 10 = 36^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t181-2",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $12$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 12 = 30^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t181-3",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $9$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 9 = 40^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t181-4",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $15$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 15 = 24^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-3-0a-k1-1",
+      "stem_md": "Each exterior angle of a regular polygon is $24^\\circ$. How many sides does the polygon have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$, and here they are all equal.\n\n$360 \\div 24 = 15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "own-105-5-3-0a-k1-2",
+      "stem_md": "Each exterior angle of a regular polygon is $18^\\circ$. How many sides does the polygon have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$, and here they are all equal.\n\n$360 \\div 18 = 20$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "own-105-5-3-0a-k1-3",
+      "stem_md": "Each exterior angle of a regular polygon is $20^\\circ$. How many sides does the polygon have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$, and here they are all equal.\n\n$360 \\div 20 = 18$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "own-105-5-3-0a-k1-4",
+      "stem_md": "Each exterior angle of a regular polygon is $15^\\circ$. How many sides does the polygon have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$, and here they are all equal.\n\n$360 \\div 15 = 24$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "own-105-5-3-0a-k2-1",
+      "stem_md": "Why can the exterior angle of a regular polygon not be $50^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "All the exterior angles are equal and add up to $360^\\circ$.\n\nSo their number is $360$ divided by one of them, and that must be a whole number of sides.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It must be more than $90^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$180 \\div 50$ is not a whole number"
+        },
+        {
+          "id": "c",
+          "text_md": "$50^\\circ$ is less than $60^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$360 \\div 50$ is not a whole number"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-3-0a-k2-2",
+      "stem_md": "A polygon gets more and more sides. What happens to the sum of its exterior angles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Walk once round the polygon. At each corner you turn through the exterior angle.\n\nAt the end you have made one whole turn, however many corners there are.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It grows by $360^\\circ$ each time"
+        },
+        {
+          "id": "b",
+          "text_md": "It grows by $180^\\circ$ each time"
+        },
+        {
+          "id": "c",
+          "text_md": "It becomes smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "It stays $360^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-3-0a-k2-3",
+      "stem_md": "Which of these can be the exterior angle of a regular polygon?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide $360$ by each angle. The answer is the number of sides, so it must be whole.\n\n$360 \\div 40 = 9$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$25^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$70^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$40^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$100^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-3-0a-k2-4",
+      "stem_md": "In a regular polygon each interior angle is five times the exterior angle. What is the exterior angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles make a straight line: together they are $180^\\circ$.\n\nThat is $5 + 1 = 6$ equal parts, so divide by $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$36^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$72^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$60^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t317-1",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 56 - 34 = 90$. In the others the third angles are $70^\\circ$, $80^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$72^\\circ$ and $28^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$56^\\circ$ and $34^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$66^\\circ$ and $44^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t317-2",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 24 - 66 = 90$. In the others the third angles are $80^\\circ$, $80^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$48^\\circ$ and $52^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$24^\\circ$ and $66^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$36^\\circ$ and $64^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t317-3",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 39 - 51 = 90$. In the others the third angles are $80^\\circ$, $100^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$41^\\circ$ and $59^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$30^\\circ$ and $50^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$39^\\circ$ and $51^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t317-4",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 17 - 73 = 90$. In the others the third angles are $80^\\circ$, $80^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$27^\\circ$ and $73^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$17^\\circ$ and $73^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$45^\\circ$ and $55^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-1",
+      "stem_md": "The hypotenuse of a right-angled triangle is $9$ cm and another side is $4$ cm. Which calculation gives the third side?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The squares of the two shorter sides add up to the square of the hypotenuse.\n\nSo take the known square away from the square of the hypotenuse. Do not forget the root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9^2 - 4^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt{9^2 - 4^2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{9^2 + 4^2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9 - 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-2",
+      "stem_md": "Lina finds a shorter side of a right-angled triangle. The hypotenuse is $10$ cm, and her answer is $11$ cm. How do you see that it is wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The hypotenuse is opposite the right angle, the greatest angle of the triangle.\n\nSo it is the longest side. She added the squares instead of subtracting them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The answer must be less than $5$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "The answer must be even"
+        },
+        {
+          "id": "c",
+          "text_md": "The answer must be a decimal"
+        },
+        {
+          "id": "d",
+          "text_md": "No side can be longer than the hypotenuse"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-3",
+      "stem_md": "Which three lengths make a right-angled triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the two shorter lengths and add. Compare with the square of the longest one.\n\n$9^2 + 40^2 = 81 + 1600 = 1681 = 41^2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9$, $10$ and $11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$, $40$ and $41$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$, $6$ and $11$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$, $9$ and $12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-4",
+      "stem_md": "In a right-angled triangle $a^2 + b^2 = c^2$. Which formula gives $a$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Get $a^2$ alone: subtract $b^2$ from both sides.\n\nThen take the square root of the whole right side. The root of a difference is not the difference of the roots.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a = \\sqrt{b^2 - c^2}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$a = \\sqrt{c^2 + b^2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$a = c - b$"
+        },
+        {
+          "id": "d",
+          "text_md": "$a = \\sqrt{c^2 - b^2}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-1",
+      "stem_md": "How do you construct an angle of $45^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bisecting gives half of an angle.\n\nSo look for the angle that is $2 \\times 45$ degrees.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Construct $60^\\circ$ and take away a quarter"
+        },
+        {
+          "id": "b",
+          "text_md": "Construct $30^\\circ$ and bisect it"
+        },
+        {
+          "id": "c",
+          "text_md": "Construct $90^\\circ$ and bisect it"
+        },
+        {
+          "id": "d",
+          "text_md": "Construct $60^\\circ$ and bisect it"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-2",
+      "stem_md": "You want a right angle at the point $P$ on a line. What is the first step with compasses?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A right angle at $P$ is the perpendicular bisector of a segment that has $P$ in its middle.\n\nSo first make such a segment: two points equally far from $P$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw an equilateral triangle at $P$"
+        },
+        {
+          "id": "b",
+          "text_md": "Cut the line on both sides of $P$ with the same radius"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw an arc from each end of the line"
+        },
+        {
+          "id": "d",
+          "text_md": "Measure the middle of the line"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-3",
+      "stem_md": "After you cut the line at two points $A$ and $B$, equally far from $P$, what is next?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "You need a second point that is equally far from $A$ and $B$.\n\nThe arcs cross above $P$ only when their radius is more than $PA$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "An arc with a smaller radius from $P$"
+        },
+        {
+          "id": "b",
+          "text_md": "Arcs with a greater radius from $A$ and from $B$"
+        },
+        {
+          "id": "c",
+          "text_md": "A line from $A$ to $B$"
+        },
+        {
+          "id": "d",
+          "text_md": "Arcs with the same radius from $P$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-4",
+      "stem_md": "An angle of $45^\\circ$ is bisected. What size is each part?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To bisect is to cut into two equal parts.\n\nDivide $45$ by $2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$25^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$22.5^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-1",
+      "stem_md": "An angle of $45^\\circ$ and an angle of $60^\\circ$ are constructed next to each other, with one arm in common.\n\nWhat is the size of the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles do not overlap, so add their sizes.\n\n$45 + 60 = 105$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 105,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-2",
+      "stem_md": "An angle of $45^\\circ$ and an angle of $90^\\circ$ are constructed next to each other, with one arm in common.\n\nWhat is the size of the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles do not overlap, so add their sizes.\n\n$45 + 90 = 135$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 135,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-3",
+      "stem_md": "An angle of $45^\\circ$ and an angle of $30^\\circ$ are constructed next to each other, with one arm in common.\n\nWhat is the size of the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles do not overlap, so add their sizes.\n\n$45 + 30 = 75$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-4",
+      "stem_md": "An angle of $45^\\circ$ and an angle of $45^\\circ$ are constructed next to each other, with one arm in common.\n\nWhat is the size of the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles do not overlap, so add their sizes.\n\n$45 + 45 = 90$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k1-1",
+      "stem_md": "A regular polygon with $6$ sides is drawn inside a circle, with its corners on the circle. Lines go from the centre to all its corners.\n\nWhat is the angle between two lines next to each other?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines cut the whole turn at the centre into equal angles, one for each side.\n\n$360 \\div 6 = 60$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k1-2",
+      "stem_md": "A regular polygon with $9$ sides is drawn inside a circle, with its corners on the circle. Lines go from the centre to all its corners.\n\nWhat is the angle between two lines next to each other?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines cut the whole turn at the centre into equal angles, one for each side.\n\n$360 \\div 9 = 40$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k1-3",
+      "stem_md": "A regular polygon with $10$ sides is drawn inside a circle, with its corners on the circle. Lines go from the centre to all its corners.\n\nWhat is the angle between two lines next to each other?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines cut the whole turn at the centre into equal angles, one for each side.\n\n$360 \\div 10 = 36$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k1-4",
+      "stem_md": "A regular polygon with $12$ sides is drawn inside a circle, with its corners on the circle. Lines go from the centre to all its corners.\n\nWhat is the angle between two lines next to each other?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines cut the whole turn at the centre into equal angles, one for each side.\n\n$360 \\div 12 = 30$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k2-1",
+      "stem_md": "How do you draw a regular hexagon in a circle with compasses only?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines from the centre make six angles of $60^\\circ$, so they make six equilateral triangles.\n\nSo each side of the hexagon is as long as the radius.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mark half of the radius round the circle"
+        },
+        {
+          "id": "b",
+          "text_md": "Mark the diameter round the circle again and again"
+        },
+        {
+          "id": "c",
+          "text_md": "Draw two diameters at right angles"
+        },
+        {
+          "id": "d",
+          "text_md": "Mark the radius round the circle again and again"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k2-2",
+      "stem_md": "You have six equal marks round a circle. How do you get an equilateral triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A triangle needs three corners, equally spaced round the circle.\n\nThere are six marks, so leave one out each time.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Join every second mark"
+        },
+        {
+          "id": "b",
+          "text_md": "Join every mark"
+        },
+        {
+          "id": "c",
+          "text_md": "Join every third mark"
+        },
+        {
+          "id": "d",
+          "text_md": "Join two marks to the centre"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k2-3",
+      "stem_md": "Two diameters of a circle cross at right angles. Which shape do you get when you join their four ends in order?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The four ends are equally spaced round the circle, because the four angles at the centre are equal.\n\nSo the shape has four equal sides and four equal angles.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rectangle that is not a square"
+        },
+        {
+          "id": "b",
+          "text_md": "A regular hexagon"
+        },
+        {
+          "id": "c",
+          "text_md": "A kite that is not a square"
+        },
+        {
+          "id": "d",
+          "text_md": "A square"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k2-4",
+      "stem_md": "How can you make a regular octagon from a square in a circle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An octagon needs eight equal angles at the centre, and the square gives four of $90^\\circ$.\n\nSo cut each of them into two equal parts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Bisect the four angles at the centre"
+        },
+        {
+          "id": "b",
+          "text_md": "Bisect the four sides and join the middles"
+        },
+        {
+          "id": "c",
+          "text_md": "Double the radius"
+        },
+        {
+          "id": "d",
+          "text_md": "Join the corners to the centre"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-1",
+      "stem_md": "A right-angled triangle has an angle of $45^\\circ$. What do you know about its sides?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the third angle: $180 - 90 - 45 = 45$.\n\nTwo equal angles have equal sides opposite them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "All three sides are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "The hypotenuse is twice the shortest side"
+        },
+        {
+          "id": "c",
+          "text_md": "All three sides are different"
+        },
+        {
+          "id": "d",
+          "text_md": "The two shorter sides are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-2",
+      "stem_md": "A square is cut along a diagonal. Which angles does each triangle have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The diagonal is a line of symmetry of the square, so it bisects two of its right angles.\n\nThe other right angle stays whole.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$45^\\circ$, $60^\\circ$ and $75^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$60^\\circ$, $60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$45^\\circ$, $45^\\circ$ and $90^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$30^\\circ$, $60^\\circ$ and $90^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-3",
+      "stem_md": "Which construction gives $135^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Angles next to each other are added.\n\nLook for two that make $135$. You can also leave $45^\\circ$ free on a straight line.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$90^\\circ$ and then $45^\\circ$ next to it"
+        },
+        {
+          "id": "b",
+          "text_md": "$90^\\circ$ and then $60^\\circ$ next to it"
+        },
+        {
+          "id": "c",
+          "text_md": "$90^\\circ$ and then $30^\\circ$ next to it"
+        },
+        {
+          "id": "d",
+          "text_md": "$60^\\circ$ and then $60^\\circ$ next to it"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-4",
+      "stem_md": "Which construction gives $75^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Angles next to each other are added.\n\n$30^\\circ$ is half of $60^\\circ$, and $45^\\circ$ is half of $90^\\circ$, so both can be made with compasses.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$90^\\circ$ bisected"
+        },
+        {
+          "id": "b",
+          "text_md": "$45^\\circ$ and then $45^\\circ$ next to it"
+        },
+        {
+          "id": "c",
+          "text_md": "$60^\\circ$ and then $30^\\circ$ next to it"
+        },
+        {
+          "id": "d",
+          "text_md": "$45^\\circ$ and then $30^\\circ$ next to it"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-1",
+      "stem_md": "In a construction, why do you leave the arcs on the drawing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A drawing with a protractor and one with compasses can look the same.\n\nThe arcs are the working: they show that only equal lengths were used.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They make the angle greater"
+        },
+        {
+          "id": "b",
+          "text_md": "They show how the angle was made"
+        },
+        {
+          "id": "c",
+          "text_md": "They measure the angle"
+        },
+        {
+          "id": "d",
+          "text_md": "They are the arms of the angle"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-2",
+      "stem_md": "Ziad bisects a right angle, but his two parts are $40^\\circ$ and $50^\\circ$. What went wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bisector goes through a point that is equally far from the two cuts on the arms.\n\nThis needs the same radius from both cuts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "His last two arcs had different radii"
+        },
+        {
+          "id": "b",
+          "text_md": "His first arc was too big"
+        },
+        {
+          "id": "c",
+          "text_md": "A right angle cannot be bisected"
+        },
+        {
+          "id": "d",
+          "text_md": "His ruler was too short"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-3",
+      "stem_md": "How can you check a constructed angle of $45^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The size of an angle does not depend on how long its arms are.\n\nSo use the tool that measures angles.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Measure it with a protractor"
+        },
+        {
+          "id": "b",
+          "text_md": "Measure the radius of the arcs"
+        },
+        {
+          "id": "c",
+          "text_md": "Measure its arms with a ruler"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw it again with a greater radius"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-4",
+      "stem_md": "How many angles of $45^\\circ$ fit round a point?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles round a point add up to $360^\\circ$.\n\nDivide $360$ by $45$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$12$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k3-1",
+      "stem_md": "A regular hexagon is drawn inside a circle with a radius of $7$ cm, with its corners on the circle.\n\nWork out the perimeter of the hexagon, in cm.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Lines from the centre to the corners make six equilateral triangles, so each side is as long as the radius.\n\n$6 \\times 7 = 42$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k3-2",
+      "stem_md": "A regular hexagon is drawn inside a circle with a radius of $4.5$ cm, with its corners on the circle.\n\nWork out the perimeter of the hexagon, in cm.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Lines from the centre to the corners make six equilateral triangles, so each side is as long as the radius.\n\n$6 \\times 4.5 = 27$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k3-3",
+      "stem_md": "A regular hexagon is drawn inside a circle with a radius of $11$ cm, with its corners on the circle.\n\nWork out the perimeter of the hexagon, in cm.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Lines from the centre to the corners make six equilateral triangles, so each side is as long as the radius.\n\n$6 \\times 11 = 66$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 66,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-105-5-4-0c-k3-4",
+      "stem_md": "A regular hexagon is drawn inside a circle with a radius of $6.2$ cm, with its corners on the circle.\n\nWork out the perimeter of the hexagon, in cm.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Lines from the centre to the corners make six equilateral triangles, so each side is as long as the radius.\n\n$6 \\times 6.2 = 37.2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37.2,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t313-1",
+      "stem_md": "A regular octagon is drawn inside a circle, with all its corners on the circle. A line is drawn from the centre to each corner.\n\nWork out the size of the angle at the centre between two lines that are next to each other.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines share the full turn at the centre equally: $360 \\div 8 = 45$ degrees. This is not the interior angle of the polygon.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t313-2",
+      "stem_md": "A regular hexagon is drawn inside a circle, with all its corners on the circle. A line is drawn from the centre to each corner.\n\nWork out the size of the angle at the centre between two lines that are next to each other.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines share the full turn at the centre equally: $360 \\div 6 = 60$ degrees. This is not the interior angle of the polygon.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t313-3",
+      "stem_md": "A regular polygon with $12$ sides is drawn inside a circle, with all its corners on the circle. A line is drawn from the centre to each corner.\n\nWork out the size of the angle at the centre between two lines that are next to each other.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines share the full turn at the centre equally: $360 \\div 12 = 30$ degrees. This is not the interior angle of the polygon.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t313-4",
+      "stem_md": "A regular pentagon is drawn inside a circle, with all its corners on the circle. A line is drawn from the centre to each corner.\n\nWork out the size of the angle at the centre between two lines that are next to each other.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines share the full turn at the centre equally: $360 \\div 5 = 72$ degrees. This is not the interior angle of the polygon.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t183-1",
+      "stem_md": "Hossam draws an angle of $60^\\circ$ with a ruler and compasses only. Then he bisects it.\n\nWhat is the size of the angle he gets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start from $60^\\circ$ and follow the steps. To bisect or halve an angle is to divide it by $2$. Two equal angles side by side are added.\n\n$60 \\div 2 = 30$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t183-2",
+      "stem_md": "Hossam draws an angle of $60^\\circ$ with a ruler and compasses only. Then he bisects it twice.\n\nWhat is the size of the angle he gets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start from $60^\\circ$ and follow the steps. To bisect or halve an angle is to divide it by $2$. Two equal angles side by side are added.\n\n$60 \\div 2 = 30$, then $30 \\div 2 = 15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t183-3",
+      "stem_md": "Hossam draws an angle of $60^\\circ$ with a ruler and compasses only. Then he draws another one beside it.\n\nWhat is the size of the angle he gets in total?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start from $60^\\circ$ and follow the steps. To bisect or halve an angle is to divide it by $2$. Two equal angles side by side are added.\n\n$60 + 60 = 120$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 120,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t183-4",
+      "stem_md": "Hossam draws an angle of $60^\\circ$ with a ruler and compasses only. Then he halves it with compasses.\n\nWhat is the size of the angle he gets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start from $60^\\circ$ and follow the steps. To bisect or halve an angle is to divide it by $2$. Two equal angles side by side are added.\n\n$60 \\div 2 = 30$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k1-1",
+      "stem_md": "How do you make an angle of $60^\\circ$ with compasses and a ruler only?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for a shape that has this angle in every corner and needs only equal lengths.\n\nArcs with the same radius give three equal sides, and three equal angles of $180 \\div 3$ degrees.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Draw an equilateral triangle on a line"
+        },
+        {
+          "id": "b",
+          "text_md": "Draw two lines that cross"
+        },
+        {
+          "id": "c",
+          "text_md": "Bisect a right angle"
+        },
+        {
+          "id": "d",
+          "text_md": "Draw a perpendicular bisector"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k1-2",
+      "stem_md": "To construct $60^\\circ$ at $A$ on the line $AB$, you draw an arc from $A$ that cuts $AB$ at $P$. What is next?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The three corners of an equilateral triangle are equally far from each other.\n\nThe new corner must be as far from $P$ as from $A$, so the radius does not change.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "An arc with half of the radius from $P$"
+        },
+        {
+          "id": "b",
+          "text_md": "An arc with the same radius from $P$"
+        },
+        {
+          "id": "c",
+          "text_md": "A line at right angles through $P$"
+        },
+        {
+          "id": "d",
+          "text_md": "An arc with the same radius from $B$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k1-3",
+      "stem_md": "Which angle can you make by bisecting $60^\\circ$ twice?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each bisecting halves the angle.\n\n$60 \\div 2 = 30$, and $30 \\div 2$ is the second step.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$30^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$15^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$45^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k1-4",
+      "stem_md": "An angle of $60^\\circ$ is drawn on a straight line. What is the angle on its other side?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles make a straight line.\n\nSo this construction gives you the angle $180 - 60$ as well.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$120^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$60^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$300^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k2-1",
+      "stem_md": "Omar constructs an angle of $60^\\circ$, and beside it, on one of its arms, an angle of $30^\\circ$.\n\nHow many degrees is the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles share an arm and do not overlap, so their sizes are added.\n\n$60 + 30 = 90$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k2-2",
+      "stem_md": "Omar constructs an angle of $90^\\circ$, and beside it, on one of its arms, an angle of $30^\\circ$.\n\nHow many degrees is the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles share an arm and do not overlap, so their sizes are added.\n\n$90 + 30 = 120$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 120,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k2-3",
+      "stem_md": "Omar constructs an angle of $60^\\circ$, and beside it, on one of its arms, an angle of $90^\\circ$.\n\nHow many degrees is the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles share an arm and do not overlap, so their sizes are added.\n\n$60 + 90 = 150$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k2-4",
+      "stem_md": "Omar constructs an angle of $120^\\circ$, and beside it, on one of its arms, an angle of $30^\\circ$.\n\nHow many degrees is the whole angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles share an arm and do not overlap, so their sizes are added.\n\n$120 + 30 = 150$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k3-1",
+      "stem_md": "Hana wants a triangle with angles of $30^\\circ$, $60^\\circ$ and $90^\\circ$, with compasses only. Which angles must she construct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two angles at the ends of a side fix the triangle, and the third one follows.\n\n$180 - 30 - 60 = 90$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$90^\\circ$ at both ends of a side"
+        },
+        {
+          "id": "b",
+          "text_md": "$30^\\circ$ three times"
+        },
+        {
+          "id": "c",
+          "text_md": "$30^\\circ$ and $60^\\circ$ at the ends of a side"
+        },
+        {
+          "id": "d",
+          "text_md": "$60^\\circ$ at both ends of a side"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k3-2",
+      "stem_md": "An equilateral triangle is cut along one of its lines of symmetry. What are the angles of each half?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line halves one angle of $60^\\circ$ and meets the opposite side at right angles.\n\nOne angle of $60^\\circ$ stays as it was.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30^\\circ$, $60^\\circ$ and $90^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$30^\\circ$, $30^\\circ$ and $120^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$60^\\circ$, $60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$45^\\circ$, $45^\\circ$ and $90^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k3-3",
+      "stem_md": "Which of these angles can not be made by bisecting $60^\\circ$ again and again?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Halve it again and again: $60$, $30$, $15$, $7.5$.\n\nLook for the angle that is not in this list. It would need three equal parts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$7.5^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$30^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k3-4",
+      "stem_md": "Adam uses a radius of $6$ cm for both arcs of his $60^\\circ$ angle. Salma uses $4$ cm for both of hers. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angle comes from an equilateral triangle, and every size of such a triangle has the same angles.\n\nOnly the two radii in one drawing must be equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both angles are correct"
+        },
+        {
+          "id": "b",
+          "text_md": "The angle of Salma is $40^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "The angle of Adam is greater"
+        },
+        {
+          "id": "d",
+          "text_md": "Only the angle of Adam is correct"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-1",
+      "stem_md": "Angles of $45^\\circ$ and $90^\\circ$ are constructed next to each other on a straight line.\n\nHow many degrees are left on the line?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles on a straight line add up to $180^\\circ$.\n\n$45 + 90 = 135$\n\n$180 - 135 = 45$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-2",
+      "stem_md": "Angles of $60^\\circ$ and $45^\\circ$ are constructed next to each other on a straight line.\n\nHow many degrees are left on the line?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles on a straight line add up to $180^\\circ$.\n\n$60 + 45 = 105$\n\n$180 - 105 = 75$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-3",
+      "stem_md": "Angles of $90^\\circ$ and $45^\\circ$ are constructed next to each other round a point.\n\nHow many degrees are left round the point?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles round a point add up to $360^\\circ$.\n\n$90 + 45 = 135$\n\n$360 - 135 = 225$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 225,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-4",
+      "stem_md": "Angles of $30^\\circ$ and $45^\\circ$ are constructed next to each other on a straight line.\n\nHow many degrees are left on the line?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles on a straight line add up to $180^\\circ$.\n\n$30 + 45 = 75$\n\n$180 - 75 = 105$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 105,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-5-0a-k1-1",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC$ is opposite the right angle, so it is the hypotenuse. Square the two shorter sides and add.\n\n$6^2 + 8^2 = 36 + 64 = 100$.\n\nThe length is the square root of this.\n\nThe answer is **$10$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 90,
+              "left_side": 8
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0a-k1-2",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC$ is opposite the right angle, so it is the hypotenuse. Square the two shorter sides and add.\n\n$5^2 + 12^2 = 25 + 144 = 169$.\n\nThe length is the square root of this.\n\nThe answer is **$13$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 5,
+              "left_angle": 90,
+              "left_side": 12
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0a-k1-3",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC$ is opposite the right angle, so it is the hypotenuse. Square the two shorter sides and add.\n\n$9^2 + 12^2 = 81 + 144 = 225$.\n\nThe length is the square root of this.\n\nThe answer is **$15$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 9,
+              "left_angle": 90,
+              "left_side": 12
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0a-k1-4",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC$ is opposite the right angle, so it is the hypotenuse. Square the two shorter sides and add.\n\n$8^2 + 15^2 = 64 + 225 = 289$.\n\nThe length is the square root of this.\n\nThe answer is **$17$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 17,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 90,
+              "left_side": 15
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "bank-t184-1",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $16$ cm and $30$ cm, and the ramp is $51$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$16^2 + 30^2 = 1156$ and $\\sqrt{1156} = 34$ cm.\n\nThe face is a rectangle: $34 \\times 51 = 1734$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1734,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 30,
+          "height": 16,
+          "apex": 0,
+          "length": 51
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(16^2+30^2)*51 = 1734"
+      }
+    },
+    {
+      "ref": "bank-t184-2",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $9$ cm and $12$ cm, and the ramp is $20$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$9^2 + 12^2 = 225$ and $\\sqrt{225} = 15$ cm.\n\nThe face is a rectangle: $15 \\times 20 = 300$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 300,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 9,
+          "apex": 0,
+          "length": 20
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(9^2+12^2)*20 = 300"
+      }
+    },
+    {
+      "ref": "bank-t184-3",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $8$ cm and $15$ cm, and the ramp is $30$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$8^2 + 15^2 = 289$ and $\\sqrt{289} = 17$ cm.\n\nThe face is a rectangle: $17 \\times 30 = 510$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 510,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 15,
+          "height": 8,
+          "apex": 0,
+          "length": 30
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(8^2+15^2)*30 = 510"
+      }
+    },
+    {
+      "ref": "bank-t184-4",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $20$ cm and $21$ cm, and the ramp is $40$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$20^2 + 21^2 = 841$ and $\\sqrt{841} = 29$ cm.\n\nThe face is a rectangle: $29 \\times 40 = 1160$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1160,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 21,
+          "height": 20,
+          "apex": 0,
+          "length": 40
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(20^2+21^2)*40 = 1160"
+      }
+    },
+    {
+      "ref": "bank-t185-1",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 6^2 + 8^2 = 100$\n\n$BC = \\sqrt{100} = 10$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "height": 6,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "bank-t185-2",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 5^2 + 12^2 = 169$\n\n$BC = \\sqrt{169} = 13$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 5,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "bank-t185-3",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 7^2 + 24^2 = 625$\n\n$BC = \\sqrt{625} = 25$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 7,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "bank-t185-4",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 10^2 + 24^2 = 676$\n\n$BC = \\sqrt{676} = 26$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 10,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "bank-t178-1",
+      "stem_md": "A polygon has $7$ sides. The sizes of $6$ of its interior angles add up to $855^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $5 \\times 180 = 900^\\circ$.\n\nSubtract the angles you know: $900 - 855 = 45^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t178-2",
+      "stem_md": "A polygon has $6$ sides. The sizes of $5$ of its interior angles add up to $610^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $4 \\times 180 = 720^\\circ$.\n\nSubtract the angles you know: $720 - 610 = 110^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t178-3",
+      "stem_md": "A polygon has $8$ sides. The sizes of $7$ of its interior angles add up to $962^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $6 \\times 180 = 1080^\\circ$.\n\nSubtract the angles you know: $1080 - 962 = 118^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 118,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t178-4",
+      "stem_md": "A polygon has $5$ sides. The sizes of $4$ of its interior angles add up to $432^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $3 \\times 180 = 540^\\circ$.\n\nSubtract the angles you know: $540 - 432 = 108^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-2-0a-k2-1",
+      "stem_md": "The interior angles of a polygon add up to $1620^\\circ$. How many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each triangle inside the polygon gives $180^\\circ$: $1620 \\div 180 = 9$ triangles.\n\nThe polygon has two sides more than that.\n\nThe answer is **$11$** sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "own-105-5-2-0a-k2-2",
+      "stem_md": "The interior angles of a polygon add up to $2340^\\circ$. How many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each triangle inside the polygon gives $180^\\circ$: $2340 \\div 180 = 13$ triangles.\n\nThe polygon has two sides more than that.\n\nThe answer is **$15$** sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "own-105-5-2-0a-k2-3",
+      "stem_md": "The interior angles of a polygon add up to $1980^\\circ$. How many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each triangle inside the polygon gives $180^\\circ$: $1980 \\div 180 = 11$ triangles.\n\nThe polygon has two sides more than that.\n\nThe answer is **$13$** sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "own-105-5-2-0a-k2-4",
+      "stem_md": "The interior angles of a polygon add up to $2700^\\circ$. How many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each triangle inside the polygon gives $180^\\circ$: $2700 \\div 180 = 15$ triangles.\n\nThe polygon has two sides more than that.\n\nThe answer is **$17$** sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 17,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-1",
+      "stem_md": "A ladder is $10$ m long. Its foot is $6$ m from a vertical wall, on level ground.\n\nHow high up the wall does it reach, in metres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The wall, the ground and the ladder make a right-angled triangle. The ladder is the hypotenuse.\n\n$10^2 - 6^2 = 100 - 36 = 64$.\n\nThe height is the square root of this.\n\nThe answer is **$8$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-2",
+      "stem_md": "A ladder is $13$ m long. Its foot is $5$ m from a vertical wall, on level ground.\n\nHow high up the wall does it reach, in metres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The wall, the ground and the ladder make a right-angled triangle. The ladder is the hypotenuse.\n\n$13^2 - 5^2 = 169 - 25 = 144$.\n\nThe height is the square root of this.\n\nThe answer is **$12$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-3",
+      "stem_md": "A ladder is $17$ m long. Its foot is $15$ m from a vertical wall, on level ground.\n\nHow high up the wall does it reach, in metres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The wall, the ground and the ladder make a right-angled triangle. The ladder is the hypotenuse.\n\n$17^2 - 15^2 = 289 - 225 = 64$.\n\nThe height is the square root of this.\n\nThe answer is **$8$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-4",
+      "stem_md": "A ladder is $25$ m long. Its foot is $20$ m from a vertical wall, on level ground.\n\nHow high up the wall does it reach, in metres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The wall, the ground and the ladder make a right-angled triangle. The ladder is the hypotenuse.\n\n$25^2 - 20^2 = 625 - 400 = 225$.\n\nThe height is the square root of this.\n\nThe answer is **$15$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t186-1",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 13^2 - 12^2 = 169 - 144 = 25$\n\n$AC = \\sqrt{25} = 5$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 5,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "bank-t186-2",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 17^2 - 15^2 = 289 - 225 = 64$\n\n$AC = \\sqrt{64} = 8$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 15,
+              "height": 8,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "bank-t186-3",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 25^2 - 24^2 = 625 - 576 = 49$\n\n$AC = \\sqrt{49} = 7$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 7,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "bank-t186-4",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 20^2 - 16^2 = 400 - 256 = 144$\n\n$AC = \\sqrt{144} = 12$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 16,
+              "height": 12,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-1",
+      "stem_md": "Work out the length of $AB$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hypotenuse $AC$ is known, so this time subtract the squares.\n\n$10^2 - 6^2 = 100 - 36 = 64$.\n\nThe length is the square root of this. It must be less than the hypotenuse.\n\nThe answer is **$8$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 90,
+              "left_side": 8
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "AB",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-2",
+      "stem_md": "Work out the length of $AB$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hypotenuse $AC$ is known, so this time subtract the squares.\n\n$13^2 - 5^2 = 169 - 25 = 144$.\n\nThe length is the square root of this. It must be less than the hypotenuse.\n\nThe answer is **$12$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 5,
+              "left_angle": 90,
+              "left_side": 12
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "AB",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-3",
+      "stem_md": "Work out the length of $AB$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hypotenuse $AC$ is known, so this time subtract the squares.\n\n$20^2 - 12^2 = 400 - 144 = 256$.\n\nThe length is the square root of this. It must be less than the hypotenuse.\n\nThe answer is **$16$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "left_angle": 90,
+              "left_side": 16
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "AB",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-4",
+      "stem_md": "Work out the length of $AB$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hypotenuse $AC$ is known, so this time subtract the squares.\n\n$25^2 - 7^2 = 625 - 49 = 576$.\n\nThe length is the square root of this. It must be less than the hypotenuse.\n\nThe answer is **$24$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 7,
+              "left_angle": 90,
+              "left_side": 24
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "AB",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "bank-t180-1",
+      "stem_md": "Each interior angle of a regular polygon is $150^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 150 = 30^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 30 = 12$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "bank-t180-2",
+      "stem_md": "Each interior angle of a regular polygon is $170^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 170 = 10^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 10 = 36$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "bank-t180-3",
+      "stem_md": "Each interior angle of a regular polygon is $144^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 144 = 36^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 36 = 10$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "bank-t180-4",
+      "stem_md": "Each interior angle of a regular polygon is $162^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 162 = 18^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 18 = 20$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "bank-t182-1",
+      "stem_md": "A polygon has $5$ sides. $4$ of its exterior angles are $75^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$4 \\times 75 = 300$ and $360 - 300 = 60$, so the angle is $60^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t182-2",
+      "stem_md": "A polygon has $4$ sides. $3$ of its exterior angles are $88^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$3 \\times 88 = 264$ and $360 - 264 = 96$, so the angle is $96^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t182-3",
+      "stem_md": "A polygon has $6$ sides. $5$ of its exterior angles are $54^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$5 \\times 54 = 270$ and $360 - 270 = 90$, so the angle is $90^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t182-4",
+      "stem_md": "A polygon has $5$ sides. $4$ of its exterior angles are $81^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$4 \\times 81 = 324$ and $360 - 324 = 36$, so the angle is $36^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t310-1",
+      "stem_md": "The two lines with arrows are parallel. The sizes of the marked angles are in degrees.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two angles are corresponding, so they are equal: $x - 40 = 110$.\n\nAdd $40$ to both sides: $x = 150$. $110$ is the size of the angle, not the value of $x$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 110,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x − 40"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "x - 40 = 110, so x = 150"
+      }
+    },
+    {
+      "ref": "bank-t310-2",
+      "stem_md": "The two lines with arrows are parallel. The sizes of the marked angles are in degrees.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two angles are corresponding, so they are equal: $x - 30 = 125$.\n\nAdd $30$ to both sides: $x = 155$. $125$ is the size of the angle, not the value of $x$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 155,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 125,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x − 30"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "x - 30 = 125, so x = 155"
+      }
+    },
+    {
+      "ref": "bank-t310-3",
+      "stem_md": "The two lines with arrows are parallel. The sizes of the marked angles are in degrees.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two angles are corresponding, so they are equal: $x - 20 = 64$.\n\nAdd $20$ to both sides: $x = 84$. $64$ is the size of the angle, not the value of $x$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 84,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 64,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x − 20"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "x - 20 = 64, so x = 84"
+      }
+    },
+    {
+      "ref": "bank-t310-4",
+      "stem_md": "The two lines with arrows are parallel. The sizes of the marked angles are in degrees.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two angles are corresponding, so they are equal: $x - 35 = 72$.\n\nAdd $35$ to both sides: $x = 107$. $72$ is the size of the angle, not the value of $x$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 107,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 72,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x − 35"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "x - 35 = 72, so x = 107"
+      }
+    },
+    {
+      "ref": "bank-t175-1",
+      "stem_md": "$ABD$ is a straight line and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC = BC$, so the angles at $A$ and $B$ are equal: $(180 - 40) \\div 2 = 70^\\circ$.\n\n$x$ is on a straight line with the angle at $B$: $180 - 70 = 110^\\circ$. The angle of $40^\\circ$ is not one of the equal ones.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 70,
+              "right_angle": 70
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.45
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t175-2",
+      "stem_md": "$ABD$ is a straight line and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC = BC$, so the angles at $A$ and $B$ are equal: $(180 - 52) \\div 2 = 64^\\circ$.\n\n$x$ is on a straight line with the angle at $B$: $180 - 64 = 116^\\circ$. The angle of $52^\\circ$ is not one of the equal ones.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 116,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 64,
+              "right_angle": 64
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.45
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t175-3",
+      "stem_md": "$ABD$ is a straight line and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC = BC$, so the angles at $A$ and $B$ are equal: $(180 - 64) \\div 2 = 58^\\circ$.\n\n$x$ is on a straight line with the angle at $B$: $180 - 58 = 122^\\circ$. The angle of $64^\\circ$ is not one of the equal ones.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 122,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 58,
+              "right_angle": 58
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.45
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t175-4",
+      "stem_md": "$ABD$ is a straight line and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC = BC$, so the angles at $A$ and $B$ are equal: $(180 - 36) \\div 2 = 72^\\circ$.\n\n$x$ is on a straight line with the angle at $B$: $180 - 72 = 108^\\circ$. The angle of $36^\\circ$ is not one of the equal ones.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 72,
+              "right_angle": 72
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.45
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t177-1",
+      "stem_md": "The angles of a triangle are in the ratio $5 : 8 : 3$.\n\nWork out the size of the largest angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$ and there are $16$ parts, so one part is $11.25^\\circ$.\n\nThe largest angle is $8 \\times 11.25 = 90^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t177-2",
+      "stem_md": "The angles of a triangle are in the ratio $2 : 5 : 3$.\n\nWork out the size of the largest angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$ and there are $10$ parts, so one part is $18^\\circ$.\n\nThe largest angle is $5 \\times 18 = 90^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t177-3",
+      "stem_md": "The angles of a triangle are in the ratio $4 : 9 : 5$.\n\nWork out the size of the largest angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$ and there are $18$ parts, so one part is $10^\\circ$.\n\nThe largest angle is $9 \\times 10 = 90^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t177-4",
+      "stem_md": "The angles of a triangle are in the ratio $1 : 6 : 5$.\n\nWork out the size of the largest angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$ and there are $12$ parts, so one part is $15^\\circ$.\n\nThe largest angle is $6 \\times 15 = 90^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k4-1",
+      "stem_md": "Mona draws $2$ angles of $60^\\circ$ next to each other on a straight line.\n\nHow many degrees are left on the line?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles on a straight line add up to $180^\\circ$.\n\nThe drawn ones take $2 \\times 60 = 120$. Subtract.\n\nThe answer is **$60^\\circ$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k4-2",
+      "stem_md": "Mona draws $4$ angles of $30^\\circ$ next to each other on a straight line.\n\nHow many degrees are left on the line?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles on a straight line add up to $180^\\circ$.\n\nThe drawn ones take $4 \\times 30 = 120$. Subtract.\n\nThe answer is **$60^\\circ$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k4-3",
+      "stem_md": "Mona draws $3$ angles of $60^\\circ$ next to each other round a point.\n\nHow many degrees are left round the point?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles round a point add up to $360^\\circ$.\n\nThe drawn ones take $3 \\times 60 = 180$. Subtract.\n\nThe answer is **$180^\\circ$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 180,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-105-5-4-0a-k4-4",
+      "stem_md": "Mona draws $5$ angles of $30^\\circ$ next to each other round a point.\n\nHow many degrees are left round the point?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles round a point add up to $360^\\circ$.\n\nThe drawn ones take $5 \\times 30 = 150$. Subtract.\n\nThe answer is **$210^\\circ$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 210,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t311-1",
+      "stem_md": "$AB$ is parallel to $DC$, and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Angle $BAC$ is alternate to angle $DCA$, so it is $40^\\circ$.\n\n$AC = BC$, so angle $ABC$ is also $40^\\circ$.\n\nThe angles of triangle $ABC$ add up to $180^\\circ$: $x = 180 - 40 - 40 = 100$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 100,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 7,
+            "height": 5.0345977871,
+            "shift": -1,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "angles": [
+          {
+            "at": "DCA"
+          },
+          {
+            "at": "ACB",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "parallel": [["AB", "DC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ACB"
+      }
+    },
+    {
+      "ref": "bank-t311-2",
+      "stem_md": "$AB$ is parallel to $DC$, and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Angle $BAC$ is alternate to angle $DCA$, so it is $35^\\circ$.\n\n$AC = BC$, so angle $ABC$ is also $35^\\circ$.\n\nThe angles of triangle $ABC$ add up to $180^\\circ$: $x = 180 - 35 - 35 = 110$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 7,
+            "height": 4.2012452293,
+            "shift": -1,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "angles": [
+          {
+            "at": "DCA"
+          },
+          {
+            "at": "ACB",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "parallel": [["AB", "DC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ACB"
+      }
+    },
+    {
+      "ref": "bank-t311-3",
+      "stem_md": "$AB$ is parallel to $DC$, and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Angle $BAC$ is alternate to angle $DCA$, so it is $50^\\circ$.\n\n$AC = BC$, so angle $ABC$ is also $50^\\circ$.\n\nThe angles of triangle $ABC$ add up to $180^\\circ$: $x = 180 - 50 - 50 = 80$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 7,
+            "height": 7.1505215556,
+            "shift": -1,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "angles": [
+          {
+            "at": "DCA"
+          },
+          {
+            "at": "ACB",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "parallel": [["AB", "DC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ACB"
+      }
+    },
+    {
+      "ref": "bank-t311-4",
+      "stem_md": "$AB$ is parallel to $DC$, and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Angle $BAC$ is alternate to angle $DCA$, so it is $28^\\circ$.\n\n$AC = BC$, so angle $ABC$ is also $28^\\circ$.\n\nThe angles of triangle $ABC$ add up to $180^\\circ$: $x = 180 - 28 - 28 = 124$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 124,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 7,
+            "height": 3.19025659,
+            "shift": -1,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "angles": [
+          {
+            "at": "DCA"
+          },
+          {
+            "at": "ACB",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "parallel": [["AB", "DC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ACB"
+      }
+    },
+    {
+      "ref": "bank-t179-1",
+      "stem_md": "A polygon has $7$ sides. The mean of its $6$ smallest interior angles is $115^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $5 \\times 180 = 900^\\circ$.\n\nThe $6$ smallest add up to $6 \\times 115 = 690^\\circ$.\n\nThe largest is $900 - 690 = 210^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 210,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t179-2",
+      "stem_md": "A polygon has $6$ sides. The mean of its $5$ smallest interior angles is $112^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $4 \\times 180 = 720^\\circ$.\n\nThe $5$ smallest add up to $5 \\times 112 = 560^\\circ$.\n\nThe largest is $720 - 560 = 160^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 160,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t179-3",
+      "stem_md": "A polygon has $8$ sides. The mean of its $7$ smallest interior angles is $126^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $6 \\times 180 = 1080^\\circ$.\n\nThe $7$ smallest add up to $7 \\times 126 = 882^\\circ$.\n\nThe largest is $1080 - 882 = 198^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 198,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t179-4",
+      "stem_md": "A polygon has $5$ sides. The mean of its $4$ smallest interior angles is $94^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $3 \\times 180 = 540^\\circ$.\n\nThe $4$ smallest add up to $4 \\times 94 = 376^\\circ$.\n\nThe largest is $540 - 376 = 164^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 164,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t318-1",
+      "stem_md": "The height $h$ of the triangle is $12$ cm.\n\nWork out the length of $AB$, which is marked $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The dashed line makes two right-angled triangles.\n\nLeft: $\\sqrt{15^2 - 12^2} = \\sqrt{81} = 9$ cm. Right: $\\sqrt{13^2 - 12^2} = \\sqrt{25} = 5$ cm.\n\n$AB = 9 + 5 = 14$ cm. $15$ and $13$ are the longest sides of their triangles, so subtract.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [14, 0],
+              [9, 12]
+            ],
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "h"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "bank-t318-2",
+      "stem_md": "The height $h$ of the triangle is $12$ cm.\n\nWork out the length of $AB$, which is marked $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The dashed line makes two right-angled triangles.\n\nLeft: $\\sqrt{20^2 - 12^2} = \\sqrt{256} = 16$ cm. Right: $\\sqrt{13^2 - 12^2} = \\sqrt{25} = 5$ cm.\n\n$AB = 16 + 5 = 21$ cm. $20$ and $13$ are the longest sides of their triangles, so subtract.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [21, 0],
+              [16, 12]
+            ],
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "h"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "bank-t318-3",
+      "stem_md": "The height $h$ of the triangle is $8$ cm.\n\nWork out the length of $AB$, which is marked $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The dashed line makes two right-angled triangles.\n\nLeft: $\\sqrt{10^2 - 8^2} = \\sqrt{36} = 6$ cm. Right: $\\sqrt{17^2 - 8^2} = \\sqrt{225} = 15$ cm.\n\n$AB = 6 + 15 = 21$ cm. $10$ and $17$ are the longest sides of their triangles, so subtract.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [21, 0],
+              [6, 8]
+            ],
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "h"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "bank-t318-4",
+      "stem_md": "The height $h$ of the triangle is $12$ cm.\n\nWork out the length of $AB$, which is marked $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The dashed line makes two right-angled triangles.\n\nLeft: $\\sqrt{13^2 - 12^2} = \\sqrt{25} = 5$ cm. Right: $\\sqrt{37^2 - 12^2} = \\sqrt{1225} = 35$ cm.\n\n$AB = 5 + 35 = 40$ cm. $13$ and $37$ are the longest sides of their triangles, so subtract.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [40, 0],
+              [5, 12]
+            ],
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "h"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "bank-t187-1",
+      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $23$ pounds for each metre.\n\nWork out the total cost of the fence.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $12$ m and $20 - 11 = 9$ m.\n\n$\\sqrt{12^2 + 9^2} = \\sqrt{225} = 15$ m.\n\nThe top is $16$ m. The fence is $16 + 11 + 12 + 15 + 16 + 20 = 90$ m long.\n\nCost: $90 \\times 23 = 2070$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2070,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [16, 0],
+              [16, 11],
+              [28, 11],
+              [16, 20],
+              [0, 20]
+            ],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CD"
+          },
+          {
+            "of": "FA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(16+11+12+15+16+20)*23 = 2070"
+      }
+    },
+    {
+      "ref": "bank-t187-2",
+      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $15$ pounds for each metre.\n\nWork out the total cost of the fence.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $8$ m and $17 - 11 = 6$ m.\n\n$\\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$ m.\n\nThe top is $12$ m. The fence is $12 + 11 + 8 + 10 + 12 + 17 = 70$ m long.\n\nCost: $70 \\times 15 = 1050$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1050,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [12, 0],
+              [12, 11],
+              [20, 11],
+              [12, 17],
+              [0, 17]
+            ],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CD"
+          },
+          {
+            "of": "FA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(12+11+8+10+12+17)*15 = 1050"
+      }
+    },
+    {
+      "ref": "bank-t187-3",
+      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $20$ pounds for each metre.\n\nWork out the total cost of the fence.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $12$ m and $22 - 13 = 9$ m.\n\n$\\sqrt{12^2 + 9^2} = \\sqrt{225} = 15$ m.\n\nThe top is $14$ m. The fence is $14 + 13 + 12 + 15 + 14 + 22 = 90$ m long.\n\nCost: $90 \\times 20 = 1800$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1800,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [14, 0],
+              [14, 13],
+              [26, 13],
+              [14, 22],
+              [0, 22]
+            ],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CD"
+          },
+          {
+            "of": "FA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(14+13+12+15+14+22)*20 = 1800"
+      }
+    },
+    {
+      "ref": "bank-t187-4",
+      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $25$ pounds for each metre.\n\nWork out the total cost of the fence.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $16$ m and $20 - 8 = 12$ m.\n\n$\\sqrt{16^2 + 12^2} = \\sqrt{400} = 20$ m.\n\nThe top is $10$ m. The fence is $10 + 8 + 16 + 20 + 10 + 20 = 84$ m long.\n\nCost: $84 \\times 25 = 2100$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2100,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [10, 0],
+              [10, 8],
+              [26, 8],
+              [10, 20],
+              [0, 20]
+            ],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CD"
+          },
+          {
+            "of": "FA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(10+8+16+20+10+20)*25 = 2100"
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "bank-t176-1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t176-2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t176-3",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t176-4",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t312-1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t312-2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t312-3",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t312-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-2-0a-k1-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-2-0a-k1-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-2-0a-k1-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-2-0a-k1-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t181-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t181-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t181-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t181-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-3-0a-k1-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-3-0a-k1-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-3-0a-k1-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-3-0a-k1-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-3-0a-k2-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-3-0a-k2-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-3-0a-k2-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-3-0a-k2-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t317-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t317-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t317-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t317-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k1-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k2-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0c-k1-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k1-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k1-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k1-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k2-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k2-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k2-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k2-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k3-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k5-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0c-k3-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k3-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k3-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "own-105-5-4-0c-k3-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "bank-t313-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "bank-t313-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "bank-t313-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "ref": "bank-t313-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
+      "lesson": "5-4-0c-regular-polygons-in-a-circle",
+      "ref": "k09-octagon-centre",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "5-4-0c-regular-polygons-in-a-circle",
+      "ref": "k05-square-shape",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "5-4-0c-regular-polygons-in-a-circle",
+      "ref": "k06-steps",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t183-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "bank-t183-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "bank-t183-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "bank-t183-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k1-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k1-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k1-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k1-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k2-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k2-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k2-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k2-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k3-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k3-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k3-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k3-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-4-0b-k4-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-4-0b-constructing-45"
+    },
+    {
+      "ref": "own-105-5-5-0a-k1-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "own-105-5-5-0a-k1-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "own-105-5-5-0a-k1-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "own-105-5-5-0a-k1-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t184-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t184-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t184-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t184-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t185-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t185-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t185-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t185-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t178-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t178-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t178-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t178-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-2-0a-k2-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-2-0a-k2-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-2-0a-k2-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-2-0a-k2-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "bank-t186-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "bank-t186-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "bank-t186-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "bank-t186-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "bank-t180-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t180-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t180-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t180-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t182-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t182-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t182-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t182-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t310-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t310-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t310-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t310-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t175-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t175-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t175-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t175-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t177-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t177-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t177-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t177-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "own-105-5-4-0a-k4-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k4-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k4-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "own-105-5-4-0a-k4-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "lesson": "5-4-0c-regular-polygons-in-a-circle",
+      "ref": "k10-octagon-interior",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "5-4-0c-regular-polygons-in-a-circle",
+      "ref": "k14-dodecagon",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t311-1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t311-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t311-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t311-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "bank-t179-1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t179-2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t179-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t179-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "bank-t318-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "bank-t318-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "bank-t318-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "bank-t318-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "bank-t187-1",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t187-2",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t187-3",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "bank-t187-4",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    }
+  ]
+}

@@ -293,25 +293,24 @@ export function unitTestPool(test, packOf) {
 }
 
 const sizeText = (s) =>
-  `${s.marks} marks, ${s.time_limit_s} s (${s.time_limit_s / 60} minutes) and ${s.max_attempts} attempts`;
+  `${s.marks} marks, ${s.questions ? `${s.questions} questions, ` : ''}${s.time_limit_s} s (${s.time_limit_s / 60} minutes) and ${s.max_attempts} attempts`;
 
 /**
- * A chapter exam is one of CHAPTER_EXAM_SIZES (CLAUDE.md, Product rules): its marks a try (`marks`,
- * one question per slot, as unitTestPool counts them), its `time_limit_s` and its `max_attempts`.
- * A training exam, whose items name the lesson that teaches them, is the one TRAINING_EXAM_SIZE.
+ * A chapter exam has the one size of CHAPTER_EXAM_SIZES (CLAUDE.md, Product rules): its marks and its
+ * questions a try (`marks` and `slots`, as unitTestPool counts them), its `time_limit_s` and its
+ * `max_attempts`. A training exam, alone in its unit (`training`, docs/adr/0183), is the one
+ * TRAINING_EXAM_SIZE, with any number of questions.
  */
-export function unitTestSizeProblems(test, marks) {
-  const size = { marks, time_limit_s: test.time_limit_s, max_attempts: test.max_attempts };
+export function unitTestSizeProblems(test, { marks, slots }, training = false) {
+  const { time_limit_s, max_attempts } = test;
+  const size = { marks, questions: slots, time_limit_s, max_attempts };
   const fits = (s) => Object.keys(s).every((k) => s[k] === size[k]);
-  if (test.items?.some((item) => item.teaches)) {
-    if (fits(TRAINING_EXAM_SIZE)) return [];
-    return [
-      `the training exam has ${sizeText(size)}; it must have ${sizeText(TRAINING_EXAM_SIZE)} (TRAINING_EXAM_SIZE)`,
-    ];
-  }
-  if (CHAPTER_EXAM_SIZES.some(fits)) return [];
+  const [kind, name, sizes] = training
+    ? ['training', 'TRAINING_EXAM_SIZE', [TRAINING_EXAM_SIZE]]
+    : ['chapter', 'CHAPTER_EXAM_SIZES', CHAPTER_EXAM_SIZES];
+  if (sizes.some(fits)) return [];
   return [
-    `the chapter exam has ${sizeText(size)}; a chapter exam has ${CHAPTER_EXAM_SIZES.map(sizeText).join(', or ')} (CHAPTER_EXAM_SIZES)`,
+    `the ${kind} exam has ${sizeText(size)}; a ${kind} exam has ${sizes.map(sizeText).join(', or ')} (${name})`,
   ];
 }
 
@@ -466,7 +465,9 @@ function main() {
     if (textsOf === unitTestTexts) {
       const report = unitTestPool(parsed, (folder) => readPack(join(dirname(file), folder)));
       for (const p of report.problems) failures.push(`${where}: ${p}`);
-      for (const p of unitTestSizeProblems(parsed, report.marks)) failures.push(`${where}: ${p}`);
+      const training = !packFiles.some((f) => f.startsWith(`${dirname(file)}/`));
+      for (const p of unitTestSizeProblems(parsed, report, training))
+        failures.push(`${where}: ${p}`);
       for (const w of report.warnings) warnings.push(`${where} ${w}`);
     }
     for (const p of questionProblems(parsed.questions)) failures.push(`${where} ${p}`);

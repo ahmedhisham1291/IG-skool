@@ -306,8 +306,9 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
 ## Chapter exam
 
 - A lesson has no exam of its own; `content/` refuses one. (An exam still inside an older pack totals 30 marks.) The chapter has one: `unit-test.json` in the chapter folder, title "Chapter 15: Distance, area and volume exam".
-- **40 marks, 45 minutes (`2700` s), 2 attempts.** Only a small chapter may have 30 marks, 35 minutes (`2100` s), 2 attempts. Nothing else passes ([`course-rules.ts`](../packages/shared/src/lesson-pack/course-rules.ts)).
+- **Every chapter exam is the same: 24 questions, 40 marks, 45 minutes (`2700` s), 2 attempts** (owner, 1 Jan 2027). About half of the questions are worth 1 mark, a third 2, the others 3 or 4. Nothing else passes ([`course-rules.ts`](../packages/shared/src/lesson-pack/course-rules.ts)).
 - **Slots with at least 2 alternatives**, so the second attempt is different. Chapter 15: 23 slots, 46 questions, slot marks 1 (8 slots), 2 (13) and 3 (2). Chapter 16: 24 slots, 48 questions.
+- The exam draws from a bank of any size up to 200 ([ADR 0188](adr/0188-chapter-exam-banks.md)). `tooling/chapter-exams/fill.mjs` adds the question bank of each chapter and arranges the slots: run it after the bank or a lesson changes. An old exam question is never removed or replaced.
 - It tests **every** lesson of the chapter, in balance, easier questions first.
 - Its questions are the spares in the lesson packs: listed in `questions` of `pack.json` but **not** in the quiz (refs like `x15-py-face-a`), about 6 a lesson. Add them, and their items in `unit-test.json`, in the lesson's pull request.
 - No question from a withdrawn lesson or only from a recap. The same picture rule as the quiz.
@@ -409,7 +410,7 @@ Before you merge:
 - [ ] Originality review done; nothing too close to a published book
 - [ ] Notes on one screen, 3 common mistakes, same method as the video
 - [ ] Quiz: 10 or 11 slots of 3, solutions, answer checks, pictures looked at, count in the pull request
-- [ ] Exam still 40 marks (or 30), covers every lesson, spares only
+- [ ] Exam still 24 questions and 40 marks, covers every lesson, spares only
 - [ ] Lab walked by touch at 360 px and at tablet size, every random order forced, and looked at; generated files committed; lab count raised
 - [ ] README and `script.md` written; `precheck.sh` ends without a failure; every check green on this head (`gate.sh`)
 - [ ] Row handed over on test; the gate says go; handover file is current
@@ -418,6 +419,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 1 Jan 2027: a chapter exam holds every bank question of its lessons, next to the old ones, which stay; every chapter exam has 24 questions, 40 marks, 45 minutes and 2 attempts (ADR 0188)
 - 1 Jan 2027: a lesson quiz shows 10 questions a try, its bank holds any number, and each try asks other ones; the question bank of the training exams is in the quizzes too; an old quiz question is never removed or replaced (ADR 0187)
 - 31 Dec 2026: new lessons, labs and questions are planned from our own topic list, not from a book, workbook or exam paper; what exists stays as it is (ADR 0185). This replaces the older lines below that say to follow the books
 - 30 Dec 2026: every agent makes labs the same way, from `LAB_GUIDE.md`: same books, same kinds of question, same checks, same quality

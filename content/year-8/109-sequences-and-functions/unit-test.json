@@ -4,146 +4,3404 @@
   "title": "Chapter 9: Sequences and functions exam",
   "time_limit_s": 2700,
   "max_attempts": 2,
-  "items": [
+  "questions": [
     {
-      "lesson": "9-1-0a-linear-and-non-linear-sequences",
-      "ref": "gs-21-difference",
-      "marks": 1
+      "ref": "own-109-9-1-0a-k2-1",
+      "stem_md": "The rule of a sequence from term to term is \"Multiply by $2$\". What kind of sequence is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sequence is linear when it goes up or down by the same amount each time.\n\nThe difference grows, because each term is doubled: $3$, $6$, $12$, $24$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Non-linear"
+        },
+        {
+          "id": "b",
+          "text_md": "It depends only on the first term"
+        },
+        {
+          "id": "c",
+          "text_md": "Linear"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither linear nor non-linear"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     },
     {
-      "lesson": "9-1-0b-sequences-with-squares",
-      "ref": "gs-46-cube-rule",
-      "marks": 2
+      "ref": "own-109-9-1-0a-k2-2",
+      "stem_md": "The rule of a sequence from term to term is \"Subtract $6$\". What kind of sequence is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sequence is linear when it goes up or down by the same amount each time.\n\nEach term is $6$ less than the one before, always the same step.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Neither linear nor non-linear"
+        },
+        {
+          "id": "b",
+          "text_md": "Linear"
+        },
+        {
+          "id": "c",
+          "text_md": "It depends only on the first term"
+        },
+        {
+          "id": "d",
+          "text_md": "Non-linear"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k2-3",
+      "stem_md": "The rule of a sequence from term to term is \"Square, then add $1$\". What kind of sequence is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sequence is linear when it goes up or down by the same amount each time.\n\nThe steps grow quickly: $1$, $2$, $5$, $26$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Non-linear"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither linear nor non-linear"
+        },
+        {
+          "id": "c",
+          "text_md": "Linear"
+        },
+        {
+          "id": "d",
+          "text_md": "It depends only on the first term"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k2-4",
+      "stem_md": "The rule of a sequence from term to term is \"Add $0.25$\". What kind of sequence is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sequence is linear when it goes up or down by the same amount each time.\n\nEach step is $0.25$. The step need not be a whole number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It depends only on the first term"
+        },
+        {
+          "id": "b",
+          "text_md": "Linear"
+        },
+        {
+          "id": "c",
+          "text_md": "Non-linear"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither linear nor non-linear"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-109-9-1-0b-k1-1",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"square, then add $3$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule twice, one step at a time.\n\nSecond term: $2^2 + 3 = 7$.\n\nThird term: $7^2 + 3 = 52$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 52
+      }
+    },
+    {
+      "ref": "own-109-9-1-0b-k1-2",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"square, then subtract $5$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule twice, one step at a time.\n\nSecond term: $3^2 - 5 = 4$.\n\nThird term: $4^2 - 5 = 11$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "own-109-9-1-0b-k1-3",
+      "stem_md": "The first term of a sequence is $1$. The rule from term to term is \"square, then add $4$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule twice, one step at a time.\n\nSecond term: $1^2 + 4 = 5$.\n\nThird term: $5^2 + 4 = 29$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 29
+      }
+    },
+    {
+      "ref": "own-109-9-1-0b-k1-4",
+      "stem_md": "The first term of a sequence is $4$. The rule from term to term is \"square, then subtract $12$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule twice, one step at a time.\n\nSecond term: $4^2 - 12 = 4$.\n\nThird term: $4^2 - 12 = 4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-1",
+      "stem_md": "A function machine squares the input $x$ and then adds $4$.\n\nWrite the function as an equation. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the steps in order. To square $x$ gives it the power $2$.\n\nThe second step works on this result, so add $4$ after it.\n\nThe answer is **$x^{2} + 4$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+4"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["square", "+ 4"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^2 + 4"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-2",
+      "stem_md": "A function machine cubes the input $x$ and then subtracts $7$.\n\nWrite the function as an equation. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the steps in order. To cube $x$ gives it the power $3$.\n\nThe second step works on this result, so subtract $7$ after it.\n\nThe answer is **$x^{3} - 7$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^3-7"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["cube", "− 7"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^3 - 7"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-3",
+      "stem_md": "A function machine squares the input $x$ and then subtracts $9$.\n\nWrite the function as an equation. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the steps in order. To square $x$ gives it the power $2$.\n\nThe second step works on this result, so subtract $9$ after it.\n\nThe answer is **$x^{2} - 9$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2-9"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["square", "− 9"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^2 - 9"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-4",
+      "stem_md": "A function machine cubes the input $x$ and then adds $2$.\n\nWrite the function as an equation. Type only what $y$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the steps in order. To cube $x$ gives it the power $3$.\n\nThe second step works on this result, so add $2$ after it.\n\nThe answer is **$x^{3} + 2$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^3+2"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["cube", "+ 2"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "x^3 + 2"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-1",
+      "stem_md": "A function machine multiplies by $3$, then squares. Which equation shows it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in their order, and ask what each step works on.\n\nThe square works on the whole of $3x$, so a bracket is needed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3(x + 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = (3x)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 9x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-2",
+      "stem_md": "A function machine squares, then multiplies by $3$. Which equation shows it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in their order, and ask what each step works on.\n\nOnly $x$ is squared. The $3$ comes after that, so no bracket is needed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 6x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = (x + 3)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = (3x)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3x^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-3",
+      "stem_md": "A function machine adds $5$, then cubes. Which equation shows it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in their order, and ask what each step works on.\n\nThe cube works on the whole of $x + 5$, so a bracket is needed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x + 125$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = (x + 5)^3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3(x + 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x^3 + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-4",
+      "stem_md": "A function machine cubes, then adds $5$. Which equation shows it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in their order, and ask what each step works on.\n\nOnly $x$ is cubed. The $5$ is added after that.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = (x + 5)^3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x^3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^3 + 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3x + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-1",
+      "stem_md": "A function is $y = 2x^2 + 3$. Work out $y$ when $x = 4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the input first, then multiply, then add.\n\n$4^2 = 16$, and $2 \\times 16 = 32$. Then add $3$.\n\nThe answer is **$35$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-2",
+      "stem_md": "A function is $y = 5x^2 + 2$. Work out $y$ when $x = -2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the input first, then multiply, then add.\n\n$(-2)^2 = 4$, and $5 \\times 4 = 20$. Then add $2$.\n\nThe answer is **$22$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-3",
+      "stem_md": "A function is $y = 3x^2 + 4$. Work out $y$ when $x = 1$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the input first, then multiply, then add.\n\n$1^2 = 1$, and $3 \\times 1 = 3$. Then add $4$.\n\nThe answer is **$7$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-4",
+      "stem_md": "A function is $y = 10x^2 + 1$. Work out $y$ when $x = -6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the input first, then multiply, then add.\n\n$(-6)^2 = 36$, and $10 \\times 36 = 360$. Then add $1$.\n\nThe answer is **$361$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 361
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-1",
+      "stem_md": "Which two inputs give the same output for $y = x^2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Squaring a negative number gives a positive one.\n\nSo a number and its negative have the same square.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$ and $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0$ and $1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-1$ and $-2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-3$ and $3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-2",
+      "stem_md": "For which function can $y$ be negative?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A square is never negative, whatever the input is.\n\nA negative number multiplied three times stays negative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x^3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x^2 + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = (x + 1)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-3",
+      "stem_md": "What is the inverse of $y = x^3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The function multiplies $x$ three times: $x \\times x \\times x$.\n\nThe inverse must find the number whose cube is $y$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = \\dfrac{y}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = \\sqrt{y}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 3y$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = \\sqrt[3]{y}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-4",
+      "stem_md": "$y = (2x)^2$. Which function is the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write out the square: $2x \\times 2x$.\n\nMultiply the numbers and the letters apart.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x + 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 2x^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 4x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4x^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-1",
+      "stem_md": "The $n$th term of a sequence is $50 - 4n$. Work out term number $9$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $9$ in the place of $n$, and multiply before you subtract.\n\n$4 \\times 9 = 36$, and $50 - 36 = 14$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-2",
+      "stem_md": "The $n$th term of a sequence is $18 - 5n$. Work out term number $6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $6$ in the place of $n$, and multiply before you subtract.\n\n$5 \\times 6 = 30$, and $18 - 30 = -12$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -12
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-3",
+      "stem_md": "The $n$th term of a sequence is $100 - 7n$. Work out term number $12$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $12$ in the place of $n$, and multiply before you subtract.\n\n$7 \\times 12 = 84$, and $100 - 84 = 16$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-4",
+      "stem_md": "The $n$th term of a sequence is $6 - 1.5n$. Work out term number $8$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $8$ in the place of $n$, and multiply before you subtract.\n\n$1.5 \\times 8 = 12$, and $6 - 12 = -6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6
+      }
+    },
+    {
+      "ref": "bank-t304-1",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$2, \\; 9, \\; 28, \\; 65, \\; 126$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms grow very fast, so compare them with the cube numbers $1, 8, 27, 64, 125$.\n\nEach term is $1$ more than a cube number, so the $n$th term is $n^3 + 1$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^3+1"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t304-2",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$4, \\; 11, \\; 30, \\; 67, \\; 128$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms grow very fast, so compare them with the cube numbers $1, 8, 27, 64, 125$.\n\nEach term is $3$ more than a cube number, so the $n$th term is $n^3 + 3$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^3+3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t304-3",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$0, \\; 7, \\; 26, \\; 63, \\; 124$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms grow very fast, so compare them with the cube numbers $1, 8, 27, 64, 125$.\n\nEach term is $1$ less than a cube number, so the $n$th term is $n^3 - 1$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^3-1"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t304-4",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$6, \\; 13, \\; 32, \\; 69, \\; 130$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms grow very fast, so compare them with the cube numbers $1, 8, 27, 64, 125$.\n\nEach term is $5$ more than a cube number, so the $n$th term is $n^3 + 5$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^3+5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-1",
+      "stem_md": "The $n$th term of a sequence is $n^3 + 1$. Work out term number $3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $3$ in the place of $n$. The cube is $3 \\times 3 \\times 3 = 27$, not $3 \\times 3$.\n\nThen add $1$.\n\nThe answer is **$28$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28
+      }
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-2",
+      "stem_md": "The $n$th term of a sequence is $n^3 - 4$. Work out term number $2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $2$ in the place of $n$. The cube is $2 \\times 2 \\times 2 = 8$, not $2 \\times 3$.\n\nThen subtract $4$.\n\nThe answer is **$4$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-3",
+      "stem_md": "The $n$th term of a sequence is $n^3 + 10$. Work out term number $4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $4$ in the place of $n$. The cube is $4 \\times 4 \\times 4 = 64$, not $4 \\times 3$.\n\nThen add $10$.\n\nThe answer is **$74$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 74
+      }
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-4",
+      "stem_md": "The $n$th term of a sequence is $n^3$. Work out term number $5$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $5$ in the place of $n$. The cube is $5 \\times 5 \\times 5 = 125$, not $5 \\times 3$.\n\nThe answer is **$125$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 125
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-1",
+      "stem_md": "A sequence begins $6, \\; 11, \\; 18, \\; 27$\n\nWhat is its second difference?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the differences of the terms: $5$, $7$, $9$.\n\nThen find the differences of these numbers. They are all equal.\n\nThe answer is **$2$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-2",
+      "stem_md": "A sequence begins $3, \\; 9, \\; 19, \\; 33$\n\nWhat is its second difference?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the differences of the terms: $6$, $10$, $14$.\n\nThen find the differences of these numbers. They are all equal.\n\nThe answer is **$4$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-3",
+      "stem_md": "A sequence begins $6, \\; 14, \\; 28, \\; 48$\n\nWhat is its second difference?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the differences of the terms: $8$, $14$, $20$.\n\nThen find the differences of these numbers. They are all equal.\n\nThe answer is **$6$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-4",
+      "stem_md": "A sequence begins $4, \\; 12, \\; 22, \\; 34$\n\nWhat is its second difference?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First find the differences of the terms: $8$, $10$, $12$.\n\nThen find the differences of these numbers. They are all equal.\n\nThe answer is **$2$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-1",
+      "stem_md": "What kind of sequence is $5, \\; 9, \\; 15, \\; 23, \\; 33$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the first differences: $4$, $6$, $8$, $10$.\n\nWhen they are equal, the sequence is linear. When they are not, look at the second differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Linear, because the first differences are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Linear, because the second differences are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Neither, because the first differences are not equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Quadratic, because the second differences are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-2",
+      "stem_md": "What kind of sequence is $9, \\; 16, \\; 23, \\; 30, \\; 37$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the first differences: $7$, $7$, $7$, $7$.\n\nWhen they are equal, the sequence is linear. When they are not, look at the second differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Quadratic, because the second differences are all $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither, because there are no squares"
+        },
+        {
+          "id": "c",
+          "text_md": "Quadratic, because the terms change"
+        },
+        {
+          "id": "d",
+          "text_md": "Linear, because the first differences are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-3",
+      "stem_md": "What kind of sequence is $6, \\; 11, \\; 20, \\; 33, \\; 50$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the first differences: $5$, $9$, $13$, $17$.\n\nWhen they are equal, the sequence is linear. When they are not, look at the second differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Quadratic, because the second differences are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither, because the first differences are not equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Linear, because the second differences are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Linear, because the first differences are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-4",
+      "stem_md": "What kind of sequence is $27, \\; 24, \\; 21, \\; 18, \\; 15$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the first differences: $-3$, $-3$, $-3$, $-3$.\n\nWhen they are equal, the sequence is linear. When they are not, look at the second differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Linear, because the first differences are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither, because there are no squares"
+        },
+        {
+          "id": "c",
+          "text_md": "Quadratic, because the second differences are all $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "Quadratic, because the terms change"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-1",
+      "stem_md": "The second differences of a sequence are all $0$. What do you know?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Second differences of $0$ mean that the first differences do not change.\n\nA sequence with equal first differences goes up or down in equal steps.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The sequence is quadratic"
+        },
+        {
+          "id": "b",
+          "text_md": "All the terms are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "The sequence is linear"
+        },
+        {
+          "id": "d",
+          "text_md": "All the terms are $0$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-2",
+      "stem_md": "What are the second differences of the sequence with $n$th term $n^2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the terms: $1$, $4$, $9$, $16$.\n\nThe first differences are $3$, $5$, $7$. See by how much they grow.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-3",
+      "stem_md": "Which sequence has the same second difference as $n^2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Adding $10$ moves every term up by the same amount, so the differences do not change.\n\nDoubling the terms doubles all the differences.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n^3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2n^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n^2 + 10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-4",
+      "stem_md": "The first three differences of a sequence are $4$, $7$ and $10$. What is the next difference, when the second difference stays the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The differences themselves go up in equal steps.\n\n$7 - 4 = 3$ and $10 - 7 = 3$, so add $3$ again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$13$"
+        },
+        {
+          "id": "c",
+          "text_md": "$14$"
+        },
+        {
+          "id": "d",
+          "text_md": "$17$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k1-1",
+      "stem_md": "Which sequence is linear?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the differences between terms next to each other. In a linear sequence they are all equal.\n\nHere only one sequence has the same difference each time: $4$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5, \\; 9, \\; 13, \\; 17$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1, \\; 4, \\; 9, \\; 16$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5, \\; 9, \\; 14, \\; 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3, \\; 6, \\; 12, \\; 24$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k1-2",
+      "stem_md": "Which sequence is linear?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the differences between terms next to each other. In a linear sequence they are all equal.\n\nHere only one sequence has the same difference each time: $-3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20, \\; 17, \\; 14, \\; 11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20, \\; 18, \\; 15, \\; 11$"
+        },
+        {
+          "id": "c",
+          "text_md": "$64, \\; 32, \\; 16, \\; 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2, \\; 3, \\; 5, \\; 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k1-3",
+      "stem_md": "Which sequence is linear?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the differences between terms next to each other. In a linear sequence they are all equal.\n\nHere only one sequence has the same difference each time: $0.7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.5, \\; 1.2, \\; 1.9, \\; 2.6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3, \\; 4, \\; 6, \\; 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.5, \\; 1, \\; 2, \\; 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1, \\; 8, \\; 27, \\; 64$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k1-4",
+      "stem_md": "Which sequence is linear?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the differences between terms next to each other. In a linear sequence they are all equal.\n\nHere only one sequence has the same difference each time: $5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10, \\; 9, \\; 7, \\; 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1, \\; 3, \\; 9, \\; 27$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-7, \\; -6, \\; -4, \\; -1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-7, \\; -2, \\; 3, \\; 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t157-1",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$2, \\; 5, \\; 10, \\; 17, \\; 26$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $1$ more, so the $n$th term is $n^2 + 1$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^2+1"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t157-2",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$0, \\; 3, \\; 8, \\; 15, \\; 24$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $1$ less, so the $n$th term is $n^2 - 1$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^2-1"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t157-3",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$4, \\; 7, \\; 12, \\; 19, \\; 28$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $3$ more, so the $n$th term is $n^2 + 3$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^2+3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t157-4",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$5, \\; 8, \\; 13, \\; 20, \\; 29$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $4$ more, so the $n$th term is $n^2 + 4$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^2+4"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t303-1",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 5$.\n\nWork out the $7$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 7$ into the rule: $7^2 + 5 = 49 + 5 = 54$. $7^2$ is $7 \\times 7$, not $7 \\times 2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t303-2",
+      "stem_md": "The $n$th term of a sequence is $n^2 - 3$.\n\nWork out the $9$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 9$ into the rule: $9^2 - 3 = 81 - 3 = 78$. $9^2$ is $9 \\times 9$, not $9 \\times 2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 78,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t303-3",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 10$.\n\nWork out the $6$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 6$ into the rule: $6^2 + 10 = 36 + 10 = 46$. $6^2$ is $6 \\times 6$, not $6 \\times 2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t303-4",
+      "stem_md": "The $n$th term of a sequence is $n^2 - 11$.\n\nWork out the $5$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 5$ into the rule: $5^2 - 11 = 25 - 11 = 14$. $5^2$ is $5 \\times 5$, not $5 \\times 2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t156-1",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$11, \\; 14, \\; 19, \\; 26, \\; 35$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $3, 5, 7, 9$. They go up by $2$ each time.\n\nThe next differences are $11$ and $13$.\n\nSo the next terms are $35 + 11 = 46$ and $46 + 13 = 59$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["46, 59", "46 and 59"]
+      }
+    },
+    {
+      "ref": "bank-t156-2",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$2, \\; 5, \\; 10, \\; 17, \\; 26$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $3, 5, 7, 9$. They go up by $2$ each time.\n\nThe next differences are $11$ and $13$.\n\nSo the next terms are $26 + 11 = 37$ and $37 + 13 = 50$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["37, 50", "37 and 50"]
+      }
+    },
+    {
+      "ref": "bank-t156-3",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$5, \\; 10, \\; 17, \\; 26, \\; 37$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $5, 7, 9, 11$. They go up by $2$ each time.\n\nThe next differences are $13$ and $15$.\n\nSo the next terms are $37 + 13 = 50$ and $50 + 15 = 65$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["50, 65", "50 and 65"]
+      }
+    },
+    {
+      "ref": "bank-t156-4",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$7, \\; 10, \\; 15, \\; 22, \\; 31$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $3, 5, 7, 9$. They go up by $2$ each time.\n\nThe next differences are $11$ and $13$.\n\nSo the next terms are $31 + 11 = 42$ and $42 + 13 = 55$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["42, 55", "42 and 55"]
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0b-k1-1",
+      "stem_md": "The first two terms of a sequence are $4$ and $9$. All its second differences are $2$.\n\nWork out the fourth term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first difference is $9 - 4 = 5$. Each difference is $2$ more than the one before, so the next two are $7$ and $9$.\n\nThe third term is $9 + 7 = 16$. Add $9$ to it.\n\nThe answer is **$25$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0b-k1-2",
+      "stem_md": "The first two terms of a sequence are $3$ and $7$. All its second differences are $3$.\n\nWork out the fourth term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first difference is $7 - 3 = 4$. Each difference is $3$ more than the one before, so the next two are $7$ and $10$.\n\nThe third term is $7 + 7 = 14$. Add $10$ to it.\n\nThe answer is **$24$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0b-k1-3",
+      "stem_md": "The first two terms of a sequence are $10$ and $16$. All its second differences are $4$.\n\nWork out the fourth term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first difference is $16 - 10 = 6$. Each difference is $4$ more than the one before, so the next two are $10$ and $14$.\n\nThe third term is $16 + 10 = 26$. Add $14$ to it.\n\nThe answer is **$40$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0b-k1-4",
+      "stem_md": "The first two terms of a sequence are $1$ and $8$. All its second differences are $2$.\n\nWork out the fourth term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first difference is $8 - 1 = 7$. Each difference is $2$ more than the one before, so the next two are $9$ and $11$.\n\nThe third term is $8 + 9 = 17$. Add $11$ to it.\n\nThe answer is **$28$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-1",
+      "stem_md": "The second differences of this sequence are equal.\n\n$5, \\; 11, \\; 19, \\; 29$\n\nWork out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first differences are $6$, $8$, $10$, and they go up by $2$ each time.\n\nSo the next one is $10 + 2 = 12$. Add it to the last term, $29$.\n\nThe answer is **$41$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-2",
+      "stem_md": "The second differences of this sequence are equal.\n\n$3, \\; 10, \\; 21, \\; 36$\n\nWork out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first differences are $7$, $11$, $15$, and they go up by $4$ each time.\n\nSo the next one is $15 + 4 = 19$. Add it to the last term, $36$.\n\nThe answer is **$55$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-3",
+      "stem_md": "The second differences of this sequence are equal.\n\n$7, \\; 8, \\; 11, \\; 16$\n\nWork out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first differences are $1$, $3$, $5$, and they go up by $2$ each time.\n\nSo the next one is $5 + 2 = 7$. Add it to the last term, $16$.\n\nThe answer is **$23$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 23
+      }
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-4",
+      "stem_md": "The second differences of this sequence are equal.\n\n$4, \\; 15, \\; 32, \\; 55$\n\nWork out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first differences are $11$, $17$, $23$, and they go up by $6$ each time.\n\nSo the next one is $23 + 6 = 29$. Add it to the last term, $55$.\n\nThe answer is **$84$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 84
+      }
+    },
+    {
+      "ref": "bank-t302-1",
+      "stem_md": "The first term of a sequence is $22$. The rule from term to term is \"subtract $2.5$\".\n\nWork out the $10$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the first term to the $10$th term there are $9$ steps, not $10$.\n\n$22 - 9 \\times 2.5 = 22 - 22.5 = -0.5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -0.5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t302-2",
+      "stem_md": "The first term of a sequence is $18$. The rule from term to term is \"subtract $1.5$\".\n\nWork out the $14$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the first term to the $14$th term there are $13$ steps, not $14$.\n\n$18 - 13 \\times 1.5 = 18 - 19.5 = -1.5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -1.5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t302-3",
+      "stem_md": "The first term of a sequence is $30$. The rule from term to term is \"subtract $3.5$\".\n\nWork out the $11$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the first term to the $11$th term there are $10$ steps, not $11$.\n\n$30 - 10 \\times 3.5 = 30 - 35 = -5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t302-4",
+      "stem_md": "The first term of a sequence is $12$. The rule from term to term is \"subtract $0.8$\".\n\nWork out the $20$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the first term to the $20$th term there are $19$ steps, not $20$.\n\n$12 - 19 \\times 0.8 = 12 - 15.2 = -3.2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -3.2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-1",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$17, \\; 14, \\; 11, \\; 8$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $3$ each time, so the expression has $-3n$.\n\nFor $n = 1$ that is $-3$, and the first term is $17$. So add $20$.\n\nThe answer is **$20 - 3n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["20-3n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-2",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$11, \\; 7, \\; 3, \\; -1$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $4$ each time, so the expression has $-4n$.\n\nFor $n = 1$ that is $-4$, and the first term is $11$. So add $15$.\n\nThe answer is **$15 - 4n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["15-4n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-3",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$27, \\; 22, \\; 17, \\; 12$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $5$ each time, so the expression has $-5n$.\n\nFor $n = 1$ that is $-5$, and the first term is $27$. So add $32$.\n\nThe answer is **$32 - 5n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["32-5n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-4",
+      "stem_md": "Work out an expression for the $n$th term of this sequence.\n\n$7, \\; 5, \\; 3, \\; 1$",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $2$ each time, so the expression has $-2n$.\n\nFor $n = 1$ that is $-2$, and the first term is $7$. So add $9$.\n\nThe answer is **$9 - 2n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9-2n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-1",
+      "stem_md": "The $n$th term of a sequence is $40 - 3n$.\n\nWhat is the position of the first negative term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A term is negative when $3n$ is greater than $40$.\n\n$40 \\div 3$ is a little more than $13$, so $n$ must be at least $14$.\n\nCheck: $40 - 3 \\times 14 = -2$.\n\nThe answer is **$14$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-2",
+      "stem_md": "The $n$th term of a sequence is $55 - 6n$.\n\nWhat is the position of the first negative term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A term is negative when $6n$ is greater than $55$.\n\n$55 \\div 6$ is a little more than $9$, so $n$ must be at least $10$.\n\nCheck: $55 - 6 \\times 10 = -5$.\n\nThe answer is **$10$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-3",
+      "stem_md": "The $n$th term of a sequence is $71 - 8n$.\n\nWhat is the position of the first negative term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A term is negative when $8n$ is greater than $71$.\n\n$71 \\div 8$ is a little more than $8$, so $n$ must be at least $9$.\n\nCheck: $71 - 8 \\times 9 = -1$.\n\nThe answer is **$9$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-4",
+      "stem_md": "The $n$th term of a sequence is $29 - 4n$.\n\nWhat is the position of the first negative term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A term is negative when $4n$ is greater than $29$.\n\n$29 \\div 4$ is a little more than $7$, so $n$ must be at least $8$.\n\nCheck: $29 - 4 \\times 8 = -3$.\n\nThe answer is **$8$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0a-k1-1",
+      "stem_md": "The $n$th term of a sequence is $60 - 7n$.\n\nHow many terms of the sequence are greater than $0$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $7$ each time. A term is greater than $0$ while $7n$ is less than $60$.\n\n$7 \\times 8 = 56$ is less than $60$, and $7 \\times 9 = 63$ is more.\n\nThe answer is **$8$** terms.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["terms"]
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0a-k1-2",
+      "stem_md": "The $n$th term of a sequence is $50 - 4n$.\n\nHow many terms of the sequence are greater than $0$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $4$ each time. A term is greater than $0$ while $4n$ is less than $50$.\n\n$4 \\times 12 = 48$ is less than $50$, and $4 \\times 13 = 52$ is more.\n\nThe answer is **$12$** terms.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["terms"]
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0a-k1-3",
+      "stem_md": "The $n$th term of a sequence is $33 - 5n$.\n\nHow many terms of the sequence are greater than $0$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $5$ each time. A term is greater than $0$ while $5n$ is less than $33$.\n\n$5 \\times 6 = 30$ is less than $33$, and $5 \\times 7 = 35$ is more.\n\nThe answer is **$6$** terms.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["terms"]
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0a-k1-4",
+      "stem_md": "The $n$th term of a sequence is $75 - 8n$.\n\nHow many terms of the sequence are greater than $0$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms go down by $8$ each time. A term is greater than $0$ while $8n$ is less than $75$.\n\n$8 \\times 9 = 72$ is less than $75$, and $8 \\times 10 = 80$ is more.\n\nThe answer is **$9$** terms.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["terms"]
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-1",
+      "stem_md": "The equation of a function has the form $y = ax^2 + c$.\n\nUse the table to find the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the squares of the inputs beside the outputs: $1$, $9$, $16$ and $3$, $19$, $33$.\n\nSee what must be done to each square to get the output. The same steps must work for all three.\n\nThe answer is **$2x^{2} + 1$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "1", "3", "4"],
+          ["y", "3", "19", "33"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*4^2 + 1 = 33"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-2",
+      "stem_md": "The equation of a function has the form $y = x^2 + c$.\n\nUse the table to find the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the squares of the inputs beside the outputs: $0$, $9$, $36$ and $5$, $14$, $41$.\n\nSee what must be done to each square to get the output. The same steps must work for all three.\n\nThe answer is **$x^{2} + 5$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+5"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "0", "3", "6"],
+          ["y", "5", "14", "41"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1*6^2 + 5 = 41"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-3",
+      "stem_md": "The equation of a function has the form $y = ax^2$.\n\nUse the table to find the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the squares of the inputs beside the outputs: $4$, $16$, $25$ and $12$, $48$, $75$.\n\nSee what must be done to each square to get the output. The same steps must work for all three.\n\nThe answer is **$3x^{2}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3x^2"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "2", "4", "5"],
+          ["y", "12", "48", "75"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*5^2 + 0 = 75"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-4",
+      "stem_md": "The equation of a function has the form $y = x^2 + c$.\n\nUse the table to find the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the squares of the inputs beside the outputs: $4$, $9$, $49$ and $0$, $5$, $45$.\n\nSee what must be done to each square to get the output. The same steps must work for all three.\n\nThe answer is **$x^{2} - 4$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2-4"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "2", "3", "7"],
+          ["y", "0", "5", "45"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1*7^2 + -4 = 45"
+      }
+    },
+    {
+      "ref": "exam-109-9-3-0b-k1-1",
+      "stem_md": "A function machine squares the input, then multiplies by $2$, then subtracts $5$.\n\nWork out the output when the input is $-3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square the input first: $(-3)^2 = 9$. The square of a negative number is positive.\n\nMultiply by $2$: $9 \\times 2 = 18$.\n\nThen subtract $5$.\n\nThe answer is **$13$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "exam-109-9-3-0b-k1-2",
+      "stem_md": "A function machine squares the input, then multiplies by $3$, then subtracts $4$.\n\nWork out the output when the input is $-2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square the input first: $(-2)^2 = 4$. The square of a negative number is positive.\n\nMultiply by $3$: $4 \\times 3 = 12$.\n\nThen subtract $4$.\n\nThe answer is **$8$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "exam-109-9-3-0b-k1-3",
+      "stem_md": "A function machine squares the input, then multiplies by $4$, then subtracts $1$.\n\nWork out the output when the input is $-3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square the input first: $(-3)^2 = 9$. The square of a negative number is positive.\n\nMultiply by $4$: $9 \\times 4 = 36$.\n\nThen subtract $1$.\n\nThe answer is **$35$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35
+      }
+    },
+    {
+      "ref": "exam-109-9-3-0b-k1-4",
+      "stem_md": "A function machine squares the input, then multiplies by $5$, then subtracts $6$.\n\nWork out the output when the input is $-2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square the input first: $(-2)^2 = 4$. The square of a negative number is positive.\n\nMultiply by $5$: $4 \\times 5 = 20$.\n\nThen subtract $6$.\n\nThe answer is **$14$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "bank-t160-1",
+      "stem_md": "A function is $y = 4x^2$.\n\nWork out the two inputs that give the output $100$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $4$ first: $x^2 = 25$.\n\nThen take the square root. A positive and a negative number both work: $-5$ and $5$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-5, 5", "-5 and 5"]
+      }
+    },
+    {
+      "ref": "bank-t160-2",
+      "stem_md": "A function is $y = 4x^2$.\n\nWork out the two inputs that give the output $36$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $4$ first: $x^2 = 9$.\n\nThen take the square root. A positive and a negative number both work: $-3$ and $3$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-3, 3", "-3 and 3"]
+      }
+    },
+    {
+      "ref": "bank-t160-3",
+      "stem_md": "A function is $y = 5x^2$.\n\nWork out the two inputs that give the output $180$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $5$ first: $x^2 = 36$.\n\nThen take the square root. A positive and a negative number both work: $-6$ and $6$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-6, 6", "-6 and 6"]
+      }
+    },
+    {
+      "ref": "bank-t160-4",
+      "stem_md": "A function is $y = 3x^2$.\n\nWork out the two inputs that give the output $147$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $3$ first: $x^2 = 49$.\n\nThen take the square root. A positive and a negative number both work: $-7$ and $7$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-7, 7", "-7 and 7"]
+      }
+    },
+    {
+      "ref": "bank-t305-1",
+      "stem_md": "A function is $y = 5x^2$. When the input is the negative integer $a$, the output is $180$.\n\nWork out the output when the input is $a + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$x^2 = 180 \\div 5 = 36$. $a$ is negative, so $a = -6$.\n\nThen $a + 1 = -5$, not $-7$. The output is $5 \\times (-5)^2 = 125$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 125,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t305-2",
+      "stem_md": "A function is $y = 4x^2$. When the input is the negative integer $a$, the output is $196$.\n\nWork out the output when the input is $a + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$x^2 = 196 \\div 4 = 49$. $a$ is negative, so $a = -7$.\n\nThen $a + 1 = -6$, not $-8$. The output is $4 \\times (-6)^2 = 144$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t305-3",
+      "stem_md": "A function is $y = 3x^2$. When the input is the negative integer $a$, the output is $243$.\n\nWork out the output when the input is $a + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$x^2 = 243 \\div 3 = 81$. $a$ is negative, so $a = -9$.\n\nThen $a + 1 = -8$, not $-10$. The output is $3 \\times (-8)^2 = 192$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 192,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t305-4",
+      "stem_md": "A function is $y = 2x^2$. When the input is the negative integer $a$, the output is $128$.\n\nWork out the output when the input is $a + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$x^2 = 128 \\div 2 = 64$. $a$ is negative, so $a = -8$.\n\nThen $a + 1 = -7$, not $-9$. The output is $2 \\times (-7)^2 = 98$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 98,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-1",
+      "stem_md": "A function is $y = x^2 + 7$. The input $x$ is positive, and the output is $32$.\n\nWork out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps from the end: first subtract $7$.\n\n$32 - 7 = 25$.\n\nThen undo the square: take the positive square root of $25$.\n\nThe answer is **$5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-2",
+      "stem_md": "A function is $y = x^2 - 2$. The input $x$ is positive, and the output is $7$.\n\nWork out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps from the end: first add $2$.\n\n$7 + 2 = 9$.\n\nThen undo the square: take the positive square root of $9$.\n\nThe answer is **$3$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-3",
+      "stem_md": "A function is $y = x^2 + 4$. The input $x$ is positive, and the output is $40$.\n\nWork out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps from the end: first subtract $4$.\n\n$40 - 4 = 36$.\n\nThen undo the square: take the positive square root of $36$.\n\nThe answer is **$6$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-4",
+      "stem_md": "A function is $y = x^2 - 9$. The input $x$ is positive, and the output is $7$.\n\nWork out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps from the end: first add $9$.\n\n$7 + 9 = 16$.\n\nThen undo the square: take the positive square root of $16$.\n\nThe answer is **$4$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "bank-t159-1",
+      "stem_md": "A function machine multiplies the input by $2$ and then cubes the result.\n\nThe output is $-64$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{-64} = -4$. Then divide by $2$: $-4 \\div 2 = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t159-2",
+      "stem_md": "A function machine multiplies the input by $3$ and then cubes the result.\n\nThe output is $216$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{216} = 6$. Then divide by $3$: $6 \\div 3 = 2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t159-3",
+      "stem_md": "A function machine multiplies the input by $2$ and then cubes the result.\n\nThe output is $1000$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{1000} = 10$. Then divide by $2$: $10 \\div 2 = 5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t159-4",
+      "stem_md": "A function machine multiplies the input by $4$ and then cubes the result.\n\nThe output is $-512$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{-512} = -8$. Then divide by $4$: $-8 \\div 4 = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t158-1",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"square then subtract 5\".\n\nWork out the 3rd term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $4$. Term 3: $11$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t158-2",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"square then subtract 1\".\n\nWork out the 4th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $3$. Term 3: $8$. Term 4: $63$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63
+      }
+    },
+    {
+      "ref": "bank-t158-3",
+      "stem_md": "The first term of a sequence is $4$. The rule from term to term is \"square then subtract 13\".\n\nWork out the 3rd term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $3$. Term 3: $-4$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -4
+      }
+    },
+    {
+      "ref": "bank-t158-4",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"cube then subtract 5\".\n\nWork out the 3rd term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $3$. Term 3: $22$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22
+      }
+    },
+    {
+      "ref": "own-109-9-1-0b-k2-1",
+      "stem_md": "The rule of a sequence from term to term is \"square, then subtract $6$\". The second term is $30$, and all the terms are positive.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the last step first.\n\n$30 + 6 = 36$.\n\nThen undo the square: take the positive square root.\n\nThe answer is **$6$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "own-109-9-1-0b-k2-2",
+      "stem_md": "The rule of a sequence from term to term is \"square, then subtract $7$\". The second term is $9$, and all the terms are positive.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the last step first.\n\n$9 + 7 = 16$.\n\nThen undo the square: take the positive square root.\n\nThe answer is **$4$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "own-109-9-1-0b-k2-3",
+      "stem_md": "The rule of a sequence from term to term is \"square, then subtract $5$\". The second term is $44$, and all the terms are positive.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the last step first.\n\n$44 + 5 = 49$.\n\nThen undo the square: take the positive square root.\n\nThe answer is **$7$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "own-109-9-1-0b-k2-4",
+      "stem_md": "The rule of a sequence from term to term is \"square, then add $2$\". The second term is $27$, and all the terms are positive.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the last step first.\n\n$27 - 2 = 25$.\n\nThen undo the square: take the positive square root.\n\nThe answer is **$5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t301-1",
+      "stem_md": "The first term of a sequence is $-0.7$. The rule from term to term is \"multiply by $-1$ and then add $0.5$\".\n\nWork out the sum of the first $12$ terms.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first terms are $-0.7, \\; 1.2, \\; -0.7, \\; 1.2$. They repeat in pairs.\n\nEach pair has the sum $-0.7 + 1.2 = 0.5$. There are $6$ pairs, so the sum is $6 \\times 0.5 = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t301-2",
+      "stem_md": "The first term of a sequence is $0.4$. The rule from term to term is \"multiply by $-1$ and then add $1.5$\".\n\nWork out the sum of the first $10$ terms.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first terms are $0.4, \\; 1.1, \\; 0.4, \\; 1.1$. They repeat in pairs.\n\nEach pair has the sum $0.4 + 1.1 = 1.5$. There are $5$ pairs, so the sum is $5 \\times 1.5 = 7.5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7.5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t301-3",
+      "stem_md": "The first term of a sequence is $-1.2$. The rule from term to term is \"multiply by $-1$ and then add $2.5$\".\n\nWork out the sum of the first $8$ terms.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first terms are $-1.2, \\; 3.7, \\; -1.2, \\; 3.7$. They repeat in pairs.\n\nEach pair has the sum $-1.2 + 3.7 = 2.5$. There are $4$ pairs, so the sum is $4 \\times 2.5 = 10$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t301-4",
+      "stem_md": "The first term of a sequence is $0.9$. The rule from term to term is \"multiply by $-1$ and then add $0.2$\".\n\nWork out the sum of the first $40$ terms.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first terms are $0.9, \\; -0.7, \\; 0.9, \\; -0.7$. They repeat in pairs.\n\nEach pair has the sum $0.9 + (-0.7) = 0.2$. There are $20$ pairs, so the sum is $20 \\times 0.2 = 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k3-1",
+      "stem_md": "A sequence begins $4, \\; 6, \\; 11, \\; 19$\n\nThe differences go up by the same amount each time. Work out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write down the differences: $2$, $5$, $8$. They go up by $3$.\n\nSo the next difference is $11$. Add it to the last term.\n\nThe answer is **$30$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k3-2",
+      "stem_md": "A sequence begins $10, \\; 11, \\; 14, \\; 19$\n\nThe differences go up by the same amount each time. Work out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write down the differences: $1$, $3$, $5$. They go up by $2$.\n\nSo the next difference is $7$. Add it to the last term.\n\nThe answer is **$26$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k3-3",
+      "stem_md": "A sequence begins $1, \\; 4, \\; 9, \\; 16$\n\nThe differences go up by the same amount each time. Work out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write down the differences: $3$, $5$, $7$. They go up by $2$.\n\nSo the next difference is $9$. Add it to the last term.\n\nThe answer is **$25$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25
+      }
+    },
+    {
+      "ref": "own-109-9-1-0a-k3-4",
+      "stem_md": "A sequence begins $7, \\; 11, \\; 18, \\; 28$\n\nThe differences go up by the same amount each time. Work out the next term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write down the differences: $4$, $7$, $10$. They go up by $3$.\n\nSo the next difference is $13$. Add it to the last term.\n\nThe answer is **$41$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41
+      }
+    },
+    {
+      "ref": "exam-109-9-1-0a-k1-1",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $2$, then subtract $3$\". The third term is $11$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go back with the opposite steps in the opposite order: add $3$, then divide by $2$.\n\nThe second term: $(11 + 3) \\div 2 = 7$.\n\nDo the same once more: $(7 + 3) \\div 2$.\n\nThe answer is **$5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "exam-109-9-1-0a-k1-2",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $3$, then subtract $4$\". The third term is $20$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go back with the opposite steps in the opposite order: add $4$, then divide by $3$.\n\nThe second term: $(20 + 4) \\div 3 = 8$.\n\nDo the same once more: $(8 + 4) \\div 3$.\n\nThe answer is **$4$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "exam-109-9-1-0a-k1-3",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $2$, then subtract $5$\". The third term is $17$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go back with the opposite steps in the opposite order: add $5$, then divide by $2$.\n\nThe second term: $(17 + 5) \\div 2 = 11$.\n\nDo the same once more: $(11 + 5) \\div 2$.\n\nThe answer is **$8$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "exam-109-9-1-0a-k1-4",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $4$, then subtract $6$\". The third term is $18$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go back with the opposite steps in the opposite order: add $6$, then divide by $4$.\n\nThe second term: $(18 + 6) \\div 4 = 6$.\n\nDo the same once more: $(6 + 6) \\div 4$.\n\nThe answer is **$3$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0b-k2-1",
+      "stem_md": "The second differences of this sequence are all equal.\n\n$3, \\; 8, \\; 15, \\; 24$\n\nWork out the $6$th term.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The first differences are $5$, $7$ and $9$. They go up by $2$ each time.\n\nThe next two differences are $11$ and $13$.\n\nThe $5$th term is $24 + 11 = 35$. Add $13$ to it.\n\nThe answer is **$48$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0b-k2-2",
+      "stem_md": "The second differences of this sequence are all equal.\n\n$2, \\; 6, \\; 13, \\; 23$\n\nWork out the $6$th term.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The first differences are $4$, $7$ and $10$. They go up by $3$ each time.\n\nThe next two differences are $13$ and $16$.\n\nThe $5$th term is $23 + 13 = 36$. Add $16$ to it.\n\nThe answer is **$52$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 52
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0b-k2-3",
+      "stem_md": "The second differences of this sequence are all equal.\n\n$6, \\; 9, \\; 16, \\; 27$\n\nWork out the $6$th term.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The first differences are $3$, $7$ and $11$. They go up by $4$ each time.\n\nThe next two differences are $15$ and $19$.\n\nThe $5$th term is $27 + 15 = 42$. Add $19$ to it.\n\nThe answer is **$61$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 61
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0b-k2-4",
+      "stem_md": "The second differences of this sequence are all equal.\n\n$10, \\; 11, \\; 14, \\; 19$\n\nWork out the $6$th term.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The first differences are $1$, $3$ and $5$. They go up by $2$ each time.\n\nThe next two differences are $7$ and $9$.\n\nThe $5$th term is $19 + 7 = 26$. Add $9$ to it.\n\nThe answer is **$35$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0c-k1-1",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 5$.\n\nWork out the difference between term number $12$ and term number $9$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the position in the place of $n$, and square before you add.\n\nTerm number $12$: $144 + 5 = 149$.\n\nTerm number $9$: $81 + 5 = 86$. Subtract this from the other one.\n\nThe answer is **$63$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0c-k1-2",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 3$.\n\nWork out the difference between term number $10$ and term number $7$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the position in the place of $n$, and square before you add.\n\nTerm number $10$: $100 + 3 = 103$.\n\nTerm number $7$: $49 + 3 = 52$. Subtract this from the other one.\n\nThe answer is **$51$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 51
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0c-k1-3",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 8$.\n\nWork out the difference between term number $15$ and term number $13$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the position in the place of $n$, and square before you add.\n\nTerm number $15$: $225 + 8 = 233$.\n\nTerm number $13$: $169 + 8 = 177$. Subtract this from the other one.\n\nThe answer is **$56$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0c-k1-4",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 1$.\n\nWork out the difference between term number $11$ and term number $5$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Put the position in the place of $n$, and square before you add.\n\nTerm number $11$: $121 + 1 = 122$.\n\nTerm number $5$: $25 + 1 = 26$. Subtract this from the other one.\n\nThe answer is **$96$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96
+      }
+    },
+    {
+      "ref": "exam-109-9-3-0a-k1-1",
+      "stem_md": "A function has the form $y = 2x^2 + c$. When $x = 3$, $y = 25$.\n\nWork out $y$ when $x = -5$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "First find $c$. For $x = 3$, $2x^2 = 2 \\times 9 = 18$, so $c = 25 - 18 = 7$.\n\nFor $x = -5$, $(-5)^2 = 25$ and $2 \\times 25 = 50$.\n\nThen work out $50 + 7$.\n\nThe answer is **$57$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 57
+      }
+    },
+    {
+      "ref": "exam-109-9-3-0a-k1-2",
+      "stem_md": "A function has the form $y = 3x^2 + c$. When $x = 2$, $y = 16$.\n\nWork out $y$ when $x = -4$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "First find $c$. For $x = 2$, $3x^2 = 3 \\times 4 = 12$, so $c = 16 - 12 = 4$.\n\nFor $x = -4$, $(-4)^2 = 16$ and $3 \\times 16 = 48$.\n\nThen work out $48 + 4$.\n\nThe answer is **$52$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 52
+      }
+    },
+    {
+      "ref": "exam-109-9-3-0a-k1-3",
+      "stem_md": "A function has the form $y = 4x^2 + c$. When $x = 1$, $y = 13$.\n\nWork out $y$ when $x = -3$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "First find $c$. For $x = 1$, $4x^2 = 4 \\times 1 = 4$, so $c = 13 - 4 = 9$.\n\nFor $x = -3$, $(-3)^2 = 9$ and $4 \\times 9 = 36$.\n\nThen work out $36 + 9$.\n\nThe answer is **$45$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45
+      }
+    },
+    {
+      "ref": "exam-109-9-3-0a-k1-4",
+      "stem_md": "A function has the form $y = 5x^2 + c$. When $x = 2$, $y = 14$.\n\nWork out $y$ when $x = -3$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "First find $c$. For $x = 2$, $5x^2 = 5 \\times 4 = 20$, so $c = 14 - 20 = -6$.\n\nFor $x = -3$, $(-3)^2 = 9$ and $5 \\times 9 = 45$.\n\nThen work out $45 - 6$.\n\nThe answer is **$39$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 39
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0a-k2-1",
+      "stem_md": "A sequence begins $50, \\; 44, \\; 38, \\; 32$ and goes on in the same way.\n\nWork out the position of the term $-16$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The terms go down by $6$, so the $n$th term is $56 - 6n$.\n\nSolve $56 - 6n = -16$: $6n = 56 - (-16) = 72$.\n\nDivide by $6$.\n\nThe answer is **$12$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0a-k2-2",
+      "stem_md": "A sequence begins $31, \\; 27, \\; 23, \\; 19$ and goes on in the same way.\n\nWork out the position of the term $-17$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The terms go down by $4$, so the $n$th term is $35 - 4n$.\n\nSolve $35 - 4n = -17$: $4n = 35 - (-17) = 52$.\n\nDivide by $4$.\n\nThe answer is **$13$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0a-k2-3",
+      "stem_md": "A sequence begins $75, \\; 67, \\; 59, \\; 51$ and goes on in the same way.\n\nWork out the position of the term $-5$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The terms go down by $8$, so the $n$th term is $83 - 8n$.\n\nSolve $83 - 8n = -5$: $8n = 83 - (-5) = 88$.\n\nDivide by $8$.\n\nThe answer is **$11$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "exam-109-9-2-0a-k2-4",
+      "stem_md": "A sequence begins $20, \\; 17, \\; 14, \\; 11$ and goes on in the same way.\n\nWork out the position of the term $-22$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The terms go down by $3$, so the $n$th term is $23 - 3n$.\n\nSolve $23 - 3n = -22$: $3n = 23 - (-22) = 45$.\n\nDivide by $3$.\n\nThe answer is **$15$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "own-109-9-1-0a-k2-1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k2-2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k2-3",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k2-4",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0b-k1-1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "own-109-9-1-0b-k1-2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "own-109-9-1-0b-k1-3",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "own-109-9-1-0b-k1-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k1-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k2-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k3-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k5-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k2-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
     },
     {
       "lesson": "9-2-0a-sequences-that-go-down",
       "ref": "e03-negative-difference",
-      "marks": 1
-    },
-    {
-      "lesson": "9-2-0b-second-differences",
-      "ref": "e30-square-minus-six",
-      "marks": 1
-    },
-    {
-      "lesson": "9-2-0c-other-nth-terms",
-      "ref": "e05-square-plus-five",
-      "marks": 1
-    },
-    {
-      "lesson": "9-3-0a-functions-with-indices",
-      "ref": "fn24-square-inputs",
-      "marks": 1
-    },
-    {
-      "lesson": "9-1-0a-linear-and-non-linear-sequences",
-      "ref": "gs-26-differences-grow",
-      "marks": 2
-    },
-    {
-      "lesson": "9-1-0b-sequences-with-squares",
-      "ref": "gs-47-backwards-two-steps",
-      "marks": 3
+      "marks": 1,
+      "slot": 7
     },
     {
       "lesson": "9-2-0a-sequences-that-go-down",
       "ref": "e07-decreasing-third",
-      "marks": 1
-    },
-    {
-      "lesson": "9-2-0b-second-differences",
-      "ref": "e33-second-difference",
-      "marks": 1
-    },
-    {
-      "lesson": "9-2-0c-other-nth-terms",
-      "ref": "e15-recognise-square",
-      "marks": 2
-    },
-    {
-      "lesson": "9-3-0a-functions-with-indices",
-      "ref": "fn60-cube-negative",
-      "marks": 1
-    },
-    {
-      "lesson": "9-1-0a-linear-and-non-linear-sequences",
-      "ref": "gs-31-growing-differences",
-      "marks": 2
-    },
-    {
-      "lesson": "9-2-0a-sequences-that-go-down",
-      "ref": "e11-nth-term-down",
-      "marks": 2
-    },
-    {
-      "lesson": "9-2-0b-second-differences",
-      "ref": "e37-find-square-minus",
-      "marks": 2
-    },
-    {
-      "lesson": "9-2-0c-other-nth-terms",
-      "ref": "e16-not-linear",
-      "marks": 1
-    },
-    {
-      "lesson": "9-3-0a-functions-with-indices",
-      "ref": "fn61-multiply-then-square",
-      "marks": 1
-    },
-    {
-      "lesson": "9-1-0a-linear-and-non-linear-sequences",
-      "ref": "gs-50-is-it-a-term",
-      "marks": 1
-    },
-    {
-      "lesson": "9-2-0a-sequences-that-go-down",
-      "ref": "e20-hany-mistake",
-      "marks": 2
-    },
-    {
-      "lesson": "9-2-0b-second-differences",
-      "ref": "e38-which-neither",
-      "marks": 1
-    },
-    {
-      "lesson": "9-2-0c-other-nth-terms",
-      "ref": "e31-n-over-eight",
-      "marks": 1
-    },
-    {
-      "lesson": "9-3-0a-functions-with-indices",
-      "ref": "fn62-double-square-backwards",
-      "marks": 2
-    },
-    {
-      "lesson": "9-1-0a-linear-and-non-linear-sequences",
-      "ref": "gs-51-first-over-ten",
-      "marks": 2
+      "marks": 1,
+      "slot": 7
     },
     {
       "lesson": "9-2-0a-sequences-that-go-down",
       "ref": "e21-decimal-term",
-      "marks": 1
-    },
-    {
-      "lesson": "9-2-0b-second-differences",
-      "ref": "e42-mostafa-mistake",
-      "marks": 2
-    },
-    {
-      "lesson": "9-2-0c-other-nth-terms",
-      "ref": "e32-which-cube",
-      "marks": 1
-    },
-    {
-      "lesson": "9-3-0a-functions-with-indices",
-      "ref": "fn63-square-reverse-equation",
-      "marks": 1
+      "marks": 1,
+      "slot": 7
     },
     {
       "lesson": "9-2-0a-sequences-that-go-down",
       "ref": "e22-fraction-nth-term",
-      "marks": 1
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "9-3-0a-functions-with-indices",
+      "ref": "fn24-square-inputs",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "9-3-0a-functions-with-indices",
+      "ref": "fn60-cube-negative",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "9-3-0a-functions-with-indices",
+      "ref": "fn61-multiply-then-square",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "9-3-0a-functions-with-indices",
+      "ref": "fn63-square-reverse-equation",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "ref": "bank-t304-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t304-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t304-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t304-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "own-109-9-2-0c-k1-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k1-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "lesson": "9-2-0b-second-differences",
+      "ref": "e38-which-neither",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "lesson": "9-2-0b-second-differences",
+      "ref": "e30-square-minus-six",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "lesson": "9-2-0b-second-differences",
+      "ref": "e33-second-difference",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k2-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k4-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k1-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k1-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k1-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k1-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "lesson": "9-1-0a-linear-and-non-linear-sequences",
+      "ref": "gs-21-difference",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "9-1-0a-linear-and-non-linear-sequences",
+      "ref": "gs-50-is-it-a-term",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "9-2-0c-other-nth-terms",
+      "ref": "e05-square-plus-five",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "9-2-0c-other-nth-terms",
+      "ref": "e16-not-linear",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "9-2-0c-other-nth-terms",
+      "ref": "e31-n-over-eight",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "9-2-0c-other-nth-terms",
+      "ref": "e32-which-cube",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "ref": "bank-t157-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t157-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t157-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t157-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t303-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t303-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t303-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "bank-t303-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "lesson": "9-1-0b-sequences-with-squares",
+      "ref": "gs-46-cube-rule",
+      "marks": 2,
+      "slot": 13
+    },
+    {
+      "ref": "bank-t156-1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "bank-t156-2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "bank-t156-3",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "bank-t156-4",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "lesson": "9-2-0c-other-nth-terms",
+      "ref": "e15-recognise-square",
+      "marks": 2,
+      "slot": 14
+    },
+    {
+      "lesson": "9-2-0a-sequences-that-go-down",
+      "ref": "e11-nth-term-down",
+      "marks": 2,
+      "slot": 14
+    },
+    {
+      "lesson": "9-2-0a-sequences-that-go-down",
+      "ref": "e20-hany-mistake",
+      "marks": 2,
+      "slot": 14
+    },
+    {
+      "ref": "exam-109-9-2-0b-k1-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "exam-109-9-2-0b-k1-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "exam-109-9-2-0b-k1-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "exam-109-9-2-0b-k1-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "own-109-9-2-0b-k3-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "lesson": "9-2-0b-second-differences",
+      "ref": "e37-find-square-minus",
+      "marks": 2,
+      "slot": 15
+    },
+    {
+      "lesson": "9-2-0b-second-differences",
+      "ref": "e42-mostafa-mistake",
+      "marks": 2,
+      "slot": 15
+    },
+    {
+      "ref": "bank-t302-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "bank-t302-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "bank-t302-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "bank-t302-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k1-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-2-0a-k3-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "exam-109-9-2-0a-k1-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "exam-109-9-2-0a-k1-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "exam-109-9-2-0a-k1-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "exam-109-9-2-0a-k1-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "own-109-9-3-0b-k4-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "exam-109-9-3-0b-k1-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "exam-109-9-3-0b-k1-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "exam-109-9-3-0b-k1-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "exam-109-9-3-0b-k1-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0b-a-function-as-an-equation"
+    },
+    {
+      "ref": "bank-t160-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t160-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t160-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t160-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t305-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t305-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t305-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t305-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "own-109-9-3-0a-k1-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "lesson": "9-3-0a-functions-with-indices",
+      "ref": "fn62-double-square-backwards",
+      "marks": 2,
+      "slot": 18
+    },
+    {
+      "ref": "bank-t159-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t159-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t159-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t159-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "bank-t158-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "bank-t158-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "bank-t158-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "bank-t158-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "own-109-9-1-0b-k2-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "own-109-9-1-0b-k2-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "own-109-9-1-0b-k2-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "own-109-9-1-0b-k2-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "bank-t301-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "bank-t301-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "bank-t301-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "bank-t301-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "lesson": "9-1-0a-linear-and-non-linear-sequences",
+      "ref": "gs-51-first-over-ten",
+      "marks": 2,
+      "slot": 20
+    },
+    {
+      "lesson": "9-1-0a-linear-and-non-linear-sequences",
+      "ref": "gs-26-differences-grow",
+      "marks": 2,
+      "slot": 20
+    },
+    {
+      "lesson": "9-1-0a-linear-and-non-linear-sequences",
+      "ref": "gs-31-growing-differences",
+      "marks": 2,
+      "slot": 20
+    },
+    {
+      "ref": "own-109-9-1-0a-k3-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k3-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k3-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "own-109-9-1-0a-k3-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "exam-109-9-1-0a-k1-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "exam-109-9-1-0a-k1-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "exam-109-9-1-0a-k1-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "exam-109-9-1-0a-k1-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "exam-109-9-2-0b-k2-1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "exam-109-9-2-0b-k2-2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "exam-109-9-2-0b-k2-3",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "exam-109-9-2-0b-k2-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0b-second-differences"
+    },
+    {
+      "ref": "exam-109-9-2-0c-k1-1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "exam-109-9-2-0c-k1-2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "exam-109-9-2-0c-k1-3",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "exam-109-9-2-0c-k1-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "exam-109-9-3-0a-k1-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "exam-109-9-3-0a-k1-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "exam-109-9-3-0a-k1-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "exam-109-9-3-0a-k1-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "lesson": "9-1-0b-sequences-with-squares",
+      "ref": "gs-47-backwards-two-steps",
+      "marks": 3,
+      "slot": 24
+    },
+    {
+      "ref": "exam-109-9-2-0a-k2-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "exam-109-9-2-0a-k2-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "exam-109-9-2-0a-k2-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "exam-109-9-2-0a-k2-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
     }
   ]
 }

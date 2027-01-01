@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { arrange } from './arrange.mjs';
+import { chapters, extraKinds, face, missing, wanted } from './fill.mjs';
+
+const kind = (name, marks, n, lesson) =>
+  Array.from({ length: n }, (_, i) => ({ ref: `${name}-${i + 1}`, marks, lesson }));
+const extra = await extraKinds();
+const all = chapters();
+const slotsOf = (exam) => {
+  const slots = new Map();
+  for (const i of exam.items) slots.set(i.slot, [...(slots.get(i.slot) ?? []), i]);
+  return [...slots.values()];
+};
+
+test('every question of the bank is in the exam of its chapter, as its lesson has it', () => {
+  assert.equal(all.length, 31);
+  for (const c of all) assert.deepEqual(missing(c, wanted(c, extra)), [], c.folder);
+});
+
+test('every exam has the same size', () => {
+  const sizes = all.map(({ exam }) => {
+    const slots = slotsOf(exam);
+    const marks = slots.reduce((n, s) => n + s[0].marks, 0);
+    return [slots.length, marks, exam.time_limit_s, exam.max_attempts].join(' ');
+  });
+  assert.deepEqual([...new Set(sizes)], ['24 40 2700 2']);
+});
+
+test('a template stays in one slot, so an attempt never asks it twice', () => {
+  for (const { exam, folder } of all) {
+    const home = new Map();
+    slotsOf(exam).forEach((slot, n) => {
+      assert.ok(slot.length >= 2, `${folder} slot ${n + 1}`);
+      for (const { ref, lesson } of slot) {
+        const template = lesson ? undefined : ref.replace(/-\d+$/, '');
+        if (!template) continue;
+        assert.equal(home.get(template) ?? n, n, `${folder}: ${template}`);
+        home.set(template, n);
+      }
+    });
+  }
+});
+
+test('every attempt asks about every lesson of the chapter', () => {
+  for (const { exam, folder, lessons } of all) {
+    const lessonOf = (i) => i.teaches ?? `year-8/${folder}/${i.lesson}`;
+    const asked = new Set(
+      slotsOf(exam)
+        .map((slot) => new Set(slot.map(lessonOf)))
+        .filter((of) => of.size === 1)
+        .flatMap((of) => [...of]),
+    );
+    for (const { key } of lessons) assert.ok(asked.has(key), key);
+  }
+});
+
+test('the slots follow the mix, and a lesson with a larger share keeps more of them', () => {
+  const kinds = ['a', 'b', 'c', 'd', 'e', 'f'].map((n) => kind(n, 1, 4, n < 'd' ? 'x' : 'y'));
+  kinds.push(kind('g', 2, 1, 'x'), kind('h', 2, 1, 'y'), kind('i', 2, 4, 'x'));
+  const mix = new Map([
+    [1, 4],
+    [2, 2],
+  ]);
+  const shareOf = (lesson) => (lesson === 'x' ? 0.8 : 0.2);
+  const slots = arrange(kinds, mix, (k) => k.lesson, shareOf);
+  assert.equal(slots.flat().length, 30);
+  assert.deepEqual(
+    slots.map((s) => s[0].marks),
+    [1, 1, 1, 1, 2, 2],
+  );
+  const ones = slots.filter((s) => s[0].marks === 1);
+  assert.equal(ones.filter((s) => s.every((k) => k.lesson === 'x')).length, 3);
+  assert.ok(slots.every((s) => s.length >= 2));
+  assert.throws(
+    () => arrange(kinds, new Map([[1, 9]]), (k) => k.lesson, shareOf),
+    /the exam needs/,
+  );
+});
+
+test('no exam asks the same question twice', () => {
+  for (const { exam, folder, lessons } of all) {
+    const texts = exam.items.map((i) => {
+      const from = i.lesson
+        ? lessons.find((l) => l.key.endsWith(`/${i.lesson}`)).pack.questions
+        : exam.questions;
+      return face(from.find((x) => x.ref === i.ref));
+    });
+    const twice = texts.filter((t, n) => texts.indexOf(t) !== n);
+    assert.deepEqual(twice, [], folder);
+  }
+});

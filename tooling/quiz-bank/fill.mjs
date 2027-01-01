@@ -17,8 +17,8 @@ import { SKILLS } from './skills.mjs';
 import { quizTemplates } from './template.mjs';
 
 const CONTENT = path.resolve(import.meta.dirname, '..', '..', 'content');
-/** A question that this tool wrote: of the exams' bank, or of the quizzes' own. */
-export const isBank = (ref) => /^(bank-t\d{3}|own-\d+-[\d-]+[a-z]-k\d+)-\d+$/.test(ref);
+/** A question of a bank: the training exams', the quizzes' own, or the chapter exams' own. */
+export const isBank = (ref) => /^(bank-t\d{3}|(?:own|exam)-\d+-[\d-]+[a-z]-k\d+)-\d+$/.test(ref);
 
 /** The bank's questions for each lesson key, one list per template. */
 export async function bankKinds() {
@@ -37,7 +37,7 @@ export async function bankKinds() {
 }
 
 /** What the lesson's skill asks of a key (docs/adr/0147, 0148), said by the key check, is added. */
-function withSkillKeys(pack) {
+export function withSkillKeys(pack) {
   const problems = checkPackKeys(lessonPackSchema.parse(pack));
   const asked = (words) =>
     new Set(problems.filter((p) => p.includes(words)).map((p) => p.split(':')[0]));

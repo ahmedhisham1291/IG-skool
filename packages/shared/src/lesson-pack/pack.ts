@@ -21,7 +21,8 @@ export const LESSON_PACK_VERSION = 1;
 /** Largest pack file the panel reads, in bytes. */
 export const LESSON_PACK_MAX_BYTES = 1_000_000;
 export const PACK_QUESTIONS_MAX = 200;
-export const ASSESSMENT_QUESTIONS_MAX = 100;
+/** A quiz or an exam shows one question per slot; its bank may hold all of a pack's (docs/adr/0188). */
+export const ASSESSMENT_QUESTIONS_MAX = 200;
 export const TIME_LIMIT_MIN_S = 60;
 export const TIME_LIMIT_MAX_S = 4 * 60 * 60;
 export const MAX_ATTEMPTS_MAX = 10;

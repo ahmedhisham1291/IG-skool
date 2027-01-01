@@ -141,7 +141,8 @@ test('every old lesson is a recap item titled "Recap: ..." with no quiz or exam'
 
 // A slot's alternatives (docs/adr/0115) carry equal marks and each try draws one of them, so a
 // try totals one alternative per slot; an item with no slot is shown on every try.
-// A unit of exams only (docs/adr/0183) holds its own questions, each with the lesson it teaches.
+// An own question names the lesson that teaches it: every one of a unit of exams only (docs/adr/0183),
+// and the bank's questions in a chapter exam (docs/adr/0188).
 test('an exam totals one of the sizes a try, a chapter exam from bank questions of its unit', () => {
   const books = JSON.parse(fs.readFileSync(path.join(yearDir, 'books.json'), 'utf8'));
   const training = new Set((books.exams ?? []).flatMap((b) => b.units.map((u) => u.folder)));
@@ -153,7 +154,7 @@ test('an exam totals one of the sizes a try, a chapter exam from bank questions 
     const slots = new Map();
     t.items.forEach((i, n) => {
       const key = i.slot ?? `item ${n}`;
-      if (training.has(unit)) {
+      if (training.has(unit) || i.teaches) {
         const own = t.questions.find((x) => x.ref === i.ref);
         assert.ok(own, `${unit}: #${i.ref}`);
         assert.ok(fs.existsSync(path.join(root, 'content', i.teaches, 'pack.json')), i.teaches);

@@ -267,47 +267,48 @@ test('a chapter exam pool reads marks from the lesson packs and checks its slots
   assert.deepEqual(unitTestPool(old, (f) => packs[f]).problems, []);
 });
 
-test('a chapter exam is 40 marks, 45 minutes and 2 attempts, or 30, 35 and 2 (CLAUDE.md)', () => {
-  const big = { time_limit_s: 2700, max_attempts: 2 };
-  const small = { time_limit_s: 2100, max_attempts: 2 };
-  assert.deepEqual(unitTestSizeProblems(big, 40), []);
-  assert.deepEqual(unitTestSizeProblems(small, 30), []);
-  const refused = (test, marks) => {
-    const problems = unitTestSizeProblems(test, marks);
-    assert.equal(problems.length, 1, JSON.stringify({ test, marks }));
+test('every chapter exam is 40 marks, 24 questions, 45 minutes and 2 attempts (CLAUDE.md)', () => {
+  const exam = { time_limit_s: 2700, max_attempts: 2 };
+  const full = { marks: 40, slots: 24 };
+  assert.deepEqual(unitTestSizeProblems(exam, full), []);
+  const refused = (test, report) => {
+    const problems = unitTestSizeProblems(test, report);
+    assert.equal(problems.length, 1, JSON.stringify({ test, report }));
     assert.match(problems[0], /CHAPTER_EXAM_SIZES/);
     return problems[0];
   };
   assert.equal(
-    refused(small, 25),
-    'the chapter exam has 25 marks, 2100 s (35 minutes) and 2 attempts; a chapter exam has 40 marks, 2700 s (45 minutes) and 2 attempts, or 30 marks, 2100 s (35 minutes) and 2 attempts (CHAPTER_EXAM_SIZES)',
+    refused({ ...exam, time_limit_s: 2100 }, { marks: 30, slots: 20 }),
+    'the chapter exam has 30 marks, 20 questions, 2100 s (35 minutes) and 2 attempts; a chapter exam has 40 marks, 24 questions, 2700 s (45 minutes) and 2 attempts (CHAPTER_EXAM_SIZES)',
   );
-  refused({ ...big, max_attempts: 3 }, 40);
-  refused(small, 40);
-  refused(big, 30);
-  refused({}, 40);
+  refused({ ...exam, max_attempts: 3 }, full);
+  refused({ ...exam, time_limit_s: 3000 }, full);
+  refused(exam, { ...full, slots: 25 });
+  refused(exam, { ...full, marks: 39 });
+  refused({}, full);
 });
 
 test('a training exam is 40 marks, 50 minutes and 2 attempts (docs/adr/0183)', () => {
-  const items = [{ ref: 'a', teaches: 'year-8/01-integers/1-4-indices' }];
-  const training = { time_limit_s: 3000, max_attempts: 2, items };
-  assert.deepEqual(unitTestSizeProblems(training, 40), []);
+  const training = { time_limit_s: 3000, max_attempts: 2 };
+  assert.deepEqual(unitTestSizeProblems(training, { marks: 40, slots: 23 }, true), []);
   assert.match(
-    unitTestSizeProblems({ ...training, time_limit_s: 2700 }, 40)[0],
+    unitTestSizeProblems({ ...training, time_limit_s: 2700 }, { marks: 40, slots: 23 }, true)[0],
     /TRAINING_EXAM_SIZE/,
   );
-  assert.equal(unitTestSizeProblems({ ...training, items: [{ ref: 'a' }] }, 40).length, 1);
+  assert.equal(unitTestSizeProblems(training, { marks: 40, slots: 24 }).length, 1);
 });
 
 test('the size of a pooled chapter exam counts one question per slot', () => {
-  const packs = { l1: { questions: Array.from({ length: 40 }, (_, n) => q(`p${n}`, 2)) } };
-  const items = Array.from({ length: 40 }, (_, n) => ({
+  const packs = { l1: { questions: Array.from({ length: 48 }, (_, n) => q(`p${n}`, 2)) } };
+  const items = Array.from({ length: 48 }, (_, n) => ({
     lesson: 'l1',
     ref: `p${n}`,
     slot: Math.floor(n / 2) + 1,
+    marks: n < 16 ? 1 : 2,
   }));
   const test1 = { time_limit_s: 2700, max_attempts: 2, items };
-  const { marks } = unitTestPool(test1, (f) => packs[f]);
-  assert.equal(marks, 40);
-  assert.deepEqual(unitTestSizeProblems(test1, marks), []);
+  const report = unitTestPool(test1, (f) => packs[f]);
+  assert.equal(report.marks, 40);
+  assert.equal(report.slots, 24);
+  assert.deepEqual(unitTestSizeProblems(test1, report), []);
 });
