@@ -205,7 +205,24 @@
       "solution_md": "The bisectors make $70 \\div 2 = 35^\\circ$ and $110 \\div 2 = 55^\\circ$ with the ray, on its two sides. So the angle between them is $35 + 55 = 90$, which is $90^\\circ$. This works for any split, because it is half of $180^\\circ$.",
       "marks": 3,
       "calculator": false,
-      "tags": ["constructions", "angle bisector", "level-3", "problem solving", "multi-step"]
+      "tags": ["constructions", "angle bisector", "level-3", "problem solving", "multi-step"],
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "point",
+          "angles": [
+            {
+              "size": 70
+            },
+            {
+              "size": 110
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "35+55 = 90"
+      }
     },
     {
       "ref": "s07-changed-width",
@@ -472,6 +489,52 @@
       "answer_key": {
         "value": 30,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 70,
+              "right_angle": 50
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "ACD",
+            "text": "x"
+          },
+          {
+            "at": "DCB",
+            "text": "x"
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 0.4491
+          }
+        ],
+        "lines": [
+          {
+            "from": "C",
+            "to": "D"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(180 - 70 - 50) / 2 = 30"
       }
     },
     {
@@ -485,6 +548,52 @@
       "answer_key": {
         "value": 14,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 64,
+              "right_angle": 88
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "ACD",
+            "text": "x"
+          },
+          {
+            "at": "DCB",
+            "text": "x"
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 0.5265
+          }
+        ],
+        "lines": [
+          {
+            "from": "C",
+            "to": "D"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(180 - 64 - 88) / 2 = 14"
       }
     },
     {
@@ -498,6 +607,52 @@
       "answer_key": {
         "value": 26,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 56,
+              "right_angle": 72
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "ACD",
+            "text": "x"
+          },
+          {
+            "at": "DCB",
+            "text": "x"
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 0.5343
+          }
+        ],
+        "lines": [
+          {
+            "from": "C",
+            "to": "D"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(180 - 56 - 72) / 2 = 26"
       }
     },
     {
@@ -511,6 +666,52 @@
       "answer_key": {
         "value": 28,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 80,
+              "right_angle": 44
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "ACD",
+            "text": "x"
+          },
+          {
+            "at": "DCB",
+            "text": "x"
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 0.4136
+          }
+        ],
+        "lines": [
+          {
+            "from": "C",
+            "to": "D"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(180 - 80 - 44) / 2 = 28"
       }
     }
   ],

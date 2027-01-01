@@ -209,7 +209,36 @@
       "solution_md": "$PA = PB$, so triangle $PAB$ is isosceles and angle $PBA = 52^\\circ$ too. Then angle $APB = 180 - 52 - 52 = 76$, so $76^\\circ$. $128^\\circ$ forgets the second base angle.",
       "marks": 2,
       "calculator": false,
-      "tags": ["constructions", "perpendicular bisector", "level-2", "multi-step"]
+      "tags": ["constructions", "perpendicular bisector", "level-2", "multi-step"],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 52,
+              "right_angle": 52
+            },
+            "names": ["A", "B", "P"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "PAB"
+          },
+          {
+            "at": "BPA",
+            "text": "x"
+          }
+        ],
+        "equal": [["BP", "PA"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "180-2*52 = 76"
+      }
     },
     {
       "ref": "e19-find-b",
@@ -243,7 +272,35 @@
       "solution_md": "$P$ is on the perpendicular bisector of $AB$, so $PB = PA = 5$ km. The perimeter is $5 + 5 + 8 = 18$ km. $13$ km leaves out $PB$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "context", "reasoning", "constructions"]
+      "tags": ["level-2", "context", "reasoning", "constructions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "sides": [8, 5, 5]
+            },
+            "names": ["A", "B", "P"]
+          }
+        ],
+        "unit": "km",
+        "names_shown": true,
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BP"
+          },
+          {
+            "of": "PA"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
     },
     {
       "ref": "bank-t314-1",
