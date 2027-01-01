@@ -106,18 +106,20 @@ export function drawPattern(f: DrawnOf<'pattern'>, pen: Pen): Scene {
   const all = Array.from({ length: count }, (_, i) => piece(p, i, pen));
   const names = all.map((_, i) => `Pattern ${num(f.first + i)}`);
   const gap = 18;
+  // The dots at the ends of the sticks stand out by their radius, so the row keeps 3 on each side.
+  const room = pen.o.width - 6;
   const label = textWidth(names.at(-1) ?? '', pen.font);
   const least = p.form === 'tiles' ? 17 : 24;
-  const cell = Math.min(26, (pen.o.width - 4) / Math.max(...all.map((a) => a.w)));
+  const cell = Math.min(26, room / Math.max(...all.map((a) => a.w)));
   const fits = (c: number) =>
-    all.reduce((t, a) => t + Math.max(a.w * c, label), 0) + gap * (count - 1) <= pen.o.width - 4;
+    all.reduce((t, a) => t + Math.max(a.w * c, label), 0) + gap * (count - 1) <= room;
   let c = cell;
   while (c > least && !fits(c)) c -= 0.5;
   const rows: number[][] = [[]];
   let used = 0;
   all.forEach((a, i) => {
     const w = Math.max(a.w * c, label);
-    if (used > 0 && used + w > pen.o.width - 4) {
+    if (used > 0 && used + w > room) {
       rows.push([]);
       used = 0;
     }

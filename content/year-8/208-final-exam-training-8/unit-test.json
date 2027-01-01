@@ -66,6 +66,36 @@
       }
     },
     {
+      "ref": "t256-c1",
+      "stem_md": "$\\frac{bh}{2} + 5k = M$\n\nWhich letter is the subject of the formula?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $M$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$k$"
+        },
+        {
+          "id": "b",
+          "text_md": "$M$"
+        },
+        {
+          "id": "c",
+          "text_md": "$b$"
+        },
+        {
+          "id": "d",
+          "text_md": "$h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "t151-a2",
       "stem_md": "Solve $\\dfrac{42}{t} = 3$.",
       "marks": 1,
@@ -88,6 +118,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 12,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t151-c2",
+      "stem_md": "Solve $\\dfrac{34}{t} = 4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply both sides by $t$: $34 = 4t$.\n\nThen divide by $4$: $t = 8.5$. Do not multiply $34$ by $4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.5,
         "form": "number"
       }
     },
@@ -118,6 +161,19 @@
       }
     },
     {
+      "ref": "t183-c1",
+      "stem_md": "Hossam draws an angle of $60^\\circ$ with a ruler and compasses only. Then he draws an equal angle beside it.\n\nWhat is the size of the angle he gets in total?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start from $60^\\circ$ and follow the steps. To bisect or halve an angle is to divide it by $2$. Two equal angles side by side are added.\n\n$60 + 60 = 120$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 120,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
       "ref": "t288-a1",
       "stem_md": "$(w^k)^5 = w^{10}$\n\nWork out the value of $k$.",
       "marks": 1,
@@ -140,6 +196,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t288-c1",
+      "stem_md": "$(a^k)^4 = a^{24}$\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $k \\times 4 = 24$, so $k = 6$. $24 - 4$ would be right only for a multiplication of powers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
         "form": "number"
       }
     },
@@ -233,6 +302,50 @@
       }
     },
     {
+      "ref": "t241-c2",
+      "stem_md": "The table shows information about $32$ students.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $32$ values, at about position $16$.\n\nAdd the frequencies from the top until you reach it: there are $9$ values before $150 \\le h < 160$ and $21$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Height, h (cm)", "Frequency"],
+          ["140 ≤ h < 150", "9"],
+          ["150 ≤ h < 160", "12"],
+          ["160 ≤ h < 170", "8"],
+          ["170 ≤ h < 180", "3"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 32 is 16; before the class 9, with it 21"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$150 \\le h < 160$"
+        },
+        {
+          "id": "b",
+          "text_md": "$160 \\le h < 170$"
+        },
+        {
+          "id": "c",
+          "text_md": "$140 \\le h < 150$"
+        },
+        {
+          "id": "d",
+          "text_md": "$170 \\le h < 180$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t045-a1",
       "stem_md": "Hana wants to find out what people think of the food in a canteen. She will talk to each person instead of giving them a questionnaire.\n\nWhat is one advantage of this?",
       "marks": 1,
@@ -278,6 +391,36 @@
         {
           "id": "b",
           "text_md": "She can ask a very large number of people quickly"
+        },
+        {
+          "id": "c",
+          "text_md": "She can explain a question that is not understood"
+        },
+        {
+          "id": "d",
+          "text_md": "Nobody has to give an answer"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t045-c1",
+      "stem_md": "Hana wants to find out what people think of a new bus route. She will talk to each person instead of giving them a questionnaire.\n\nWhat is one advantage of this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think about what is different in an interview: two people talk to each other.\n\nSo a question can be explained. But interviews take a long time, and a questionnaire reaches many people faster.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She can ask a very large number of people quickly"
+        },
+        {
+          "id": "b",
+          "text_md": "She does not need to choose a sample"
         },
         {
           "id": "c",
@@ -350,6 +493,36 @@
       ],
       "answer_key": {
         "correct": "b"
+      }
+    },
+    {
+      "ref": "t053-c1",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check whether every shape of the first kind has all the properties of the second kind.\n\nA square has everything a rectangle and a rhombus need, and both of these are parallelograms. The other way round is not true, because some properties are missing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "All kites are rhombuses."
+        },
+        {
+          "id": "b",
+          "text_md": "All trapezia are rectangles."
+        },
+        {
+          "id": "c",
+          "text_md": "All rectangles are squares."
+        },
+        {
+          "id": "d",
+          "text_md": "All rhombuses are kites."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
       }
     },
     {
@@ -449,6 +622,54 @@
       "figure_reads_answer": true
     },
     {
+      "ref": "t348-c1",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(0, 1)$.\n\nCheck: every corner of $Q$ is $3$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 1)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 2],
+              [3, 2],
+              [1, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [3, 4],
+              [9, 4],
+              [3, 10]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (0, 1), factor 3"
+      },
+      "figure_reads_answer": true
+    },
+    {
       "ref": "t113-a1",
       "stem_md": "$7 \\times 7^y \\div 7^{-4} = 7^{13}$\n\nWork out the value of $y$.",
       "marks": 2,
@@ -473,6 +694,18 @@
       }
     },
     {
+      "ref": "t113-c1",
+      "stem_md": "$8^2 \\times 8^y \\div 8^{-4} = 8^{15}$\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the indices when you multiply and subtract when you divide.\n\n$2 + y - (-4) = 15$, so $y + 6 = 15$ and $y = 9$. Subtracting a negative index adds it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
       "ref": "t074-a1",
       "stem_md": "A plant grows from $1.6$ m to $2$ m.\n\nWork out the percentage increase in its height.",
       "marks": 2,
@@ -491,6 +724,19 @@
       "marks": 2,
       "calculator": false,
       "solution_md": "The plant grew by $3 - 2.5 = 0.5$ m.\n\nCompare this with the first height: $0.5 \\div 2.5 \\times 100 = 20\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t074-c1",
+      "stem_md": "A plant grows from $1.25$ m to $1.5$ m.\n\nWork out the percentage increase in its height.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The plant grew by $1.5 - 1.25 = 0.25$ m.\n\nCompare this with the first height: $0.25 \\div 1.25 \\times 100 = 20\\%$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -525,6 +771,19 @@
       }
     },
     {
+      "ref": "t140-c2",
+      "stem_md": "$78\\,624 \\div 312 = 252$\n\nUse this to work out $3.12 \\times 25.2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Turn the fact round: $312 \\times 252 = 78\\,624$.\n\n$3.12$ is $100$ times smaller and $25.2$ is $10$ times smaller, so divide by $1000$: $78.624$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 78.624,
+        "form": "number"
+      }
+    },
+    {
       "ref": "t003-a1",
       "stem_md": "Work out $60 - 90 + 8^2 \\times 2.5$.",
       "marks": 2,
@@ -547,6 +806,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 24,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t003-c1",
+      "stem_md": "Work out $50 - 85 + 6^2 \\times 1.5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in the right order: the power, then the multiplication, then add and subtract from left to right.\n\n$6^2 = 36$ and $36 \\times 1.5 = 54$.\n\n$50 - 85 = -35$, so the answer is $-35 + 54 = 19$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19,
         "form": "number"
       }
     },
@@ -615,6 +887,38 @@
       }
     },
     {
+      "ref": "t330-c1",
+      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Area of the end: $\\frac{1}{2} \\times 9 \\times 4 = 18$ cm².\n\nVolume: $18 \\times 7 = 126$ cm³. $9 \\times 4 \\times 7$ is the volume of a cuboid, twice as much.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 126,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 9,
+          "height": 4,
+          "apex": 0,
+          "length": 7
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
       "ref": "t021-a1",
       "stem_md": "$0.36 \\times n = 0.036$\n\nWork out the value of $n$.",
       "marks": 2,
@@ -635,6 +939,21 @@
       "marks": 2,
       "calculator": false,
       "solution_md": "Compare the place of the digits. They have moved $2$ places to the right, so $5.2$ was divided by $100$.\n\nDividing by $100$ is multiplying by $0.01$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.01,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "fraction"]
+      }
+    },
+    {
+      "ref": "t021-c1",
+      "stem_md": "$6.4 \\times n = 0.064$\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the place of the digits. They have moved $2$ places to the right, so $6.4$ was divided by $100$.\n\nDividing by $100$ is multiplying by $0.01$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -671,6 +990,19 @@
       }
     },
     {
+      "ref": "t142-c2",
+      "stem_md": "The mass of a young animal is $3000$ g. Each month its mass goes up by $20\\%$ of its mass in the month before.\n\nWork out its mass after $2$ months.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Multiply by $1.2$ for each month.\n\n$3000 \\times 1.2^2 = 4320$ g. Adding $40\\%$ is too small, because the second increase is of a bigger mass.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4320,
+        "units": ["g"]
+      }
+    },
+    {
       "ref": "t169-a2",
       "stem_md": "The point $(-5, y)$ is on the line $y = 4 - x$.\n\nWork out the value of $y$.",
       "marks": 2,
@@ -692,6 +1024,18 @@
       "type": "numeric",
       "answer_key": {
         "value": 13
+      }
+    },
+    {
+      "ref": "t169-c2",
+      "stem_md": "The point $(-7, y)$ is on the line $y = 3 - 2x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -7$ into the equation.\n\n$-2 \\times (-7) = 14$, so $y = 3 + 14 = 17$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 17
       }
     },
     {
@@ -721,6 +1065,19 @@
       }
     },
     {
+      "ref": "t358-c1",
+      "stem_md": "Hana has these number cards: $1, 1, 9$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order, starting with the smallest number: $119, \\; 191, \\; 911$.\n\nThat is $3$ numbers. Two cards with the same digit can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["numbers"]
+      }
+    },
+    {
       "ref": "t081-a1",
       "stem_md": "A shop sells large, medium and small cups of tea in the ratio $3 : 9 : 2$. It sells $238$ cups in total.\n\nHow many small cups does it sell?",
       "marks": 2,
@@ -743,6 +1100,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 54,
+        "units": ["cups", "small cups"]
+      }
+    },
+    {
+      "ref": "t081-c1",
+      "stem_md": "A shop sells large, medium and small cups of tea in the ratio $7 : 4 : 3$. It sells $210$ cups in total.\n\nHow many small cups does it sell?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the parts: $7 + 4 + 3 = 14$.\n\nOne part is $210 \\div 14 = 15$ cups. Small cups are $3$ parts: $45$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
         "units": ["cups", "small cups"]
       }
     },
@@ -807,6 +1177,36 @@
       }
     },
     {
+      "ref": "t209-c2",
+      "stem_md": "A solid cylinder has a height of $10$ cm. The area of its curved surface is $450$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 450 \\div (2 \\times \\pi \\times 10) = 7.162\\ldots$ cm.\n\nTop: $\\pi r^2 = 161.144\\ldots$, which is $161.1$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 161.14437988054402,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 7.2,
+          "height": 10
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 450/(2*pi*10), pi*r^2 = 161.1"
+      }
+    },
+    {
       "ref": "t229-a2",
       "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
       "marks": 4,
@@ -856,6 +1256,32 @@
       },
       "figure_check": {
         "by_eye": "x = (1-0.35-0.05)/4 = 0.15, x + 0.05 = 0.2"
+      }
+    },
+    {
+      "ref": "t229-c2",
+      "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "The probabilities add up to $1$.\n\n$0.1 + 0.3 + x + 1.5x = 1$, so $2.5x = 0.6$ and $x = 0.24$.\n\nBlue or green: $0.24 + 0.3 = 0.54$. Stop only after you add green.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.54,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Colour", "Probability"],
+          ["Red", "0.1"],
+          ["Green", "0.3"],
+          ["Blue", "x"],
+          ["Yellow", "1.5x"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = (1-0.1-0.3)/2.5 = 0.24, x + 0.3 = 0.54"
       }
     },
     {
@@ -965,6 +1391,60 @@
       "figure_check": {
         "by_eye": "(60*40 + 60*20/2) / 700 = 4.29, round up"
       }
+    },
+    {
+      "ref": "t326-c1",
+      "stem_md": "The field is a rectangle joined to a triangle. One bag of grass seed covers $650$ m².\n\nHow many bags are needed to cover the whole field?",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "Rectangle: $90 \\times 40 = 3600$. Triangle: $\\frac{1}{2} \\times 90 \\times 20 = 900$. Together $4500$ m².\n\n$4500 \\div 650 = 6.92\\ldots$\n\n$6$ bags are not enough, so round up to $7$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["bags"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 90,
+            "height": 40,
+            "fill": "shaded"
+          },
+          {
+            "shape": "triangle",
+            "at": [0, 40],
+            "given": {
+              "base": 90,
+              "height": 20,
+              "apex": 45
+            },
+            "fill": "shaded",
+            "names": ["E", "F", "G"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "G",
+            "to": "EF",
+            "text": "20 m"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(90*40 + 90*20/2) / 650 = 6.92, round up"
+      }
     }
   ],
   "items": [
@@ -976,6 +1456,12 @@
     },
     {
       "ref": "t256-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "t256-c1",
       "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
@@ -993,6 +1479,12 @@
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
+      "ref": "t151-c2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
+    },
+    {
       "ref": "t183-a1",
       "slot": 3,
       "marks": 1,
@@ -1000,6 +1492,12 @@
     },
     {
       "ref": "t183-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
+    },
+    {
+      "ref": "t183-c1",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/105-angles/5-4-0a-constructing-60-and-30"
@@ -1017,6 +1515,12 @@
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
+      "ref": "t288-c1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
       "ref": "t241-a2",
       "slot": 5,
       "marks": 1,
@@ -1024,6 +1528,12 @@
     },
     {
       "ref": "t241-b2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "t241-c2",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
@@ -1041,6 +1551,12 @@
       "teaches": "year-8/06-collecting-data/6-1-0c-collecting-the-data"
     },
     {
+      "ref": "t045-c1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/06-collecting-data/6-1-0c-collecting-the-data"
+    },
+    {
       "ref": "t053-a1",
       "slot": 7,
       "marks": 1,
@@ -1048,6 +1564,12 @@
     },
     {
       "ref": "t053-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
+    },
+    {
+      "ref": "t053-c1",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
@@ -1065,6 +1587,12 @@
       "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
     },
     {
+      "ref": "t348-c1",
+      "slot": 8,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
       "ref": "t113-a1",
       "slot": 9,
       "marks": 2,
@@ -1072,6 +1600,12 @@
     },
     {
       "ref": "t113-b1",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
+      "ref": "t113-c1",
       "slot": 9,
       "marks": 2,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
@@ -1089,6 +1623,12 @@
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
+      "ref": "t074-c1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
       "ref": "t140-a2",
       "slot": 11,
       "marks": 2,
@@ -1096,6 +1636,12 @@
     },
     {
       "ref": "t140-b2",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/04-decimals/4-2-0b-using-a-known-product"
+    },
+    {
+      "ref": "t140-c2",
       "slot": 11,
       "marks": 2,
       "teaches": "year-8/04-decimals/4-2-0b-using-a-known-product"
@@ -1113,6 +1659,12 @@
       "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
     },
     {
+      "ref": "t003-c1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+    },
+    {
       "ref": "t330-a1",
       "slot": 13,
       "marks": 2,
@@ -1120,6 +1672,12 @@
     },
     {
       "ref": "t330-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/15-distance-area-and-volume/15-3-0a-volume-of-a-triangular-prism"
+    },
+    {
+      "ref": "t330-c1",
       "slot": 13,
       "marks": 2,
       "teaches": "year-8/15-distance-area-and-volume/15-3-0a-volume-of-a-triangular-prism"
@@ -1137,6 +1695,12 @@
       "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
     },
     {
+      "ref": "t021-c1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
       "ref": "t142-a2",
       "slot": 15,
       "marks": 2,
@@ -1144,6 +1708,12 @@
     },
     {
       "ref": "t142-b2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "t142-c2",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
@@ -1161,6 +1731,12 @@
       "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
     },
     {
+      "ref": "t169-c2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
       "ref": "t358-a1",
       "slot": 17,
       "marks": 2,
@@ -1168,6 +1744,12 @@
     },
     {
       "ref": "t358-b1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t358-c1",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
@@ -1185,6 +1767,12 @@
       "teaches": "year-8/12-ratio-and-proportion/12-2-0a-sharing-in-a-ratio"
     },
     {
+      "ref": "t081-c1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/12-ratio-and-proportion/12-2-0a-sharing-in-a-ratio"
+    },
+    {
       "ref": "t209-a2",
       "slot": 19,
       "marks": 3,
@@ -1192,6 +1780,12 @@
     },
     {
       "ref": "t209-b2",
+      "slot": 19,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
+    },
+    {
+      "ref": "t209-c2",
       "slot": 19,
       "marks": 3,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
@@ -1209,6 +1803,12 @@
       "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
     },
     {
+      "ref": "t229-c2",
+      "slot": 20,
+      "marks": 4,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
       "ref": "t326-a1",
       "slot": 21,
       "marks": 4,
@@ -1216,6 +1816,12 @@
     },
     {
       "ref": "t326-b1",
+      "slot": 21,
+      "marks": 4,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "t326-c1",
       "slot": 21,
       "marks": 4,
       "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"

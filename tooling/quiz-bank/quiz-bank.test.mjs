@@ -75,7 +75,7 @@ test('adding the bank keeps the old questions, and adding it twice changes nothi
 test('every link of a training exam goes to a lesson that kids can have', async () => {
   const lessons = new Map(packs.map((p) => [p.key, p.pack.lesson]));
   const links = (await build()).flatMap((exam) => exam.items);
-  assert.equal(links.length, 1196);
+  assert.equal(links.length, 1794);
   for (const { ref, teaches } of links) {
     assert.ok(lessons.has(teaches), `${ref}: no lesson ${teaches}`);
     assert.equal(lessons.get(teaches).withdrawn, undefined, `${ref}: ${teaches} is withdrawn`);

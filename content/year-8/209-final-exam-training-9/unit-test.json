@@ -66,6 +66,36 @@
       }
     },
     {
+      "ref": "t133-c1",
+      "stem_md": "$q = \\sqrt{n} + 7$\n\nWhich rearrangement makes $n$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Undo the steps in the opposite order, and do the same to the whole of the other side.\n\nThe opposite of adding is subtracting. The opposite of a power is the root, and the opposite of a root is the power. All of the other side goes under the root or the power.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n = (q - 7)^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n = q^2 - 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n = \\sqrt{q - 7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n = q^2 - 49$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t103-a2",
       "stem_md": "Which whole number is closest to $\\sqrt[3]{30}$?",
       "marks": 1,
@@ -126,6 +156,36 @@
       }
     },
     {
+      "ref": "t103-c2",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{700}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare with cube numbers.\n\n$8^3 = 512$, $9^3 = 729$ and $10^3 = 1000$. The nearest to $700$ is $729$. This is a cube root: do not divide $700$ by $3$ or take the square root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$18$"
+        },
+        {
+          "id": "d",
+          "text_md": "$280$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t176-a2",
       "stem_md": "The two lines with arrows are parallel.\n\nWork out the size of angle $x$.",
       "marks": 1,
@@ -179,6 +239,42 @@
         "figure": {
           "form": "parallel",
           "angle": 63,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      }
+    },
+    {
+      "ref": "t176-c2",
+      "stem_md": "The two lines with arrows are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The corresponding angle at the second line is also $55^\\circ$.\n\nIt makes a straight line with $x$, so $x = 180 - 55 = 125$. The two angles are not equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 125,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 55,
           "labels": [
             {
               "line": 1,
@@ -286,6 +382,50 @@
       }
     },
     {
+      "ref": "t377-c2",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $14$. That is $0 \\le d < 5$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Distance, d (km)", "Frequency"],
+          ["0 ≤ d < 5", "14"],
+          ["5 ≤ d < 10", "9"],
+          ["10 ≤ d < 15", "11"],
+          ["15 ≤ d < 20", "3"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 14: 0 to 5"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0 \\le d < 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15 \\le d < 20$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5 \\le d < 10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10 \\le d < 15$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t196-a2",
       "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} -5 \\\\ 3 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
       "marks": 1,
@@ -346,6 +486,36 @@
       }
     },
     {
+      "ref": "t196-c2",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} -2 \\\\ 6 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 8 \\\\ -1 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$-2 + (8) = 6$ across and $6 + (-1) = 5$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -10 \\\\ 7 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ 14 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -6 \\\\ -5 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ 5 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "t306-a2",
       "stem_md": "The point $(4, -3)$ is on the line $5x + 2y = k$.\n\nWork out the value of $k$.",
       "marks": 1,
@@ -368,6 +538,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t306-c2",
+      "stem_md": "The point $(-4, 5)$ is on the line $3x + 8y = k$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coordinates fit the equation, so put them in: $3 \\times (-4) + 8 \\times 5 = 28$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
         "form": "number"
       }
     },
@@ -396,6 +579,18 @@
       }
     },
     {
+      "ref": "t077-c1",
+      "stem_md": "Write down the gradient of the line $y = 2 - 5x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = -5x + 2$.\n\nThe gradient is the number that multiplies $x$, so it is $-5$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5
+      }
+    },
+    {
       "ref": "t304-a1",
       "stem_md": "Here are the first five terms of a sequence.\n\n$2, \\; 9, \\; 28, \\; 65, \\; 126$\n\nWrite an expression for the $n$th term.",
       "marks": 1,
@@ -418,6 +613,19 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["n^3+3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t304-c1",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$3, \\; 10, \\; 29, \\; 66, \\; 127$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms grow very fast, so compare them with the cube numbers $1, 8, 27, 64, 125$.\n\nEach term is $2$ more than a cube number, so the $n$th term is $n^3 + 2$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^3+2"],
         "form": "formula"
       }
     },
@@ -482,6 +690,36 @@
       }
     },
     {
+      "ref": "t252-c1",
+      "stem_md": "Which calculation is equal to $6^{14}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When you multiply powers of the same number, add the indices. $6$ is $6^1$, and $1 + 13 = 14$.\n\n$6^{2} \\times 6^{7}$ is $6^{9}$: the indices are added, not multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6 \\times 6^{13}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6^{7} + 6^{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6^{28} \\div 6^{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6^{2} \\times 6^{7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t016-a1",
       "stem_md": "Which inequality is equivalent to $x \\le 4$?",
       "marks": 1,
@@ -539,6 +777,36 @@
       ],
       "answer_key": {
         "correct": "d"
+      }
+    },
+    {
+      "ref": "t016-c1",
+      "stem_md": "Which inequality is equivalent to $x \\le 8$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $5$ to both sides of $x \\le 8$ gives $x + 5 \\le 13$. The sign $<$ leaves out $8$ itself, and $\\ge$ points the other way.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x - 5 \\ge 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x + 5 \\le 13$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x - 5 \\le 13$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2x < 16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
       }
     },
     {
@@ -636,6 +904,53 @@
       }
     },
     {
+      "ref": "t095-c1",
+      "stem_md": "Work out the area of the trapezium.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the parallel sides, multiply by the height and halve.\n\n$\\frac{1}{2} \\times (5 + 12) \\times 6 = 51$ cm². Without the half you get twice the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 51,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 5,
+            "height": 6,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
       "ref": "t075-a1",
       "stem_md": "A club has $150$ members. The number goes up by $300\\%$.\n\nHow many members are there now?",
       "marks": 2,
@@ -662,6 +977,19 @@
       }
     },
     {
+      "ref": "t075-c1",
+      "stem_md": "A club has $120$ members. The number goes up by $350\\%$.\n\nHow many members are there now?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new number is $100\\% + 350\\% = 450\\%$ of the old one.\n\n$120 \\times 4.5 = 540$ members. $120 \\times 3.5$ gives only the increase.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 540,
+        "units": ["members"]
+      }
+    },
+    {
       "ref": "t230-a2",
       "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.1$, blue $0.25$ and green $0.3$.\n\nWork out the probability of picking red or yellow.",
       "marks": 2,
@@ -684,6 +1012,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t230-c2",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.12$, blue $0.28$ and green $0.35$.\n\nWork out the probability of picking red or yellow.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find yellow first: $1 - 0.12 - 0.28 - 0.35 = 0.25$.\n\nThe events cannot happen together, so add: $0.12 + 0.25 = 0.37$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.37,
         "allow_fraction": true
       }
     },
@@ -748,6 +1089,36 @@
       }
     },
     {
+      "ref": "t355-c2",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{4}{5} \\approx 0.8$, $\\frac{7}{10} \\approx 0.7$, $\\frac{11}{15} \\approx 0.733$, $\\frac{9}{12} \\approx 0.75$. The first of these is the greatest: $4$ red pens out of $5$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11$ red pens and $4$ blue pens"
+        },
+        {
+          "id": "b",
+          "text_md": "$7$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$ red pens and $1$ blue pen"
+        },
+        {
+          "id": "d",
+          "text_md": "$9$ red pens and $3$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "t191-a2",
       "stem_md": "Two circles have the same centre. Their radii are $3$ cm and $13$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
       "marks": 2,
@@ -771,6 +1142,20 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["14pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "t191-c2",
+      "stem_md": "Two circles have the same centre. Their radii are $9$ cm and $14$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 14 = 28\\pi$ and $2 \\times \\pi \\times 9 = 18\\pi$.\n\nThe difference is $28\\pi - 18\\pi = 10\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["10pi"],
         "form": "in_terms_of_pi",
         "units": ["cm"]
       }
@@ -802,6 +1187,19 @@
       }
     },
     {
+      "ref": "t138-c1",
+      "stem_md": "Work out $\\dfrac{5 \\times (-2.4)}{-0.3}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the top: $5 \\times (-2.4) = -12$.\n\nThen divide. Multiply both numbers by $10$ to divide by a whole number: $120 \\div 3 = 40$. Negative divided by negative is positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "form": "number"
+      }
+    },
+    {
       "ref": "t084-a1",
       "stem_md": "The angles of a quadrilateral are in the ratio $3 : 6 : 7 : 2$.\n\nWork out the size of the largest angle.",
       "marks": 2,
@@ -824,6 +1222,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 160,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "t084-c1",
+      "stem_md": "The angles of a quadrilateral are in the ratio $5 : 4 : 8 : 3$.\n\nWork out the size of the largest angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles of a quadrilateral add up to $360^\\circ$.\n\nThere are $20$ parts, so one part is $18^\\circ$. The largest angle is $8 \\times 18 = 144^\\circ$. Do not use $180^\\circ$, which is for triangles.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
         "units": ["°", "degrees"]
       }
     },
@@ -889,6 +1300,34 @@
       "figure_reads_answer": true
     },
     {
+      "ref": "t372-c1",
+      "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $26$. Read the stem and the leaf together, not only the leaf.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[3, 5, 8], [1, 2, 6], [0, 4, 4, 9], [5]],
+        "key": {
+          "stem": 1,
+          "leaf": 3,
+          "means": "13 marks"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      },
+      "figure_reads_answer": true
+    },
+    {
       "ref": "t178-a2",
       "stem_md": "A polygon has $8$ sides. The sizes of $7$ of its interior angles add up to $962^\\circ$.\n\nWork out the size of the other interior angle.",
       "marks": 2,
@@ -915,6 +1354,19 @@
       }
     },
     {
+      "ref": "t178-c2",
+      "stem_md": "A polygon has $12$ sides. The sizes of $11$ of its interior angles add up to $1650^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $10 \\times 180 = 1800^\\circ$.\n\nSubtract the angles you know: $1800 - 1650 = 150^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
       "ref": "t114-a1",
       "stem_md": "$(19^3)^5 \\times 19^{-4} = 19^x$\n\nWork out the value of $x$.",
       "marks": 2,
@@ -936,6 +1388,18 @@
       "type": "numeric",
       "answer_key": {
         "value": 5
+      }
+    },
+    {
+      "ref": "t114-c1",
+      "stem_md": "$(23^2)^5 \\times 23^{-7} = 23^x$\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $(23^2)^5 = 23^{10}$.\n\nThen add the indices to multiply: $10 + (-7) = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
       }
     },
     {
@@ -969,6 +1433,21 @@
       }
     },
     {
+      "ref": "t300-c2",
+      "stem_md": "Work out $1.5 \\div \\frac{5}{6}$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the decimal as a fraction: $1.5 = \\frac{3}{2}$.\n\nTo divide by a fraction, multiply by it turned over: $\\frac{3}{2} \\times \\frac{6}{5} = \\frac{18}{10} = 1.8$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.8,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "fraction", "mixed_number"]
+      }
+    },
+    {
       "ref": "t022-a1",
       "stem_md": "A ribbon is $3.5$ m long. It is cut into pieces that are each $0.1$ m long.\n\nHow many pieces are there?",
       "marks": 2,
@@ -991,6 +1470,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 42,
+        "units": ["pieces"]
+      }
+    },
+    {
+      "ref": "t022-c1",
+      "stem_md": "A ribbon is $0.75$ m long. It is cut into pieces that are each $0.01$ m long.\n\nHow many pieces are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the length of the ribbon by the length of a piece: $0.75 \\div 0.01$.\n\nDividing by $0.01$ is multiplying by $100$, so there are $75$ pieces.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
         "units": ["pieces"]
       }
     },
@@ -1023,6 +1515,20 @@
       }
     },
     {
+      "ref": "t152-c1",
+      "stem_md": "Solve $\\dfrac{48}{2x + 5} = 4$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply both sides by the whole denominator, then divide by $4$: $2x + 5 = 12$.\n\nNow solve: $2x = 7$, so $x = 3.5$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3.5,
+        "form": "number",
+        "allow_fraction": true
+      }
+    },
+    {
       "ref": "t222-a1",
       "stem_md": "Ali has a jar with $42$ counters. The ratio green : red is $3 : 4$. Nour has another jar, where the ratio green : red is $5 : 2$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
       "marks": 3,
@@ -1047,6 +1553,19 @@
         "value": 60,
         "units": ["counters"]
       }
+    },
+    {
+      "ref": "t222-c1",
+      "stem_md": "Ali has a jar with $45$ counters. The ratio green : red is $4 : 5$. Nour has another jar, where the ratio green : red is $3 : 5$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $45 \\div 9 \\times 5 = 25$.\n\nIn Nour's jar $25$ red counters are $5$ parts, so one part is $5$.\n\nAll $8$ parts are $8 \\times 5 = 40$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["counters"]
+      }
     }
   ],
   "items": [
@@ -1058,6 +1577,12 @@
     },
     {
       "ref": "t133-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "t133-c1",
       "slot": 1,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
@@ -1075,6 +1600,12 @@
       "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
     },
     {
+      "ref": "t103-c2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
       "ref": "t176-a2",
       "slot": 3,
       "marks": 1,
@@ -1082,6 +1613,12 @@
     },
     {
       "ref": "t176-b2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t176-c2",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
@@ -1099,6 +1636,12 @@
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
     },
     {
+      "ref": "t377-c2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
       "ref": "t196-a2",
       "slot": 5,
       "marks": 1,
@@ -1106,6 +1649,12 @@
     },
     {
       "ref": "t196-b2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t196-c2",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
@@ -1123,6 +1672,12 @@
       "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
     },
     {
+      "ref": "t306-c2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
       "ref": "t077-a1",
       "slot": 7,
       "marks": 1,
@@ -1130,6 +1685,12 @@
     },
     {
       "ref": "t077-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "t077-c1",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
@@ -1147,6 +1708,12 @@
       "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
     },
     {
+      "ref": "t304-c1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
       "ref": "t252-a1",
       "slot": 9,
       "marks": 1,
@@ -1154,6 +1721,12 @@
     },
     {
       "ref": "t252-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-4-0b-multiplying-powers"
+    },
+    {
+      "ref": "t252-c1",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/01-integers/1-4-0b-multiplying-powers"
@@ -1171,6 +1744,12 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
+      "ref": "t016-c1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
+    },
+    {
       "ref": "t095-a1",
       "slot": 11,
       "marks": 2,
@@ -1178,6 +1757,12 @@
     },
     {
       "ref": "t095-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/15-distance-area-and-volume/15-2-0b-area-of-a-trapezium"
+    },
+    {
+      "ref": "t095-c1",
       "slot": 11,
       "marks": 2,
       "teaches": "year-8/15-distance-area-and-volume/15-2-0b-area-of-a-trapezium"
@@ -1195,6 +1780,12 @@
       "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
     },
     {
+      "ref": "t075-c1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
       "ref": "t230-a2",
       "slot": 13,
       "marks": 2,
@@ -1202,6 +1793,12 @@
     },
     {
       "ref": "t230-b2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t230-c2",
       "slot": 13,
       "marks": 2,
       "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
@@ -1219,6 +1816,12 @@
       "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
     },
     {
+      "ref": "t355-c2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
       "ref": "t191-a2",
       "slot": 15,
       "marks": 2,
@@ -1226,6 +1829,12 @@
     },
     {
       "ref": "t191-b2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "t191-c2",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
@@ -1243,6 +1852,12 @@
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
     },
     {
+      "ref": "t138-c1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
       "ref": "t084-a1",
       "slot": 17,
       "marks": 2,
@@ -1250,6 +1865,12 @@
     },
     {
       "ref": "t084-b1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/12-ratio-and-proportion/12-2-0a-sharing-in-a-ratio"
+    },
+    {
+      "ref": "t084-c1",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/12-ratio-and-proportion/12-2-0a-sharing-in-a-ratio"
@@ -1267,6 +1888,12 @@
       "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0b-stem-and-leaf-diagrams-the-best-average"
     },
     {
+      "ref": "t372-c1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0b-stem-and-leaf-diagrams-the-best-average"
+    },
+    {
       "ref": "t178-a2",
       "slot": 19,
       "marks": 2,
@@ -1274,6 +1901,12 @@
     },
     {
       "ref": "t178-b2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "t178-c2",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
@@ -1291,6 +1924,12 @@
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
+      "ref": "t114-c1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
       "ref": "t300-a2",
       "slot": 21,
       "marks": 2,
@@ -1298,6 +1937,12 @@
     },
     {
       "ref": "t300-b2",
+      "slot": 21,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-5-0a-decimals-as-fractions"
+    },
+    {
+      "ref": "t300-c2",
       "slot": 21,
       "marks": 2,
       "teaches": "year-8/108-fractions/8-5-0a-decimals-as-fractions"
@@ -1315,6 +1960,12 @@
       "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
     },
     {
+      "ref": "t022-c1",
+      "slot": 22,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
       "ref": "t152-a1",
       "slot": 23,
       "marks": 3,
@@ -1327,6 +1978,12 @@
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
+      "ref": "t152-c1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
+    },
+    {
       "ref": "t222-a1",
       "slot": 24,
       "marks": 3,
@@ -1334,6 +1991,12 @@
     },
     {
       "ref": "t222-b1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t222-c1",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"

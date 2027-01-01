@@ -40,6 +40,23 @@
       }
     },
     {
+      "ref": "t048-c1",
+      "stem_md": "Work out $3 \\times 2\\frac{2}{7}$. Give your answer as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the mixed number as an improper fraction, then multiply only the numerator.\n\n$3 \\times \\frac{16}{7} = \\frac{48}{7}$. The denominator does not change.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.857142857142857,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
       "ref": "t197-a1",
       "stem_md": "A triangle is changed by a reflection, then a translation.\n\nWhich statement about the image is true?",
       "marks": 1,
@@ -100,6 +117,36 @@
       }
     },
     {
+      "ref": "t197-c1",
+      "stem_md": "A triangle is changed by a translation, then a reflection.\n\nWhich statement about the image is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Reflections, rotations and translations move a shape or turn it over. They do not change its lengths or its angles, so the image has the same size and shape.\n\nOnly an enlargement changes the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is always congruent to the first triangle"
+        },
+        {
+          "id": "b",
+          "text_md": "It is larger than the first triangle"
+        },
+        {
+          "id": "c",
+          "text_md": "Its angles are different"
+        },
+        {
+          "id": "d",
+          "text_md": "Its sides are shorter"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t011-a1",
       "stem_md": "Work out the value of $10x^2$ when $x = -8$.",
       "marks": 1,
@@ -121,6 +168,18 @@
       "type": "numeric",
       "answer_key": {
         "value": 180
+      }
+    },
+    {
+      "ref": "t011-c1",
+      "stem_md": "Work out the value of $6x^2$ when $x = -4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $6$.\n\n$(-4)^2 = 16$ and $6 \\times 16 = 96$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96
       }
     },
     {
@@ -184,6 +243,36 @@
       }
     },
     {
+      "ref": "t211-c1",
+      "stem_md": "Farida wants to find out about how much students like maths. There are $700$ students. She asks only the students who stay for the maths club.\n\nWhy is her sample biased?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample is biased when some people have no chance of being chosen, and the group chosen is special in a way that matters for the question.\n\nThink about how the answers of this group may differ from the others.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The data are numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "A sample must always hold every student"
+        },
+        {
+          "id": "c",
+          "text_md": "The group she asks is not like all the students"
+        },
+        {
+          "id": "d",
+          "text_md": "She should ask only her friends"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "t126-a2",
       "stem_md": "Simplify $(a^2)^6$.",
       "marks": 1,
@@ -206,6 +295,19 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["a^20"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t126-c2",
+      "stem_md": "Simplify $(a^6)^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$(a^6)^3$ means $a^6$ multiplied by itself $3$ times, so multiply the indices.\n\n$6 \\times 3 = 18$, which gives $a^{18}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["a^18"],
         "form": "simplest"
       }
     },
@@ -233,6 +335,20 @@
       "type": "numeric",
       "answer_key": {
         "value": 72,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t226-c1",
+      "stem_md": "A journey takes $35$ minutes. The next day Karim makes the same journey at half of the speed.\n\nHow many minutes does it take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the same. When the speed is divided by $2$, the time is multiplied by $2$.\n\n$35 \\times 2 = 70$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
         "units": ["minutes", "min", "mins"],
         "unit_asked": true
       }
@@ -303,6 +419,40 @@
       }
     },
     {
+      "ref": "t087-c2",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $7$, the other $1$ to $5$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $5 \\times 7 = 35$ equally likely outcomes.\n\n$5$ of them have two equal numbers, so $30$ have different numbers.\n\nThe probability is $\\frac{30}{35} = \\frac{6}{7}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8571428571428571,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6", "7"],
+        "up": ["1", "2", "3", "4", "5"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [4, 4],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(5*7 - 5) / (5*7) = 30/35"
+      }
+    },
+    {
       "ref": "t109-a1",
       "stem_md": "Write $8.1 \\times 10^{-3}$ as an ordinary number.",
       "marks": 1,
@@ -325,6 +475,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.00407,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "t109-c1",
+      "stem_md": "Write $5.3 \\times 10^{-4}$ as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A power of $-4$ means that you divide by $10$, $4$ times.\n\n$5.3 \\div 10000 = 0.00053$. A negative power gives a small number, not a negative one.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.00053,
         "form": "decimal"
       }
     },
@@ -389,6 +552,36 @@
       }
     },
     {
+      "ref": "t319-c1",
+      "stem_md": "A straight line joins two points on a circle and goes through the centre. What is it called?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A diameter goes from edge to edge through the centre. A radius stops at the centre, and a tangent only touches the circle.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A radius"
+        },
+        {
+          "id": "b",
+          "text_md": "An arc"
+        },
+        {
+          "id": "c",
+          "text_md": "A tangent"
+        },
+        {
+          "id": "d",
+          "text_md": "A diameter"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "t158-a2",
       "stem_md": "The first term of a sequence is $4$. The rule from term to term is \"square then subtract 13\".\n\nWork out the 3rd term.",
       "marks": 2,
@@ -410,6 +603,18 @@
       "type": "numeric",
       "answer_key": {
         "value": 22
+      }
+    },
+    {
+      "ref": "t158-c2",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"square then subtract 7\".\n\nWork out the 4th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $2$. Term 3: $-3$. Term 4: $2$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
       }
     },
     {
@@ -435,6 +640,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 600,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t246-c1",
+      "stem_md": "$A = 2^2 \\times 3 \\times 5$\n\n$B = 2 \\times 3^3 \\times 5$\n\nWork out the lowest common multiple of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take every prime, each with the larger power.\n\n$2^2 \\times 3^3 \\times 5 = 540$. Multiplying $A$ and $B$ also gives a common multiple, but not the lowest one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 540,
         "form": "number"
       }
     },
@@ -465,6 +683,19 @@
       }
     },
     {
+      "ref": "t031-c1",
+      "stem_md": "Round $463800$ to $2$ significant figures and $0.0213$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$463800 \\approx 460000$ and $0.0213 \\approx 0.02$.\n\nMultiply the rounded numbers: $9200$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9200,
+        "form": "number"
+      }
+    },
+    {
       "ref": "t363-a2",
       "stem_md": "Farida has white cards with the numbers $1$ to $8$ and grey cards with the numbers $2$ to $6$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $5$. Give your answer as a fraction.",
       "marks": 2,
@@ -488,6 +719,20 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.3,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "t363-c2",
+      "stem_md": "Farida has white cards with the numbers $1$ to $10$ and grey cards with the numbers $4$ to $9$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $6$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "White: $4$ of the $10$ cards, so $\\frac{4}{10}$. Grey: $3$ of the $6$ cards, so $\\frac{3}{6}$.\n\nMultiply: $\\frac{4}{10} \\times \\frac{3}{6} = \\frac{1}{5}$. The number $6$ itself is not greater than $6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2,
         "allow_fraction": true,
         "form": "fraction"
       }
@@ -593,6 +838,56 @@
       }
     },
     {
+      "ref": "t380-c2",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $25$ dollars and apples $15$ dollars.\n\nFor $1$ kg: $25 \\div 5 = 5$ and $15 \\div 5 = 3$. The difference is $2$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 15]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 25]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "25/5 - 15/5 = 2"
+      }
+    },
+    {
       "ref": "t120-a1",
       "stem_md": "Work out the value of $\\left(\\dfrac{55 - 8x}{x}\\right)^2$ when $x = 5$. Give your answer as a fraction or a decimal.",
       "marks": 2,
@@ -622,6 +917,19 @@
       }
     },
     {
+      "ref": "t120-c1",
+      "stem_md": "Work out the value of $\\left(\\dfrac{29 - 4x}{x}\\right)^2$ when $x = 5$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work inside the bracket first: $29 - 4 \\times 5 = 9$, then divide by $5$ to get $\\frac{9}{5}$.\n\nSquare the result: $\\frac{81}{25}$. Multiply $4$ by $5$ before you subtract.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3.24,
+        "allow_fraction": true
+      }
+    },
+    {
       "ref": "t146-a2",
       "stem_md": "A price goes up by $50\\%$, and then the new price goes up by $20\\%$.\n\nWork out the total percentage increase.",
       "marks": 2,
@@ -644,6 +952,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 95,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t146-c2",
+      "stem_md": "A price goes up by $10\\%$, and then the new price goes up by $60\\%$.\n\nWork out the total percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply the two multipliers: $1.1 \\times 1.6 = 1.76$.\n\nThis is an increase of $76\\%$. It is more than $10\\% + 60\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 76,
         "units": ["%"]
       }
     },
@@ -756,6 +1077,60 @@
       }
     },
     {
+      "ref": "t325-c2",
+      "stem_md": "The shape is a rectangle with a triangle on top.\n\nWork out its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Rectangle: $14 \\times 6 = 84$. Triangle: $\\frac{1}{2} \\times 14 \\times 5 = 35$.\n\nTotal: $84 + 35 = 119$ cm². The triangle needs the half.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 119,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 14,
+            "height": 6,
+            "fill": "shaded"
+          },
+          {
+            "shape": "triangle",
+            "at": [0, 6],
+            "given": {
+              "base": 14,
+              "height": 5,
+              "apex": 7
+            },
+            "fill": "shaded",
+            "names": ["E", "F", "G"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "G",
+            "to": "EF",
+            "text": "5 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
       "ref": "t266-a1",
       "stem_md": "A piece of wire has a mass of $0.084$ kg. Each metre of the wire has a mass of $0.12$ kg. Samir cuts off $0.15$ m.\n\nHow many metres of wire are left?",
       "marks": 2,
@@ -779,6 +1154,20 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.35,
+        "units": ["m", "metres"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t266-c1",
+      "stem_md": "A piece of wire has a mass of $0.072$ kg. Each metre of the wire has a mass of $0.08$ kg. Samir cuts off $0.35$ m.\n\nHow many metres of wire are left?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Length $= 0.072 \\div 0.08$. Multiply both by $100$: $7.2 \\div 8 = 0.9$ m.\n\nThen subtract: $0.9 - 0.35 = 0.55$ m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.55,
         "units": ["m", "metres"],
         "unit_asked": true
       }
@@ -808,6 +1197,21 @@
       "type": "numeric",
       "answer_key": {
         "value": 4,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "fraction", "mixed_number"]
+      }
+    },
+    {
+      "ref": "t300-c1",
+      "stem_md": "Work out $6.5 \\div \\frac{2}{3}$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the decimal as a fraction: $6.5 = \\frac{13}{2}$.\n\nTo divide by a fraction, multiply by it turned over: $\\frac{13}{2} \\times \\frac{3}{2} = \\frac{39}{4} = 9.75$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9.75,
         "form": "number",
         "allow_fraction": true,
         "written_as": ["decimal", "fraction", "mixed_number"]
@@ -877,6 +1281,39 @@
       },
       "figure_check": {
         "by_eye": "sqrt(9^2+12^2)*20 = 300"
+      }
+    },
+    {
+      "ref": "t184-c1",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $12$ cm and $16$ cm, and the ramp is $25$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$12^2 + 16^2 = 400$ and $\\sqrt{400} = 20$ cm.\n\nThe face is a rectangle: $20 \\times 25 = 500$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 500,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 16,
+          "height": 12,
+          "apex": 0,
+          "length": 25
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(12^2+16^2)*25 = 500"
       }
     },
     {
@@ -963,6 +1400,49 @@
       },
       "figure_check": {
         "by_eye": "15*30 + 15*10 = 600"
+      }
+    },
+    {
+      "ref": "t173-c1",
+      "stem_md": "The speed-time graph shows a tram between two stops.\n\nWork out the distance it travels.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The distance is the area under a speed-time graph.\n\nThe rectangle in the middle: $40 \\times 15 = 600$. The two triangles: $\\frac{1}{2} \\times 10 \\times 15 = 75$ each.\n\nTotal: $600 + 150 = 750$ m.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 750,
+        "units": ["m", "metres"]
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A tram between two stops",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Speed (metres per second)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 15],
+              [50, 15],
+              [60, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "15*40 + 15*10 = 750"
       }
     },
     {
@@ -1072,6 +1552,59 @@
       }
     },
     {
+      "ref": "t318-c2",
+      "stem_md": "The height $h$ of the triangle is $12$ cm.\n\nWork out the length of $AB$, which is marked $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The dashed line makes two right-angled triangles.\n\nLeft: $\\sqrt{15^2 - 12^2} = \\sqrt{81} = 9$ cm. Right: $\\sqrt{37^2 - 12^2} = \\sqrt{1225} = 35$ cm.\n\n$AB = 9 + 35 = 44$ cm. $15$ and $37$ are the longest sides of their triangles, so subtract.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [44, 0],
+              [9, 12]
+            ],
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "h"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
       "ref": "t139-a1",
       "stem_md": "Work out $\\dfrac{0.8^2 - 0.01}{-0.09}$.",
       "marks": 3,
@@ -1096,6 +1629,19 @@
         "value": -9,
         "form": "number"
       }
+    },
+    {
+      "ref": "t139-c1",
+      "stem_md": "Work out $\\dfrac{0.5^2 - 0.01}{-0.06}$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out the top first: $0.5^2 = 0.25$ and $0.25 - 0.01 = 0.24$.\n\nMultiply top and bottom by $100$: $24 \\div (-6) = -4$. Positive divided by negative is negative.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -4,
+        "form": "number"
+      }
     }
   ],
   "items": [
@@ -1107,6 +1653,12 @@
     },
     {
       "ref": "t048-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/07-fractions/7-4-0a-multiplying-by-a-mixed-number"
+    },
+    {
+      "ref": "t048-c1",
       "slot": 1,
       "marks": 1,
       "teaches": "year-8/07-fractions/7-4-0a-multiplying-by-a-mixed-number"
@@ -1124,6 +1676,12 @@
       "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
+      "ref": "t197-c1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
       "ref": "t011-a1",
       "slot": 3,
       "marks": 1,
@@ -1131,6 +1689,12 @@
     },
     {
       "ref": "t011-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "t011-c1",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
@@ -1148,6 +1712,12 @@
       "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
     },
     {
+      "ref": "t211-c1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0a-biased-samples"
+    },
+    {
       "ref": "t126-a2",
       "slot": 5,
       "marks": 1,
@@ -1155,6 +1725,12 @@
     },
     {
       "ref": "t126-b2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "t126-c2",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
@@ -1172,6 +1748,12 @@
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
+      "ref": "t226-c1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
       "ref": "t087-a2",
       "slot": 7,
       "marks": 1,
@@ -1179,6 +1761,12 @@
     },
     {
       "ref": "t087-b2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t087-c2",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
@@ -1196,6 +1784,12 @@
       "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
     },
     {
+      "ref": "t109-c1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
+    },
+    {
       "ref": "t319-a1",
       "slot": 9,
       "marks": 1,
@@ -1203,6 +1797,12 @@
     },
     {
       "ref": "t319-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
+    },
+    {
+      "ref": "t319-c1",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
@@ -1220,6 +1820,12 @@
       "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
     },
     {
+      "ref": "t158-c2",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
       "ref": "t246-a1",
       "slot": 11,
       "marks": 2,
@@ -1227,6 +1833,12 @@
     },
     {
       "ref": "t246-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
+    },
+    {
+      "ref": "t246-c1",
       "slot": 11,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
@@ -1244,6 +1856,12 @@
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
+      "ref": "t031-c1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
       "ref": "t363-a2",
       "slot": 13,
       "marks": 2,
@@ -1251,6 +1869,12 @@
     },
     {
       "ref": "t363-b2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "t363-c2",
       "slot": 13,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
@@ -1268,6 +1892,12 @@
       "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
     },
     {
+      "ref": "t380-c2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
       "ref": "t120-a1",
       "slot": 15,
       "marks": 2,
@@ -1275,6 +1905,12 @@
     },
     {
       "ref": "t120-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t120-c1",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
@@ -1292,6 +1928,12 @@
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
     },
     {
+      "ref": "t146-c2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
       "ref": "t325-a2",
       "slot": 17,
       "marks": 2,
@@ -1299,6 +1941,12 @@
     },
     {
       "ref": "t325-b2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "t325-c2",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
@@ -1316,6 +1964,12 @@
       "teaches": "year-8/04-decimals/4-3-0a-dividing-by-a-decimal"
     },
     {
+      "ref": "t266-c1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/04-decimals/4-3-0a-dividing-by-a-decimal"
+    },
+    {
       "ref": "t300-a1",
       "slot": 19,
       "marks": 2,
@@ -1323,6 +1977,12 @@
     },
     {
       "ref": "t300-b1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-5-0a-decimals-as-fractions"
+    },
+    {
+      "ref": "t300-c1",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/108-fractions/8-5-0a-decimals-as-fractions"
@@ -1340,6 +2000,12 @@
       "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
     },
     {
+      "ref": "t184-c1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
       "ref": "t173-a1",
       "slot": 21,
       "marks": 3,
@@ -1347,6 +2013,12 @@
     },
     {
       "ref": "t173-b1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "t173-c1",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
@@ -1364,6 +2036,12 @@
       "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
     },
     {
+      "ref": "t318-c2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
       "ref": "t139-a1",
       "slot": 23,
       "marks": 3,
@@ -1371,6 +2049,12 @@
     },
     {
       "ref": "t139-b1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "t139-c1",
       "slot": 23,
       "marks": 3,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
