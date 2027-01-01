@@ -143,13 +143,10 @@ jobs:
           "apps/mobile=apps/mobile/coverage/coverage-summary.json"
           >> "$GITHUB_STEP_SUMMARY"
 
-  web-build:
-    name: web-build
+  web-pages:
+    name: web-pages
     runs-on: ubuntu-latest
-    # About twice what it takes. A run cut by this limit ends as cancelled, which holds back the
-    # server deploy and the website (docs/adr/0091). The labs step stays short because the labs'
-    # waits pass at once (docs/adr/0149). In a private repository it needed more than 20.
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -189,11 +186,6 @@ jobs:
       - name: Accessibility of the main screens (axe, WCAG 2.1 AA)
         working-directory: apps/web
         run: pnpm a11y
-      # The lesson labs (W47): offline, fonts, tap targets, large text and the main paths of each.
-      # Six workers, and a wait in a test passes the lab's own time at once (docs/adr/0149).
-      - name: Lesson labs at phone and tablet size
-        working-directory: apps/web
-        run: pnpm labs
       - name: Screenshots of the main pages and states
         working-directory: apps/web
         run: pnpm screenshots
@@ -207,6 +199,47 @@ jobs:
             apps/web/test-results/screenshots/
           if-no-files-found: warn
           retention-days: 14
+
+  # The lesson labs (W47): offline, fonts, tap targets, large text and the main paths of each.
+  # One half hour of tests, dealt out to three machines that play them at the same time: every test
+  # runs in exactly one part (docs/adr/0189). A wait in a test passes the lab's own time at once
+  # (docs/adr/0149).
+  labs:
+    name: labs (${{ matrix.part }} of 3)
+    runs-on: ubuntu-latest
+    # A run cut by this limit ends as cancelled; web-build below turns that into a failure.
+    timeout-minutes: 30
+    strategy:
+      # The other parts go on, so one run names every lab that fails.
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # Playwright drives the Google Chrome that the runner already has.
+      - name: Lesson labs at phone and tablet size
+        working-directory: apps/web
+        run: pnpm labs --shard=${{ matrix.part }}/3
+
+  # The one name that the gate, the ruleset and the deployment check read. It is green only when the
+  # pages and every part of the labs are green. It always runs: a skipped check would count as passed.
+  web-build:
+    name: web-build
+    runs-on: ubuntu-latest
+    needs: [web-pages, labs]
+    if: always()
+    timeout-minutes: 5
+    steps:
+      - name: The web pages and every part of the labs passed
+        env:
+          PAGES: ${{ needs.web-pages.result }}
+          LABS: ${{ needs.labs.result }}
+        run: |
+          echo "web-pages: $PAGES, labs: $LABS"
+          test "$PAGES" = success && test "$LABS" = success
 
   mobile-bundle:
     name: mobile-bundle
