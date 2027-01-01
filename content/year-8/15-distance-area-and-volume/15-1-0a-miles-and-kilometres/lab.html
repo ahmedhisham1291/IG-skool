@@ -3150,9 +3150,9 @@
           sense: [
             {
               q: 'Which is further?',
-              options: ['6 miles', '6 km', 'They are the same'],
-              a: 0,
-              why: ['', '1 km is shorter than 1 mile.', '1 mile is about 1.6 km.'],
+              options: ['6 km', '6 miles', 'They are the same'],
+              a: 1,
+              why: ['1 km is shorter than 1 mile.', '', '1 mile is about 1.6 km.'],
               hint: 'Which one is longer: 1 mile or 1 km?',
               ok: 'A mile is longer, so 6 miles is further.',
             },
@@ -3226,12 +3226,12 @@
             },
             {
               q: 'Change 28 km to miles.',
-              options: ['17[[1/2]] miles', '44[[4/5]] miles', '3[[1/2]] miles'],
-              a: 0,
+              options: ['44[[4/5]] miles', '3[[1/2]] miles', '17[[1/2]] miles'],
+              a: 2,
               why: [
-                '',
                 'That is for miles to km. The number of miles must be smaller.',
                 'That is the number of groups. Now × 5.',
+                '',
               ],
               hint: '28 ÷ 8 = 3.5 groups.',
               ok: '3.5 × 5 = 17.5 = 17[[1/2]].',

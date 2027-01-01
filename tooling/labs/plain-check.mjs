@@ -252,6 +252,12 @@ export function checkLab(url, hand = {}) {
     }
   }
   assert.deepEqual([...left], [], 'every place in hand is a question');
+  // A kid must not find the right option by its place alone.
+  const places = questions(data).flatMap((q) => (q.options && Number.isInteger(q.a) ? [q.a] : []));
+  assert.ok(
+    places.length < 3 || new Set(places).size > 1,
+    'the right options stand in different places',
+  );
   assert.deepEqual(open, [], 'every answer is checked');
   return data;
 }

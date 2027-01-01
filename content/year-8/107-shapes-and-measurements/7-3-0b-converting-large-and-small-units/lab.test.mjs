@@ -49,7 +49,7 @@ test('every answer of the lab is right', () => {
   const data = checkLab(new URL('./lab.html', import.meta.url), hand);
   assert.deepEqual(
     data.practice[4].options.map((o) => plain(o) === plain('0.000 000 2 m')),
-    [true, false, false, false],
+    data.practice[4].options.map((_, i) => i === data.practice[4].a),
   );
   assert.deepEqual(data.practice[6].options.filter(rising), [
     data.practice[6].options[data.practice[6].a],

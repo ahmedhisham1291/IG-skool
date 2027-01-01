@@ -142,9 +142,9 @@
             },
             {
               q: 'A virus is 0.000 000 2 m long. Which one is the same length?',
-              options: ['200 nm', '20 nm', '2 µm', '200 µm'],
-              a: 0,
-              why: ['', '20 nm = 0.000 000 02 m.', '2 µm = 0.000 002 m.', '200 µm = 0.0002 m.'],
+              options: ['20 nm', '200 nm', '2 µm', '200 µm'],
+              a: 1,
+              why: ['20 nm = 0.000 000 02 m.', '', '2 µm = 0.000 002 m.', '200 µm = 0.0002 m.'],
               hint: 'In µm it is 0.2.',
               ok: '0.2 µm = 200 nm.',
             },
@@ -163,15 +163,15 @@
             {
               q: 'Which list of files is in order, from the smallest?',
               options: [
-                '15 KB, 870 KB, 36.5 MB, 4.1 TB',
                 '4.1 TB, 15 KB, 36.5 MB, 870 KB',
                 '15 KB, 36.5 MB, 870 KB, 4.1 TB',
+                '15 KB, 870 KB, 36.5 MB, 4.1 TB',
               ],
-              a: 0,
+              a: 2,
               why: [
-                '',
                 'This is only by the numbers. Look at the units first.',
                 '870 KB is less than 1 MB.',
+                '',
               ],
               hint: 'KB, MB, then GB and TB.',
               ok: 'First the units, then the numbers.',
