@@ -235,6 +235,34 @@
       }
     },
     {
+      "ref": "own-111-11-2-0a-k1-5",
+      "stem_md": "$5$ notebooks cost $90$ pounds. How many pounds do $8$ of them cost?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The cost grows in the same way as the number: this is direct proportion. Find the cost of one first.\n\n$90 \\div 5 = 18$ for one, and then multiply by $8$.\n\nThe answer is **$144$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k1-6",
+      "stem_md": "$9$ notebooks cost $135$ pounds. How many pounds do $4$ of them cost?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The cost grows in the same way as the number: this is direct proportion. Find the cost of one first.\n\n$135 \\div 9 = 15$ for one, and then multiply by $4$.\n\nThe answer is **$60$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "own-111-11-2-0a-k2-1",
       "stem_md": "Which two quantities are in direct proportion?",
       "marks": 1,
@@ -355,6 +383,66 @@
       }
     },
     {
+      "ref": "own-111-11-2-0a-k2-5",
+      "stem_md": "$y$ is directly proportional to $x$. When $x = 4$, $y = 12$. What is $y$ when $x = 10$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In direct proportion, $y$ is always the same number of times $x$: $12 \\div 4 = 3$.\n\nSo multiply the new $x$ by $3$. Adding $6$ to both does not keep the proportion.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$18$"
+        },
+        {
+          "id": "b",
+          "text_md": "$30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$40$"
+        },
+        {
+          "id": "d",
+          "text_md": "$22$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k2-6",
+      "stem_md": "A shop sells rice for $30$ pounds a kilogram. Is the cost in direct proportion to the mass?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare $2$ kg and $4$ kg: $60$ pounds and $120$ pounds.\n\nThe mass doubled, and the cost doubled too. There is no fixed cost.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because the cost goes up"
+        },
+        {
+          "id": "b",
+          "text_md": "No, because $30$ is greater than $1$"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because $30$ is an even number"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because twice the mass costs twice as much"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "exam-111-11-2-0a-k3-1",
       "stem_md": "$3$ kg of potatoes cost $24$ pounds.\n\nHow many pounds do $9$ kg cost?",
       "marks": 1,
@@ -467,6 +555,34 @@
       }
     },
     {
+      "ref": "bank-t225-5",
+      "stem_md": "$9$ workers need $8$ days to pick some oranges. All the workers work at the same speed.\n\nHow many workers are needed to pick the oranges in $6$ days?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Fewer days need more workers, so this is inverse proportion.\n\nThe work is $9 \\times 8 = 72$ days for one worker. Divide by $6$: $12$ workers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["workers"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t225-6",
+      "stem_md": "$6$ workers need $10$ days to pick some oranges. All the workers work at the same speed.\n\nHow many workers are needed to pick the oranges in $4$ days?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Fewer days need more workers, so this is inverse proportion.\n\nThe work is $6 \\times 10 = 60$ days for one worker. Divide by $4$: $15$ workers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["workers"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t226-1",
       "stem_md": "A journey takes $16$ minutes. The next day Karim makes the same journey at half of the speed.\n\nHow many minutes does it take?",
       "marks": 1,
@@ -521,6 +637,36 @@
       "type": "numeric",
       "answer_key": {
         "value": 36,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t226-5",
+      "stem_md": "A journey takes $35$ minutes. The next day Karim makes the same journey at half of the speed.\n\nHow many minutes does it take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the same. When the speed is divided by $2$, the time is multiplied by $2$.\n\n$35 \\times 2 = 70$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t226-6",
+      "stem_md": "A journey takes $12$ minutes. The next day Karim makes the same journey at one quarter of the speed.\n\nHow many minutes does it take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the same. When the speed is divided by $4$, the time is multiplied by $4$.\n\n$12 \\times 4 = 48$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48,
         "units": ["minutes", "min", "mins"],
         "unit_asked": true,
         "form": "number"
@@ -644,6 +790,66 @@
       ],
       "answer_key": {
         "correct": "b"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0b-k1-5",
+      "stem_md": "$9$ workers build a wall in $4$ days. How long do $3$ of these workers need?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One third of the workers do one third of the work each day.\n\nSo they need three times as long: this is inverse proportion.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ day"
+        },
+        {
+          "id": "b",
+          "text_md": "$12$ days"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$ days"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ days"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0b-k1-6",
+      "stem_md": "$x$ and $y$ are in inverse proportion. When $x = 5$, $y = 12$. What is $y$ when $x = 6$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The product never changes: $5 \\times 12 = 60$.\n\nSo divide $60$ by the new $x$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$13$"
+        },
+        {
+          "id": "b",
+          "text_md": "$11$"
+        },
+        {
+          "id": "c",
+          "text_md": "$14.4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
       }
     },
     {
@@ -935,6 +1141,34 @@
       }
     },
     {
+      "ref": "bank-t221-5",
+      "stem_md": "In a sports club the ratio of adults to children is $8 : 5$. There are $270$ more adults than children.\n\nHow many children are in the club?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The difference is $8 - 5 = 3$ parts, and it is $270$ people.\n\nOne part is $270 \\div 3 = 90$, so there are $5 \\times 90 = 450$ children. $270$ is the difference, not the total.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 450,
+        "units": ["children"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t221-6",
+      "stem_md": "In a sports club the ratio of adults to children is $10 : 3$. There are $560$ more adults than children.\n\nHow many children are in the club?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The difference is $10 - 3 = 7$ parts, and it is $560$ people.\n\nOne part is $560 \\div 7 = 80$, so there are $3 \\times 80 = 240$ children. $560$ is the difference, not the total.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 240,
+        "units": ["children"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t223-1",
       "stem_md": "Two numbers are in the ratio $3 : 5$. One of the numbers is $4.5$.\n\nThe other number has two possible values. Work out the larger one.",
       "marks": 2,
@@ -986,6 +1220,34 @@
       "type": "numeric",
       "answer_key": {
         "value": 32,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t223-5",
+      "stem_md": "Two numbers are in the ratio $2 : 5$. One of the numbers is $7$.\n\nThe other number has two possible values. Work out the larger one.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$7$ may be the first or the second number.\n\nWhen it is the first: $7 \\div 2 \\times 5 = 17.5$.\n\nWhen it is the second: $7 \\div 5 \\times 2 = 2.8$. The larger one is $17.5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 17.5,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t223-6",
+      "stem_md": "Two numbers are in the ratio $3 : 4$. One of the numbers is $9$.\n\nThe other number has two possible values. Work out the larger one.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$9$ may be the first or the second number.\n\nWhen it is the first: $9 \\div 3 \\times 4 = 12$.\n\nWhen it is the second: $9 \\div 4 \\times 3 = 6.75$. The larger one is $12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
         "allow_fraction": true,
         "form": "number"
       }
@@ -1051,6 +1313,36 @@
       }
     },
     {
+      "ref": "own-111-11-1-0a-k1-5",
+      "stem_md": "A mix uses flour and sugar in the ratio $6 : 5$. There are $48$ kg of flour.\n\nHow many kg of sugar are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The flour is $6$ parts, so one part is $48 \\div 6 = 8$.\n\nThe sugar is $5$ parts. Multiply.\n\nThe answer is **$40$** kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["kg"],
+        "form": "number",
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-111-11-1-0a-k1-6",
+      "stem_md": "A mix uses juice and water in the ratio $2 : 9$. There are $16$ litres of juice.\n\nHow many litres of water are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The juice is $2$ parts, so one part is $16 \\div 2 = 8$.\n\nThe water is $9$ parts. Multiply.\n\nThe answer is **$72$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["litres"],
+        "form": "number",
+        "unit_asked": true
+      }
+    },
+    {
       "ref": "exam-111-11-1-0a-k3-1",
       "stem_md": "Red : blue $= 3 : 4$ and blue : green $= 6 : 5$.\n\nWork out red : green. Give your answer in its simplest form.",
       "marks": 2,
@@ -1100,126 +1392,6 @@
       "answer_key": {
         "accepted": ["2:7"],
         "form": "ratio"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0a-k2-1",
-      "stem_md": "A printer prints $90$ pages in $4$ minutes, always at the same speed.\n\nHow many minutes does it need for $315$ pages?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the pages for one minute: $90 \\div 4 = 22.5$.\n\nDivide $315$ by $22.5$.\n\nThe answer is **$14$** minutes.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 14,
-        "units": ["minutes", "min"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0a-k2-2",
-      "stem_md": "A printer prints $48$ pages in $3$ minutes, always at the same speed.\n\nHow many minutes does it need for $112$ pages?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the pages for one minute: $48 \\div 3 = 16$.\n\nDivide $112$ by $16$.\n\nThe answer is **$7$** minutes.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 7,
-        "units": ["minutes", "min"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0a-k2-3",
-      "stem_md": "A printer prints $75$ pages in $5$ minutes, always at the same speed.\n\nHow many minutes does it need for $240$ pages?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the pages for one minute: $75 \\div 5 = 15$.\n\nDivide $240$ by $15$.\n\nThe answer is **$16$** minutes.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 16,
-        "units": ["minutes", "min"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0a-k2-4",
-      "stem_md": "A printer prints $64$ pages in $4$ minutes, always at the same speed.\n\nHow many minutes does it need for $176$ pages?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the pages for one minute: $64 \\div 4 = 16$.\n\nDivide $176$ by $16$.\n\nThe answer is **$11$** minutes.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 11,
-        "units": ["minutes", "min"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t228-1",
-      "stem_md": "$5$ kg of grass seed covers $115$ m².\n\nHow many kilograms are needed to cover $1150$ m²?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Mass and area are in direct proportion.\n\n$1150 \\div 115 = 10$, so you need $10$ times as much seed: $10 \\times 5 = 50$ kg.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 50,
-        "units": ["kg"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t228-2",
-      "stem_md": "$4$ kg of grass seed covers $90$ m².\n\nHow many kilograms are needed to cover $630$ m²?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Mass and area are in direct proportion.\n\n$630 \\div 90 = 7$, so you need $7$ times as much seed: $7 \\times 4 = 28$ kg.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 28,
-        "units": ["kg"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t228-3",
-      "stem_md": "$3$ kg of grass seed covers $72$ m².\n\nHow many kilograms are needed to cover $612$ m²?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Mass and area are in direct proportion.\n\n$612 \\div 72 = 8.5$, so you need $8.5$ times as much seed: $8.5 \\times 3 = 25.5$ kg.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 25.5,
-        "units": ["kg"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t228-4",
-      "stem_md": "$6$ kg of grass seed covers $150$ m².\n\nHow many kilograms are needed to cover $1125$ m²?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Mass and area are in direct proportion.\n\n$1125 \\div 150 = 7.5$, so you need $7.5$ times as much seed: $7.5 \\times 6 = 45$ kg.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 45,
-        "units": ["kg"],
-        "unit_asked": true,
-        "form": "number"
       }
     },
     {
@@ -1279,6 +1451,152 @@
         "value": 540,
         "units": ["g", "grams"],
         "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k3-5",
+      "stem_md": "A recipe for $4$ people needs $320$ g of rice. How many grams of rice are needed for $7$ people?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the amount for one person: $320 \\div 4 = 80$.\n\nThen multiply by $7$. Check: more people need more rice.\n\nThe answer is **$560$** g.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 560,
+        "units": ["g", "grams"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k3-6",
+      "stem_md": "A recipe for $6$ people needs $270$ g of rice. How many grams of rice are needed for $10$ people?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the amount for one person: $270 \\div 6 = 45$.\n\nThen multiply by $10$. Check: more people need more rice.\n\nThe answer is **$450$** g.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 450,
+        "units": ["g", "grams"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-1",
+      "stem_md": "A car uses $12$ litres of fuel for $90$ km. How many litres does it use for $30$ km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $12 \\div 90$ litres, so for $30$ km it uses $12 \\times 30 \\div 90$.\n\nThe answer is **$4$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["litres", "l"],
+        "form": "number",
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-2",
+      "stem_md": "A car uses $15$ litres of fuel for $240$ km. How many litres does it use for $64$ km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $15 \\div 240$ litres, so for $64$ km it uses $15 \\times 64 \\div 240$.\n\nThe answer is **$4$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["litres", "l"],
+        "form": "number",
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-3",
+      "stem_md": "A car uses $8$ litres of fuel for $100$ km. How many litres does it use for $75$ km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $8 \\div 100$ litres, so for $75$ km it uses $8 \\times 75 \\div 100$.\n\nThe answer is **$6$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["litres", "l"],
+        "form": "number",
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-4",
+      "stem_md": "A car uses $25$ litres of fuel for $400$ km. How many litres does it use for $112$ km?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $25 \\div 400$ litres, so for $112$ km it uses $25 \\times 112 \\div 400$.\n\nThe answer is **$7$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["litres", "l"],
+        "form": "number",
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0a-k1-1",
+      "stem_md": "Shop A sells $5$ pens for $75$ pounds. Shop B sells $8$ of the same pens for $88$ pounds.\n\nWork out the difference between the prices of one pen, in pounds.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the price of one pen in each shop: $75 \\div 5 = 15$ and $88 \\div 8 = 11$.\n\nSubtract the smaller price from the larger one.\n\nThe answer is **$4$** pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0a-k1-2",
+      "stem_md": "Shop A sells $4$ pens for $50$ pounds. Shop B sells $6$ of the same pens for $63$ pounds.\n\nWork out the difference between the prices of one pen, in pounds.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the price of one pen in each shop: $50 \\div 4 = 12.5$ and $63 \\div 6 = 10.5$.\n\nSubtract the smaller price from the larger one.\n\nThe answer is **$2$** pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0a-k1-3",
+      "stem_md": "Shop A sells $3$ pens for $45$ pounds. Shop B sells $10$ of the same pens for $120$ pounds.\n\nWork out the difference between the prices of one pen, in pounds.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the price of one pen in each shop: $45 \\div 3 = 15$ and $120 \\div 10 = 12$.\n\nSubtract the smaller price from the larger one.\n\nThe answer is **$3$** pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0a-k1-4",
+      "stem_md": "Shop A sells $6$ pens for $99$ pounds. Shop B sells $4$ of the same pens for $46$ pounds.\n\nWork out the difference between the prices of one pen, in pounds.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the price of one pen in each shop: $99 \\div 6 = 16.5$ and $46 \\div 4 = 11.5$.\n\nSubtract the smaller price from the larger one.\n\nThe answer is **$5$** pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
         "form": "number"
       }
     },
@@ -1463,118 +1781,374 @@
       }
     },
     {
-      "ref": "own-111-11-2-0a-k4-1",
-      "stem_md": "A car uses $12$ litres of fuel for $90$ km. How many litres does it use for $30$ km?",
+      "ref": "bank-t228-1",
+      "stem_md": "$5$ kg of grass seed covers $115$ m².\n\nHow many kilograms are needed to cover $1150$ m²?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $12 \\div 90$ litres, so for $30$ km it uses $12 \\times 30 \\div 90$.\n\nThe answer is **$4$** litres.",
+      "solution_md": "Mass and area are in direct proportion.\n\n$1150 \\div 115 = 10$, so you need $10$ times as much seed: $10 \\times 5 = 50$ kg.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 4,
-        "units": ["litres", "l"],
-        "form": "number",
-        "unit_asked": true
+        "value": 50,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
       }
     },
     {
-      "ref": "own-111-11-2-0a-k4-2",
-      "stem_md": "A car uses $15$ litres of fuel for $240$ km. How many litres does it use for $64$ km?",
+      "ref": "bank-t228-2",
+      "stem_md": "$4$ kg of grass seed covers $90$ m².\n\nHow many kilograms are needed to cover $630$ m²?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $15 \\div 240$ litres, so for $64$ km it uses $15 \\times 64 \\div 240$.\n\nThe answer is **$4$** litres.",
+      "solution_md": "Mass and area are in direct proportion.\n\n$630 \\div 90 = 7$, so you need $7$ times as much seed: $7 \\times 4 = 28$ kg.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 4,
-        "units": ["litres", "l"],
-        "form": "number",
-        "unit_asked": true
+        "value": 28,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
       }
     },
     {
-      "ref": "own-111-11-2-0a-k4-3",
-      "stem_md": "A car uses $8$ litres of fuel for $100$ km. How many litres does it use for $75$ km?",
+      "ref": "bank-t228-3",
+      "stem_md": "$3$ kg of grass seed covers $72$ m².\n\nHow many kilograms are needed to cover $612$ m²?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $8 \\div 100$ litres, so for $75$ km it uses $8 \\times 75 \\div 100$.\n\nThe answer is **$6$** litres.",
+      "solution_md": "Mass and area are in direct proportion.\n\n$612 \\div 72 = 8.5$, so you need $8.5$ times as much seed: $8.5 \\times 3 = 25.5$ kg.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 6,
-        "units": ["litres", "l"],
-        "form": "number",
-        "unit_asked": true
+        "value": 25.5,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
       }
     },
     {
-      "ref": "own-111-11-2-0a-k4-4",
-      "stem_md": "A car uses $25$ litres of fuel for $400$ km. How many litres does it use for $112$ km?",
+      "ref": "bank-t228-4",
+      "stem_md": "$6$ kg of grass seed covers $150$ m².\n\nHow many kilograms are needed to cover $1125$ m²?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The fuel is in direct proportion to the distance.\n\nFor $1$ km the car uses $25 \\div 400$ litres, so for $112$ km it uses $25 \\times 112 \\div 400$.\n\nThe answer is **$7$** litres.",
+      "solution_md": "Mass and area are in direct proportion.\n\n$1125 \\div 150 = 7.5$, so you need $7.5$ times as much seed: $7.5 \\times 6 = 45$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t228-5",
+      "stem_md": "$2$ kg of grass seed covers $45$ m².\n\nHow many kilograms are needed to cover $360$ m²?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Mass and area are in direct proportion.\n\n$360 \\div 45 = 8$, so you need $8$ times as much seed: $8 \\times 2 = 16$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t228-6",
+      "stem_md": "$5$ kg of grass seed covers $80$ m².\n\nHow many kilograms are needed to cover $680$ m²?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Mass and area are in direct proportion.\n\n$680 \\div 80 = 8.5$, so you need $8.5$ times as much seed: $8.5 \\times 5 = 42.5$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42.5,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0a-k2-1",
+      "stem_md": "A printer prints $90$ pages in $4$ minutes, always at the same speed.\n\nHow many minutes does it need for $315$ pages?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the pages for one minute: $90 \\div 4 = 22.5$.\n\nDivide $315$ by $22.5$.\n\nThe answer is **$14$** minutes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["minutes", "min"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0a-k2-2",
+      "stem_md": "A printer prints $48$ pages in $3$ minutes, always at the same speed.\n\nHow many minutes does it need for $112$ pages?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the pages for one minute: $48 \\div 3 = 16$.\n\nDivide $112$ by $16$.\n\nThe answer is **$7$** minutes.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
         "value": 7,
-        "units": ["litres", "l"],
-        "form": "number",
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0a-k1-1",
-      "stem_md": "Shop A sells $5$ pens for $75$ pounds. Shop B sells $8$ of the same pens for $88$ pounds.\n\nWork out the difference between the prices of one pen, in pounds.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the price of one pen in each shop: $75 \\div 5 = 15$ and $88 \\div 8 = 11$.\n\nSubtract the smaller price from the larger one.\n\nThe answer is **$4$** pounds.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "units": ["minutes", "min"],
+        "unit_asked": true,
         "form": "number"
       }
     },
     {
-      "ref": "exam-111-11-2-0a-k1-2",
-      "stem_md": "Shop A sells $4$ pens for $50$ pounds. Shop B sells $6$ of the same pens for $63$ pounds.\n\nWork out the difference between the prices of one pen, in pounds.",
+      "ref": "exam-111-11-2-0a-k2-3",
+      "stem_md": "A printer prints $75$ pages in $5$ minutes, always at the same speed.\n\nHow many minutes does it need for $240$ pages?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the price of one pen in each shop: $50 \\div 4 = 12.5$ and $63 \\div 6 = 10.5$.\n\nSubtract the smaller price from the larger one.\n\nThe answer is **$2$** pounds.",
+      "solution_md": "Work out the pages for one minute: $75 \\div 5 = 15$.\n\nDivide $240$ by $15$.\n\nThe answer is **$16$** minutes.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 2,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "value": 16,
+        "units": ["minutes", "min"],
+        "unit_asked": true,
         "form": "number"
       }
     },
     {
-      "ref": "exam-111-11-2-0a-k1-3",
-      "stem_md": "Shop A sells $3$ pens for $45$ pounds. Shop B sells $10$ of the same pens for $120$ pounds.\n\nWork out the difference between the prices of one pen, in pounds.",
+      "ref": "exam-111-11-2-0a-k2-4",
+      "stem_md": "A printer prints $64$ pages in $4$ minutes, always at the same speed.\n\nHow many minutes does it need for $176$ pages?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the price of one pen in each shop: $45 \\div 3 = 15$ and $120 \\div 10 = 12$.\n\nSubtract the smaller price from the larger one.\n\nThe answer is **$3$** pounds.",
+      "solution_md": "Work out the pages for one minute: $64 \\div 4 = 16$.\n\nDivide $176$ by $16$.\n\nThe answer is **$11$** minutes.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 3,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "value": 11,
+        "units": ["minutes", "min"],
+        "unit_asked": true,
         "form": "number"
       }
     },
     {
-      "ref": "exam-111-11-2-0a-k1-4",
-      "stem_md": "Shop A sells $6$ pens for $99$ pounds. Shop B sells $4$ of the same pens for $46$ pounds.\n\nWork out the difference between the prices of one pen, in pounds.",
-      "marks": 2,
+      "ref": "bank-t222-1",
+      "stem_md": "Ali has a jar with $42$ counters. The ratio green : red is $3 : 4$. Nour has another jar, where the ratio green : red is $5 : 2$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
       "calculator": false,
-      "solution_md": "Work out the price of one pen in each shop: $99 \\div 6 = 16.5$ and $46 \\div 4 = 11.5$.\n\nSubtract the smaller price from the larger one.\n\nThe answer is **$5$** pounds.",
-      "tags": ["level-2"],
+      "solution_md": "Red counters in Ali's jar: $42 \\div 7 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $2$ parts, so one part is $12$.\n\nAll $7$ parts are $7 \\times 12 = 84$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 84,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-2",
+      "stem_md": "Ali has a jar with $40$ counters. The ratio green : red is $3 : 5$. Nour has another jar, where the ratio green : red is $7 : 5$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $40 \\div 8 \\times 5 = 25$.\n\nIn Nour's jar $25$ red counters are $5$ parts, so one part is $5$.\n\nAll $12$ parts are $12 \\times 5 = 60$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-3",
+      "stem_md": "Ali has a jar with $54$ counters. The ratio green : red is $5 : 4$. Nour has another jar, where the ratio green : red is $7 : 3$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $54 \\div 9 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $3$ parts, so one part is $8$.\n\nAll $10$ parts are $10 \\times 8 = 80$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-4",
+      "stem_md": "Ali has a jar with $36$ counters. The ratio green : red is $2 : 7$. Nour has another jar, where the ratio green : red is $3 : 4$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $36 \\div 9 \\times 7 = 28$.\n\nIn Nour's jar $28$ red counters are $4$ parts, so one part is $7$.\n\nAll $7$ parts are $7 \\times 7 = 49$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-5",
+      "stem_md": "Ali has a jar with $45$ counters. The ratio green : red is $4 : 5$. Nour has another jar, where the ratio green : red is $3 : 5$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $45 \\div 9 \\times 5 = 25$.\n\nIn Nour's jar $25$ red counters are $5$ parts, so one part is $5$.\n\nAll $8$ parts are $8 \\times 5 = 40$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-6",
+      "stem_md": "Ali has a jar with $56$ counters. The ratio green : red is $3 : 4$. Nour has another jar, where the ratio green : red is $5 : 8$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $56 \\div 7 \\times 4 = 32$.\n\nIn Nour's jar $32$ red counters are $8$ parts, so one part is $4$.\n\nAll $13$ parts are $13 \\times 4 = 52$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 52,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t224-1",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $56$ cm. For $A$, length : width $= 5 : 2$. The length of $B$ is $2.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "One length and one width are half of the perimeter: $28$ cm.\n\nThe length of $A$ is $28 \\div 7 \\times 5 = 20$ cm, so the length of $B$ is $17.5$ cm.\n\nThe width of $B$ is $28 - 17.5 = 10.5$ cm.\n\n$17.5 : 10.5$ is $5 : 3$ in its simplest form.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5:3"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "bank-t224-2",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $48$ cm. For $A$, length : width $= 5 : 3$. The length of $B$ is $1.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "One length and one width are half of the perimeter: $24$ cm.\n\nThe length of $A$ is $24 \\div 8 \\times 5 = 15$ cm, so the length of $B$ is $13.5$ cm.\n\nThe width of $B$ is $24 - 13.5 = 10.5$ cm.\n\n$13.5 : 10.5$ is $9 : 7$ in its simplest form.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9:7"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "bank-t224-3",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $60$ cm. For $A$, length : width $= 7 : 3$. The length of $B$ is $2$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "One length and one width are half of the perimeter: $30$ cm.\n\nThe length of $A$ is $30 \\div 10 \\times 7 = 21$ cm, so the length of $B$ is $19$ cm.\n\nThe width of $B$ is $30 - 19 = 11$ cm.\n\n$19 : 11$ is $19 : 11$ in its simplest form.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["19:11"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "bank-t224-4",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $44$ cm. For $A$, length : width $= 8 : 3$. The length of $B$ is $2.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "One length and one width are half of the perimeter: $22$ cm.\n\nThe length of $A$ is $22 \\div 11 \\times 8 = 16$ cm, so the length of $B$ is $13.5$ cm.\n\nThe width of $B$ is $22 - 13.5 = 8.5$ cm.\n\n$13.5 : 8.5$ is $27 : 17$ in its simplest form.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["27:17"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "bank-t224-5",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $64$ cm. For $A$, length : width $= 5 : 3$. The length of $B$ is $2$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "One length and one width are half of the perimeter: $32$ cm.\n\nThe length of $A$ is $32 \\div 8 \\times 5 = 20$ cm, so the length of $B$ is $18$ cm.\n\nThe width of $B$ is $32 - 18 = 14$ cm.\n\n$18 : 14$ is $9 : 7$ in its simplest form.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9:7"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "bank-t224-6",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $96$ cm. For $A$, length : width $= 5 : 3$. The length of $B$ is $2$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "One length and one width are half of the perimeter: $48$ cm.\n\nThe length of $A$ is $48 \\div 8 \\times 5 = 30$ cm, so the length of $B$ is $28$ cm.\n\nThe width of $B$ is $48 - 28 = 20$ cm.\n\n$28 : 20$ is $7 : 5$ in its simplest form.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7:5"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0b-k1-1",
+      "stem_md": "$6$ painters need $10$ days to paint a school. After $4$ days, $2$ of them leave. All the painters work at the same speed.\n\nHow many days does the rest of the work take?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "After $4$ days there is work left for $6$ painters for $10 - 4 = 6$ days. That is $6 \\times 6 = 36$ days of work for one painter.\n\nNow there are $6 - 2 = 4$ painters. Divide the work by $4$.\n\nThe answer is **$9$** days.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["days"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0b-k1-2",
+      "stem_md": "$8$ painters need $12$ days to paint a school. After $3$ days, $2$ of them leave. All the painters work at the same speed.\n\nHow many days does the rest of the work take?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "After $3$ days there is work left for $8$ painters for $12 - 3 = 9$ days. That is $8 \\times 9 = 72$ days of work for one painter.\n\nNow there are $8 - 2 = 6$ painters. Divide the work by $6$.\n\nThe answer is **$12$** days.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["days"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0b-k1-3",
+      "stem_md": "$10$ painters need $9$ days to paint a school. After $3$ days, $4$ of them leave. All the painters work at the same speed.\n\nHow many days does the rest of the work take?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "After $3$ days there is work left for $10$ painters for $9 - 3 = 6$ days. That is $10 \\times 6 = 60$ days of work for one painter.\n\nNow there are $10 - 4 = 6$ painters. Divide the work by $6$.\n\nThe answer is **$10$** days.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["days"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0b-k1-4",
+      "stem_md": "$5$ painters need $8$ days to paint a school. After $5$ days, $2$ of them leave. All the painters work at the same speed.\n\nHow many days does the rest of the work take?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "After $5$ days there is work left for $5$ painters for $8 - 5 = 3$ days. That is $5 \\times 3 = 15$ days of work for one painter.\n\nNow there are $5 - 2 = 3$ painters. Divide the work by $3$.\n\nThe answer is **$5$** days.",
+      "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
         "value": 5,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "units": ["days"],
+        "unit_asked": true,
         "form": "number"
       }
     },
@@ -1693,174 +2267,6 @@
         "form": "number",
         "unit_asked": true
       }
-    },
-    {
-      "ref": "exam-111-11-2-0b-k1-1",
-      "stem_md": "$6$ painters need $10$ days to paint a school. After $4$ days, $2$ of them leave. All the painters work at the same speed.\n\nHow many days does the rest of the work take?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "After $4$ days there is work left for $6$ painters for $10 - 4 = 6$ days. That is $6 \\times 6 = 36$ days of work for one painter.\n\nNow there are $6 - 2 = 4$ painters. Divide the work by $4$.\n\nThe answer is **$9$** days.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 9,
-        "units": ["days"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0b-k1-2",
-      "stem_md": "$8$ painters need $12$ days to paint a school. After $3$ days, $2$ of them leave. All the painters work at the same speed.\n\nHow many days does the rest of the work take?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "After $3$ days there is work left for $8$ painters for $12 - 3 = 9$ days. That is $8 \\times 9 = 72$ days of work for one painter.\n\nNow there are $8 - 2 = 6$ painters. Divide the work by $6$.\n\nThe answer is **$12$** days.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 12,
-        "units": ["days"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0b-k1-3",
-      "stem_md": "$10$ painters need $9$ days to paint a school. After $3$ days, $4$ of them leave. All the painters work at the same speed.\n\nHow many days does the rest of the work take?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "After $3$ days there is work left for $10$ painters for $9 - 3 = 6$ days. That is $10 \\times 6 = 60$ days of work for one painter.\n\nNow there are $10 - 4 = 6$ painters. Divide the work by $6$.\n\nThe answer is **$10$** days.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 10,
-        "units": ["days"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0b-k1-4",
-      "stem_md": "$5$ painters need $8$ days to paint a school. After $5$ days, $2$ of them leave. All the painters work at the same speed.\n\nHow many days does the rest of the work take?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "After $5$ days there is work left for $5$ painters for $8 - 5 = 3$ days. That is $5 \\times 3 = 15$ days of work for one painter.\n\nNow there are $5 - 2 = 3$ painters. Divide the work by $3$.\n\nThe answer is **$5$** days.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 5,
-        "units": ["days"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t222-1",
-      "stem_md": "Ali has a jar with $42$ counters. The ratio green : red is $3 : 4$. Nour has another jar, where the ratio green : red is $5 : 2$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $42 \\div 7 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $2$ parts, so one part is $12$.\n\nAll $7$ parts are $7 \\times 12 = 84$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 84,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t222-2",
-      "stem_md": "Ali has a jar with $40$ counters. The ratio green : red is $3 : 5$. Nour has another jar, where the ratio green : red is $7 : 5$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $40 \\div 8 \\times 5 = 25$.\n\nIn Nour's jar $25$ red counters are $5$ parts, so one part is $5$.\n\nAll $12$ parts are $12 \\times 5 = 60$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 60,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t222-3",
-      "stem_md": "Ali has a jar with $54$ counters. The ratio green : red is $5 : 4$. Nour has another jar, where the ratio green : red is $7 : 3$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $54 \\div 9 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $3$ parts, so one part is $8$.\n\nAll $10$ parts are $10 \\times 8 = 80$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 80,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t222-4",
-      "stem_md": "Ali has a jar with $36$ counters. The ratio green : red is $2 : 7$. Nour has another jar, where the ratio green : red is $3 : 4$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $36 \\div 9 \\times 7 = 28$.\n\nIn Nour's jar $28$ red counters are $4$ parts, so one part is $7$.\n\nAll $7$ parts are $7 \\times 7 = 49$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 49,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t224-1",
-      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $56$ cm. For $A$, length : width $= 5 : 2$. The length of $B$ is $2.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "One length and one width are half of the perimeter: $28$ cm.\n\nThe length of $A$ is $28 \\div 7 \\times 5 = 20$ cm, so the length of $B$ is $17.5$ cm.\n\nThe width of $B$ is $28 - 17.5 = 10.5$ cm.\n\n$17.5 : 10.5$ is $5 : 3$ in its simplest form.",
-      "tags": ["level-3"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["5:3"],
-        "form": "ratio"
-      }
-    },
-    {
-      "ref": "bank-t224-2",
-      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $48$ cm. For $A$, length : width $= 5 : 3$. The length of $B$ is $1.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "One length and one width are half of the perimeter: $24$ cm.\n\nThe length of $A$ is $24 \\div 8 \\times 5 = 15$ cm, so the length of $B$ is $13.5$ cm.\n\nThe width of $B$ is $24 - 13.5 = 10.5$ cm.\n\n$13.5 : 10.5$ is $9 : 7$ in its simplest form.",
-      "tags": ["level-3"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["9:7"],
-        "form": "ratio"
-      }
-    },
-    {
-      "ref": "bank-t224-3",
-      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $60$ cm. For $A$, length : width $= 7 : 3$. The length of $B$ is $2$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "One length and one width are half of the perimeter: $30$ cm.\n\nThe length of $A$ is $30 \\div 10 \\times 7 = 21$ cm, so the length of $B$ is $19$ cm.\n\nThe width of $B$ is $30 - 19 = 11$ cm.\n\n$19 : 11$ is $19 : 11$ in its simplest form.",
-      "tags": ["level-3"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["19:11"],
-        "form": "ratio"
-      }
-    },
-    {
-      "ref": "bank-t224-4",
-      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $44$ cm. For $A$, length : width $= 8 : 3$. The length of $B$ is $2.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "One length and one width are half of the perimeter: $22$ cm.\n\nThe length of $A$ is $22 \\div 11 \\times 8 = 16$ cm, so the length of $B$ is $13.5$ cm.\n\nThe width of $B$ is $22 - 13.5 = 8.5$ cm.\n\n$13.5 : 8.5$ is $27 : 17$ in its simplest form.",
-      "tags": ["level-3"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["27:17"],
-        "form": "ratio"
-      }
     }
   ],
   "items": [
@@ -1961,6 +2367,18 @@
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
+      "ref": "own-111-11-2-0a-k1-5",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0a-k1-6",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
       "ref": "own-111-11-2-0a-k2-1",
       "slot": 5,
       "marks": 1,
@@ -1980,6 +2398,18 @@
     },
     {
       "ref": "own-111-11-2-0a-k2-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0a-k2-5",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0a-k2-6",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
@@ -2033,6 +2463,18 @@
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
+      "ref": "bank-t225-5",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "bank-t225-6",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
       "ref": "bank-t226-1",
       "slot": 8,
       "marks": 1,
@@ -2057,6 +2499,18 @@
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
+      "ref": "bank-t226-5",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "bank-t226-6",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
       "ref": "own-111-11-2-0b-k1-1",
       "slot": 9,
       "marks": 1,
@@ -2076,6 +2530,18 @@
     },
     {
       "ref": "own-111-11-2-0b-k1-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0b-k1-5",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0b-k1-6",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
@@ -2177,6 +2643,18 @@
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
+      "ref": "bank-t221-5",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t221-6",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
       "ref": "bank-t223-1",
       "slot": 14,
       "marks": 2,
@@ -2196,6 +2674,18 @@
     },
     {
       "ref": "bank-t223-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t223-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t223-6",
       "slot": 14,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
@@ -2225,6 +2715,18 @@
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
+      "ref": "own-111-11-1-0a-k1-5",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "own-111-11-1-0a-k1-6",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
       "ref": "exam-111-11-1-0a-k3-1",
       "slot": 16,
       "marks": 2,
@@ -2249,73 +2751,85 @@
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "exam-111-11-2-0a-k2-1",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
-    },
-    {
-      "ref": "exam-111-11-2-0a-k2-2",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
-    },
-    {
-      "ref": "exam-111-11-2-0a-k2-3",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
-    },
-    {
-      "ref": "exam-111-11-2-0a-k2-4",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
-    },
-    {
-      "ref": "bank-t228-1",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
-    },
-    {
-      "ref": "bank-t228-2",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
-    },
-    {
-      "ref": "bank-t228-3",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
-    },
-    {
-      "ref": "bank-t228-4",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
-    },
-    {
       "ref": "own-111-11-2-0a-k3-1",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k3-2",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k3-3",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k3-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0a-k3-5",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0a-k3-6",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0a-k4-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "exam-111-11-2-0a-k1-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "exam-111-11-2-0a-k1-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "exam-111-11-2-0a-k1-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "exam-111-11-2-0a-k1-4",
       "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
@@ -2393,97 +2907,133 @@
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
-      "ref": "own-111-11-2-0a-k4-1",
+      "ref": "bank-t228-1",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
-      "ref": "own-111-11-2-0a-k4-2",
+      "ref": "bank-t228-2",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
-      "ref": "own-111-11-2-0a-k4-3",
+      "ref": "bank-t228-3",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
-      "ref": "own-111-11-2-0a-k4-4",
+      "ref": "bank-t228-4",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
-      "ref": "exam-111-11-2-0a-k1-1",
+      "ref": "bank-t228-5",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
-      "ref": "exam-111-11-2-0a-k1-2",
+      "ref": "bank-t228-6",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
-      "ref": "exam-111-11-2-0a-k1-3",
+      "ref": "exam-111-11-2-0a-k2-1",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
-      "ref": "exam-111-11-2-0a-k1-4",
+      "ref": "exam-111-11-2-0a-k2-2",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
-      "ref": "exam-111-11-1-0a-k1-1",
+      "ref": "exam-111-11-2-0a-k2-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "exam-111-11-2-0a-k2-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "bank-t222-1",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "exam-111-11-1-0a-k1-2",
+      "ref": "bank-t222-2",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "exam-111-11-1-0a-k1-3",
+      "ref": "bank-t222-3",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "exam-111-11-1-0a-k1-4",
+      "ref": "bank-t222-4",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "exam-111-11-1-0a-k2-1",
+      "ref": "bank-t222-5",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t222-6",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t224-1",
       "slot": 22,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "exam-111-11-1-0a-k2-2",
+      "ref": "bank-t224-2",
       "slot": 22,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "exam-111-11-1-0a-k2-3",
+      "ref": "bank-t224-3",
       "slot": 22,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "exam-111-11-1-0a-k2-4",
+      "ref": "bank-t224-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t224-5",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t224-6",
       "slot": 22,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
@@ -2513,49 +3063,49 @@
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
-      "ref": "bank-t222-1",
+      "ref": "exam-111-11-1-0a-k1-1",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "bank-t222-2",
+      "ref": "exam-111-11-1-0a-k1-2",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "bank-t222-3",
+      "ref": "exam-111-11-1-0a-k1-3",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "bank-t222-4",
+      "ref": "exam-111-11-1-0a-k1-4",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "bank-t224-1",
+      "ref": "exam-111-11-1-0a-k2-1",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "bank-t224-2",
+      "ref": "exam-111-11-1-0a-k2-2",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "bank-t224-3",
+      "ref": "exam-111-11-1-0a-k2-3",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "bank-t224-4",
+      "ref": "exam-111-11-1-0a-k2-4",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"

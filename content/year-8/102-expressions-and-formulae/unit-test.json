@@ -58,6 +58,32 @@
       }
     },
     {
+      "ref": "bank-t121-5",
+      "stem_md": "Start with the number $n$. Cube it. Then multiply by $5$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in order.\n\nFirst $n^3$, then $5$ times this: $5n^3$. Only the $n$ is cubed, not the $5$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5n^3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t121-6",
+      "stem_md": "Start with the number $n$. Square it. Then multiply by $12$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in order.\n\nFirst $n^2$, then $12$ times this: $12n^2$. Only the $n$ is squared, not the $12$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["12n^2"],
+        "form": "simplest"
+      }
+    },
+    {
       "ref": "bank-t122-1",
       "stem_md": "Salma thinks of a number $n$. She adds $3$. Then she squares the result.\n\nWhich expression shows her answer?",
       "marks": 1,
@@ -178,6 +204,66 @@
       }
     },
     {
+      "ref": "bank-t122-5",
+      "stem_md": "Salma thinks of a number $n$. She adds $6$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 6$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2(n + 6)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n + 6^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n^2 + 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(n + 6)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t122-6",
+      "stem_md": "Salma thinks of a number $n$. She adds $9$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 9$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n^2 + 9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2(n + 9)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n + 9^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(n + 9)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "bank-t123-1",
       "stem_md": "A right-angled triangle has a base of $6y$ cm and a height of $y$ cm.\n\nWrite an expression for its area in cm². Give your answer in its simplest form.",
       "marks": 1,
@@ -238,6 +324,36 @@
       }
     },
     {
+      "ref": "bank-t123-5",
+      "stem_md": "A right-angled triangle has a base of $12y$ cm and a height of $y$ cm.\n\nWrite an expression for its area in cm². Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area of a triangle $= \\frac{1}{2} \\times$ base $\\times$ height.\n\n$\\frac{1}{2} \\times 12y \\times y = 6y^2$. $y \\times y$ is $y^2$, not $2y$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6y^2"],
+        "form": "simplest",
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t123-6",
+      "stem_md": "A right-angled triangle has a base of $14y$ cm and a height of $y$ cm.\n\nWrite an expression for its area in cm². Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area of a triangle $= \\frac{1}{2} \\times$ base $\\times$ height.\n\n$\\frac{1}{2} \\times 14y \\times y = 7y^2$. $y \\times y$ is $y^2$, not $2y$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7y^2"],
+        "form": "simplest",
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
       "ref": "bank-t124-1",
       "stem_md": "Simplify $x^4 \\times x^5$.",
       "marks": 1,
@@ -286,6 +402,32 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["x^15"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-5",
+      "stem_md": "Simplify $x^8 \\times x^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$8 + 3 = 11$, so the answer is $x^{11}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^11"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-6",
+      "stem_md": "Simplify $x^5 \\times x^6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$5 + 6 = 11$, so the answer is $x^{11}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^11"],
         "form": "simplest"
       }
     },
@@ -342,6 +484,32 @@
       }
     },
     {
+      "ref": "bank-t126-5",
+      "stem_md": "Simplify $(a^3)^5$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$(a^3)^5$ means $a^3$ multiplied by itself $5$ times, so multiply the indices.\n\n$3 \\times 5 = 15$, which gives $a^{15}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["a^15"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t126-6",
+      "stem_md": "Simplify $(a^6)^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$(a^6)^3$ means $a^6$ multiplied by itself $3$ times, so multiply the indices.\n\n$6 \\times 3 = 18$, which gives $a^{18}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["a^18"],
+        "form": "simplest"
+      }
+    },
+    {
       "ref": "bank-t288-1",
       "stem_md": "$(w^k)^5 = w^{10}$\n\nWork out the value of $k$.",
       "marks": 1,
@@ -390,6 +558,32 @@
       "type": "numeric",
       "answer_key": {
         "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t288-5",
+      "stem_md": "$(a^k)^4 = a^{24}$\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $k \\times 4 = 24$, so $k = 6$. $24 - 4$ would be right only for a multiplication of powers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t288-6",
+      "stem_md": "$(h^k)^6 = h^{18}$\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $k \\times 6 = 18$, so $k = 3$. $18 - 6$ would be right only for a multiplication of powers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
         "form": "number"
       }
     },
@@ -446,6 +640,32 @@
       }
     },
     {
+      "ref": "bank-t132-5",
+      "stem_md": "Simplify $\\dfrac{8n + 20}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $4$: $8n \\div 4$ and $20 \\div 4$.\n\nThis gives $2n + 5$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2n+5"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t132-6",
+      "stem_md": "Simplify $\\dfrac{21n + 14}{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $7$: $21n \\div 7$ and $14 \\div 7$.\n\nThis gives $3n + 2$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n+2"],
+        "form": "simplest"
+      }
+    },
+    {
       "ref": "own-102-2-6-0a-k1-1",
       "stem_md": "$N$ is the number of hours in $d$ days.\n\nDerive a formula for $N$. Type only what $N$ is equal to.",
       "marks": 1,
@@ -494,6 +714,32 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["7w"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k1-5",
+      "stem_md": "$N$ is the number of metres in $k$ kilometres.\n\nDerive a formula for $N$. Type only what $N$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Begin with one: in $1$ of the kilometres there are $1\\,000$ metres.\n\nIn $2$ there are $2 \\times 1\\,000$, and so in $k$ there are $k$ times as many.\n\nThe answer is **$1000k$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["1000k"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k1-6",
+      "stem_md": "$N$ is the number of months in $y$ years.\n\nDerive a formula for $N$. Type only what $N$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Begin with one: in $1$ of the years there are $12$ months.\n\nIn $2$ there are $2 \\times 12$, and so in $y$ there are $y$ times as many.\n\nThe answer is **$12y$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["12y"],
         "form": "formula"
       }
     },
@@ -618,6 +864,66 @@
       }
     },
     {
+      "ref": "own-102-2-6-0a-k5-5",
+      "stem_md": "A plumber takes $50$ pounds for the visit and $30$ pounds for each hour. Which formula gives the cost, $C$, of $h$ hours?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The visit is paid once, so it is a number alone.\n\nThe $30$ pounds are paid $h$ times.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$C = 50 + 30h$"
+        },
+        {
+          "id": "b",
+          "text_md": "$C = 30 + 50h$"
+        },
+        {
+          "id": "c",
+          "text_md": "$C = 50(30 + h)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$C = 80h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k5-6",
+      "stem_md": "A rope of $L$ metres is cut into $n$ equal pieces. Then $2$ metres are cut off one of the pieces. Which formula gives the length, $p$ metres, of this shorter piece?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First share the rope: $L$ divided by $n$.\n\nThe $2$ metres come off after that, so they are not divided.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$p = \\dfrac{L - 2}{n}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$p = L - 2n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$p = \\dfrac{n}{L} - 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$p = \\dfrac{L}{n} - 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "bank-t133-1",
       "stem_md": "$y = \\sqrt{w} - 2$\n\nWhich rearrangement makes $w$ the subject?",
       "marks": 1,
@@ -735,6 +1041,66 @@
       ],
       "answer_key": {
         "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t133-5",
+      "stem_md": "$q = \\sqrt{n} + 7$\n\nWhich rearrangement makes $n$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Undo the steps in the opposite order, and do the same to the whole of the other side.\n\nThe opposite of adding is subtracting. The opposite of a power is the root, and the opposite of a root is the power. All of the other side goes under the root or the power.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n = (q - 7)^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n = q^2 - 49$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n = q^2 - 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n = \\sqrt{q - 7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t133-6",
+      "stem_md": "$s = r^3 - 4$\n\nWhich rearrangement makes $r$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Undo the steps in the opposite order, and do the same to the whole of the other side.\n\nThe opposite of adding is subtracting. The opposite of a power is the root, and the opposite of a root is the power. All of the other side goes under the root or the power.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$r = \\sqrt[3]{s + 4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$r = \\frac{s + 4}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$r = \\sqrt[3]{s} + 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$r = (s + 4)^3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
       }
     },
     {
@@ -880,6 +1246,32 @@
       }
     },
     {
+      "ref": "own-102-2-6-0b-k1-5",
+      "stem_md": "$W = \\dfrac{4gh}{3}$\n\nMake $h$ the subject of the formula. Type only what $h$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by $3$, so $3W = 4gh$.\n\nThen divide both sides by everything that is multiplied with $h$.\n\nThe answer is **$\\dfrac{3W}{4g}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3W/(4g)"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0b-k1-6",
+      "stem_md": "$S = \\dfrac{9rt}{2}$\n\nMake $t$ the subject of the formula. Type only what $t$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by $2$, so $2S = 9rt$.\n\nThen divide both sides by everything that is multiplied with $t$.\n\nThe answer is **$\\dfrac{2S}{9r}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2S/(9r)"],
+        "form": "formula"
+      }
+    },
+    {
       "ref": "own-102-2-6-0a-k4-1",
       "stem_md": "Hala is paid $T = 60h + 40$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $340$ pounds?",
       "marks": 2,
@@ -931,6 +1323,34 @@
       "type": "numeric",
       "answer_key": {
         "value": 2,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-5",
+      "stem_md": "Hala is paid $T = 80h + 50$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $530$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $50$, then divide by $80$.\n\n$530 - 50 = 480$, and $480 \\div 80 = 6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-6",
+      "stem_md": "Hala is paid $T = 50h + 90$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $440$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $90$, then divide by $50$.\n\n$440 - 90 = 350$, and $350 \\div 50 = 7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
         "units": ["hours", "h"],
         "unit_asked": true
       }
@@ -1040,54 +1460,54 @@
       }
     },
     {
-      "ref": "bank-t131-1",
-      "stem_md": "Simplify $\\dfrac{6tw + 9t}{3t}$.",
+      "ref": "bank-t125-1",
+      "stem_md": "Simplify $18y^{15} \\div 3y^8$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide each term on the top by $3t$.\n\n$6tw \\div 3t = 2w$ and $9t \\div 3t = 3$.\n\nThe answer is $2w + 3$. Both terms must be divided.",
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$18 \\div 3 = 6$ and $15 - 8 = 7$, so the answer is $6y^{7}$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2w+3"],
+        "accepted": ["6y^7"],
         "form": "simplest"
       }
     },
     {
-      "ref": "bank-t131-2",
-      "stem_md": "Simplify $\\dfrac{6yx + 15y}{3y}$.",
+      "ref": "bank-t125-2",
+      "stem_md": "Simplify $20y^{12} \\div 4y^7$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide each term on the top by $3y$.\n\n$6yx \\div 3y = 2x$ and $15y \\div 3y = 5$.\n\nThe answer is $2x + 5$. Both terms must be divided.",
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$20 \\div 4 = 5$ and $12 - 7 = 5$, so the answer is $5y^{5}$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2x+5"],
+        "accepted": ["5y^5"],
         "form": "simplest"
       }
     },
     {
-      "ref": "bank-t131-3",
-      "stem_md": "Simplify $\\dfrac{8nm + 12n}{4n}$.",
+      "ref": "bank-t125-3",
+      "stem_md": "Simplify $12y^{14} \\div 3y^6$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide each term on the top by $4n$.\n\n$8nm \\div 4n = 2m$ and $12n \\div 4n = 3$.\n\nThe answer is $2m + 3$. Both terms must be divided.",
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$12 \\div 3 = 4$ and $14 - 6 = 8$, so the answer is $4y^{8}$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2m+3"],
+        "accepted": ["4y^8"],
         "form": "simplest"
       }
     },
     {
-      "ref": "bank-t131-4",
-      "stem_md": "Simplify $\\dfrac{10pk + 15p}{5p}$.",
+      "ref": "bank-t125-4",
+      "stem_md": "Simplify $24y^{16} \\div 3y^9$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide each term on the top by $5p$.\n\n$10pk \\div 5p = 2k$ and $15p \\div 5p = 3$.\n\nThe answer is $2k + 3$. Both terms must be divided.",
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$24 \\div 3 = 8$ and $16 - 9 = 7$, so the answer is $8y^{7}$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2k+3"],
+        "accepted": ["8y^7"],
         "form": "simplest"
       }
     },
@@ -1196,6 +1616,84 @@
       }
     },
     {
+      "ref": "bank-t131-1",
+      "stem_md": "Simplify $\\dfrac{6tw + 9t}{3t}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $3t$.\n\n$6tw \\div 3t = 2w$ and $9t \\div 3t = 3$.\n\nThe answer is $2w + 3$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2w+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t131-2",
+      "stem_md": "Simplify $\\dfrac{6yx + 15y}{3y}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $3y$.\n\n$6yx \\div 3y = 2x$ and $15y \\div 3y = 5$.\n\nThe answer is $2x + 5$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x+5"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t131-3",
+      "stem_md": "Simplify $\\dfrac{8nm + 12n}{4n}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $4n$.\n\n$8nm \\div 4n = 2m$ and $12n \\div 4n = 3$.\n\nThe answer is $2m + 3$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2m+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t131-4",
+      "stem_md": "Simplify $\\dfrac{10pk + 15p}{5p}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $5p$.\n\n$10pk \\div 5p = 2k$ and $15p \\div 5p = 3$.\n\nThe answer is $2k + 3$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2k+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t131-5",
+      "stem_md": "Simplify $\\dfrac{12mk + 18m}{6m}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $6m$.\n\n$12mk \\div 6m = 2k$ and $18m \\div 6m = 3$.\n\nThe answer is $2k + 3$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2k+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t131-6",
+      "stem_md": "Simplify $\\dfrac{20rs + 8r}{4r}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $4r$.\n\n$20rs \\div 4r = 5s$ and $8r \\div 4r = 2$.\n\nThe answer is $5s + 2$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5s+2"],
+        "form": "simplest"
+      }
+    },
+    {
       "ref": "own-102-2-5-0a-k3-1",
       "stem_md": "Simplify $\\dfrac{12x + 8}{4}$.",
       "marks": 2,
@@ -1244,58 +1742,6 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["3a-2"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t125-1",
-      "stem_md": "Simplify $18y^{15} \\div 3y^8$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$18 \\div 3 = 6$ and $15 - 8 = 7$, so the answer is $6y^{7}$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["6y^7"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t125-2",
-      "stem_md": "Simplify $20y^{12} \\div 4y^7$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$20 \\div 4 = 5$ and $12 - 7 = 5$, so the answer is $5y^{5}$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["5y^5"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t125-3",
-      "stem_md": "Simplify $12y^{14} \\div 3y^6$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$12 \\div 3 = 4$ and $14 - 6 = 8$, so the answer is $4y^{8}$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["4y^8"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t125-4",
-      "stem_md": "Simplify $24y^{16} \\div 3y^9$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$24 \\div 3 = 8$ and $16 - 9 = 7$, so the answer is $8y^{7}$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["8y^7"],
         "form": "simplest"
       }
     },
@@ -1352,6 +1798,32 @@
       }
     },
     {
+      "ref": "bank-t127-5",
+      "stem_md": "Expand and simplify $(x + 6)(x - 9)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 9x + 6x - 54$\n\nCollect the $x$ terms: $x^2 - 3x - 54$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2-3x-54"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t127-6",
+      "stem_md": "Expand and simplify $(x - 3)(x - 8)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 8x - 3x + 24$\n\nCollect the $x$ terms: $x^2 - 11x + 24$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2-11x+24"],
+        "form": "expanded"
+      }
+    },
+    {
       "ref": "bank-t128-1",
       "stem_md": "Expand and simplify $(x + 3)^2$.",
       "marks": 2,
@@ -1401,6 +1873,252 @@
       "answer_key": {
         "accepted": ["x^2+22x+121"],
         "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t119-1",
+      "stem_md": "Work out the value of $5(x + 2)^2 - 7$ when $x = -3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-3 + 2 = -1$ and $(-1)^2 = 1$.\n\n$5 \\times 1 - 7 = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2
+      }
+    },
+    {
+      "ref": "bank-t119-2",
+      "stem_md": "Work out the value of $4(x + 3)^2 - 9$ when $x = -5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-5 + 3 = -2$ and $(-2)^2 = 4$.\n\n$4 \\times 4 - 9 = 7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "bank-t119-3",
+      "stem_md": "Work out the value of $3(x + 1)^2 - 8$ when $x = -4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-4 + 1 = -3$ and $(-3)^2 = 9$.\n\n$3 \\times 9 - 8 = 19$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19
+      }
+    },
+    {
+      "ref": "bank-t119-4",
+      "stem_md": "Work out the value of $6(x + 5)^2 - 10$ when $x = -7$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-7 + 5 = -2$ and $(-2)^2 = 4$.\n\n$6 \\times 4 - 10 = 14$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "bank-t119-5",
+      "stem_md": "Work out the value of $2(x + 3)^2 - 11$ when $x = -7$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-7 + 3 = -4$ and $(-4)^2 = 16$.\n\n$2 \\times 16 - 11 = 21$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21
+      }
+    },
+    {
+      "ref": "bank-t119-6",
+      "stem_md": "Work out the value of $7(x + 4)^2 - 20$ when $x = -6$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-6 + 4 = -2$ and $(-2)^2 = 4$.\n\n$7 \\times 4 - 20 = 8$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "own-102-2-1-0a-k1-1",
+      "stem_md": "Work out the value of $2x^2 - 5y$ when $x = -3$ and $y = 4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each value in a bracket, so that no sign is lost.\n\n$2 \\times (-3)^2 = 18$ and $5 \\times (4) = 20$.\n\n$18 - 20 = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2
+      }
+    },
+    {
+      "ref": "own-102-2-1-0a-k1-2",
+      "stem_md": "Work out the value of $3x^2 - 4y$ when $x = 5$ and $y = -2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each value in a bracket, so that no sign is lost.\n\n$3 \\times (5)^2 = 75$ and $4 \\times (-2) = -8$.\n\n$75 - (-8) = 83$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 83
+      }
+    },
+    {
+      "ref": "own-102-2-1-0a-k1-3",
+      "stem_md": "Work out the value of $x^2 - 6y$ when $x = -4$ and $y = -3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each value in a bracket, so that no sign is lost.\n\n$(-4)^2 = 16$ and $6 \\times (-3) = -18$.\n\n$16 - (-18) = 34$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 34
+      }
+    },
+    {
+      "ref": "own-102-2-1-0a-k1-4",
+      "stem_md": "Work out the value of $4x^2 - 3y$ when $x = 2$ and $y = -5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each value in a bracket, so that no sign is lost.\n\n$4 \\times (2)^2 = 16$ and $3 \\times (-5) = -15$.\n\n$16 - (-15) = 31$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 31
+      }
+    },
+    {
+      "ref": "bank-t287-1",
+      "stem_md": "Work out the value of $10(n + 1)^4$ when $n = 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 1 = 2$ and $2^4 = 16$.\n\n$10 \\times 16 = 160$. Do not multiply by $10$ before the power.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 160,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t287-2",
+      "stem_md": "Work out the value of $5(n + 1)^3$ when $n = 2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$2 + 1 = 3$ and $3^3 = 27$.\n\n$5 \\times 27 = 135$. Do not multiply by $5$ before the power.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 135,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t287-3",
+      "stem_md": "Work out the value of $2(n - 1)^4$ when $n = 4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$4 - 1 = 3$ and $3^4 = 81$.\n\n$2 \\times 81 = 162$. Do not multiply by $2$ before the power.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 162,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t287-4",
+      "stem_md": "Work out the value of $3(n + 2)^3$ when $n = 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 2 = 3$ and $3^3 = 27$.\n\n$3 \\times 27 = 81$. Do not multiply by $3$ before the power.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 81,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t287-5",
+      "stem_md": "Work out the value of $4(n - 3)^3$ when $n = 5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$5 - 3 = 2$ and $2^3 = 8$.\n\n$4 \\times 8 = 32$. Do not multiply by $4$ before the power.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t287-6",
+      "stem_md": "Work out the value of $6(n + 2)^3$ when $n = 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 2 = 3$ and $3^3 = 27$.\n\n$6 \\times 27 = 162$. Do not multiply by $6$ before the power.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 162,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t118-1",
+      "stem_md": "Work out the value of $\\dfrac{n^4 + 29}{n + 7}$ when $n = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^4 + 29 = 110$. Bottom: $3 + 7 = 10$.\n\n$110 \\div 10 = 11$. $3^4$ is not $3 \\times 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t118-2",
+      "stem_md": "Work out the value of $\\dfrac{n^4 + 14}{n + 8}$ when $n = 2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $2^4 + 14 = 30$. Bottom: $2 + 8 = 10$.\n\n$30 \\div 10 = 3$. $2^4$ is not $2 \\times 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "bank-t118-3",
+      "stem_md": "Work out the value of $\\dfrac{n^3 + 15}{n + 4}$ when $n = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^3 + 15 = 42$. Bottom: $3 + 4 = 7$.\n\n$42 \\div 7 = 6$. $3^3$ is not $3 \\times 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "bank-t118-4",
+      "stem_md": "Work out the value of $\\dfrac{n^4 + 9}{n + 7}$ when $n = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^4 + 9 = 90$. Bottom: $3 + 7 = 10$.\n\n$90 \\div 10 = 9$. $3^4$ is not $3 \\times 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
       }
     },
     {
@@ -1462,202 +2180,6 @@
       }
     },
     {
-      "ref": "bank-t287-1",
-      "stem_md": "Work out the value of $10(n + 1)^4$ when $n = 1$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 1 = 2$ and $2^4 = 16$.\n\n$10 \\times 16 = 160$. Do not multiply by $10$ before the power.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 160,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t287-2",
-      "stem_md": "Work out the value of $5(n + 1)^3$ when $n = 2$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$2 + 1 = 3$ and $3^3 = 27$.\n\n$5 \\times 27 = 135$. Do not multiply by $5$ before the power.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 135,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t287-3",
-      "stem_md": "Work out the value of $2(n - 1)^4$ when $n = 4$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$4 - 1 = 3$ and $3^4 = 81$.\n\n$2 \\times 81 = 162$. Do not multiply by $2$ before the power.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 162,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t287-4",
-      "stem_md": "Work out the value of $3(n + 2)^3$ when $n = 1$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 2 = 3$ and $3^3 = 27$.\n\n$3 \\times 27 = 81$. Do not multiply by $3$ before the power.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 81,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-102-2-1-0a-k1-1",
-      "stem_md": "Work out the value of $2x^2 - 5y$ when $x = -3$ and $y = 4$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Put each value in a bracket, so that no sign is lost.\n\n$2 \\times (-3)^2 = 18$ and $5 \\times (4) = 20$.\n\n$18 - 20 = -2$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -2
-      }
-    },
-    {
-      "ref": "own-102-2-1-0a-k1-2",
-      "stem_md": "Work out the value of $3x^2 - 4y$ when $x = 5$ and $y = -2$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Put each value in a bracket, so that no sign is lost.\n\n$3 \\times (5)^2 = 75$ and $4 \\times (-2) = -8$.\n\n$75 - (-8) = 83$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 83
-      }
-    },
-    {
-      "ref": "own-102-2-1-0a-k1-3",
-      "stem_md": "Work out the value of $x^2 - 6y$ when $x = -4$ and $y = -3$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Put each value in a bracket, so that no sign is lost.\n\n$(-4)^2 = 16$ and $6 \\times (-3) = -18$.\n\n$16 - (-18) = 34$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 34
-      }
-    },
-    {
-      "ref": "own-102-2-1-0a-k1-4",
-      "stem_md": "Work out the value of $4x^2 - 3y$ when $x = 2$ and $y = -5$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Put each value in a bracket, so that no sign is lost.\n\n$4 \\times (2)^2 = 16$ and $3 \\times (-5) = -15$.\n\n$16 - (-15) = 31$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 31
-      }
-    },
-    {
-      "ref": "bank-t118-1",
-      "stem_md": "Work out the value of $\\dfrac{n^4 + 29}{n + 7}$ when $n = 3$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^4 + 29 = 110$. Bottom: $3 + 7 = 10$.\n\n$110 \\div 10 = 11$. $3^4$ is not $3 \\times 4$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 11
-      }
-    },
-    {
-      "ref": "bank-t118-2",
-      "stem_md": "Work out the value of $\\dfrac{n^4 + 14}{n + 8}$ when $n = 2$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $2^4 + 14 = 30$. Bottom: $2 + 8 = 10$.\n\n$30 \\div 10 = 3$. $2^4$ is not $2 \\times 4$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 3
-      }
-    },
-    {
-      "ref": "bank-t118-3",
-      "stem_md": "Work out the value of $\\dfrac{n^3 + 15}{n + 4}$ when $n = 3$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^3 + 15 = 42$. Bottom: $3 + 4 = 7$.\n\n$42 \\div 7 = 6$. $3^3$ is not $3 \\times 3$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 6
-      }
-    },
-    {
-      "ref": "bank-t118-4",
-      "stem_md": "Work out the value of $\\dfrac{n^4 + 9}{n + 7}$ when $n = 3$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^4 + 9 = 90$. Bottom: $3 + 7 = 10$.\n\n$90 \\div 10 = 9$. $3^4$ is not $3 \\times 4$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 9
-      }
-    },
-    {
-      "ref": "bank-t119-1",
-      "stem_md": "Work out the value of $5(x + 2)^2 - 7$ when $x = -3$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-3 + 2 = -1$ and $(-1)^2 = 1$.\n\n$5 \\times 1 - 7 = -2$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -2
-      }
-    },
-    {
-      "ref": "bank-t119-2",
-      "stem_md": "Work out the value of $4(x + 3)^2 - 9$ when $x = -5$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-5 + 3 = -2$ and $(-2)^2 = 4$.\n\n$4 \\times 4 - 9 = 7$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 7
-      }
-    },
-    {
-      "ref": "bank-t119-3",
-      "stem_md": "Work out the value of $3(x + 1)^2 - 8$ when $x = -4$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-4 + 1 = -3$ and $(-3)^2 = 9$.\n\n$3 \\times 9 - 8 = 19$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 19
-      }
-    },
-    {
-      "ref": "bank-t119-4",
-      "stem_md": "Work out the value of $6(x + 5)^2 - 10$ when $x = -7$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-7 + 5 = -2$ and $(-2)^2 = 4$.\n\n$6 \\times 4 - 10 = 14$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 14
-      }
-    },
-    {
       "ref": "bank-t129-1",
       "stem_md": "Expand and simplify $x(x + 4) + (x - 3)(x + 5)$.",
       "marks": 3,
@@ -1710,6 +2232,32 @@
       }
     },
     {
+      "ref": "bank-t129-5",
+      "stem_md": "Expand and simplify $x(x + 5) + (x - 2)(x + 6)$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand each part.\n\n$x(x + 5) = x^2 + 5x$\n\n$(x - 2)(x + 6) = x^2 + 6x - 2x - 12$\n\nCollect like terms: $2x^2 + 9x - 12$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+9x-12"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t129-6",
+      "stem_md": "Expand and simplify $x(x + 7) + (x - 4)(x + 5)$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand each part.\n\n$x(x + 7) = x^2 + 7x$\n\n$(x - 4)(x + 5) = x^2 + 5x - 4x - 20$\n\nCollect like terms: $2x^2 + 8x - 20$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+8x-20"],
+        "form": "expanded"
+      }
+    },
+    {
       "ref": "bank-t130-1",
       "stem_md": "$(x + 3)^2 + c = (x - 3)(x + 5) + 4x$ is true for every value of $x$.\n\nWork out the value of $c$.",
       "marks": 3,
@@ -1755,6 +2303,30 @@
       "type": "numeric",
       "answer_key": {
         "value": -28
+      }
+    },
+    {
+      "ref": "bank-t130-5",
+      "stem_md": "$(x + 5)^2 + c = (x - 2)(x + 6) + 6x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 10x + 25 + c$. Right: $x^2 + 4x - 12 + 6x = x^2 + 10x - 12$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $25 + c = -12$ and $c = -37$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -37
+      }
+    },
+    {
+      "ref": "bank-t130-6",
+      "stem_md": "$(x + 6)^2 + c = (x - 4)(x + 9) + 7x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 12x + 36 + c$. Right: $x^2 + 5x - 36 + 7x = x^2 + 12x - 36$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $36 + c = -36$ and $c = -72$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -72
       }
     },
     {
@@ -1810,6 +2382,32 @@
       }
     },
     {
+      "ref": "bank-t289-5",
+      "stem_md": "$(x - 4)(x + 4) + ax = (x - 3)(x + 7) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 16 + ax$. Right: $x^2 + 4x - 21 + b$.\n\nThe terms in $x$ give $a = 4$. The numbers give $-16 = -21 + b$, so $b = 5$.\n\n$a + b = 9$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t289-6",
+      "stem_md": "$(x - 2)(x + 2) + ax = (x - 3)(x + 8) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 4 + ax$. Right: $x^2 + 5x - 24 + b$.\n\nThe terms in $x$ give $a = 5$. The numbers give $-4 = -24 + b$, so $b = 20$.\n\n$a + b = 25$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t134-1",
       "stem_md": "$y = 6x^2 - a$ and $x$ is positive.\n\nWork out the value of $x$ when $y = 50$ and $a = 4$.",
       "marks": 3,
@@ -1855,6 +2453,30 @@
       "type": "numeric",
       "answer_key": {
         "value": 4
+      }
+    },
+    {
+      "ref": "bank-t134-5",
+      "stem_md": "$y = 4x^2 - b$ and $x$ is positive.\n\nWork out the value of $x$ when $y = 134$ and $b = 10$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make $x$ the subject: add $b$, divide by $4$, then take the square root.\n\n$x = \\sqrt{\\dfrac{y + b}{4}}$\n\n$x = \\sqrt{\\dfrac{144}{4}} = \\sqrt{36} = 6$. Divide before you take the root.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "bank-t134-6",
+      "stem_md": "$y = 8x^2 - c$ and $x$ is positive.\n\nWork out the value of $x$ when $y = 25$ and $c = 7$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make $x$ the subject: add $c$, divide by $8$, then take the square root.\n\n$x = \\sqrt{\\dfrac{y + c}{8}}$\n\n$x = \\sqrt{\\dfrac{32}{8}} = \\sqrt{4} = 2$. Divide before you take the root.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
       }
     },
     {
@@ -1936,6 +2558,18 @@
       "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
     },
     {
+      "ref": "bank-t121-5",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "bank-t121-6",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
       "ref": "bank-t122-1",
       "slot": 2,
       "marks": 1,
@@ -1955,6 +2589,18 @@
     },
     {
       "ref": "bank-t122-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "bank-t122-5",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "bank-t122-6",
       "slot": 2,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
@@ -1984,6 +2630,18 @@
       "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
     },
     {
+      "ref": "bank-t123-5",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "bank-t123-6",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
       "ref": "bank-t124-1",
       "slot": 4,
       "marks": 1,
@@ -2003,6 +2661,18 @@
     },
     {
       "ref": "bank-t124-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t124-5",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t124-6",
       "slot": 4,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
@@ -2032,6 +2702,18 @@
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
+      "ref": "bank-t126-5",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t126-6",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
       "ref": "bank-t288-1",
       "slot": 6,
       "marks": 1,
@@ -2051,6 +2733,18 @@
     },
     {
       "ref": "bank-t288-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t288-5",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t288-6",
       "slot": 6,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
@@ -2080,6 +2774,18 @@
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
+      "ref": "bank-t132-5",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "bank-t132-6",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
       "ref": "own-102-2-6-0a-k1-1",
       "slot": 8,
       "marks": 1,
@@ -2104,6 +2810,18 @@
       "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
     },
     {
+      "ref": "own-102-2-6-0a-k1-5",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k1-6",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
       "ref": "own-102-2-6-0a-k5-1",
       "slot": 9,
       "marks": 1,
@@ -2123,6 +2841,18 @@
     },
     {
       "ref": "own-102-2-6-0a-k5-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k5-5",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k5-6",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
@@ -2188,6 +2918,18 @@
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
+      "ref": "bank-t133-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "bank-t133-6",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
       "ref": "bank-t290-1",
       "slot": 12,
       "marks": 1,
@@ -2230,6 +2972,18 @@
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
+      "ref": "own-102-2-6-0b-k1-5",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0b-k1-6",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
       "lesson": "2-2-0a-expressions-with-powers-and-several",
       "ref": "e11-order-with-power",
       "slot": 14,
@@ -2261,6 +3015,18 @@
     },
     {
       "ref": "own-102-2-6-0a-k4-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-5",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-6",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
@@ -2314,136 +3080,148 @@
       "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
     },
     {
-      "ref": "bank-t131-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "bank-t131-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "bank-t131-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "bank-t131-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k2-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k2-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k2-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k2-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k3-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k3-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k3-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k3-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
       "ref": "bank-t125-1",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t125-2",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t125-3",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t125-4",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "lesson": "2-3-0a-index-laws-in-algebra",
       "ref": "q30-two-letters",
-      "slot": 17,
+      "slot": 16,
       "marks": 2
     },
     {
       "lesson": "2-3-0a-index-laws-in-algebra",
       "ref": "q37-missing-index-both",
-      "slot": 17,
+      "slot": 16,
       "marks": 2
+    },
+    {
+      "ref": "own-102-2-5-0a-k1-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k1-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k1-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k1-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k2-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k2-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k2-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k2-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "bank-t131-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "bank-t131-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "bank-t131-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "bank-t131-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "bank-t131-5",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "bank-t131-6",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t127-1",
@@ -2465,6 +3243,18 @@
     },
     {
       "ref": "bank-t127-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "bank-t127-5",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "bank-t127-6",
       "slot": 18,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
@@ -2494,73 +3284,97 @@
       "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
     },
     {
-      "ref": "bank-t120-1",
+      "ref": "bank-t119-1",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
-      "ref": "bank-t120-2",
+      "ref": "bank-t119-2",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
-      "ref": "bank-t120-3",
+      "ref": "bank-t119-3",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
-      "ref": "bank-t120-4",
+      "ref": "bank-t119-4",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
-      "ref": "bank-t287-1",
+      "ref": "bank-t119-5",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
-      "ref": "bank-t287-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
-    },
-    {
-      "ref": "bank-t287-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
-    },
-    {
-      "ref": "bank-t287-4",
+      "ref": "bank-t119-6",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
       "ref": "own-102-2-1-0a-k1-1",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
       "ref": "own-102-2-1-0a-k1-2",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
       "ref": "own-102-2-1-0a-k1-3",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
       "ref": "own-102-2-1-0a-k1-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "bank-t287-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "bank-t287-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "bank-t287-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "bank-t287-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "bank-t287-5",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "bank-t287-6",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
@@ -2590,25 +3404,25 @@
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
-      "ref": "bank-t119-1",
+      "ref": "bank-t120-1",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
-      "ref": "bank-t119-2",
+      "ref": "bank-t120-2",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
-      "ref": "bank-t119-3",
+      "ref": "bank-t120-3",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
-      "ref": "bank-t119-4",
+      "ref": "bank-t120-4",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
@@ -2638,6 +3452,18 @@
       "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
     },
     {
+      "ref": "bank-t129-5",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "bank-t129-6",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
       "ref": "bank-t130-1",
       "slot": 22,
       "marks": 3,
@@ -2657,6 +3483,18 @@
     },
     {
       "ref": "bank-t130-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "bank-t130-5",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "bank-t130-6",
       "slot": 22,
       "marks": 3,
       "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
@@ -2686,6 +3524,18 @@
       "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
     },
     {
+      "ref": "bank-t289-5",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "bank-t289-6",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
       "ref": "bank-t134-1",
       "slot": 24,
       "marks": 3,
@@ -2705,6 +3555,18 @@
     },
     {
       "ref": "bank-t134-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "bank-t134-5",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "bank-t134-6",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
