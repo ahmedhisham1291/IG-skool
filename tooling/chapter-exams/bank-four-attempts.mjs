@@ -10,6 +10,61 @@ const range = (v) => Math.max(...v) - Math.min(...v);
 const point = (x, y) => [`(${x}, ${y})`];
 const ratio = (a, b) => [`${a / gcd(a, b)}:${b / gcd(a, b)}`];
 const asRatio = { form: 'ratio' };
+const CM = { units: ['cm'], unit_asked: true };
+
+// The pictures of the questions about shapes. A length the kid works out has no label, and the
+// solid is a sketch, so the picture never gives it away.
+const shape = (parts, more = {}) => ({ kind: 'shape', unit: 'cm', parts, ...more });
+const circle = (radius, show = false) =>
+  shape(
+    [{ shape: 'circle', at: [radius, radius], radius }],
+    show ? { round: [{ part: 0, show: 'radius' }] } : {},
+  );
+/** A circle cut into 2 or 4 equal parts, one of them shaded. */
+const parts = (n) =>
+  shape(
+    (n === 2 ? [0, 180] : [0, 90, 180, -90]).map((turn, i) => ({
+      shape: n === 2 ? 'semicircle' : 'quarter',
+      at: [0, 0],
+      radius: 5,
+      turn,
+      fill: i === 0 ? 'shaded' : 'none',
+    })),
+  );
+const trapezium = (top, base, height) =>
+  shape([{ shape: 'trapezium', base, top, height, shift: R((base - top) / 3) }], {
+    lengths: [
+      { of: 'AB', arrows: true },
+      { of: 'CD', arrows: true },
+    ],
+    parallel: [['AB', 'CD']],
+    heights: [{ from: 'D', to: 'AB' }],
+  });
+const triangle = (base, height) =>
+  shape([{ shape: 'triangle', given: { base, height, apex: base / 2 } }], {
+    lengths: [{ of: 'AB', arrows: true }],
+    heights: [{ from: 'C', to: 'AB' }],
+  });
+const solid = (body, show = {}) => ({
+  kind: 'solid',
+  unit: 'cm',
+  scale: 'sketch',
+  solid: body,
+  show,
+});
+const prism = (base, height, length, show) =>
+  solid(
+    { form: 'triangular_prism', base: R(base), height, apex: R(base / 2), length: R(length) },
+    show,
+  );
+const cylinder = (radius, height) =>
+  solid({ form: 'cylinder', radius: R(radius), height: R(height) });
+const pyramidNet = (base, slant) => ({
+  kind: 'net',
+  unit: 'cm',
+  net: { form: 'square_pyramid', base, slant },
+  show: {},
+});
 
 // Level 8.
 lesson('1:1-4-0c', 'exam');
@@ -270,6 +325,7 @@ num(
     ((x + y) / 2) * z,
     r`The lengths are about $${x}$ cm, $${y}$ cm and $${z}$ cm.¶The area is half of the sum of the parallel sides, times the distance between them: $\frac{1}{2} \times (${x} + ${y}) \times ${z}$.`,
     { units: ['cm^2'] },
+    { f: trapezium(a, b, h), c: { by_eye: `(${x} + ${y}) / 2 * ${z}` } },
   ],
 );
 lesson('15:15-3-0b', 'exam');
@@ -285,7 +341,8 @@ num(
     r`A triangular prism has a volume of $${v}$ cm$^3$. The area of its triangular end is $${a}$ cm$^2$.¶Work out the length of the prism, in cm.`,
     v / a,
     r`The area of the end times the length is the volume: $${a} \times$ length $= ${v}$.¶Divide $${v}$ by $${a}$.`,
-    { units: ['cm'], unit_asked: true },
+    CM,
+    { f: prism(a / 3, 6, v / a, {}), c: { by_eye: `${v} / ${a}` } },
   ],
 );
 num(
@@ -300,7 +357,11 @@ num(
     r`The end of a prism is a triangle with a base of $${b}$ cm and a perpendicular height of $${h}$ cm. The volume of the prism is $${v}$ cm$^3$.¶Work out the length of the prism, in cm.`,
     v / ((b * h) / 2),
     r`Work out the area of the end first: $\frac{1}{2} \times ${b} \times ${h} = ${(b * h) / 2}$ cm$^2$.¶The area times the length is the volume: $${(b * h) / 2} \times$ length $= ${v}$.¶Divide $${v}$ by $${(b * h) / 2}$.`,
-    { units: ['cm'], unit_asked: true },
+    CM,
+    {
+      f: prism(b, h, v / ((b * h) / 2), { base: true, height: true }),
+      c: { by_eye: `${v} / (${b} * ${h} / 2)` },
+    },
   ],
 );
 lesson('15:15-4-0a', 'exam');
@@ -317,6 +378,7 @@ num(
     R(l * s),
     r`The face is a rectangle. One side is the length of the prism, and the other is the side of the triangle.¶The calculation is $${l} \times ${s}$.`,
     { units: ['cm^2'] },
+    { f: prism(s, 6, l, { base: true, length: true }), c: { by_eye: `${l} * ${s}` } },
   ],
 );
 lesson('15:15-4-0b', 'exam');
@@ -324,15 +386,16 @@ num(
   1,
   [
     [10, 9],
-    [8, 11],
+    [12, 11],
     [14, 6],
-    [5, 12],
+    [13, 12],
   ],
   (b, h) => [
     r`One face of a pyramid is a triangle with a base of $${b}$ cm and a perpendicular height of $${h}$ cm.¶Work out the area of this face, in cm$^2$.`,
     (b * h) / 2,
     r`The area of a triangle is half of its base times its perpendicular height.¶The calculation is $\frac{1}{2} \times ${b} \times ${h}$.`,
     { units: ['cm^2'] },
+    { f: triangle(b, h), c: { measure: 'area' } },
   ],
 );
 lesson('16:16-1-0b', 'exam');
@@ -494,19 +557,22 @@ num(1, [[6], [9], [11], [4]], (a) => [
   a * a,
   r`The area of a circle is $\pi r^2$, so $k$ is the square of the radius.¶The calculation is $${a} \times ${a}$.`,
   {},
+  { f: circle(a, true), c: { by_eye: `${a}^2` } },
 ]);
 lesson('107:7-1-0b', 'exam');
 num(1, [[7], [8], [12], [5]], (a) => [
   r`The area of a circle is $${a * a}\pi$ cm$^2$.¶Work out its radius, in cm.`,
   a,
   r`The area is $\pi r^2$, so $r^2 = ${a * a}$.¶The radius is the positive square root of $${a * a}$.`,
-  { units: ['cm'], unit_asked: true },
+  CM,
+  { f: circle(5), c: { by_eye: `sqrt(${a * a})` } },
 ]);
 num(3, [[18], [14], [24], [10]], (c) => [
   r`The circumference of a circle is $${c}\pi$ cm. Its area is $k\pi$ cm$^2$.¶Work out the value of $k$.`,
   (c / 2) ** 2,
   r`The circumference is $\pi d$, so the diameter is $${c}$ cm.¶The radius is half of it, $${c / 2}$ cm.¶The area is $\pi r^2$, so $k$ is $${c / 2} \times ${c / 2}$.`,
   {},
+  { f: circle(5), c: { by_eye: `(${c} / 2)^2` } },
 ]);
 lesson('107:7-1-0c', 'exam');
 num(
@@ -522,6 +588,7 @@ num(
     a / n,
     r`$${n}$ of these parts make the whole circle.¶Divide $${a}$ by $${n}$.`,
     { units: ['cm^2'] },
+    { f: parts(n), c: { by_eye: `${a} / ${n}` } },
   ],
 );
 lesson('107:7-2-0b', 'exam');
@@ -576,7 +643,8 @@ num(
     r`A cylinder has a volume of $${v}$ cm$^3$. Its circular end has an area of $${a}$ cm$^2$.¶Work out its height, in cm.`,
     v / a,
     r`The area of the end times the height is the volume: $${a} \times$ height $= ${v}$.¶Divide $${v}$ by $${a}$.`,
-    { units: ['cm'], unit_asked: true },
+    CM,
+    { f: cylinder(Math.sqrt(a / Math.PI), v / a), c: { by_eye: `${v} / ${a}` } },
   ],
 );
 lesson('114:14-2-0a', 'exam');
@@ -592,7 +660,8 @@ num(
     r`The total surface area of a closed cylinder is $${t}$ cm$^2$. Each of its circles has an area of $${a}$ cm$^2$ and a circumference of $${c}$ cm.¶Work out the height of the cylinder, in cm.`,
     (t - 2 * a) / c,
     r`Take the two circles away: $${t} - 2 \times ${a} = ${t - 2 * a}$ cm$^2$ is the curved surface.¶The curved surface is the circumference times the height. Divide $${t - 2 * a}$ by $${c}$.`,
-    { units: ['cm'], unit_asked: true },
+    CM,
+    { f: cylinder(c / 2 / Math.PI, (t - 2 * a) / c), c: { by_eye: `(${t} - 2 * ${a}) / ${c}` } },
   ],
 );
 lesson('114:14-2-0c', 'exam');
@@ -609,6 +678,7 @@ num(
     (t - b) / 4,
     r`The four triangles have $${t} - ${b} = ${t - b}$ cm$^2$ together.¶Divide this by $4$.`,
     { units: ['cm^2'] },
+    { f: pyramidNet(Math.sqrt(b), (t - b) / 2 / Math.sqrt(b)), c: { by_eye: `(${t} - ${b}) / 4` } },
   ],
 );
 lesson('115:15-3-0a', 'exam');

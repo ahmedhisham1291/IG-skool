@@ -15,6 +15,26 @@
       "type": "numeric",
       "answer_key": {
         "value": 36
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [6, 6],
+            "radius": 6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6^2"
       }
     },
     {
@@ -27,6 +47,26 @@
       "type": "numeric",
       "answer_key": {
         "value": 81
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [9, 9],
+            "radius": 9
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9^2"
       }
     },
     {
@@ -39,6 +79,26 @@
       "type": "numeric",
       "answer_key": {
         "value": 121
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [11, 11],
+            "radius": 11
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "11^2"
       }
     },
     {
@@ -51,6 +111,26 @@
       "type": "numeric",
       "answer_key": {
         "value": 16
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [4, 4],
+            "radius": 4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4^2"
       }
     },
     {
@@ -65,6 +145,43 @@
         "value": 21,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 90,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": -90,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "84 / 4"
       }
     },
     {
@@ -79,6 +196,29 @@
         "value": 45,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "90 / 2"
       }
     },
     {
@@ -93,6 +233,43 @@
         "value": 31,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 90,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": -90,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "124 / 4"
       }
     },
     {
@@ -107,6 +284,29 @@
         "value": 28.5,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "57 / 2"
       }
     },
     {
@@ -859,6 +1059,20 @@
         "value": 7,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(49)"
       }
     },
     {
@@ -873,6 +1087,20 @@
         "value": 8,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(64)"
       }
     },
     {
@@ -887,6 +1115,20 @@
         "value": 12,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(144)"
       }
     },
     {
@@ -901,6 +1143,20 @@
         "value": 5,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(25)"
       }
     },
     {
@@ -1597,6 +1853,20 @@
       "type": "numeric",
       "answer_key": {
         "value": 81
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(18 / 2)^2"
       }
     },
     {
@@ -1609,6 +1879,20 @@
       "type": "numeric",
       "answer_key": {
         "value": 49
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(14 / 2)^2"
       }
     },
     {
@@ -1621,6 +1905,20 @@
       "type": "numeric",
       "answer_key": {
         "value": 144
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(24 / 2)^2"
       }
     },
     {
@@ -1633,6 +1931,20 @@
       "type": "numeric",
       "answer_key": {
         "value": 25
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(10 / 2)^2"
       }
     },
     {

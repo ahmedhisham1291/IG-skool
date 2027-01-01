@@ -487,6 +487,39 @@
         "value": 32,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 10.2,
+            "top": 5.9,
+            "height": 4.1,
+            "shift": 1.4333333333
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(6 + 10) / 2 * 4"
       }
     },
     {
@@ -501,6 +534,39 @@
         "value": 50,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12.1,
+            "top": 7.8,
+            "height": 5.1,
+            "shift": 1.4333333333
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(8 + 12) / 2 * 5"
       }
     },
     {
@@ -515,6 +581,39 @@
         "value": 42,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 8.9,
+            "top": 3.1,
+            "height": 7.2,
+            "shift": 1.9333333333
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(3 + 9) / 2 * 7"
       }
     },
     {
@@ -529,6 +628,39 @@
         "value": 45,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 19.1,
+            "top": 10.8,
+            "height": 2.9,
+            "shift": 2.7666666667
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "parallel": [["AB", "CD"]],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(11 + 19) / 2 * 3"
       }
     },
     {
@@ -599,6 +731,22 @@
         "value": 13,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 6,
+          "apex": 2,
+          "length": 13
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "156 / 12"
       }
     },
     {
@@ -613,6 +761,22 @@
         "value": 15,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 5.3333333333,
+          "height": 6,
+          "apex": 2.6666666667,
+          "length": 15
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "240 / 16"
       }
     },
     {
@@ -627,6 +791,22 @@
         "value": 7,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4.6666666667,
+          "height": 6,
+          "apex": 2.3333333333,
+          "length": 7
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "98 / 14"
       }
     },
     {
@@ -641,6 +821,22 @@
         "value": 14,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4.1666666667,
+          "height": 6,
+          "apex": 2.0833333333,
+          "length": 14
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "175 / 12.5"
       }
     },
     {
@@ -655,6 +851,25 @@
         "value": 105,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 6,
+          "apex": 3.5,
+          "length": 15
+        },
+        "show": {
+          "base": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "15 * 7"
       }
     },
     {
@@ -669,6 +884,25 @@
         "value": 130,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6.5,
+          "height": 6,
+          "apex": 3.25,
+          "length": 20
+        },
+        "show": {
+          "base": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "20 * 6.5"
       }
     },
     {
@@ -683,6 +917,25 @@
         "value": 108,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 6,
+          "apex": 6,
+          "length": 9
+        },
+        "show": {
+          "base": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "9 * 12"
       }
     },
     {
@@ -697,6 +950,25 @@
         "value": 120,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 5,
+          "height": 6,
+          "apex": 2.5,
+          "length": 24
+        },
+        "show": {
+          "base": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "24 * 5"
       }
     },
     {
@@ -711,20 +983,78 @@
         "value": 45,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 10,
+              "height": 9,
+              "apex": 5
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
       }
     },
     {
       "ref": "exam-15-15-4-0b-k1-2",
-      "stem_md": "One face of a pyramid is a triangle with a base of $8$ cm and a perpendicular height of $11$ cm.\n\nWork out the area of this face, in cm$^2$.",
+      "stem_md": "One face of a pyramid is a triangle with a base of $12$ cm and a perpendicular height of $11$ cm.\n\nWork out the area of this face, in cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The area of a triangle is half of its base times its perpendicular height.\n\nThe calculation is $\\frac{1}{2} \\times 8 \\times 11$.\n\nThe answer is **$44$** cm^2.",
+      "solution_md": "The area of a triangle is half of its base times its perpendicular height.\n\nThe calculation is $\\frac{1}{2} \\times 12 \\times 11$.\n\nThe answer is **$66$** cm^2.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 44,
+        "value": 66,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 11,
+              "apex": 6
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
       }
     },
     {
@@ -739,20 +1069,78 @@
         "value": 42,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 14,
+              "height": 6,
+              "apex": 7
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
       }
     },
     {
       "ref": "exam-15-15-4-0b-k1-4",
-      "stem_md": "One face of a pyramid is a triangle with a base of $5$ cm and a perpendicular height of $12$ cm.\n\nWork out the area of this face, in cm$^2$.",
+      "stem_md": "One face of a pyramid is a triangle with a base of $13$ cm and a perpendicular height of $12$ cm.\n\nWork out the area of this face, in cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The area of a triangle is half of its base times its perpendicular height.\n\nThe calculation is $\\frac{1}{2} \\times 5 \\times 12$.\n\nThe answer is **$30$** cm^2.",
+      "solution_md": "The area of a triangle is half of its base times its perpendicular height.\n\nThe calculation is $\\frac{1}{2} \\times 13 \\times 12$.\n\nThe answer is **$78$** cm^2.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 30,
+        "value": 78,
         "units": ["cm^2"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 13,
+              "height": 12,
+              "apex": 6.5
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
       }
     },
     {
@@ -1497,6 +1885,25 @@
         "value": 15,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 8,
+          "apex": 3,
+          "length": 15
+        },
+        "show": {
+          "base": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "360 / (6 * 8 / 2)"
       }
     },
     {
@@ -1511,6 +1918,25 @@
         "value": 12,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 7,
+          "apex": 5,
+          "length": 12
+        },
+        "show": {
+          "base": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "420 / (10 * 7 / 2)"
       }
     },
     {
@@ -1525,6 +1951,25 @@
         "value": 11,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 9,
+          "height": 4,
+          "apex": 4.5,
+          "length": 11
+        },
+        "show": {
+          "base": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "198 / (9 * 4 / 2)"
       }
     },
     {
@@ -1539,6 +1984,25 @@
         "value": 8,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 5,
+          "apex": 6,
+          "length": 8
+        },
+        "show": {
+          "base": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "240 / (12 * 5 / 2)"
       }
     },
     {
