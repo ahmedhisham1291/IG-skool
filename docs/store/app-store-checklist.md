@@ -6,6 +6,16 @@ Apple's rules were checked on Apple's own pages on **14 December 2026** (list at
 
 Launch configuration this checklist is written for: parents sign up with an email address and a password (a 6-digit code by email, at sign-up only) and sign in with those two; no second step, no WhatsApp, no authenticator app (docs/adr/0132); only parents, students and admins; students and parents see complete lessons only (docs/adr/0137), in the books Level 7 (one lesson so far), Level 8 and Level 9. The Apple and Google sign-in buttons are hidden (docs/adr/0125).
 
+## Version 1.1.0, an update (1 January 2027)
+
+Version 1.0.0 is in the App Store since 29 December 2026, so sections 1 to 4 are already filled in and stay as they are. For 1.1.0:
+
+1. App Store Connect, the app, "+" next to "iOS App", version `1.1.0`.
+2. "What's New in This Version", the description and the pictures again (the books are called "Level" now): `listing.md` and `screenshots/ios/`.
+3. Build: 13 or newer. Build 12 opens with the app as it was on the morning of 31 December until it has fetched its update.
+4. App Review notes: `review-notes.md` again, with the password typed by the owner. Sign in once as the review parent first.
+5. Risk to know: many lessons are listed as "Coming Soon" (docs/adr/0182). Apple can ask about unfinished content (Guideline 2.1); the notes explain it openly.
+
 ## State on 27 December 2026
 
 **Done**

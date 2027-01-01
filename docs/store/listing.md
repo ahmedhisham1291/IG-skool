@@ -4,7 +4,9 @@ Texts for the App Store and Google Play. Plain and honest: every line describes 
 
 Publisher: Ahmed Hisham, an individual, Giza, Egypt, support@ig-skool.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
 
-What is published (read on production on 27 December 2026): in Level 8, 15 lessons, 8 recap videos and the exam of Chapter 16; in Level 9, 6 lessons, 18 recap videos and the exam of Chapter 15. Every lesson shown has a video, notes, a quiz and a lab; unfinished lessons are hidden (docs/adr/0137). Added the same day: a second stem-and-leaf lesson in Level 8, and the Level 7 book with one lesson, Perimeter. Most lessons are on statistics (charts, graphs, averages). The texts below give no exact number, because lessons are added every day; they must not claim whole books. Parents sign in with email and password only (docs/adr/0132).
+What is complete on 1 January 2027 (the last publishing run): 39 lessons with a video, notes, a quiz and a lab. All lessons are done in Level 8 Chapter 15 and Level 9 Chapters 7 and 15; Level 8 Chapter 16 has 12 of 13. There are 26 "Year 8 Final Exam Training" exams. Every other lesson is listed as "Coming Soon" with its title only (docs/adr/0182).
+
+Before that (read on production on 27 December 2026): in Level 8, 15 lessons, 8 recap videos and the exam of Chapter 16; in Level 9, 6 lessons, 18 recap videos and the exam of Chapter 15. Every lesson shown has a video, notes, a quiz and a lab; unfinished lessons are hidden (docs/adr/0137). Added the same day: a second stem-and-leaf lesson in Level 8, and the Level 7 book with one lesson, Perimeter. Most lessons are on statistics (charts, graphs, averages). The texts below give no exact number, because lessons are added every day; they must not claim whole books. Parents sign in with email and password only (docs/adr/0132).
 
 No exam board, curriculum body or syllabus is named anywhere in the listing, the keywords, the screenshots or the review notes (owner's decision, W40): the text describes what the app does, and the "independent study aid" line says it is not affiliated with anyone. Do not add words such as "official" or "approved".
 
@@ -34,15 +36,18 @@ Countries: **Egypt only** on both stores at launch.
 ```
 IG-Skool helps students learn maths, one lesson at a time. Every child can open every published lesson, whatever their school year.
 
-Lessons today: a first set for Years 8 and 9, and the first Year 7 lesson, on perimeter. The chapters on charts, graphs and comparing data are complete, with single lessons on decimals, ratio, equations, area and probability, and recap videos for many other chapters. New lessons are added as they are finished.
+Lessons today: a first set for Years 8 and 9, and the first Year 7 lesson, on perimeter. There are full chapters on distance, area and volume, on shapes and measurements, and on reading and comparing data, with single lessons on integers, equations, decimals, ratio and probability, and recap videos for many other chapters. The app lists the whole course: a lesson that is still being made shows "Coming Soon". New lessons are added as they are finished.
 
-Every lesson has:
+Every open lesson has:
 - a short video with captions
 - notes with the maths set clearly
 - a quiz you can try as often as you like, with feedback and a worked solution after every answer
 - an interactive lab to try the ideas step by step
 
-A finished chapter can end with a timed chapter exam, which opens once all of the chapter's lessons are completed. It is marked as soon as you submit, with the solutions afterwards.
+A finished chapter can end with a timed chapter exam, which opens once all of the chapter's lessons are completed. It is marked as soon as you submit, with the solutions afterwards. Full-length training exams for the end of Year 8 are open from the first day.
+
+Ways to keep going
+Keep a daily streak, earn points, take a five-question daily challenge and collect badges. Questions you got wrong wait for you in "Master My Mistakes".
 
 Progress you can see
 Every lesson and section shows how far you have come. A lesson is complete when you have watched its video and handed in its quiz. Your best quiz result is your grade for the lesson, and your best chapter exam result is your grade for the chapter.
@@ -82,7 +87,13 @@ First release of IG-Skool: a first set of maths lessons for Years 8 and 9 with v
 Version 1.1.0:
 
 ```
-Keep a daily streak, earn points for study, and take a five-question daily challenge. Ask for a hint or the method in a quiz, get a timetable to your school exam, find your starting point with a short test, and collect badges. Review the questions you got wrong, search and save lessons. Light, dark or system look. Parents can promise a gift for points, share a chapter certificate, set a study reminder and see which lessons need practice. Videos start by themselves, and sign-in is faster.
+- More lessons, and full-length training exams for the end of Year 8.
+- See the whole course: every chapter and lesson is listed, and the ones still being made say "Coming Soon".
+- Keep a daily streak, earn points, take a five-question daily challenge and collect badges.
+- Ask for a hint in a quiz, and practise the questions you got wrong in "Master My Mistakes".
+- Plan for your school exam, find your starting point with a short test, and search and save lessons.
+- Parents can promise a gift for points or for a streak, set a study reminder and see which lessons need more work.
+- Light, dark or system look. Videos start by themselves, and sign-in is faster.
 ```
 
 Later releases: one or two plain sentences on what changed for the user, for example "Lessons now remember where you stopped in the video." No marketing words, no emoji.

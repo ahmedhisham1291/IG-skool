@@ -3,7 +3,7 @@
 Paste into App Store Connect (App Review Information, Notes, 4000 bytes at most) and Google Play (App access, instructions), after filling in the values in angle brackets. The account is the review parent on production (docs/RELEASE.md, step 7); no review switch is needed. Never put the password or a phone number in the repository. Compare the lesson named under "What to try" with the app before pasting.
 
 ```
-IG-Skool is a maths learning app for school students, used through a parent's account. Today it holds a first set of lessons for Years 8 and 9, about 20, one Year 7 lesson (Perimeter), plus recap videos and two chapter exams; new lessons are added as they are finished. Every lesson has a video, notes, a quiz and an interactive lab. A parent creates the family account and the accounts of their children (ages about 11 to 18). Children have no email and no password: they sign in with a one-time code from their parent's app.
+IG-Skool is a maths learning app for school students, used through a parent's account. Today about 40 lessons are open, most of them for Years 8 and 9, plus recap videos and training exams. Every open lesson has a video, notes, a quiz and an interactive lab. The app lists the whole course, so a student can see what comes next: a lesson we are still making shows its title and "Coming Soon" and does not open. New lessons are added as they are finished. A parent creates the family account and the accounts of their children (ages about 11 to 18). Children have no email and no password: they sign in with a one-time code from their parent's app.
 
 You need only ONE device. Please start as the parent.
 
@@ -29,6 +29,7 @@ Signed in as the parent: Settings tab > "Delete family account" > type DELETE. T
 GOOD TO KNOW
 - The app offers no Apple, Google or other third-party sign-in.
 - The app blocks screenshots and screen recording to protect the lessons, so they show a blank screen. This is intended.
+- A parent can write down a gift they promise for points or for a daily streak. It is a note between parent and child: points have no money value, and the app sends, sells or pays nothing.
 - The app is free, has no purchases, no advertising and no tracking. Privacy policy: https://ig-skool.com/privacy
 - IG-Skool is operated by Ahmed Hisham, an individual based in Giza, Egypt. Contact: support@ig-skool.com, or the phone number in the contact fields.
 ```

@@ -98,7 +98,11 @@ const channel =
   process.env.PLAYWRIGHT_CHANNEL ?? (existsSync('/usr/bin/google-chrome') ? 'chrome' : undefined);
 const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ channel });
+// The lab is a sandboxed frame; in its own process Chrome draws it at 1/scale of its size.
+const browser = await chromium.launch({
+  channel,
+  args: ['--disable-features=IsolateSandboxedIframes'],
+});
 const failures = [];
 
 /** Opens one gallery page and waits for fonts, network and the arc's drawing to settle. */
