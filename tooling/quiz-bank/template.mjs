@@ -3,6 +3,7 @@
 // several sets of values. `num` is a typed number, `ex` a typed expression, `mc` a choice whose
 // first option is right. A `¶` in a text starts a new paragraph. Our own words, numbers and pictures.
 import { withAnswer } from './answer-line.mjs';
+import { withPicture } from './pictures.mjs';
 
 const bank = [];
 let current = '';
@@ -65,11 +66,11 @@ const BANKS = [
 /** Every template written for the quizzes alone. */
 export async function quizTemplates() {
   for (const name of BANKS) await import(`./bank/${name}.mjs`);
-  return bank.filter((t) => t.id.startsWith('own-'));
+  return bank.filter((t) => t.id.startsWith('own-')).map(withPicture);
 }
 /** Every template written for the chapter exams alone. */
 export async function examTemplates() {
   for (const name of ['small-chapters', 'level-8', 'level-9', 'four-attempts'])
     await import(`../chapter-exams/bank-${name}.mjs`);
-  return bank.filter((t) => t.id.startsWith('exam-'));
+  return bank.filter((t) => t.id.startsWith('exam-')).map(withPicture);
 }

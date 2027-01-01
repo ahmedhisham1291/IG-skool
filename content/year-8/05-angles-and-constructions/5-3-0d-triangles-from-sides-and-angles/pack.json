@@ -111,7 +111,36 @@
       "solution_md": "The two equal sides together are $24 - 10 = 14$ cm, so each is $14 \\div 2 = 7$ cm. Arcs of radius $7$ cm from $A$ and from $B$ cross at the third corner.",
       "marks": 2,
       "calculator": false,
-      "tags": ["constructions", "triangles", "level-2", "multi-step", "context"]
+      "tags": ["constructions", "triangles", "level-2", "multi-step", "context"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "sides": [10, 7, 7]
+            }
+          }
+        ],
+        "scale": "sketch",
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC",
+            "text": "r"
+          },
+          {
+            "of": "CA",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(24-10)/2 = 7"
+      }
     },
     {
       "ref": "s05-how-many",
@@ -137,7 +166,44 @@
       "solution_md": "The angles of a triangle add up to $180^\\circ$: $180 - 35 - 80 = 65$. So angle $C = 65^\\circ$. $115^\\circ$ is the sum of the two given angles, not the third angle.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "triangles", "constructions"]
+      "tags": ["level-1", "fluency", "triangles", "constructions"],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 35,
+              "right_angle": 80
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ],
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "180-35-80"
+      }
     },
     {
       "ref": "c16-sas-equal-sides",
@@ -150,7 +216,45 @@
       "solution_md": "$AB = AC$, so the triangle is isosceles and angles $B$ and $C$ are equal. They share $180 - 60 = 120$, so each is $60^\\circ$. (All three angles are $60^\\circ$: the triangle is equilateral.) $120^\\circ$ forgets to share the angle between $B$ and $C$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "triangles", "constructions"]
+      "tags": ["level-2", "reasoning", "triangles", "constructions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 7,
+              "left_angle": 60,
+              "left_side": 7
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "scale": "sketch",
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "(180-60)/2 = 60"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "e06-cannot-build",
@@ -251,7 +355,44 @@
       "solution_md": "The angles add up to $180^\\circ$: $180 - 48 - 63 = 69$. So angle $R = 69^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "triangles", "constructions"]
+      "tags": ["level-1", "fluency", "triangles", "constructions"],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 7,
+              "left_angle": 48,
+              "right_angle": 63
+            },
+            "names": ["P", "Q", "R"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "RPQ"
+          },
+          {
+            "at": "PQR"
+          },
+          {
+            "at": "QRP",
+            "text": "x"
+          }
+        ],
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "PQ"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "180-48-63"
+      }
     },
     {
       "ref": "e22-sas-isosceles",
@@ -264,7 +405,42 @@
       "solution_md": "The two equal sides make an isosceles triangle, so the other two angles are equal. They share $180 - 40 = 140$, so each is $140 \\div 2 = 70^\\circ$. $140^\\circ$ forgets to halve.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "triangles", "constructions"]
+      "tags": ["level-2", "reasoning", "triangles", "constructions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 40,
+              "left_side": 6
+            }
+          }
+        ],
+        "scale": "sketch",
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(180-40)/2 = 70"
+      }
     },
     {
       "ref": "e23-not-fixed",
@@ -427,6 +603,35 @@
       "answer_key": {
         "value": 67,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 48,
+              "right_angle": 65
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 - 48 - 65 = 67"
       }
     },
     {
@@ -440,6 +645,35 @@
       "answer_key": {
         "value": 69,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 72,
+              "right_angle": 39
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 - 72 - 39 = 69"
       }
     },
     {
@@ -453,6 +687,35 @@
       "answer_key": {
         "value": 45,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 85,
+              "right_angle": 50
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 - 85 - 50 = 45"
       }
     },
     {
@@ -466,6 +729,35 @@
       "answer_key": {
         "value": 45,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 104,
+              "right_angle": 31
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 - 104 - 31 = 45"
       }
     },
     {
@@ -476,6 +768,37 @@
       "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
       "tags": ["level-1"],
       "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 40,
+              "left_side": 7
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two sides and the angle between them"
+      },
       "options": [
         {
           "id": "a",
@@ -506,6 +829,37 @@
       "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
       "tags": ["level-1"],
       "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 9,
+              "left_angle": 65,
+              "left_side": 5
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two sides and the angle between them"
+      },
       "options": [
         {
           "id": "a",
@@ -536,6 +890,37 @@
       "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
       "tags": ["level-1"],
       "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 110,
+              "left_side": 4
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two sides and the angle between them"
+      },
       "options": [
         {
           "id": "a",
@@ -566,6 +951,37 @@
       "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
       "tags": ["level-1"],
       "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 7,
+              "left_angle": 55,
+              "left_side": 10
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "two sides and the angle between them"
+      },
       "options": [
         {
           "id": "a",

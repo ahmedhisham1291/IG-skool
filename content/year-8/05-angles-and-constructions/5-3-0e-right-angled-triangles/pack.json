@@ -80,7 +80,42 @@
       "solution_md": "$QA = QB$, so triangle $QAB$ is isosceles and its base angles are equal. $180 - 70 = 110$, and $110 \\div 2 = 55$. So angle $QAB = 55^\\circ$. $35^\\circ$ is half of angle $AQB$, which is angle $AQP$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["constructions", "perpendicular at a point", "why it works", "level-2", "multi-step"]
+      "tags": [
+        "constructions",
+        "perpendicular at a point",
+        "why it works",
+        "level-2",
+        "multi-step"
+      ],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 55,
+              "right_angle": 55
+            },
+            "names": ["A", "B", "Q"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BQA"
+          },
+          {
+            "at": "QAB",
+            "text": "x"
+          }
+        ],
+        "equal": [["BQ", "QA"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "(180-70)/2 = 55"
+      }
     },
     {
       "ref": "s06-shortest",
@@ -198,7 +233,45 @@
       "solution_md": "$PA$ and $PB$ are radii of the same arc, so $PA = PB = 6$ cm. $F$ is the midpoint of $AB$, so $AB = 2 \\times 3.5 = 7$ cm. Perimeter $= 6 + 6 + 7 = 19$ cm. The answer $15.5$ cm uses $AF$ for the whole of $AB$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["constructions", "perpendicular from a point", "level-2", "multi-step"]
+      "tags": ["constructions", "perpendicular from a point", "level-2", "multi-step"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "sides": [7, 6, 6]
+            },
+            "names": ["A", "B", "P"]
+          }
+        ],
+        "unit": "cm",
+        "names_shown": true,
+        "points": [
+          {
+            "name": "F",
+            "on": "AB",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "P",
+            "to": "F"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "PA"
+          },
+          {
+            "of": "AF"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6+6+2*3.5 = 19"
+      }
     },
     {
       "ref": "e14-triangle-qab",
@@ -262,7 +335,49 @@
         "level-3",
         "problem solving",
         "multi-step"
-      ]
+      ],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 40,
+              "right_angle": 40
+            },
+            "names": ["A", "B", "P"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BPA"
+          },
+          {
+            "at": "PAB",
+            "text": "x"
+          }
+        ],
+        "equal": [["BP", "PA"]],
+        "names_shown": true,
+        "points": [
+          {
+            "name": "F",
+            "on": "AB",
+            "ratio": 0.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "P",
+            "to": "F"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(180-100)/2 = 40"
+      }
     },
     {
       "ref": "k01-which-hypotenuse",
@@ -292,7 +407,31 @@
       "solution_md": "The hypotenuse is the side opposite the right angle. The right angle is at $B$, so the hypotenuse is $AC$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "hypotenuse", "constructions"]
+      "tags": ["level-1", "hypotenuse", "constructions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 4,
+              "height": 3,
+              "apex": 0
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "names_shown": true,
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the right angle is at B"
+      }
     },
     {
       "ref": "k07-rhs-arc",
@@ -336,7 +475,43 @@
       "solution_md": "The hypotenuse is the longest side: $2 \\times 4 = 8$ cm.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "hypotenuse", "constructions"]
+      "tags": ["level-2", "hypotenuse", "constructions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6.9282,
+              "height": 4,
+              "apex": 0
+            }
+          }
+        ],
+        "scale": "sketch",
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "h"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          },
+          {
+            "at": "BCA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*4 = 8"
+      }
     },
     {
       "ref": "own-5-5-3-0e-k1-1",
@@ -589,6 +764,36 @@
       "answer_key": {
         "value": 55,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "height": 4.2012,
+              "apex": 0
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 - 90 - 35 = 55"
       }
     },
     {
@@ -602,6 +807,36 @@
       "answer_key": {
         "value": 28,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "height": 11.2844,
+              "apex": 0
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 - 90 - 62 = 28"
       }
     },
     {
@@ -615,6 +850,36 @@
       "answer_key": {
         "value": 62,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "height": 3.1903,
+              "apex": 0
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 - 90 - 28 = 62"
       }
     },
     {
@@ -628,6 +893,36 @@
       "answer_key": {
         "value": 19,
         "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "height": 17.4253,
+              "apex": 0
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180 - 90 - 71 = 19"
       }
     },
     {
@@ -698,6 +993,29 @@
       "solution_md": "Equal sides have equal angles opposite them, so the two other angles are equal.\n\nTogether they are $90^\\circ$.",
       "tags": ["level-1"],
       "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "height": 6,
+              "apex": 0
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "right": true
+          }
+        ],
+        "equal": [["AB", "CA"]]
+      },
+      "figure_check": {
+        "by_eye": "two equal sides at the right angle"
+      },
       "options": [
         {
           "id": "a",
