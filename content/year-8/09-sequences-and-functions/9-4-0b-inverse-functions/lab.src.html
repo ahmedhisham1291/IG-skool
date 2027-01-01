@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Inverse functions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Inverse functions<small>Level 8, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers algebra sequences patterns -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Run the machine backwards',
+          intro:
+            'You know the output and want the input. Undo every step, and begin with the last one.',
+          words: [
+            ['Inverse', 'it undoes the step'],
+            ['+ 6 and − 6', 'undo each other'],
+            ['× 5 and ÷ 5', 'undo each other'],
+            ['The order', 'last step first, like shoes and socks'],
+          ],
+          back: [
+            {
+              q: 'The machine: × 5, then − 3. The output is 32. Go back to the input.',
+              first: 32,
+              back: true,
+              names: ['Input', 'Output'],
+              ops: [
+                ['+ 3', 'add', 3],
+                ['÷ 5', 'div', 5],
+              ],
+              times: 1,
+              no: 'The last step was − 3. Undo it first.',
+              ok: 'Check: 7 × 5 − 3 = 32.',
+            },
+            {
+              q: 'The machine: − 6, then × 2. The output is 10.',
+              first: 10,
+              back: true,
+              names: ['Input', 'Output'],
+              ops: [
+                ['÷ 2', 'div', 2],
+                ['+ 6', 'add', 6],
+              ],
+              times: 1,
+              no: 'The last step was × 2. Undo it first.',
+              ok: 'Check: (11 − 6) × 2 = 10.',
+            },
+            {
+              q: 'The machine: ÷ 3, then + 8. The output is 6.',
+              first: 6,
+              back: true,
+              names: ['Input', 'Output'],
+              ops: [
+                ['− 8', 'add', -8],
+                ['× 3', 'mul', 3],
+              ],
+              times: 1,
+              no: 'The last step was + 8. Undo it first.',
+              ok: 'Check: −6 ÷ 3 + 8 = 6.',
+            },
+          ],
+          undo: [
+            {
+              q: 'What undoes it?',
+              groups: ['+ 4', '− 4', '× 4', '÷ 4'],
+              items: [
+                ['× 4', 3, 'After × 4 the number is 4 times as large. Divide.'],
+                ['+ 4', 1, 'After + 4 the number is 4 more. Subtract.'],
+                ['Take a quarter of it', 2, 'That is ÷ 4. Multiply to undo it.'],
+                ['4 less', 0, 'That is − 4. Add to undo it.'],
+                ['Double it, then double it again', 3, 'That is × 4 in all.'],
+              ],
+              ok: '+ and − belong together, × and ÷ too.',
+            },
+          ],
+          work: [
+            {
+              q: 'The function is *y* = 4*x* + 9. Find *x* for *y* = 37.',
+              parts: ['37 − 9 = ', 28, '\n*x* = ', 7],
+              why: [
+                [[28, 24], 'The opposite of × 4 is ÷ 4, not − 4.'],
+                [[46, 11.5], 'Undo + 9 with − 9.'],
+              ],
+              hint: '28 ÷ 4.',
+              ok: 'Check: 4 × 7 + 9 = 37.',
+            },
+            {
+              q: 'Write the inverse of *y* = 3*x* − 5.',
+              parts: ['*x* = (*y* + ', 5, ') ÷ ', 3],
+              why: [
+                [[3, 5], 'First undo − 5, then × 3.'],
+                [[15, 3], 'You only need to add 5.'],
+              ],
+              hint: 'The last step was − 5.',
+              ok: 'Check with *x* = 4: *y* = 7, and (7 + 5) ÷ 3 = 4.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The output is 63. Find the input.',
+              pic: ['machine', { ops: ['× 7'] }],
+              parts: [9, ''],
+              why: [
+                [[441], 'Go back: divide.'],
+                [[56], 'The opposite of × 7 is ÷ 7.'],
+              ],
+              hint: '63 ÷ 7.',
+              ok: '9 × 7 = 63.',
+            },
+            {
+              q: 'The output is 25. Find the input.',
+              pic: ['machine', { ops: ['× 3', '+ 4'] }],
+              parts: [7, ''],
+              why: [
+                [[79], 'You ran it forward. Go back.'],
+                [[4.33], 'Undo + 4 first, then divide.'],
+                [[18], 'The opposite of × 3 is ÷ 3.'],
+              ],
+              hint: '25 − 4 = 21.',
+              ok: '21 ÷ 3.',
+            },
+            {
+              q: 'The output is 27. Find the input.',
+              pic: ['machine', { ops: ['+ 4', '× 3'] }],
+              parts: [5, ''],
+              why: [
+                [[7.67], 'The last step was × 3. Undo it first.'],
+                [[93], 'You ran it forward. Go back.'],
+                [[13], 'After ÷ 3 subtract 4, do not add.'],
+              ],
+              hint: '27 ÷ 3 = 9.',
+              ok: '9 − 4.',
+            },
+            {
+              q: 'The output is 4. Find the input.',
+              pic: ['machine', { ops: ['÷ 2', '− 6'] }],
+              parts: [20, ''],
+              why: [
+                [[5], 'The opposite of ÷ 2 is × 2.'],
+                [[14], 'Undo − 6 first: 4 + 6, then × 2.'],
+                [[2], 'Undo − 6 with + 6.'],
+              ],
+              hint: '4 + 6 = 10.',
+              ok: '10 × 2.',
+            },
+            {
+              q: 'What is the inverse of *y* = *x* − 13?',
+              cols: 2,
+              options: ['*x* = *y* − 13', '*x* = *y* + 13', '*x* = 13 − *y*', '*x* = 13*y*'],
+              a: 1,
+              why: [
+                'That takes 13 away again.',
+                '',
+                'Try *x* = 20: *y* = 7. Then 13 − 7 is not 20.',
+                'There is no × in the function.',
+              ],
+              hint: 'Try *x* = 20.',
+              ok: '*x* = 20 gives *y* = 7, and 7 + 13 = 20.',
+            },
+            {
+              q: 'What is the inverse of *y* = 5*x* + 2?',
+              cols: 2,
+              options: [
+                '*x* = (*y* − 2) ÷ 5',
+                '*x* = *y* ÷ 5 − 2',
+                '*x* = (*y* + 2) ÷ 5',
+                '*x* = 5*y* − 2',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The last step was + 2. Undo it first.',
+                'Undo + 2 with − 2.',
+                'Undo × 5 with ÷ 5.',
+              ],
+              hint: 'Try *x* = 1: *y* = 7.',
+              ok: '(7 − 2) ÷ 5 = 1.',
+            },
+            {
+              q: 'The function is *y* = 6(*x* − 1). Find *x* for *y* = 42.',
+              parts: ['*x* = ', 8],
+              why: [
+                [[6], 'After ÷ 6 add 1, do not subtract.'],
+                [[7], 'Undo − 1 too.'],
+                [[7.17], 'Undo × 6 first, then − 1.'],
+              ],
+              hint: '42 ÷ 6 = 7.',
+              ok: '7 + 1.',
+            },
+            {
+              q: 'The output is 5. Find the input.',
+              pic: ['machine', { ops: ['× 2', '+ 11'] }],
+              neg: true,
+              parts: [-3, ''],
+              why: [
+                [[3], '5 − 11 is below zero.'],
+                [[8], 'Undo + 11 with − 11.'],
+                [[-12], 'Undo × 2 with ÷ 2.'],
+              ],
+              hint: '5 − 11 = −6.',
+              ok: '−6 ÷ 2.',
+            },
+            {
+              q: 'I think of a number. I divide it by 5 and add 7. I get 16. What is my number?',
+              parts: [45, ''],
+              why: [
+                [[10.2], 'You ran it forward. Go back.'],
+                [[73], 'First undo + 7, then × 5.'],
+                [[1.8], 'Undo ÷ 5 with × 5.'],
+                [[115], 'Undo + 7 with − 7.'],
+              ],
+              hint: '16 − 7 = 9.',
+              ok: '9 × 5.',
+            },
+            {
+              q: 'The function is *y* = 10 − *x*. What is its inverse?',
+              cols: 2,
+              options: ['*x* = *y* − 10', '*x* = *y* + 10', '*x* = 10 − *y*', '*x* = 10*y*'],
+              a: 2,
+              why: [
+                'Try *x* = 3: *y* = 7. Then 7 − 10 is not 3.',
+                'Try *x* = 3: *y* = 7. Then 7 + 10 is not 3.',
+                '',
+                'There is no × in the function.',
+              ],
+              hint: 'Try *x* = 3: *y* = 7. How do you get back to 3?',
+              ok: 'It undoes itself: 10 − 7 = 3.',
+            },
+          ],
+          end: 'You can run a function backwards.',
+          how: [
+            'For every question',
+            'Which step was the last one?',
+            'Undo it first, with its opposite.',
+            'Check by running it forward.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Patterns.pictures,
+            steps: [
+              Sequences.runStep(
+                {
+                  id: 'back',
+                  tab: 'Go back',
+                  how: [
+                    'What to look for',
+                    'Start with the output.',
+                    'The last step is undone first.',
+                    'The arrow still shows the machine.',
+                  ],
+                },
+                DATA.back,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'undo',
+                  tab: 'Undo',
+                  how: [
+                    'What to look for',
+                    'What happened to the number?',
+                    'How do you get it back?',
+                    'Test it with 8.',
+                  ],
+                },
+                DATA.undo,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '4*x* + 9: first − 9, then ÷ 4.',
+                  'Use a bracket in the inverse.',
+                  'Check with one number.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

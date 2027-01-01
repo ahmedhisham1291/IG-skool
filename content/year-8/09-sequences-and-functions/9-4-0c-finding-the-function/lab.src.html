@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Finding the function lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Finding the function<small>Level 8, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers algebra sequences patterns -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Which function makes this table?',
+          intro:
+            'How much does the output change for each 1 of the input? That is the multiplier. Then add or subtract.',
+          words: [
+            ['Multiplier', 'change of the output ÷ change of the input'],
+            ['Then correct it', 'what is missing after × ?'],
+            ['Input 0', 'its output is the number to add'],
+            ['Check', 'every pair must fit'],
+          ],
+          match: [
+            {
+              q: 'Change the function until all outputs fit.',
+              pairs: [
+                [1, 7],
+                [2, 11],
+                [3, 15],
+              ],
+              a: { from: 1, to: 8, by: 1, start: 2 },
+              b: { from: -4, to: 8, by: 1, start: 5 },
+              ok: 'The output goes up by 4, so 4*x*. Then + 3.',
+            },
+            {
+              q: 'Be careful: the inputs jump by 3.',
+              pairs: [
+                [2, 5],
+                [5, 14],
+                [8, 23],
+              ],
+              a: { from: 1, to: 9, by: 1, start: 9 },
+              b: { from: -6, to: 6, by: 1, start: 0 },
+              ok: 'The output goes up by 9 for 3 more: 9 ÷ 3 = 3 for each 1.',
+            },
+            {
+              q: 'Here the input 0 helps you.',
+              pairs: [
+                [0, 6],
+                [4, 8],
+                [10, 11],
+              ],
+              a: { from: 0.5, to: 4, by: 0.5, start: 2 },
+              b: { from: 0, to: 9, by: 1, start: 2 },
+              ok: 'Input 0 gives 6: that is the number to add. Then + 2 for 4 more is 0.5 for each 1.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the function.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '1', '2', '3', '4'],
+                  ['*y*', '4', '10', '16', '22'],
+                ],
+              ],
+              parts: ['*y* = ', 6, '*x* − ', 2],
+              why: [
+                [[6, 4], '6 × 1 − 4 = 2, not 4.'],
+                [[4, 6], 'The step 6 stands before *x*.'],
+                [[2, 6], 'It is the other way round.'],
+              ],
+              hint: 'The step is 6. And 6 × 1 = 6: how far down to 4?',
+              ok: 'Check: 6 × 2 − 2 = 10.',
+            },
+            {
+              q: 'Two pairs are enough here: 3 → 14 and 7 → 34.',
+              parts: ['Multiplier: ', 5, '\n*y* = 5*x* − ', 1],
+              why: [
+                [[20, 1], '20 is the change for 4 more. Divide by 4.'],
+                [[5, 14], '5 × 3 = 15. How far down to 14?'],
+              ],
+              hint: '(34 − 14) ÷ (7 − 3).',
+              ok: 'Check: 5 × 7 − 1 = 34.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the function.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '1', '2', '3'],
+                  ['*y*', '5', '10', '15'],
+                ],
+              ],
+              parts: ['*y* = ', 5, '*x*'],
+              why: [
+                [[4], '4 × 1 is not 5.'],
+                [[1], 'That gives 1, 2, 3.'],
+              ],
+              hint: 'How many times as large?',
+              ok: 'Always 5 times the input.',
+            },
+            {
+              q: 'Find the function.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '1', '2', '3'],
+                  ['*y*', '9', '10', '11'],
+                ],
+              ],
+              parts: ['*y* = *x* + ', 8],
+              why: [
+                [[9], '1 + 9 = 10, not 9.'],
+                [[1], 'That is the step. What is added to *x*?'],
+              ],
+              hint: 'From 1 to 9.',
+              ok: 'The output goes up by 1, so the multiplier is 1: just *x*.',
+            },
+            {
+              q: 'Find the function.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '1', '2', '3'],
+                  ['*y*', '12', '19', '26'],
+                ],
+              ],
+              parts: ['*y* = ', 7, '*x* + ', 5],
+              why: [
+                [[7, 12], '7 × 1 + 12 = 19, not 12.'],
+                [[12, 7], 'The step stands before *x*.'],
+                [[5, 7], 'It is the other way round.'],
+              ],
+              hint: 'The step is 7. From 7 to 12.',
+              ok: 'Check: 7 × 2 + 5 = 19.',
+            },
+            {
+              q: 'Find the function. Use the input 0.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '0', '1', '2'],
+                  ['*y*', '−3', '−1', '1'],
+                ],
+              ],
+              parts: ['*y* = ', 2, '*x* − ', 3],
+              why: [
+                [[3, 2], 'It is the other way round.'],
+                [[2, 1], '2 × 0 − 1 is not −3.'],
+              ],
+              hint: 'Input 0 gives −3.',
+              ok: 'Step 2, and it starts at −3.',
+            },
+            {
+              q: 'The inputs jump by 10. Find the function.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '10', '20', '30'],
+                  ['*y*', '41', '81', '121'],
+                ],
+              ],
+              parts: ['*y* = ', 4, '*x* + ', 1],
+              why: [
+                [[40, 1], '40 is the change for 10 more. Divide by 10.'],
+                [[4, 41], '4 × 10 = 40. From 40 to 41.'],
+                [[4, 31], '4 × 10 = 40, not 10.'],
+              ],
+              hint: '40 ÷ 10.',
+              ok: 'Check: 4 × 20 + 1 = 81.',
+            },
+            {
+              q: 'Which function fits both pairs: 2 → 7 and 6 → 19?',
+              cols: 2,
+              options: ['*y* = 4*x* − 1', '*y* = *x* + 5', '*y* = 3*x* + 1', '*y* = 2*x* + 3'],
+              a: 2,
+              why: ['6 would give 23.', '6 would give 11.', '', '6 would give 15.'],
+              hint: 'Test each one with 6.',
+              ok: '3 × 2 + 1 = 7 and 3 × 6 + 1 = 19.',
+            },
+            {
+              q: 'The function has a bracket. Find the missing number.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '1', '2', '3'],
+                  ['*y*', '10', '15', '20'],
+                ],
+              ],
+              parts: ['*y* = 5(*x* + ', 1, ')'],
+              why: [
+                [[5], '5 × (1 + 5) = 30, not 10.'],
+                [[2], '5 × (1 + 2) = 15, not 10.'],
+              ],
+              hint: '5 × ? = 10.',
+              ok: '5 × (1 + 1) = 10. Without a bracket: 5*x* + 5.',
+            },
+            {
+              q: 'One output is missing. Find it.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '1', '2', '3', '7'],
+                  ['*y*', '6', '14', '22', '?'],
+                ],
+              ],
+              parts: [54, ''],
+              why: [
+                [[30], 'That is the output for 4.'],
+                [[56], 'Do not forget − 2.'],
+                [[62], 'That is the output for 8.'],
+              ],
+              hint: '*y* = 8*x* − 2.',
+              ok: '8 × 7 − 2.',
+            },
+            {
+              q: 'The outputs go down. Find the function.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '1', '2', '3'],
+                  ['*y*', '18', '16', '14'],
+                ],
+              ],
+              parts: ['*y* = ', 20, ' − ', 2, '*x*'],
+              why: [
+                [[18, 2], '18 − 2 × 1 = 16, not 18.'],
+                [[16, 2], '16 − 2 × 1 = 14, not 18.'],
+                [[2, 20], 'It is the other way round.'],
+              ],
+              hint: 'What would the input 0 give?',
+              ok: '20 − 2 = 18 and 20 − 4 = 16.',
+            },
+            {
+              q: 'You know only one pair: 3 → 12. Tap every function that fits.',
+              cols: 2,
+              options: ['*y* = 4*x*', '*y* = *x* + 9', '*y* = 3*x* + 3', '*y* = 2*x* + 4'],
+              a: ['*y* = 4*x*', '*y* = *x* + 9', '*y* = 3*x* + 3'],
+              why: { '*y* = 2*x* + 4': '2 × 3 + 4 = 10.' },
+              hint: 'Put in *x* = 3 each time.',
+              ok: 'One pair is not enough to know the function.',
+            },
+          ],
+          end: 'You can find the function of a table.',
+          how: [
+            'For every question',
+            'Change of the output ÷ change of the input.',
+            'Multiply one input. What is missing?',
+            'Check with another pair.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Patterns.pictures,
+            steps: [
+              Patterns.matchStep(
+                {
+                  id: 'match',
+                  tab: 'Fit',
+                  how: [
+                    'What to look for',
+                    'First make the steps right.',
+                    'Then move all outputs up or down.',
+                    'Green: this output fits.',
+                  ],
+                },
+                DATA.match,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Inputs 1, 2, 3: the step is the multiplier.',
+                  'Inputs that jump: divide by the jump.',
+                  'The first output is not the number to add.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

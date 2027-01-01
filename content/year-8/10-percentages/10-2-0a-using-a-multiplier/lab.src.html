@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Using a multiplier lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Using a multiplier<small>Level 8, Chapter 10</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers changes percents -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'One multiplication is enough',
+          intro:
+            'Start with 100%. Up by 12%: you have 112%, so multiply by 1.12. Down by 18%: 82% is left, so multiply by 0.82.',
+          words: [
+            ['Up by 12%', '100% + 12% = 112%: × 1.12'],
+            ['Down by 18%', '100% − 18% = 82%: × 0.82'],
+            ['More than 1', 'an increase'],
+            ['Less than 1', 'a decrease'],
+            ['Two changes', 'multiply by both multipliers'],
+          ],
+          change: [
+            { q: '300 goes up by 12%.', from: 300, by: [12], ok: '300 × 1.12 = 336.' },
+            {
+              q: '250 goes down by 18%.',
+              from: 250,
+              by: [-18],
+              ok: '82% is left: 250 × 0.82 = 205.',
+            },
+            {
+              q: 'Two changes: 400 goes up by 25%, then down by 10%.',
+              from: 400,
+              by: [25, -10],
+              ok: '400 × 1.25 × 0.9 = 450.',
+            },
+          ],
+          group: [
+            {
+              q: 'What does this multiplier do?',
+              groups: ['Up by 7%', 'Down by 7%', 'Up by 70%', 'Down by 70%'],
+              items: [
+                ['× 1.07', 0, '107%: 7% more than 100%.'],
+                ['× 0.3', 3, '30% is left.'],
+                ['× 0.93', 1, '93% is left.'],
+                ['× 1.7', 2, '170%: 70% more than 100%.'],
+                ['Only 30% is left', 3, '100% − 70% = 30%.'],
+              ],
+              ok: '1.07 and 1.7 are not the same: 7 hundredths and 7 tenths.',
+            },
+          ],
+          work: [
+            {
+              q: 'Increase 600 by 17%.',
+              parts: ['Multiplier: ', 1.17, '\nNew amount: ', 702],
+              why: [
+                [[0.17, 102], 'That is only the 17%. Keep the 100% too.'],
+                [[0.83, 498], 'That is a decrease.'],
+                [[17, 10200], '17% is 0.17, not 17.'],
+              ],
+              hint: '100% + 17% = 117%.',
+              ok: '600 × 1.17.',
+            },
+            {
+              q: 'Decrease 350 by 6%.',
+              parts: ['Multiplier: ', 0.94, '\nNew amount: ', 329],
+              why: [
+                [[0.06, 21], 'That is only what you take away.'],
+                [[0.4, 140], '100 − 6 = 94, not 40.'],
+                [[1.06, 371], 'That is an increase.'],
+              ],
+              hint: '100% − 6% = 94%.',
+              ok: '350 × 0.94.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write the multiplier for an increase of 90%.',
+              parts: [1.9, ''],
+              why: [
+                [[0.9], 'That is only the 90%. Keep the 100% too.'],
+                [[1.09], 'That is an increase of 9%.'],
+                [[0.1], 'That is a decrease of 90%.'],
+              ],
+              hint: '190% as a decimal.',
+              ok: '190% = 1.9.',
+            },
+            {
+              q: 'Write the multiplier for a decrease of 28%.',
+              parts: [0.72, ''],
+              why: [
+                [[0.28], 'That is what you take away.'],
+                [[1.28], 'That is an increase.'],
+                [[0.82], '100 − 28 = 72.'],
+              ],
+              hint: '100% − 28%.',
+              ok: '72% is left.',
+            },
+            {
+              q: 'Write the multiplier for an increase of 3%.',
+              parts: [1.03, ''],
+              why: [
+                [[1.3], 'That is an increase of 30%.'],
+                [[0.03], 'Keep the 100% too.'],
+                [[0.97], 'That is a decrease of 3%.'],
+              ],
+              hint: '103% as a decimal.',
+              ok: '3% = 0.03.',
+            },
+            {
+              q: 'An amount is multiplied by 1.125. What happens?',
+              options: [
+                'It goes up by 12.5%',
+                'It goes up by 125%',
+                'It goes up by 1.125%',
+                'It goes down by 12.5%',
+              ],
+              a: 0,
+              why: [
+                '',
+                'It is 112.5% of the old amount.',
+                '1.125 is 112.5%.',
+                'The multiplier is more than 1.',
+              ],
+              hint: '1.125 = 112.5%.',
+              ok: '100% and 12.5% more.',
+            },
+            {
+              q: 'An amount is multiplied by 0.7. What happens?',
+              cols: 2,
+              options: ['Down by 70%', 'Down by 7%', 'Down by 30%', 'Up by 70%'],
+              a: 2,
+              why: [
+                '70% is left. How much is gone?',
+                '0.7 is 70%, not 7%.',
+                '',
+                'The multiplier is less than 1.',
+              ],
+              hint: '70% is left.',
+              ok: '100% − 70%.',
+            },
+            {
+              q: 'Increase 520 by 15% with one multiplication.',
+              parts: [598, ''],
+              why: [
+                [[78], 'That is only the 15%.'],
+                [[442], 'That is a decrease.'],
+                [[535], 'Add 15% of 520, not 15.'],
+              ],
+              hint: '520 × 1.15.',
+              ok: '520 + 78 gives the same.',
+            },
+            {
+              q: 'Decrease 640 by 45% with one multiplication.',
+              parts: [352, ''],
+              why: [
+                [[288], 'That is what you take away.'],
+                [[928], 'That is an increase.'],
+                [[595], 'Subtract 45% of 640, not 45.'],
+              ],
+              hint: '640 × 0.55.',
+              ok: '55% is left.',
+            },
+            {
+              q: 'Write the multiplier for an increase of 160%.',
+              parts: [2.6, ''],
+              why: [
+                [[1.6], 'That is an increase of 60%.'],
+                [[160], '160% is 1.6. Then add the 100%.'],
+                [[1.16], 'That is an increase of 16%.'],
+              ],
+              hint: '100% + 160%.',
+              ok: '260% = 2.6.',
+            },
+            {
+              q: 'After an increase of 20% an amount is 84. What was it before?',
+              parts: [70, ''],
+              why: [
+                [[67.2], '20% of 84 is too much. The 20% was of the old amount.'],
+                [[64], 'Divide by 1.2, do not subtract 20.'],
+                [[100.8], 'Go back: divide.'],
+              ],
+              hint: 'old × 1.2 = 84.',
+              ok: '84 ÷ 1.2. Check: 70 × 1.2 = 84.',
+            },
+            {
+              q: 'An amount goes up by 40%, then down by 40%. Multiply both multipliers. What happens in all?',
+              parts: ['1.4 × 0.6 = ', 0.84, '\nDown by ', 16, '%'],
+              why: [
+                [[1, 0], '1.4 × 0.6 is not 1.'],
+                [[0.84, 84], '84% is left. How much is gone?'],
+                [[8.4, 16], '1.4 × 0.6 is less than 1.'],
+              ],
+              hint: '14 × 6 = 84.',
+              ok: 'The second 40% is of a larger amount.',
+            },
+          ],
+          end: 'You can use a multiplier.',
+          how: [
+            'For every question',
+            'Start with 100%.',
+            'Add or subtract the percentage.',
+            'Write it as a decimal and multiply.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Percents.pictures,
+            steps: [
+              Changes.changeStep(
+                {
+                  id: 'change',
+                  tab: 'Multiply',
+                  how: [
+                    'What to look for',
+                    'Up: more than 1.',
+                    'Down: less than 1. What is left?',
+                    'The dashed line is the start.',
+                  ],
+                },
+                DATA.change,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'group',
+                  tab: 'Read',
+                  how: [
+                    'What to look for',
+                    'Write the multiplier as a percentage.',
+                    'Compare it with 100%.',
+                    '1.07 is 107%, and 1.7 is 170%.',
+                  ],
+                },
+                DATA.group,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Good to know', '117% = 1.17.', '94% = 0.94.', '6% is 0.06, not 0.6.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

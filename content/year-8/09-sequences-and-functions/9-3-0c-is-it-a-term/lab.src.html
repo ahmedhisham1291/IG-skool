@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Is it a term? lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Is it a term?<small>Level 8, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers algebra sequences patterns -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Is the number in the sequence?',
+          intro:
+            'Every term has a place: 1, 2, 3 … If the place is not a whole number, the number is not a term.',
+          words: [
+            ['It is a term', '*n* is a whole number, 1 or more'],
+            ['Not a term', '*n* is 12.5 or negative'],
+            ['To find *n*', 'write rule = number, and solve'],
+            ['Or look', 'the number lies between two terms'],
+          ],
+          seek: [
+            {
+              q: 'Is 53 a term of 3*n* + 8?',
+              a: 3,
+              b: 8,
+              want: 53,
+              from: 9,
+              yes: true,
+              ok: '3*n* = 45, so *n* = 15: a whole number.',
+            },
+            {
+              q: 'Is 100 a term of 6*n* − 1?',
+              a: 6,
+              b: -1,
+              want: 100,
+              from: 11,
+              yes: false,
+              ok: '100 lies between 95 and 101. 6*n* = 101 has no whole solution.',
+            },
+            {
+              q: 'Is 12 a term of 80 − 5*n*?',
+              a: -5,
+              b: 80,
+              want: 12,
+              from: 10,
+              yes: false,
+              ok: '12 lies between 15 and 10.',
+            },
+          ],
+          work: [
+            {
+              q: 'The *n*th term is 5*n* + 4. Which term is 89?',
+              parts: ['5*n* = ', 85, '\n*n* = ', 17],
+              why: [
+                [[93, 18.6], 'Subtract 4, do not add.'],
+                [[89, 17.8], 'Subtract 4 first, then divide.'],
+              ],
+              hint: '5*n* + 4 = 89.',
+              ok: '89 is the 17th term.',
+            },
+            {
+              q: 'The *n*th term is 7*n* − 2. Is 60 a term? Solve, then find the last term below 60.',
+              parts: ['7*n* = ', 62, '\nTerm below 60: ', 54],
+              why: [
+                [[58, 54], 'Add 2, do not subtract.'],
+                [[62, 61], '61 is more than 60. Take one term less.'],
+                [[62, 56], '7 × 8 = 56. Subtract 2 too.'],
+              ],
+              hint: '62 ÷ 7 is not whole. Take *n* = 8.',
+              ok: '60 is not a term: the terms are 54, 61, …',
+            },
+          ],
+          practice: [
+            {
+              q: 'The *n*th term is 3*n* + 1. Which term is 40?',
+              parts: ['*n* = ', 13],
+              why: [
+                [[39], 'Divide by 3 too.'],
+                [[121], '121 is the 40th term. Here 40 is the term.'],
+              ],
+              hint: '3*n* = 39.',
+              ok: '3 × 13 + 1 = 40.',
+            },
+            {
+              q: 'Is 57 a term of 4*n* + 5?',
+              options: [
+                'Yes, it is the 57th term',
+                'No, 57 is odd',
+                'Yes, it is the 13th term',
+                'No, 57 does not divide by 4',
+              ],
+              a: 2,
+              why: [
+                'The 57th term is 233.',
+                'All terms here are odd.',
+                '',
+                'First subtract 5: 52 divides by 4.',
+              ],
+              hint: '4*n* = 52.',
+              ok: '4 × 13 + 5 = 57.',
+            },
+            {
+              q: 'Is 200 a term of 6*n*?',
+              options: [
+                'Yes, it is even',
+                'No, 200 does not divide by 6',
+                'Yes, it is the 33rd term',
+                'No, it is too large',
+              ],
+              a: 1,
+              why: [
+                'Not every even number is in the 6 times table.',
+                '',
+                'The 33rd term is 198.',
+                'The sequence never ends.',
+              ],
+              hint: '200 ÷ 6.',
+              ok: '198 and 204 are terms, 200 is not.',
+            },
+            {
+              q: 'Tap every number that is a term of 5*n* − 2.',
+              cols: 3,
+              options: ['13', '25', '48', '33', '52', '61'],
+              a: ['13', '48', '33'],
+              why: {
+                25: '25 + 2 = 27 does not divide by 5.',
+                52: '52 + 2 = 54 does not divide by 5.',
+                61: '61 + 2 = 63 does not divide by 5.',
+              },
+              hint: 'Add 2. Does it divide by 5?',
+              ok: 'All terms end with 3 or 8.',
+            },
+            {
+              q: 'Which number can be a term of 10*n* + 7?',
+              cols: 2,
+              options: ['370', '733', '71', '337'],
+              a: 3,
+              why: ['It must end with 7.', 'It must end with 7.', 'It must end with 7.', ''],
+              hint: '17, 27, 37 … Look at the last digit.',
+              ok: '10 × 33 + 7.',
+            },
+            {
+              q: 'Is 100 a term of this sequence?',
+              eq: '8, 15, 22, 29',
+              options: [
+                'Yes: it is the 14th term',
+                'No: 99 and 106 are terms',
+                'Yes: it is the 100th term',
+                'No: all terms are odd',
+              ],
+              a: 1,
+              why: ['The 14th term is 99.', '', 'The 100th term is 701.', '8 and 22 are even.'],
+              hint: 'The rule is 7*n* + 1. Solve 7*n* = 99.',
+              ok: '99 ÷ 7 is not whole.',
+            },
+            {
+              q: 'The *n*th term is 45 − 9*n*. Which term is 0?',
+              parts: ['*n* = ', 5],
+              why: [
+                [[0], 'The term is 0, not its place.'],
+                [[45], '45 − 9 × 45 is far below zero.'],
+                [[36], 'That is the first term.'],
+              ],
+              hint: '9*n* = 45.',
+              ok: '45 − 9 × 5 = 0.',
+            },
+            {
+              q: 'The *n*th term is 8*n* + 3. How many terms are less than 50?',
+              parts: [5, ' terms'],
+              why: [
+                [[6], 'The 6th term is 51.'],
+                [[43], 'That is the last one. Count them.'],
+                [[4], 'The 5th term is 43. It counts too.'],
+              ],
+              hint: '8 × 5 + 3 and 8 × 6 + 3.',
+              ok: '11, 19, 27, 35, 43.',
+            },
+            {
+              q: 'Sequence A has 5*n* + 1, sequence B has 4*n*. Find the smallest number that is in both.',
+              parts: [16, ''],
+              why: [
+                [[20], '20 is not in A: A has 16 and 21.'],
+                [[36], 'It is in both, but there is a smaller one.'],
+                [[6], '6 does not divide by 4.'],
+              ],
+              hint: 'A: 6, 11, 16 … Which one divides by 4?',
+              ok: 'It is the 3rd term of A and the 4th term of B.',
+            },
+            {
+              q: 'Laila solves 6*n* + 2 = 45 and gets *n* = 7.17 (rounded). What does she know now?',
+              options: [
+                '45 is not a term',
+                '45 is the 7th term',
+                '45 is between term 1 and term 2',
+                'She made a mistake',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The 7th term is 44.',
+                'It is between term 7 and term 8.',
+                '43 ÷ 6 = 7.166…: it is right.',
+              ],
+              hint: 'Can a place be 7.17?',
+              ok: 'There is no term number 7.17.',
+            },
+          ],
+          end: 'You can decide if a number is a term.',
+          how: [
+            'For every question',
+            'Write: rule = number.',
+            'Solve it for *n*.',
+            'Whole and positive: it is a term.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Patterns.pictures,
+            steps: [
+              Patterns.seekStep(
+                {
+                  id: 'seek',
+                  tab: 'Look',
+                  how: [
+                    'What to look for',
+                    'Come closer to the red number.',
+                    'Is a term exactly there?',
+                    'If it lies between two terms: no.',
+                  ],
+                },
+                DATA.seek,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '5*n* + 4 = 89: first − 4, then ÷ 5.',
+                  'Not whole? Then it is not a term.',
+                  'Check by putting *n* in.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

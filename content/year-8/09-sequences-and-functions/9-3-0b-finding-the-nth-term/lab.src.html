@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Finding the nth term lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Finding the nth term<small>Level 8, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers algebra sequences patterns -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Find the rule for every place',
+          intro:
+            'The step between the terms is the number before *n*. Then compare with the times table and correct it.',
+          words: [
+            ['Step + 4', 'the rule begins with 4*n*'],
+            ['Correct it', '4, 8, 12 and 10, 14, 18: always + 6'],
+            ['Or go back', 'the term before the first one is the number to add'],
+            ['Check', 'put in *n* = 1 and *n* = 2'],
+          ],
+          fit: [
+            {
+              q: 'Change the rule until it gives this sequence.',
+              list: [10, 14, 18, 22],
+              a: { from: 1, to: 8, by: 1, start: 1, want: 4 },
+              p: 1,
+              b: { from: -4, to: 10, by: 1, start: 4, want: 6 },
+              ok: 'The step is 4: 4*n*. Then 6 more.',
+            },
+            {
+              q: 'Now this one.',
+              list: [4, 13, 22, 31],
+              a: { from: 1, to: 10, by: 1, start: 2, want: 9 },
+              p: 1,
+              b: { from: -8, to: 6, by: 1, start: 0, want: -5 },
+              ok: 'The step is 9: 9*n*. But 9 is too much by 5.',
+            },
+            {
+              q: 'This one goes down.',
+              list: [18, 14, 10, 6],
+              a: { from: -6, to: 6, by: 1, start: 4, want: -4 },
+              p: 1,
+              b: { from: 14, to: 24, by: 1, start: 18, want: 22 },
+              ok: 'The step is − 4. And 22 comes before the first term.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the *n*th term.',
+              eq: '9, 15, 21, 27',
+              parts: ['*n*th term: ', 6, '*n* + ', 3],
+              why: [
+                [[6, 9], '9 is the first term. 6 × 1 + 9 = 15.'],
+                [[9, 6], 'The step stands before *n*.'],
+                [[6, 6], '6 × 1 + 6 = 12, not 9.'],
+              ],
+              hint: 'The step is 6. And 6 × 1 = 6. How far to 9?',
+              ok: 'Check: 6 × 2 + 3 = 15.',
+            },
+            {
+              q: 'Find the *n*th term.',
+              eq: '1, 9, 17, 25',
+              parts: ['*n*th term: ', 8, '*n* − ', 7],
+              why: [
+                [[8, 1], '8 × 1 − 1 = 7, not 1.'],
+                [[1, 8], 'The step stands before *n*.'],
+                [[8, 9], '8 × 1 − 9 is below zero.'],
+              ],
+              hint: '8 × 1 = 8. How far down to 1?',
+              ok: 'Check: 8 × 2 − 7 = 9.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the *n*th term.',
+              eq: '12, 24, 36, 48',
+              parts: [12, '*n*'],
+              why: [
+                [[1], 'That gives 1, 2, 3, 4.'],
+                [[48], 'That is the fourth term.'],
+              ],
+              hint: 'This is a times table.',
+              ok: '12 × 1, 12 × 2, 12 × 3.',
+            },
+            {
+              q: 'Find the *n*th term.',
+              eq: '7, 9, 11, 13',
+              parts: [2, '*n* + ', 5],
+              why: [
+                [[2, 7], '2 × 1 + 7 = 9, not 7.'],
+                [[7, 2], 'The step stands before *n*.'],
+                [[5, 2], 'It is the other way round.'],
+              ],
+              hint: '2 × 1 = 2. How far to 7?',
+              ok: 'The term before 7 would be 5.',
+            },
+            {
+              q: 'Find the *n*th term.',
+              eq: '11, 21, 31, 41',
+              parts: [10, '*n* + ', 1],
+              why: [
+                [[10, 11], '10 × 1 + 11 = 21, not 11.'],
+                [[11, 0], 'That gives 11, 22, 33.'],
+                [[1, 10], 'It is the other way round.'],
+              ],
+              hint: 'Compare with 10, 20, 30.',
+              ok: 'Always 1 more than the 10 times table.',
+            },
+            {
+              q: 'Find the *n*th term.',
+              eq: '4, 11, 18, 25',
+              parts: [7, '*n* − ', 3],
+              why: [
+                [[7, 4], '7 × 1 − 4 = 3, not 4.'],
+                [[4, 7], 'The step stands before *n*.'],
+                [[3, 7], 'It is the other way round.'],
+              ],
+              hint: 'Compare with 7, 14, 21.',
+              ok: 'Always 3 less than the 7 times table.',
+            },
+            {
+              q: 'Which rule gives 10, 16, 22, 28?',
+              cols: 2,
+              options: ['10*n* + 6', '6*n* + 4', '6*n* + 10', '*n* + 6'],
+              a: 1,
+              why: [
+                '10 × 1 + 6 = 16, not 10.',
+                '',
+                '6 × 1 + 10 = 16, not 10.',
+                'That is "add 6", but not for the place *n*.',
+              ],
+              hint: 'Test each rule with *n* = 1.',
+              ok: '6 × 1 + 4 = 10 and 6 × 2 + 4 = 16.',
+            },
+            {
+              q: 'Find the 50th term.',
+              eq: '13, 17, 21, 25',
+              parts: [209, ''],
+              why: [
+                [[213], 'The rule is 4*n* + 9, not 4*n* + 13.'],
+                [[200], 'Add 9 too.'],
+                [[650], 'Only the first term is 13.'],
+              ],
+              hint: 'First find the rule: 4*n* + …',
+              ok: '4 × 50 + 9.',
+            },
+            {
+              q: 'Find the *n*th term.',
+              eq: '2.5, 3, 3.5, 4',
+              parts: [0.5, '*n* + ', 2],
+              why: [
+                [[0.5, 2.5], '0.5 × 1 + 2.5 = 3, not 2.5.'],
+                [[2, 0.5], 'The step stands before *n*.'],
+              ],
+              hint: 'The step is 0.5.',
+              ok: 'The term before 2.5 would be 2.',
+            },
+            {
+              q: 'Find the *n*th term.',
+              eq: '30, 27, 24, 21',
+              parts: [33, ' − ', 3, '*n*'],
+              why: [
+                [[30, 3], '30 − 3 × 1 = 27, not 30.'],
+                [[27, 3], '27 − 3 × 1 = 24, not 30.'],
+                [[3, 33], 'It is the other way round.'],
+              ],
+              hint: 'What would come before 30?',
+              ok: '33 − 3 = 30 and 33 − 6 = 27.',
+            },
+            {
+              q: 'The third term is 17, and the fourth term is 21. Find the *n*th term. The steps are all equal.',
+              parts: [4, '*n* + ', 5],
+              why: [
+                [[4, 17], '17 is the third term: 4 × 3 + ? = 17.'],
+                [[4, 9], '9 is the first term.'],
+                [[4, 13], '13 is the second term.'],
+              ],
+              hint: '4 × 3 = 12. How far to 17?',
+              ok: '9, 13, 17, 21.',
+            },
+            {
+              q: 'Omar writes 7*n* + 5 for 5, 12, 19, 26. What went wrong?',
+              options: [
+                'He added the first term',
+                'The step is not 7',
+                'He needs 5*n* + 7',
+                'Nothing, it is right',
+              ],
+              a: 0,
+              why: [
+                '',
+                '12 − 5 = 7: the step is right.',
+                '5 × 1 + 7 = 12, not 5.',
+                'Test it: 7 × 1 + 5 = 12, not 5.',
+              ],
+              hint: 'Test his rule with *n* = 1.',
+              ok: 'It must be 7*n* − 2: 7 × 1 − 2 = 5.',
+            },
+          ],
+          end: 'You can find the *n*th term.',
+          how: [
+            'For every question',
+            'The step: the number before *n*.',
+            'Put in *n* = 1. How far from the first term?',
+            'Check with *n* = 2.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Patterns.pictures,
+            steps: [
+              Sequences.fitStep(
+                {
+                  id: 'fit',
+                  tab: 'Fit',
+                  how: [
+                    'What to look for',
+                    'First make the step right.',
+                    'Then move all terms up or down.',
+                    'All four must fit.',
+                  ],
+                },
+                DATA.fit,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'The first term is not the number to add.',
+                  'Step 6: compare with 6, 12, 18.',
+                  'Too much? Then subtract.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

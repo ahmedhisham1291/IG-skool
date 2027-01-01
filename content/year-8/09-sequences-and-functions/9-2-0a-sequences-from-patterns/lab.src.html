@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Sequences from patterns lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Sequences from patterns<small>Level 8, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers algebra sequences patterns -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What does each pattern add?',
+          intro:
+            'Build the patterns one by one and count. The number that is added each time gives you the rule.',
+          words: [
+            ['They share a side', 'then the next one needs fewer matches'],
+            ['The step', 'how many pieces are added each time'],
+            ['Square numbers', '1, 4, 9, 16: dots in a square'],
+            ['Triangular numbers', '1, 3, 6, 10: + 2, + 3, + 4'],
+            ['From pattern 1 to 10', '9 steps, not 10'],
+          ],
+          build: [
+            {
+              q: 'Squares in a row, made of matches.',
+              kind: 'squares',
+              upTo: 4,
+              say: 'What is the rule from one pattern to the next?',
+              tiles: [
+                ['+ 4', 'A new square shares one side. So it needs fewer.'],
+                ['+ 3', ''],
+                ['× 4', 'Only the first square needs 4. Look at the steps.'],
+                ['+ 1', 'There is one square more, but how many matches?'],
+              ],
+              ok: '4, 7, 10, 13. One side is there already.',
+            },
+            {
+              q: 'Triangles in a row, made of matches.',
+              kind: 'triangles',
+              upTo: 5,
+              say: 'What is the rule here?',
+              tiles: [
+                ['+ 2', ''],
+                ['+ 3', 'A new triangle shares one side.'],
+                ['× 3', 'Only the first triangle needs 3. Look at the steps.'],
+                ['+ 1', 'There is one triangle more, but how many matches?'],
+              ],
+              ok: '3, 5, 7, 9, 11.',
+            },
+            {
+              q: 'Dots in a triangle. Be careful with the steps.',
+              kind: 'stairs',
+              upTo: 5,
+              say: 'How many dots will pattern 6 have?',
+              tiles: [
+                [18, 'That is + 3. The steps grow: + 2, + 3, + 4, + 5.'],
+                [20, 'The step from 10 to 15 was + 5. Now it is larger.'],
+                [21, ''],
+                [25, 'These are not square numbers.'],
+              ],
+              ok: '15 + 6 = 21. Each new row has one dot more.',
+            },
+          ],
+          work: [
+            {
+              q: 'How many matches does pattern 10 need?',
+              pic: ['grow', { kind: 'squares', upTo: 3 }],
+              parts: ['Steps from pattern 1: ', 9, '\nMatches: ', 31],
+              why: [
+                [[10, 34], 'From pattern 1 to pattern 10 are 9 steps.'],
+                [[9, 40], 'The squares share sides: + 3, not + 4.'],
+                [[9, 27], 'Add the 4 matches of pattern 1 too.'],
+              ],
+              hint: '4 + 9 × 3.',
+              ok: '4 + 27.',
+            },
+            {
+              q: 'Pattern 1 has 8 tiles, and each new pattern has 5 tiles more. How many tiles does pattern 12 have?',
+              parts: [63, ' tiles'],
+              why: [
+                [[68], 'From pattern 1 to pattern 12 are 11 steps.'],
+                [[55], 'Add the 8 tiles of pattern 1 too.'],
+                [[96], 'Only pattern 1 has 8 tiles.'],
+              ],
+              hint: '8 + 11 × 5.',
+              ok: '8 + 55.',
+            },
+          ],
+          practice: [
+            {
+              q: 'How many matches does pattern 4 need?',
+              pic: ['grow', { kind: 'squares', upTo: 3 }],
+              parts: [13, ' matches'],
+              why: [
+                [[16], 'The squares share sides.'],
+                [[14], 'Each new square needs 3 matches, not 4.'],
+                [[12], 'The first square needs 4.'],
+              ],
+              hint: '4, 7, 10, …',
+              ok: '10 + 3.',
+            },
+            {
+              q: 'How many matches does pattern 8 need?',
+              pic: ['grow', { kind: 'triangles', upTo: 3 }],
+              parts: [17, ' matches'],
+              why: [
+                [[19], 'From pattern 1 to pattern 8 are 7 steps.'],
+                [[24], 'The triangles share sides.'],
+                [[14], 'Add the 3 matches of pattern 1 too.'],
+              ],
+              hint: '3 + 7 × 2.',
+              ok: '3 + 14.',
+            },
+            {
+              q: 'Why does each new triangle add only 2 matches?',
+              pic: ['grow', { kind: 'triangles', upTo: 3 }],
+              options: [
+                'A triangle has only 2 sides',
+                'One side is there already',
+                'The matches are short',
+                'The pattern gets smaller',
+              ],
+              a: 1,
+              why: [
+                'A triangle has 3 sides.',
+                '',
+                'The length does not matter.',
+                'It gets larger.',
+              ],
+              hint: 'Look at the line between two triangles.',
+              ok: 'Two triangles share that match.',
+            },
+            {
+              q: 'How many dots does pattern 7 have?',
+              pic: ['grow', { kind: 'stairs', upTo: 4 }],
+              parts: [28, ' dots'],
+              why: [
+                [[21], 'That is pattern 6.'],
+                [[49], 'That is a square of dots.'],
+                [[22], 'The steps grow: + 5, + 6, + 7.'],
+              ],
+              hint: '10 + 5 + 6 + 7.',
+              ok: '1 + 2 + 3 + 4 + 5 + 6 + 7.',
+            },
+            {
+              q: 'How many matches does pattern 5 need?',
+              pic: ['grow', { kind: 'hexagons', upTo: 3 }],
+              parts: [26, ' matches'],
+              why: [
+                [[30], 'The hexagons share sides.'],
+                [[31], 'That is pattern 6.'],
+                [[21], 'That is pattern 4.'],
+              ],
+              hint: '6, 11, 16, …',
+              ok: '6 + 4 × 5.',
+            },
+            {
+              q: 'A frame of tiles. How many tiles does pattern 7 need?',
+              pic: ['grow', { kind: 'frames', upTo: 3 }],
+              parts: [32, ' tiles'],
+              why: [
+                [[36], 'From pattern 1 to pattern 7 are 6 steps.'],
+                [[81], 'The middle is empty.'],
+                [[28], 'Pattern 1 has 8 tiles, and each step adds 4.'],
+              ],
+              hint: '8, 12, 16, …',
+              ok: '8 + 6 × 4.',
+            },
+            {
+              q: 'Which pattern has 81 dots?',
+              pic: ['grow', { kind: 'block', upTo: 3 }],
+              parts: ['Pattern ', 9],
+              why: [
+                [[27], 'Pattern 27 has 27 × 27 dots.'],
+                [[81], 'Pattern 81 has 81 × 81 dots.'],
+                [[8], '8 × 8 = 64.'],
+              ],
+              hint: 'Which number times itself is 81?',
+              ok: '9 × 9.',
+            },
+            {
+              q: 'You have exactly 40 matches and use them all. Which pattern is it?',
+              pic: ['grow', { kind: 'squares', upTo: 3 }],
+              parts: ['Pattern ', 13],
+              why: [
+                [[10], 'The squares share sides, so you need fewer.'],
+                [[12], '36 matches are 12 steps. Pattern 1 comes before them.'],
+                [[14], 'Pattern 14 needs 43.'],
+              ],
+              hint: '40 − 4 = 36, and 36 ÷ 3 = 12 steps.',
+              ok: '4 + 12 × 3 = 40.',
+            },
+            {
+              q: 'You have 30 matches. What is the largest pattern that you can make? How many matches are left?',
+              pic: ['grow', { kind: 'triangles', upTo: 3 }],
+              parts: ['Pattern ', 14, '\nLeft: ', 1],
+              why: [
+                [[10, 0], 'The triangles share sides, so you need fewer.'],
+                [[13, 3], 'With 3 matches you can add one triangle more.'],
+                [[15, 0], 'Pattern 15 needs 31.'],
+              ],
+              hint: '3 + 13 × 2 = 29.',
+              ok: 'Pattern 14 needs 29.',
+            },
+            {
+              q: 'The corner has 3, 5, 7 dots. Ali says: "Pattern 20 has 20 × 2 = 40 dots." What did he forget?',
+              pic: ['grow', { kind: 'corner', upTo: 3 }],
+              options: ['The dot in the corner', 'The second arm', 'Pattern 1', 'Nothing'],
+              a: 0,
+              why: [
+                '',
+                '20 × 2 has both arms.',
+                'He did not go step by step.',
+                'Test it: pattern 1 would have 2 dots.',
+              ],
+              hint: 'Test his way with pattern 1.',
+              ok: 'Two arms of 20 and one dot: 41.',
+            },
+          ],
+          end: 'You can find the rule of a pattern.',
+          how: [
+            'For every question',
+            'Count the first patterns.',
+            'What is added each time?',
+            'Count the steps from pattern 1.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Patterns.pictures,
+            steps: [
+              Patterns.buildStep(
+                {
+                  id: 'build',
+                  tab: 'Build',
+                  how: [
+                    'What to look for',
+                    'What is new in the next pattern?',
+                    'Which side is shared?',
+                    'Are the steps always equal?',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Steps = pattern number − 1.',
+                  'First pattern + steps × number added.',
+                  'Check with pattern 2.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
