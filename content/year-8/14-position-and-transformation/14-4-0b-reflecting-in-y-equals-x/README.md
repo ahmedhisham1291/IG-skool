@@ -8,3 +8,5 @@ One-topic lesson L8-14.4b (docs/adr/0112): Reflect a shape in the lines y = x an
 - No video or lab yet: they come in a later work item.
 
 All questions, solutions and texts are our own work.
+
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "A mirror line on the diagonal". Steps: Reflect, Choose, Work out; then ten practice questions of every type of our topic list, with the special cases. Our own numbers and words.

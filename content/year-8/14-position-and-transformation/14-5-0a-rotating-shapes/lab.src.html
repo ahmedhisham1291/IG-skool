@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Rotating shapes lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Rotating shapes<small>Level 8, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers plane moves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Turn about a point',
+          intro:
+            'The centre stays. Every corner keeps its distance from the centre and turns by the same angle.',
+          words: [
+            ['Centre of rotation', 'the point that stays'],
+            ['Clockwise', 'as the hands of a clock turn'],
+            ['Anticlockwise', 'the other direction'],
+            ['90° and 180°', 'a quarter turn and a half turn'],
+          ],
+          put: [
+            {
+              q: 'Turn the triangle 90° clockwise about (0, 0). The red line turns with it.',
+              box: [-3, -4, 5, 4],
+              pts: [
+                [1, 1],
+                [3, 1],
+                [3, 2],
+              ],
+              t: ['turn', 90, 0, 0],
+              ask: [0, 1],
+              ok: '(3, 1): 3 right, 1 up becomes 1 right, 3 down.',
+            },
+            {
+              q: 'Now 90° anticlockwise about (2, 0).',
+              box: [-1, -1, 7, 5],
+              pts: [
+                [3, 0],
+                [5, 0],
+                [5, 1],
+              ],
+              t: ['turn', 270, 2, 0],
+              ask: [0, 2],
+              ok: '3 right, 1 up becomes 1 left, 3 up.',
+            },
+            {
+              q: 'Turn it 180° about one of its own corners.',
+              box: [-5, -3, 3, 3],
+              pts: [
+                [-1, 0],
+                [1, 0],
+                [1, 2],
+              ],
+              t: ['turn', 180, -1, 0],
+              ok: 'The centre stays. 2 right, 2 up becomes 2 left, 2 down.',
+            },
+          ],
+          tap: [
+            {
+              q: 'Tap the image of A after 90° clockwise about the cross.',
+              box: [-6, -5, 6, 5],
+              pts: [
+                [1, 1],
+                [1, 4],
+                [3, 4],
+              ],
+              steps: [
+                {
+                  say: '90° clockwise',
+                  t: ['turn', 90, 0, 0],
+                  place: 0,
+                  not: [
+                    [['turn', 270, 0, 0], 'That is anticlockwise.'],
+                    [['turn', 180, 0, 0], 'That is a half turn.'],
+                  ],
+                },
+              ],
+              ok: '(1, 4) → (4, −1).',
+            },
+            {
+              q: 'Tap the image of A after 90° anticlockwise about the cross.',
+              box: [-5, -4, 6, 6],
+              pts: [
+                [1, 2],
+                [4, 2],
+                [4, 4],
+              ],
+              steps: [
+                {
+                  say: '90° anticlockwise',
+                  t: ['turn', 270, 0, 1],
+                  place: 1,
+                  not: [
+                    [['turn', 90, 0, 1], 'That is clockwise.'],
+                    [['flip', 'x', 0], 'That is a reflection: it is the other way round.'],
+                  ],
+                },
+              ],
+              ok: 'Count from the cross: 1 right, 1 up becomes 1 left, 1 up.',
+            },
+          ],
+          work: [
+            {
+              q: 'Turn (5, 2) by 90° clockwise about (0, 0).',
+              neg: true,
+              parts: ['(', 2, ', ', -5, ')'],
+              why: [
+                [[-2, 5], 'That is anticlockwise.'],
+                [[-5, -2], 'That is a half turn.'],
+                [[2, 5], 'That is a reflection in *y* = *x*.'],
+              ],
+              hint: '5 right, 2 up becomes 2 right, 5 down.',
+              ok: 'Right becomes down, and up becomes right.',
+            },
+            {
+              q: 'Turn (4, 5) by 180° about (1, 3). First count from the centre to the point.',
+              neg: true,
+              parts: ['Right: ', 3, ', up: ', 2, '\nImage: (', -2, ', ', 1, ')'],
+              why: [
+                [[3, 2, -4, -5], 'That is a half turn about (0, 0). Count from (1, 3).'],
+                [[4, 5, -4, -5], 'Count from the centre (1, 3), not from (0, 0).'],
+                [[3, 2, -3, -2], 'That is only the way. Begin at the centre.'],
+              ],
+              hint: '3 left and 2 down from (1, 3).',
+              ok: '1 − 3 and 3 − 2.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which three things must you know for a rotation?',
+              options: [
+                'Angle, length, centre',
+                'Angle, direction, centre',
+                'Direction, mirror line, angle',
+                'Vector, angle, centre',
+              ],
+              a: 1,
+              why: [
+                'The lengths do not change.',
+                '',
+                'A mirror line is for a reflection.',
+                'A vector is for a translation.',
+              ],
+              hint: 'How far? Which way? About which point?',
+              ok: 'Only a 180° turn needs no direction.',
+            },
+            {
+              q: 'Which turn has the same result as 90° anticlockwise?',
+              cols: 2,
+              options: ['270° clockwise', '90° clockwise', '180°', '270° anticlockwise'],
+              a: 0,
+              why: [
+                '',
+                'That ends on the opposite side.',
+                'That goes too far.',
+                'That is the same as 90° clockwise.',
+              ],
+              hint: 'Together they make a full turn.',
+              ok: '90° + 270° = 360°.',
+            },
+            {
+              q: 'Turn (3, 7) by 180° about (0, 0).',
+              neg: true,
+              parts: ['(', -3, ', ', -7, ')'],
+              why: [
+                [[7, 3], 'The numbers do not swap in a half turn.'],
+                [[-3, 7], 'That is a reflection.'],
+                [[7, -3], 'That is 90° clockwise.'],
+              ],
+              hint: '3 left, 7 down.',
+              ok: 'Both signs change.',
+            },
+            {
+              q: 'Turn (−4, 1) by 90° clockwise about (0, 0).',
+              neg: true,
+              parts: ['(', 1, ', ', 4, ')'],
+              why: [
+                [[-1, -4], 'That is anticlockwise.'],
+                [[4, -1], 'That is a half turn.'],
+                [[1, -4], 'Left becomes up in a clockwise turn.'],
+              ],
+              hint: '4 left becomes 4 up. 1 up becomes 1 right.',
+              ok: '1 right, 4 up.',
+            },
+            {
+              q: 'Turn (6, −2) by 90° anticlockwise about (0, 0).',
+              neg: true,
+              parts: ['(', 2, ', ', 6, ')'],
+              why: [
+                [[-2, -6], 'That is clockwise.'],
+                [[-6, 2], 'That is a half turn.'],
+                [[-2, 6], 'Down becomes right in an anticlockwise turn.'],
+              ],
+              hint: '6 right becomes 6 up. 2 down becomes 2 right.',
+              ok: '2 right, 6 up.',
+            },
+            {
+              q: 'Turn (2, 5) by 90° clockwise about (2, 1).',
+              neg: true,
+              parts: ['(', 6, ', ', 1, ')'],
+              why: [
+                [[5, -2], 'That is about (0, 0). Count from (2, 1).'],
+                [[-2, 1], 'That is anticlockwise.'],
+                [[2, -3], 'That is a half turn.'],
+                [[4, 0], 'That is only the way. Begin at the centre.'],
+              ],
+              hint: 'From the centre: 4 up. It becomes 4 right.',
+              ok: '2 + 4, and *y* = 1.',
+            },
+            {
+              q: 'The centre of rotation is (3, −2). Where does the point (3, −2) go?',
+              cols: 2,
+              options: ['(−3, 2)', '(0, 0)', 'It stays', 'It depends on the angle'],
+              a: 2,
+              why: [
+                'That is a half turn about (0, 0).',
+                'Only the centre matters here.',
+                '',
+                'It is the centre itself: no angle moves it.',
+              ],
+              hint: 'Its distance from the centre is 0.',
+              ok: 'The centre never moves.',
+            },
+            {
+              q: 'Which is the image of A after 90° anticlockwise about the cross?',
+              pic: [
+                'grid',
+                {
+                  box: [-5, -5, 5, 5],
+                  cross: [[0, 0]],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [1, 1],
+                        [4, 1],
+                        [4, 3],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'P',
+                      [
+                        [-1, 1],
+                        [-1, 4],
+                        [-3, 4],
+                      ],
+                      'b',
+                    ],
+                    [
+                      'Q',
+                      [
+                        [1, -1],
+                        [1, -4],
+                        [3, -4],
+                      ],
+                      'b',
+                    ],
+                    [
+                      'R',
+                      [
+                        [-1, -1],
+                        [-4, -1],
+                        [-4, -3],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              cols: 3,
+              options: ['Q', 'R', 'P'],
+              a: 2,
+              why: ['That is 90° clockwise.', 'That is a half turn.', ''],
+              hint: '4 right, 1 up becomes 1 left, 4 up.',
+              ok: '(4, 1) → (−1, 4).',
+            },
+            {
+              q: 'Turn (1, 3) by 180° about (−1, 2).',
+              neg: true,
+              parts: ['(', -3, ', ', 1, ')'],
+              why: [
+                [[-1, -3], 'That is about (0, 0). Count from (−1, 2).'],
+                [[-2, -1], 'That is only the way. Begin at the centre.'],
+                [[3, 4], 'That goes further away. Go to the other side of the centre.'],
+              ],
+              hint: 'From the centre: 2 right, 1 up. So go 2 left, 1 down.',
+              ok: '−1 − 2 and 2 − 1.',
+            },
+            {
+              q: 'Dina turns (4, 1) by 90° clockwise about (0, 0) and gets (−1, 4). What went wrong?',
+              options: [
+                'She turned 180°',
+                'She turned anticlockwise',
+                'She did not swap the numbers',
+                'Nothing, it is right',
+              ],
+              a: 1,
+              why: [
+                'Then the image is (−4, −1).',
+                '',
+                'She did: the 1 comes first now, and then the 4.',
+                'From the right side, clockwise goes down.',
+              ],
+              hint: '4 right becomes 4 down when you turn clockwise.',
+              ok: 'Clockwise it is (1, −4).',
+            },
+          ],
+          end: 'You can rotate a shape.',
+          how: [
+            'For every question',
+            'Count from the centre to the point.',
+            'Turn this way: right becomes down (clockwise).',
+            'Begin at the centre again.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Moves.pictures,
+            steps: [
+              Moves.putStep(
+                {
+                  id: 'put',
+                  tab: 'Turn',
+                  how: [
+                    'What to look for',
+                    'The red line turns about the cross.',
+                    '90° clockwise: right becomes down.',
+                    'The blue line must be as long.',
+                  ],
+                },
+                DATA.put,
+              ),
+              Plane.moveStep(
+                {
+                  id: 'tap',
+                  tab: 'Choose',
+                  how: [
+                    'What to look for',
+                    'Which direction?',
+                    'Take one corner of A.',
+                    'The distance to the cross stays.',
+                  ],
+                },
+                DATA.tap,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Clockwise: right → down, up → right.',
+                  'Anticlockwise: right → up, up → left.',
+                  '180°: right → left, up → down.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

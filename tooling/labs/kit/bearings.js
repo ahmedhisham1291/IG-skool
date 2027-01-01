@@ -234,6 +234,60 @@ var Bearings = (function () {
     );
   }
 
+  /**
+   * Turn a line until it points to the other place: tasks [{ q, box, from: [x, y], names: [first, second], bearing,
+   * cm, back: true for the way back, ok }]. The second place lies on the bearing from the first. With back, the
+   * child stands at the second place and the bearing from the first one is shown.
+   */
+  function aimStep(base, d) {
+    var want = function (t) {
+      return t.back ? turn(t.bearing - 180) : t.bearing;
+    };
+    return Object.assign(
+      {
+        start: start(d, function () {
+          return { b: 0 };
+        }),
+        draw: function (ui, s) {
+          var t = d[s.at];
+          var v = s.v[s.at];
+          var ok = function (k) {
+            return s.v[k].b === want(d[k]);
+          };
+          head(ui, s, d, ok, 'Line');
+          var far = go(t.from, t.bearing, t.cm);
+          var here = t.back ? far : t.from;
+          var names = t.back ? [t.names[1], t.names[0]] : t.names;
+          ui.eq('Bearing of ' + names[1] + ' from ' + names[0] + ': ' + three(v.b));
+          var p = paper(t.box, 200);
+          var side = t.bearing > 180 ? ['right', 'left'] : ['left', 'right'];
+          var m = p.north(here, want(t) <= 180);
+          if (t.back)
+            m +=
+              p.north(t.from, t.bearing <= 180) +
+              p.line(t.from, far, PALE) +
+              p.arc(t.from, 0, t.bearing, three(t.bearing), PALE);
+          m +=
+            p.line(here, go(here, v.b, t.cm), ok(s.at) ? C.green : C.blue) +
+            p.arc(here, 0, v.b, '', C.gold, 30) +
+            p.dot(t.from) +
+            p.dot(far) +
+            p.name(t.from, t.names[0], t.sides ? t.sides[0] : side[0]) +
+            p.name(far, t.names[1], t.sides ? t.sides[1] : side[1]);
+          ui.scene(
+            p.h,
+            m,
+            'A line from ' + names[0] + ', turned ' + v.b + ' degrees clockwise from north',
+          );
+          if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'line');
+          turner(ui, v, 'b', 'Turn');
+          return undefined;
+        },
+      },
+      base,
+    );
+  }
+
   /** Two places that see one ship: tasks [{ q, box, a: [x, y, side], b, names, want: [bearing, bearing], ok }]. */
   function crossStep(base, d) {
     return Object.assign(
@@ -342,6 +396,7 @@ var Bearings = (function () {
     },
     go: go,
     drawStep: drawStep,
+    aimStep: aimStep,
     crossStep: crossStep,
     homeStep: homeStep,
   };

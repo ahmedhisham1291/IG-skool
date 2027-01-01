@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Enlarging shapes lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Enlarging shapes<small>Level 8, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers plane moves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Every distance from the centre, times the scale factor',
+          intro:
+            'Count from the centre to a corner. Multiply both numbers by the scale factor, and count again from the centre.',
+          words: [
+            ['Scale factor 3', 'all lengths × 3'],
+            ['Centre of enlargement', 'here you begin to count'],
+            ['Invariant point', 'it does not move'],
+            ['Angles', 'they stay the same'],
+          ],
+          put: [
+            {
+              q: 'Enlarge the triangle: scale factor 2, the cross is the centre.',
+              box: [-6, -4, 4, 4],
+              pts: [
+                [-4, -2],
+                [-2, -2],
+                [-4, 0],
+              ],
+              t: ['grow', 2, -5, -3],
+              ok: 'Each corner is now twice as far from the cross.',
+            },
+            {
+              q: 'Now the scale factor is 3, and the centre is (0, 0).',
+              box: [-1, -1, 7, 7],
+              pts: [
+                [1, 0],
+                [2, 2],
+                [0, 2],
+              ],
+              t: ['grow', 3, 0, 0],
+              ask: [0, 1],
+              ok: '2 right, 2 up becomes 6 right, 6 up.',
+            },
+            {
+              q: 'Scale factor 2. The centre is a corner of the shape.',
+              box: [-2, -3, 6, 5],
+              pts: [
+                [4, 3],
+                [2, 3],
+                [3, 1],
+              ],
+              t: ['grow', 2, 4, 3],
+              ok: 'The corner (4, 3) stays: 2 × 0 = 0.',
+            },
+          ],
+          size: [
+            {
+              q: 'A shape is enlarged with scale factor 3. What happens?',
+              groups: ['× 3', 'It stays the same'],
+              items: [
+                ['The length of each side', 0, 'Every length is multiplied.'],
+                ['The angles', 1, 'The shape does not change, only its size.'],
+                ['The distance from the centre to a corner', 0, 'This is also a length.'],
+                ['The number of corners', 1, 'A triangle stays a triangle.'],
+                ['The perimeter', 0, 'It is the sum of lengths.'],
+              ],
+              ok: 'Lengths grow, angles do not.',
+            },
+          ],
+          work: [
+            {
+              q: 'P is (4, 3), the centre is (2, 2), and the scale factor is 3. First count from the centre to P. Then find the image.',
+              neg: true,
+              parts: ['Right: ', 2, ', up: ', 1, '\nImage: (', 8, ', ', 5, ')'],
+              why: [
+                [[2, 1, 12, 9], 'That multiplies the coordinates. Count from the centre.'],
+                [[2, 1, 10, 6], 'Begin at the centre (2, 2), not at P.'],
+                [[2, 1, 6, 3], 'That is only the way. Begin at the centre.'],
+              ],
+              hint: '6 right, 3 up from (2, 2).',
+              ok: '2 + 6 and 2 + 3.',
+            },
+            {
+              q: 'A triangle has a side of 4.5 cm and an angle of 62°. The scale factor is 4. What are they in the image?',
+              parts: ['Side: ', 18, ' cm\nAngle: ', 62, '°'],
+              why: [
+                [[18, 248], 'Angles do not grow.'],
+                [[8.5, 62], 'Multiply by 4, do not add.'],
+              ],
+              hint: '4.5 × 4.',
+              ok: 'The side grows, the angle stays.',
+            },
+          ],
+          practice: [
+            {
+              q: 'A side is 7 cm long. The scale factor is 5. How long is this side in the image?',
+              parts: [35, ' cm'],
+              why: [
+                [[12], 'Multiply, do not add.'],
+                [[1.4], 'It gets larger: multiply.'],
+              ],
+              hint: '7 × 5.',
+              ok: 'Every length × 5.',
+            },
+            {
+              q: 'The centre is (0, 0), and the scale factor is 2. Find the image of (3, −4).',
+              neg: true,
+              parts: ['(', 6, ', ', -8, ')'],
+              why: [
+                [[5, -2], 'Multiply, do not add.'],
+                [[6, 8], '4 down becomes 8 down.'],
+                [[6, -4], 'Multiply both numbers.'],
+              ],
+              hint: '2 × 3 and 2 × (−4).',
+              ok: 'For the centre (0, 0) you can multiply the coordinates.',
+            },
+            {
+              q: 'The centre is (1, 0), and the scale factor is 2. Find the image of (4, 2).',
+              neg: true,
+              parts: ['(', 7, ', ', 4, ')'],
+              why: [
+                [[8, 4], 'That multiplies the coordinates. Count from (1, 0).'],
+                [[6, 4], 'That is only the way. Begin at the centre.'],
+                [[10, 6], 'Begin at the centre, not at the corner.'],
+              ],
+              hint: 'From the centre: 3 right, 2 up.',
+              ok: '1 + 6 and 0 + 4.',
+            },
+            {
+              q: 'The scale factor is 2. The centre is a corner of the rectangle. What happens to this corner?',
+              pic: [
+                'grid',
+                {
+                  box: [-1, -1, 7, 5],
+                  cross: [[5, 3]],
+                  shapes: [
+                    [
+                      '',
+                      [
+                        [2, 1],
+                        [5, 1],
+                        [5, 3],
+                        [2, 3],
+                      ],
+                      'a',
+                    ],
+                  ],
+                },
+              ],
+              options: [
+                'It moves twice as far',
+                'It goes to (0, 0)',
+                'It is not in the image',
+                'It stays',
+              ],
+              a: 3,
+              why: [
+                'Its distance from the centre is 0, and 2 × 0 = 0.',
+                'The centre is not always (0, 0).',
+                'It is a corner of the image too.',
+                '',
+              ],
+              hint: 'How far is it from the centre?',
+              ok: 'It is an invariant point.',
+            },
+            {
+              q: 'The centre is (0, 5), and the scale factor is 3. Find the image of (1, 3).',
+              neg: true,
+              parts: ['(', 3, ', ', -1, ')'],
+              why: [
+                [[3, 9], 'That multiplies the coordinates. Count from (0, 5).'],
+                [[3, 11], 'The corner is under the centre: go down.'],
+                [[3, -6], 'That is only the way. Begin at the centre.'],
+              ],
+              hint: 'From the centre: 1 right, 2 down.',
+              ok: '0 + 3 and 5 − 6.',
+            },
+            {
+              q: 'B is an enlargement of A. What is the scale factor?',
+              pic: [
+                'grid',
+                {
+                  box: [-6, -4, 7, 4],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [-5, 1],
+                        [-2, 1],
+                        [-5, 3],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [0, -3],
+                        [6, -3],
+                        [0, 1],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              parts: [2, ''],
+              why: [
+                [[3], 'Do not subtract. How many times as long is the side?'],
+                [[6], 'That is the length of the image.'],
+                [[4], 'That is for the area.'],
+              ],
+              hint: 'The horizontal side: from 3 to 6.',
+              ok: '6 ÷ 3 = 2, and 4 ÷ 2 = 2.',
+            },
+            {
+              q: 'Read the centre of this enlargement.',
+              pic: [
+                'grid',
+                {
+                  box: [-4, -4, 6, 4],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [3, -2],
+                        [1, -2],
+                        [3, 0],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [1, -1],
+                        [-3, -1],
+                        [1, 3],
+                      ],
+                      'b',
+                    ],
+                  ],
+                  rays: [
+                    [
+                      [5, -3],
+                      [1, -1],
+                    ],
+                    [
+                      [5, -3],
+                      [-3, -1],
+                    ],
+                    [
+                      [5, -3],
+                      [1, 3],
+                    ],
+                  ],
+                },
+              ],
+              neg: true,
+              parts: ['(', 5, ', ', -3, ')'],
+              why: [
+                [[0, 0], 'Look where the dashed lines meet.'],
+                [[-3, 5], 'First *x*, then *y*.'],
+                [[-5, 3], 'Check the signs.'],
+              ],
+              hint: 'All dashed lines meet there.',
+              ok: 'Lines through matching corners meet at the centre.',
+            },
+            {
+              q: 'The centre is (−2, −1), and the scale factor is 4. Find the image of (−1, −1).',
+              neg: true,
+              parts: ['(', 2, ', ', -1, ')'],
+              why: [
+                [[-4, -4], 'That multiplies the coordinates. Count from (−2, −1).'],
+                [[3, -1], 'Begin at the centre, not at the corner.'],
+                [[4, 0], 'That is only the way. Begin at the centre.'],
+              ],
+              hint: 'From the centre: 1 right.',
+              ok: '−2 + 4, and *y* stays.',
+            },
+            {
+              q: 'The centre is (1, 1), and the scale factor is 2. Farida says: "(3, 4) goes to (6, 8)." What went wrong?',
+              options: [
+                'She used scale factor 3',
+                'She did not count from the centre',
+                'She added 2',
+                'Nothing, it is right',
+              ],
+              a: 1,
+              why: [
+                '2 × 3 = 6 and 2 × 4 = 8: she used 2.',
+                '',
+                'Then she gets (5, 6).',
+                'That is right only for the centre (0, 0).',
+              ],
+              hint: 'From (1, 1): 2 right, 3 up.',
+              ok: 'The image is (1 + 4, 1 + 6) = (5, 7).',
+            },
+            {
+              q: 'A side of the image is 21 cm. The scale factor is 3. How long is the side of the object?',
+              parts: [7, ' cm'],
+              why: [
+                [[63], 'You go back to the smaller shape: divide.'],
+                [[18], 'Divide by 3, do not subtract.'],
+              ],
+              hint: '21 ÷ 3.',
+              ok: '7 × 3 = 21.',
+            },
+          ],
+          end: 'You can enlarge a shape.',
+          how: [
+            'For every question',
+            'Count from the centre to the corner.',
+            'Multiply both numbers.',
+            'Count again from the centre.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Moves.pictures,
+            steps: [
+              Moves.putStep(
+                {
+                  id: 'put',
+                  tab: 'Enlarge',
+                  how: [
+                    'What to look for',
+                    'The red line goes from the cross to the corner.',
+                    'Make it longer, in the same direction.',
+                    'Count from the cross.',
+                  ],
+                },
+                DATA.put,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'size',
+                  tab: 'Compare',
+                  how: [
+                    'What to look for',
+                    'Is it a length?',
+                    'Then it grows.',
+                    'Angles and numbers of corners do not.',
+                  ],
+                },
+                DATA.size,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Image = centre + factor × way.',
+                  'Angles stay.',
+                  'Only for (0, 0): multiply the coordinates.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

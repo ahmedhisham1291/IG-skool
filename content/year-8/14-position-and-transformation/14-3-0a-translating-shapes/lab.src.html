@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Translating 2D shapes lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Translating 2D shapes<small>Level 8, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers plane moves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Every corner goes the same way',
+          intro:
+            'A column vector tells you the way: the top number is across, the bottom number is up. Move one corner, and all others follow.',
+          words: [
+            ['{{6|3}}', '6 right, 3 up'],
+            ['{{−6|−3}}', '6 left, 3 down'],
+            ['Congruent', 'same size and same shape'],
+            ['The way back', 'change both signs'],
+          ],
+          put: [
+            {
+              q: 'Translate the triangle by {{4|−2}}. Move the red corner.',
+              box: [-6, -3, 4, 5],
+              pts: [
+                [-5, 1],
+                [-3, 1],
+                [-5, 4],
+              ],
+              t: ['move', 4, -2],
+              ask: [0, 2],
+              ok: 'Each corner goes 4 right and 2 down.',
+            },
+            {
+              q: 'Translate the trapezium by {{−4|5}}.',
+              box: [-5, -5, 4, 5],
+              pts: [
+                [0, -4],
+                [3, -4],
+                [3, -1],
+                [1, -1],
+              ],
+              t: ['move', -4, 5],
+              ask: [1, 2],
+              ok: '4 left and 5 up. It does not turn.',
+            },
+            {
+              q: 'Translate the triangle by {{0|−5}}.',
+              box: [-3, -5, 6, 5],
+              pts: [
+                [-1, 1],
+                [3, 1],
+                [0, 4],
+              ],
+              t: ['move', 0, -5],
+              ask: [2],
+              ok: '0 across: it only goes down.',
+            },
+          ],
+          match: [
+            {
+              q: 'Change the vector until A lies on B.',
+              box: [-6, -3, 6, 4],
+              pts: [
+                [-5, 1],
+                [-3, 1],
+                [-4, 3],
+              ],
+              want: ['move', 6, -2],
+              from: ['move', 2, 0],
+              ok: 'From a corner of A to the same corner of B: 6 right, 2 down.',
+            },
+            {
+              q: 'Now from the right to the left.',
+              box: [-6, -4, 6, 4],
+              pts: [
+                [2, -3],
+                [5, -3],
+                [5, -1],
+              ],
+              want: ['move', -5, 4],
+              from: ['move', -2, 1],
+              ok: '5 left is −5, and 4 up is 4.',
+            },
+          ],
+          work: [
+            {
+              q: 'P(−2, 6) is translated by {{7|−9}}. Find the image.',
+              neg: true,
+              parts: ['(', 5, ', ', -3, ')'],
+              why: [
+                [[5, 15], '−9 means down: 6 − 9.'],
+                [[-9, -3], '7 is right: −2 + 7.'],
+                [[7, -9], 'That is the vector. Add it to P.'],
+                [[-11, 13], 'The top number belongs to *x*.'],
+              ],
+              hint: '−2 + 7 and 6 + (−9).',
+              ok: '7 right, 9 down.',
+            },
+            {
+              q: 'C(2, 7) goes to (−1, 9). Write the vector.',
+              neg: true,
+              parts: ['Top: ', -3, '\nBottom: ', 2],
+              why: [
+                [[3, 2], 'From 2 to −1 you go left.'],
+                [[1, 16], 'Do not add. How far is it from C to the image?'],
+                [[3, -2], 'That is the way back.'],
+                [[-1, 9], 'That is the image, not the way.'],
+              ],
+              hint: 'From 2 to −1, and from 7 to 9.',
+              ok: 'Image − object: −1 − 2 and 9 − 7.',
+            },
+          ],
+          practice: [
+            {
+              q: 'What does {{−4|3}} mean?',
+              cols: 2,
+              options: ['4 right, 3 down', '4 left, 3 up', '4 down, 3 right', '3 left, 4 up'],
+              a: 1,
+              why: [
+                '− in the top number is left.',
+                '',
+                'The top number is across.',
+                'The top number is 4, with a minus.',
+              ],
+              hint: 'Top: across. Bottom: up or down.',
+              ok: '− across is left.',
+            },
+            {
+              q: 'Translate (6, 2) by {{−2|5}}.',
+              neg: true,
+              parts: ['(', 4, ', ', 7, ')'],
+              why: [
+                [[8, 7], '−2 is left: 6 − 2.'],
+                [[11, 0], 'The top number belongs to *x*.'],
+                [[4, -3], '5 is up: 2 + 5.'],
+              ],
+              hint: '6 − 2 and 2 + 5.',
+              ok: '2 left, 5 up.',
+            },
+            {
+              q: 'Translate (−1, −3) by {{0|−4}}.',
+              neg: true,
+              parts: ['(', -1, ', ', -7, ')'],
+              why: [
+                [[-1, 1], '−3 − 4 goes further down.'],
+                [[-5, -3], 'The top number is 0: *x* stays.'],
+                [[0, -7], '0 means: no step across.'],
+              ],
+              hint: '*x* does not change.',
+              ok: '−3 + (−4).',
+            },
+            {
+              q: 'Write the vector from A to B.',
+              pic: [
+                'grid',
+                {
+                  box: [-5, -3, 6, 4],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [-4, 1],
+                        [-2, 1],
+                        [-2, 3],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [3, -2],
+                        [5, -2],
+                        [5, 0],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              neg: true,
+              parts: ['Top: ', 7, '\nBottom: ', -3],
+              why: [
+                [[-7, 3], 'That is from B to A.'],
+                [[5, -1], 'Count between the same corners, not across the gap.'],
+                [[7, 3], 'B lies lower: minus.'],
+              ],
+              hint: 'Take the same corner: (−4, 1) and (3, −2).',
+              ok: '7 right, 3 down.',
+            },
+            {
+              q: 'After a translation by {{4|−2}} a point is at (3, −5). Where was it before?',
+              neg: true,
+              parts: ['(', -1, ', ', -3, ')'],
+              why: [
+                [[7, -7], 'You go back: change both signs.'],
+                [[-1, -7], 'Back from 2 down is 2 up.'],
+                [[1, 3], 'Check the signs: 3 − 4 and −5 + 2.'],
+              ],
+              hint: 'Go back with {{−4|2}}.',
+              ok: '3 − 4 and −5 + 2.',
+            },
+            {
+              q: 'A shape moves by {{7|−1}}. Which vector brings it back?',
+              neg: true,
+              parts: ['Top: ', -7, '\nBottom: ', 1],
+              why: [
+                [[7, 1], 'Back from 7 right is 7 left.'],
+                [[-1, 7], 'Change the signs, not the places.'],
+                [[-7, -1], 'Back from 1 down is 1 up.'],
+              ],
+              hint: 'Change both signs.',
+              ok: '7 left, 1 up.',
+            },
+            {
+              q: 'What can change in a translation?',
+              options: [
+                'The size',
+                'The angles',
+                'The direction of the sides',
+                'Only the position',
+              ],
+              a: 3,
+              why: [
+                'The image is congruent.',
+                'The image is congruent.',
+                'The shape does not turn.',
+                '',
+              ],
+              hint: 'The shape slides.',
+              ok: 'Same size, same angles, and it is not turned.',
+            },
+            {
+              q: 'K(2, 1) goes to (−1, 4). The same translation moves L(5, 1). Find the image of L.',
+              neg: true,
+              parts: ['(', 2, ', ', 4, ')'],
+              why: [
+                [[8, 4], 'From 2 to −1 is 3 left.'],
+                [[-1, 4], 'That is the image of K.'],
+                [[2, -2], 'From 1 to 4 is 3 up.'],
+              ],
+              hint: 'From K: 3 left, 3 up.',
+              ok: '5 − 3 and 1 + 3.',
+            },
+            {
+              q: 'A shape moves by {{3|−2}}, then by {{−5|6}}. Which one vector does the same?',
+              neg: true,
+              parts: ['Top: ', -2, '\nBottom: ', 4],
+              why: [
+                [[8, 8], 'Watch the signs: 3 + (−5) and −2 + 6.'],
+                [[8, -8], 'Add them, do not subtract.'],
+                [[2, 4], '3 right and 5 left: you end on the left.'],
+              ],
+              hint: '3 + (−5) and −2 + 6.',
+              ok: 'Add the top numbers, then the bottom numbers.',
+            },
+            {
+              q: '(1, 3) moves to (4, 2). Hana writes the vector {{4|2}}. What went wrong?',
+              options: [
+                'She changed top and bottom',
+                'She wrote the image, not the way',
+                'She only forgot a minus',
+                'Nothing, it is right',
+              ],
+              a: 1,
+              why: [
+                '{{2|4}} is not the way either.',
+                '',
+                '{{4|−2}} leads to (5, 1).',
+                '{{4|2}} leads to (5, 5).',
+              ],
+              hint: 'How far is it from 1 to 4, and from 3 to 2?',
+              ok: 'The way is {{3|−1}}.',
+            },
+          ],
+          end: 'You can translate a shape.',
+          how: [
+            'For every question',
+            'Top number: right + or left −.',
+            'Bottom number: up + or down −.',
+            'Use the same way for every corner.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Moves.pictures,
+            steps: [
+              Moves.putStep(
+                {
+                  id: 'put',
+                  tab: 'Move',
+                  how: [
+                    'What to look for',
+                    'Start at the red corner.',
+                    'First across, then up or down.',
+                    'Then put the point down.',
+                  ],
+                },
+                DATA.put,
+              ),
+              Plane.matchStep(
+                {
+                  id: 'match',
+                  tab: 'Describe',
+                  how: [
+                    'What to look for',
+                    'Choose one corner of A.',
+                    'Find the same corner of B.',
+                    'Count across, then up or down.',
+                  ],
+                },
+                DATA.match,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Image = point + vector.',
+                  'Vector = image − point.',
+                  'A minus: left or down.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
