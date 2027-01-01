@@ -96,7 +96,25 @@
       "solution_md": "From the front you see the length and the height: a rectangle $6$ cm by $3$ cm. Its area is $6 \\times 3 = 18$ cm$^2$. The answer $24$ cm$^2$ is the plan ($6$ by $4$), and $12$ cm$^2$ is the side elevation ($4$ by $3$).",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "3d shapes", "plans and elevations", "context"]
+      "tags": ["level-2", "reasoning", "3d shapes", "plans and elevations", "context"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 6,
+          "height": 3,
+          "depth": 4
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "6*3 = 18"
+      }
     },
     {
       "ref": "s4-cubes-plan",

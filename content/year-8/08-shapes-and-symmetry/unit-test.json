@@ -17,6 +17,26 @@
         "value": 10,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter",
+            "text": "d"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "31.4/3.14"
       }
     },
     {
@@ -31,6 +51,26 @@
         "value": 20,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 10
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter",
+            "text": "d"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "62.8/3.14"
       }
     },
     {
@@ -45,6 +85,26 @@
         "value": 15,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 7.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter",
+            "text": "d"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "47.1/3.14"
       }
     },
     {
@@ -59,6 +119,26 @@
         "value": 5,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 2.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter",
+            "text": "d"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "15.7/3.14"
       }
     },
     {
@@ -73,6 +153,26 @@
         "value": 25,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 12.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter",
+            "text": "d"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "78.5/3.14"
       }
     },
     {
@@ -87,6 +187,26 @@
         "value": 7,
         "units": ["cm"],
         "unit_asked": true
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 3.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter",
+            "text": "d"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "21.98/3.14"
       }
     },
     {
@@ -1171,6 +1291,25 @@
       "solution_md": "The circumference is a little more than three diameters.\n\nSo multiply the diameter by $3$ for an estimate.",
       "tags": ["level-1"],
       "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 10
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*20"
+      },
       "options": [
         {
           "id": "a",
@@ -1231,6 +1370,25 @@
       "solution_md": "The diameter goes from edge to edge through the centre.\n\nIt is made of two radii, so double the radius.",
       "tags": ["level-1"],
       "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*4"
+      },
       "options": [
         {
           "id": "a",

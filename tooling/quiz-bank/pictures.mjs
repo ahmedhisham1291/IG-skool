@@ -65,6 +65,15 @@ const bisected = ([a, b]) => {
   };
 };
 
+/** A circle with one measure written on it, or a letter for the unknown one. */
+export const circle = (show, value, unit, text) => ({
+  kind: 'shape',
+  ...(unit ? { unit } : {}),
+  ...(text ? { scale: 'sketch' } : {}),
+  parts: [{ shape: 'circle', radius: show === 'radius' ? value : value / 2 }],
+  round: [{ part: 0, show, ...(text ? { text } : {}) }],
+});
+
 const RULES = {
   'own-5-5-2-0a-k3': ({ s }) => exteriors(degrees(s)),
   'own-5-5-3-0b-k4': ({ s }) => bisected(degrees(s)),
@@ -124,6 +133,17 @@ const RULES = {
         c: says(`one of the eight angles is ${a}`),
       }
     );
+  },
+  'own-8-8-2-0a-k2': ({ s }) => {
+    const [n] = numbers(s);
+    if (/diameter of a circle/.test(s))
+      return { f: circle('diameter', n, 'cm'), c: says(`3*${n}`) };
+    if (/radius of a circle/.test(s)) return { f: circle('radius', n, 'cm'), c: says(`2*${n}`) };
+    return undefined;
+  },
+  'own-8-8-2-0c-k1': ({ s }) => {
+    const [n] = numbers(s);
+    return { f: circle('diameter', R(n / 3.14), undefined, 'd'), c: says(`${n}/3.14`) };
   },
 };
 
