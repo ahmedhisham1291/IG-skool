@@ -76,6 +76,17 @@
               hint: '[[3/5]] × [[5/3]].',
               ok: 'With decimals you would need 1.666…',
             },
+            {
+              q: 'Three numbers: make the first two into halves.',
+              eq: '2.5 × 4.5 × 8',
+              parts: ['2.5 × 4.5 = ', 45, { v: 4, low: 1 }, '\nAnswer: ', 90],
+              why: [
+                [[45, 2, 180], 'Half of a half is a quarter: 2 × 2 = 4 below.'],
+                [[14, 4, 28], 'Multiply the tops, do not add them.'],
+              ],
+              hint: '[[5/2]] × [[9/2]].',
+              ok: '8 and 4 cancel: 45 × 2 = 90.',
+            },
           ],
           practice: [
             {
@@ -102,15 +113,16 @@
               ok: 'All three are [[9/20]] in the simplest form.',
             },
             {
-              q: 'Use a fraction.',
-              eq: '0.75 × 28',
-              parts: [21, ''],
+              q: 'Look for the 25.',
+              eq: '0.36 × 5^{2}',
+              parts: [9, ''],
               why: [
-                [[7], 'That is one quarter. Take three.'],
-                [[210], '0.75 is less than 1, so the answer is less than 28.'],
+                [[3.6], '5^{2} is 5 × 5, not 5 × 2.'],
+                [[90], '0.36 is [[36/100]], not [[36/10]].'],
+                [[3.24], 'The power is only for the 5.'],
               ],
-              hint: '28 ÷ 4 × 3.',
-              ok: '[[3/4]] of 28.',
+              hint: '[[36/100]] × 25, and 25 goes into 100.',
+              ok: '36 ÷ 4 = 9.',
             },
             {
               q: 'Use a fraction.',
@@ -124,15 +136,15 @@
               ok: '72 ÷ 8 = 9.',
             },
             {
-              q: 'Use a fraction.',
-              eq: '2.5 × 36',
-              parts: [90, ''],
+              q: 'A box is 4.5 cm long, 1.5 cm wide and 16 cm high. Find its volume. Use fractions.',
+              parts: [108, ' cm³'],
               why: [
-                [[72], 'That is 2 × 36. There is a half too.'],
-                [[18], 'That is only the half.'],
+                [[22], 'Multiply the three lengths, do not add them.'],
+                [[64], 'That is 4 × 1 × 16. There is a half in both numbers.'],
+                [[6.75], 'That is only the base. Multiply by the height.'],
               ],
-              hint: '36 ÷ 2 × 5.',
-              ok: '[[5/2]] × 36 = 5 × 18.',
+              hint: '[[9/2]] × [[3/2]] = [[27/4]].',
+              ok: '[[27/4]] × 16 = 108.',
             },
             {
               q: 'Change the decimal to a fraction. Write the simplest form.',

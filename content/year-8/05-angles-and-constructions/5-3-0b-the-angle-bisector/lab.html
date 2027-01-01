@@ -4182,6 +4182,24 @@
               hint: '104 ÷ 2, then ÷ 2 again.',
               ok: 'Two bisectors make a quarter of the angle.',
             },
+            {
+              q: 'You bisect all three angles of a triangle. What do the three bisectors do?',
+              options: [
+                'They are parallel',
+                'They make a smaller triangle',
+                'They meet in one point inside the triangle',
+                'They meet in the middle of the longest side',
+              ],
+              a: 2,
+              why: [
+                'Each of them goes into the triangle, so they cross.',
+                'Draw exactly: there is no space between the crossings.',
+                '',
+                'They meet inside, not on a side.',
+              ],
+              hint: 'Try it with a triangle on paper.',
+              ok: 'That point is equally far from all three sides.',
+            },
           ],
           practice: [
             {
@@ -4222,15 +4240,15 @@
               q: 'What is the first step for the bisector of an angle?',
               options: [
                 'Two arcs from the vertex with different widths',
-                'Join the ends of the arms',
                 'An arc from the vertex that cuts both arms',
+                'Join the ends of the arms',
                 'Measure the angle',
               ],
-              a: 2,
+              a: 1,
               why: [
                 'Then the two points are not equally far from the vertex.',
-                'The ends are not equally far from the vertex.',
                 '',
+                'The ends are not equally far from the vertex.',
                 'A construction needs no measuring.',
               ],
               hint: 'You need two points that are equally far from the vertex.',
@@ -4239,14 +4257,14 @@
             {
               q: 'The last two arcs have different widths. What happens?',
               options: [
-                'Nothing, it is still the bisector',
                 'The line is nearer to one arm',
+                'Nothing, it is still the bisector',
                 'The arcs never meet',
               ],
-              a: 1,
+              a: 0,
               why: [
-                'Then the crossing is not equally far from the two points.',
                 '',
+                'Then the crossing is not equally far from the two points.',
                 'They can meet, but at the wrong place.',
               ],
               hint: 'Is the crossing equally far from both points?',
@@ -4303,13 +4321,13 @@
                   high: 150,
                 },
               ],
-              options: ['Rectangle', 'Trapezium', 'Parallelogram that is no rhombus', 'Kite'],
-              a: 3,
+              options: ['Rectangle', 'Kite', 'Trapezium', 'Parallelogram that is no rhombus'],
+              a: 1,
               why: [
                 'It has no right angles.',
+                '',
                 'No sides are parallel here.',
                 'Opposite sides are not equal here.',
-                '',
               ],
               hint: 'Two pairs of equal sides that stand next to each other.',
               ok: 'BF is its line of symmetry, so it halves the angle at B.',

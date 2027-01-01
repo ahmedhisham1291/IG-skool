@@ -12,8 +12,13 @@ const hand = {
   'work 1': [320 + 480, ...share([320, 480], 50)],
   'work 2': share([75, 110, 65], 40).map(Math.round),
   'work 3': [36 / 4, 36 - 36 / 4],
+  'work 4': (q) => {
+    const rows = q.pic[1].slice(1).map((r) => r.slice(1).map(Number));
+    const all = total(rows.flat());
+    return [(rows[1][1] * 40) / all, ((rows[0][0] + rows[1][0]) * 40) / all];
+  },
   'practice 1': [(240 / 400) * 50],
-  'practice 2': share([84, 36], 20),
+  'practice 2': [36 / 0.45 - 36],
   'practice 3': share([3, 2, 1], 42),
   'practice 4': (o) => {
     const [cats, dogs] = o.match(/\d+/g).map(Number);
@@ -24,7 +29,7 @@ const hand = {
   'practice 7': [(12 / 48) * 100, Math.round(0.3 * 48)],
   'practice 8': [(9 * 2400) / 60],
   'practice 9': 'There are twice as many cars, so it should be 20 and 10',
-  'practice 10': [(64 / 8) * 5, 64 - (64 / 8) * 5],
+  'practice 10': [(80 / 2) * 0.3, (80 / 2) * 0.7],
 };
 
 test('every answer of the lab is right', () => {

@@ -4760,6 +4760,33 @@
               hint: '240 ÷ 3, and 90 ÷ 240 × 100.',
               ok: '90 is more than 80, so the data support it.',
             },
+            {
+              q: 'Prediction: older pupils type faster. The school has 12 classes, and you can test 60 pupils. Which sample is best?',
+              options: [
+                'The first 60 who want to take part',
+                'Five pupils from every class, names drawn',
+                'Everybody in the computer club',
+                'Two whole classes of the same year',
+              ],
+              a: 1,
+              why: [
+                'Who wants to take part? Often the fast ones.',
+                '',
+                'They type more than other pupils.',
+                'You need younger and older pupils.',
+              ],
+              hint: 'You need every age, and nobody may choose himself.',
+              ok: 'Every class is in it, and luck chooses the names.',
+            },
+            {
+              q: 'Prediction: older pupils cycle faster. What else can change the speed? Tap everything.',
+              cols: 2,
+              options: ['The bicycle', 'The wind', 'How often they cycle', 'Their phone number'],
+              a: ['The bicycle', 'The wind', 'How often they cycle'],
+              why: { 'Their phone number': 'It has nothing to do with cycling.' },
+              hint: 'What makes you faster or slower?',
+              ok: 'Keep these things the same for everybody, or write them down too.',
+            },
           ],
           practice: [
             {
@@ -4846,16 +4873,20 @@
               ok: 'Next: more runners, or the same runners with both shoes.',
             },
             {
-              q: 'You have a plan for a big survey. What do you do before you start?',
+              q: 'Prediction: pupils with long arms throw further. How do you find out how long an arm is?',
               options: [
-                'A small trial with a few people',
-                'Write the conclusion',
-                'Change the prediction',
+                'Look at it, then write long or short',
+                'Measure it with a tape, over the clothes',
+                'Let the pupils guess it',
               ],
-              a: 0,
-              why: ['', 'First the data, then the conclusion.', 'You have no data yet.'],
-              hint: 'Test the test.',
-              ok: 'A trial shows you what does not work.',
+              a: 1,
+              why: [
+                'Two people will not agree what is long.',
+                '',
+                'A guess can be far from the real length.',
+              ],
+              hint: 'You want numbers that you can compare.',
+              ok: 'It is exact, quick, and fine for everybody.',
             },
             {
               q: 'In a trial, 7 of 10 pupils do not understand question 3. What do you do?',

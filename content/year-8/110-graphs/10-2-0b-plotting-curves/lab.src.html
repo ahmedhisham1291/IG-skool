@@ -90,6 +90,19 @@
               hint: 'The curve meets the *x*-axis twice.',
               ok: 'A curve can cross the *x*-axis twice. A line cannot.',
             },
+            {
+              q: 'These points are far away from the middle. Find *y*. The last point needs an *x* greater than 0.',
+              eq: '*y* = *x*^{2} − 11',
+              neg: true,
+              parts: ['*x* = −12: *y* = ', 133, '\n*x* = 30: *y* = ', 889, '\n*y* = 38: *x* = ', 7],
+              why: [
+                [[-155, 889, 7], '(−12) × (−12) is 144, not −144.'],
+                [[133, 49, 7], 'Square 30, do not double it.'],
+                [[133, 889, 49], '*x*^{2} is 49. Find *x*.'],
+              ],
+              hint: '144 − 11, 900 − 11, and *x*^{2} = 38 + 11.',
+              ok: 'You need no drawing: put the number into the rule.',
+            },
           ],
           practice: [
             {

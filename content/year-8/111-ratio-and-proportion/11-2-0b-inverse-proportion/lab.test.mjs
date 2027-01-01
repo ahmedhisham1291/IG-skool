@@ -10,8 +10,10 @@ const to = (a, b, c) => (a * b) / c;
 const hand = {
   'work 1': [12 * 5, to(12, 5, 15)],
   'work 2': [20 * 18, to(20, 18, 24)],
-  'practice 1': [to(3, 8, 4)],
-  'practice 2': [36 / 4.5],
+  'work 3': [Math.floor((3 * 6) / 5), (((3 * 6) % 5) * 60) / 5],
+  'work 4': [(8 * 10 * 3) / 6, (8 * 10 * 3) / 6 / 4],
+  'practice 1': [(15 * 8) / 20],
+  'practice 2': [(4 * 90) / 72],
   'practice 3': [to(4, 6, 3)],
   'practice 4': 'Area of a tile and the number of tiles for one floor',
   'practice 5': [to(4, 15, 5)],

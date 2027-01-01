@@ -216,17 +216,30 @@
               ok: 'It is opposite the right angle at A.',
             },
             {
-              q: 'The right angle is at A, and AB is drawn. Where does the arc of the hypotenuse start?',
-              options: ['At A', 'In the middle of AB', 'At B', 'At C'],
-              a: 2,
-              why: [
-                'The hypotenuse does not touch A.',
-                'No side starts there.',
-                '',
-                'You do not know C yet.',
+              q: 'The two sides at the right angle are equal. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [4, 0], C: [0, 4] },
+                  shapes: ['ABC'],
+                  arcs: [
+                    ['B', 'A', 'C', '90'],
+                    ['C', 'B', 'A', 'x'],
+                  ],
+                  same: [
+                    ['A', 'B'],
+                    ['A', 'C'],
+                  ],
+                  high: 140,
+                },
               ],
-              hint: 'The hypotenuse goes from B to C.',
-              ok: 'Always at the other end of the side.',
+              parts: [45, '°'],
+              why: [
+                [[90], 'That is for both angles together.'],
+                [[60], 'That is for three equal sides.'],
+              ],
+              hint: '90 ÷ 2.',
+              ok: 'Two equal sides, two equal angles.',
             },
             {
               q: 'A side is 6 cm and the hypotenuse is 5 cm. What happens?',
@@ -320,30 +333,14 @@
               ok: 'The ladder is opposite the right angle.',
             },
             {
-              q: 'The two sides at the right angle are equal. Find *x*.',
-              pic: [
-                'fig',
-                {
-                  p: { A: [0, 0], B: [4, 0], C: [0, 4] },
-                  shapes: ['ABC'],
-                  arcs: [
-                    ['B', 'A', 'C', '90'],
-                    ['C', 'B', 'A', 'x'],
-                  ],
-                  same: [
-                    ['A', 'B'],
-                    ['A', 'C'],
-                  ],
-                  high: 140,
-                },
-              ],
-              parts: [45, '°'],
+              q: 'A right-angled triangle has a side of 9 cm and a side of 7 cm. You do not know if one of them is the hypotenuse. How many different triangles can you draw?',
+              parts: [2, ' triangles'],
               why: [
-                [[90], 'That is for both angles together.'],
-                [[60], 'That is for three equal sides.'],
+                [[1], 'Is 9 cm the hypotenuse, or does it touch the right angle?'],
+                [[3], '7 cm cannot be the hypotenuse: it must be the longest side.'],
               ],
-              hint: '90 ÷ 2.',
-              ok: 'Two equal sides, two equal angles.',
+              hint: 'The hypotenuse is 9 cm, or it is the third side.',
+              ok: 'With the hypotenuse of 9 cm the third side is about 5.7 cm. In the other triangle the hypotenuse is about 11.4 cm.',
             },
             {
               q: 'Two students draw a right-angled triangle with a side of 4 cm and a hypotenuse of 7 cm. What is true?',

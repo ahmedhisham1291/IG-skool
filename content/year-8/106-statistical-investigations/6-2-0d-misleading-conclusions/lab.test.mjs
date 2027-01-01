@@ -22,7 +22,7 @@ const hand = {
   'practice 5': 'That it got 4 times as good',
   'practice 6': [30 * 2 * 2, 60],
   'practice 7': 'The last steps are 2 years, not 10',
-  'practice 8': 'The median of the ten tries',
+  'practice 8': 'It was so on this Tuesday. She must count on more Tuesdays',
   'practice 9': (o) => /^(How|What|Who) /.test(o),
   'practice 10': [percent(30, 50), percent(60, 100)],
 };

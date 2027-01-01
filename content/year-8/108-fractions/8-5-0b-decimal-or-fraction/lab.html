@@ -3530,6 +3530,17 @@
               hint: '[[4/5]] × [[5/12]].',
               ok: 'The 5s cancel, and 4 and 12 by 4.',
             },
+            {
+              q: 'Look at the bracket. Which way is easy?',
+              eq: '([[3/4]] + 1.25)^{2} − 1[[1/2]]',
+              parts: ['The bracket: ', 2, '\nAnswer: ', 2.5],
+              why: [
+                [[2, 0.5], 'Do not forget the power: 2 × 2.'],
+                [[2, 3.5], '4 − 1.5 is less than 3.'],
+              ],
+              hint: '0.75 + 1.25.',
+              ok: '4 − 1.5 = 2.5.',
+            },
           ],
           practice: [
             {
@@ -3568,15 +3579,16 @@
               ok: '3, 6 and 9 have the prime factor 3.',
             },
             {
-              q: 'A jug holds 8.5 L of juice. You pour out [[1/5]] of it. How much is that?',
-              parts: [1.7, ' L'],
+              q: 'Use *K* = [[1/2]]*mv*^{2} to find *K*.',
+              eq: '*m* = 3[[1/5]],  *v* = 2.5',
+              parts: ['*K* = ', 10],
               why: [
-                [[42.5], '[[1/5]] of it is ÷ 5, not × 5.'],
-                [[8.3], 'That is 8.5 − 0.2. "Of" means times.'],
-                [[6.8], 'That is what is left.'],
+                [[20], 'Do not forget the half.'],
+                [[4], 'Do not forget to square *v*.'],
+                [[32], 'You squared *m* and *v* together. Only *v* has the power.'],
               ],
-              hint: '8.5 ÷ 5, or 8.5 × 0.2.',
-              ok: '8.5 × 0.2 = 1.7. A decimal fits litres.',
+              hint: '[[1/2]] × [[16/5]] × ([[5/2]])^{2}.',
+              ok: '[[8/5]] × [[25/4]] = 10.',
             },
             {
               q: 'Work out.',
@@ -3612,14 +3624,14 @@
               ok: 'As fractions: [[26/40]] − [[15/40]] = [[11/40]]. The same.',
             },
             {
-              q: 'A bag costs 18.40 dollars. You pay [[3/4]] of the price. How much do you pay?',
-              parts: [13.8, ' dollars'],
+              q: 'A triangle has an area of 0.9 m² and a height of 1[[1/5]] m. How long is its base?',
+              parts: [1.5, ' m'],
               why: [
-                [[4.6], 'That is one quarter. Take three.'],
-                [[17.65], 'That is 18.40 − 0.75. "Of" means times.'],
+                [[0.75], 'That is area ÷ height. The triangle is only half of base × height.'],
+                [[1.08], 'You multiplied. Go back: divide by the height.'],
               ],
-              hint: '18.40 ÷ 4 × 3.',
-              ok: '4.60 × 3 = 13.80. Here you mix both ways.',
+              hint: '2 × 0.9 = 1.8 is base × height.',
+              ok: '1.8 ÷ 1.2 = 1.5.',
             },
             {
               q: 'Work out.',

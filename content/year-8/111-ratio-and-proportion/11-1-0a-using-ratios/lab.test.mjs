@@ -13,7 +13,9 @@ const join = ([a, b], [c, d]) => simple(a * c, b * c, b * d);
 const hand = {
   'work 1': share([5, 2, 4], 99),
   'work 2': join([2, 3], [4, 5]),
-  'practice 1': [(40 / 5) * 3],
+  'work 3': [(20 / 5) * 4, (20 / 4) * 5],
+  'work 4': [Math.ceil(20 / 6), Math.ceil(13 / 6), Math.ceil(20 / 6) + Math.ceil(13 / 6)],
+  'practice 1': [(45 / 3) * (6 + 3 + 1)],
   'practice 2': [Math.max(...share([3, 4, 5], 180))],
   'practice 3': [(6 * 25000) / 100000],
   'practice 4': [(24 / (7 - 4)) * (7 + 4)],
@@ -22,7 +24,7 @@ const hand = {
   'practice 7': [9, 4 + 9],
   'practice 8': simple(share([2, 3], 50)[0] + 10, share([2, 3], 50)[1]),
   'practice 9': [60 + (60 / 5) * 2],
-  'practice 10': join([3, 4], [2, 5]),
+  'practice 10': [36, (180 - 36) / 3, ((180 - 36) / 3) * 2].map((angle) => angle / 12),
 };
 
 test('every answer of the lab is right', () => {

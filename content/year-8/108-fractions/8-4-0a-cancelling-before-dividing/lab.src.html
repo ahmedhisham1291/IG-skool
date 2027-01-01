@@ -99,6 +99,17 @@
               hint: '[[14/15]] × [[1/7]].',
               ok: '14 ÷ 7 = 2.',
             },
+            {
+              q: 'Estimate first: round both numbers to the nearest whole number.',
+              eq: '5[[5/6]] ÷ 1[[5/9]]',
+              parts: ['Estimate: ', 3, '\nExact: ', 3, 3, { v: 4, low: 1 }],
+              why: [
+                [[6, 3, 3, 4], '1[[5/9]] is nearer to 2 than to 1.'],
+                [[3, 9, 2, 27], 'You multiplied. Turn [[14/9]] over.'],
+              ],
+              hint: '6 ÷ 2, then [[35/6]] × [[9/14]].',
+              ok: '[[35/6]] × [[9/14]] = [[15/4]].',
+            },
           ],
           practice: [
             {
@@ -132,15 +143,17 @@
               ok: '[[1/1]] × [[4/3]] = [[4/3]].',
             },
             {
-              q: 'Work out. Write the simplest form.',
-              eq: '[[5/6]] ÷ 10',
-              parts: [1, { v: 12, low: 1 }],
+              q: 'A machine packs 9 kg of rice in [[3/5]] of an hour. It works on in the same way.',
+              parts: ['In 1 hour: ', 15, ' kg\nIn 2[[1/3]] hours: ', 35, ' kg'],
               why: [
-                [[25, 3], 'You multiplied by 10.'],
-                [[5, 12], '5 ÷ 5 = 1, and 10 ÷ 5 = 2.'],
+                [
+                  [5.4, 12.6],
+                  'You multiplied 9 by [[3/5]]. In a whole hour it packs more than 9 kg.',
+                ],
+                [[15, 30], 'That is for 2 hours. There is a third of an hour too.'],
               ],
-              hint: '[[5/6]] × [[1/10]].',
-              ok: '[[1/6]] × [[1/2]] = [[1/12]].',
+              hint: '9 ÷ [[3/5]].',
+              ok: '9 × [[5/3]] = 15, and 15 × [[7/3]] = 35.',
             },
             {
               q: 'A tank holds 12 L of water. How many bottles of [[3/4]] L can you fill?',
@@ -167,16 +180,14 @@
               ok: 'The answer is [[32/45]]. Nothing cancels here.',
             },
             {
-              q: 'Work out.',
-              eq: '2[[1/2]] ÷ 1[[1/4]]',
-              parts: [2, ''],
+              q: 'Write the ratio 2[[1/2]] : 3[[3/4]] in the form 1 : *n*.',
+              parts: ['1 : ', 1, 1, { v: 2, low: 1 }],
               why: [
-                [[4], 'Do not divide the wholes and the fractions one by one.'],
-                [[3.125], 'You multiplied. Turn [[5/4]] over.'],
-                [[0.5], 'It is the other way round.'],
+                [[1, 1, 4], 'That is the difference. Divide both numbers by 2[[1/2]].'],
+                [[0, 2, 3], 'You divided the other way round.'],
               ],
-              hint: '[[5/2]] × [[4/5]].',
-              ok: '1[[1/4]] fits exactly twice.',
+              hint: '*n* is 3[[3/4]] ÷ 2[[1/2]].',
+              ok: '[[15/4]] × [[2/5]] = [[3/2]].',
             },
             {
               q: 'A rectangle has an area of [[7/12]] m². It is [[14/15]] m long. How wide is it?',
@@ -217,15 +228,15 @@
               ok: 'When you divide by a number between 0 and 1, the answer gets greater.',
             },
             {
-              q: 'Work out from left to right.',
-              eq: '[[9/10]] ÷ [[3/5]] ÷ [[3/4]]',
-              parts: [2, ''],
+              q: 'Work out both brackets first. Write a mixed number.',
+              eq: '(1 − [[3/8]]) ÷ (1 − [[7/12]])',
+              parts: [1, 1, { v: 2, low: 1 }],
               why: [
-                [[1.5], 'That is the first division. Divide by [[3/4]] too.'],
-                [[1.125], 'You multiplied by [[3/4]]. Turn it over.'],
+                [[0, 9, 14], 'You left out the two 1s: [[3/8]] ÷ [[7/12]].'],
+                [[0, 25, 96], 'You multiplied. Turn [[5/12]] over.'],
               ],
-              hint: '[[9/10]] × [[5/3]] × [[4/3]].',
-              ok: 'Turn over both fractions that you divide by.',
+              hint: '[[5/8]] ÷ [[5/12]].',
+              ok: '[[5/8]] × [[12/5]] = [[3/2]].',
             },
           ],
           end: 'You can cancel in a division.',

@@ -21,14 +21,14 @@ const hand = {
   'work 1': [Math.hypot(5, 12), 90],
   'work 2': [180 - 90 - 34],
   'practice 1': 'BC',
-  'practice 2': 'At B',
+  'practice 2': seen('x'),
   'practice 3': 'The arc does not reach the line',
   'practice 4': seen('x'),
   'practice 5': 'The one that makes 90° with the road',
   'practice 6': [2 * 3.5],
   'practice 7': [6 + 8 + Math.hypot(6, 8), (6 * 8) / 2],
   'practice 8': 'The hypotenuse',
-  'practice 9': seen('x'),
+  'practice 9': [2],
   'practice 10': 'Both triangles are the same size',
 };
 

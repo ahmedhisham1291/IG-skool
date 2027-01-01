@@ -14,6 +14,7 @@ const seen =
 const hand = {
   'work 1': seen('x', 'y'),
   'work 2': seen('x', 'y'),
+  'work 3': '*l* and *n*',
   'practice 1': seen('x'),
   'practice 2': seen('x'),
   'practice 3': seen('x'),

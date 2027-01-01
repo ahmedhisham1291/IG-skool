@@ -3989,6 +3989,86 @@
               ok: 'The pair must make both equations true.',
             },
           ],
+          real: [
+            {
+              q: 'A candle burns. Read its graph.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 9, 1, 1],
+                  y: [0, 28, 2, 2],
+                  xn: 'Hours',
+                  yn: 'Height in cm',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 24],
+                        [8, 0],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: ['At the start: ', 24, ' cm\nEach hour it gets shorter by ', 3, ' cm'],
+              why: [
+                [[24, 8], '8 hours is the time until it is gone.'],
+                [[24, 24], '24 cm is gone after 8 hours, not after one.'],
+                [[8, 3], 'The height is on the *y*-axis.'],
+              ],
+              hint: '24 cm in 8 hours.',
+              ok: 'The start is the intercept. The change in one hour is the gradient: −3.',
+            },
+            {
+              q: 'The same candle has the height *h* after *t* hours. Which equation fits?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 9, 1, 1],
+                  y: [0, 28, 2, 2],
+                  xn: 'Hours',
+                  yn: 'Height in cm',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 24],
+                        [8, 0],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              cols: 2,
+              options: ['*h* = 24 + 3*t*', '*h* = 3*t* − 24', '*h* = 24 − 3*t*', '*h* = 24 − 8*t*'],
+              a: 2,
+              why: [
+                'Then the candle grows.',
+                'At the start that is −24.',
+                '',
+                'After 3 hours nothing would be left.',
+              ],
+              hint: 'Put in *t* = 0, and then *t* = 8.',
+              ok: 'Start 24, and 3 less for each hour.',
+            },
+            {
+              q: 'The water in a pool rises all the time at the same rate. At the start it is 20 cm deep, after 5 hours 50 cm.',
+              parts: ['It rises by ', 6, ' cm each hour\nIt is 140 cm deep after ', 20, ' hours'],
+              why: [
+                [[10, 14], 'It did not start at 0. From 20 to 50 is only 30 cm.'],
+                [[30, 4], '30 cm is the change in 5 hours.'],
+                [[6, 120], '120 cm is how much it rises. Divide by 6.'],
+              ],
+              hint: '(50 − 20) ÷ 5. Then 140 = 20 + 6*t*.',
+              ok: 'The equation is *d* = 20 + 6*t*.',
+            },
+            {
+              q: 'Two cars have their own graphs with different scales. The line of A looks steeper. A goes 180 km in 3 hours, B goes 160 km in 2 hours. Which car is faster?',
+              options: ['Car A', 'Car B', 'They are equally fast'],
+              a: 1,
+              why: ['180 ÷ 3 = 60, and 160 ÷ 2 = 80.', '', '180 ÷ 3 = 60, and 160 ÷ 2 = 80.'],
+              hint: 'How far does each car go in one hour?',
+              ok: 'The scale can make a line look steep. Compare the numbers: 60 km/h and 80 km/h.',
+            },
+          ],
           practice: [
             {
               q: 'Read the crossing.',
@@ -4028,9 +4108,9 @@
                   ],
                 },
               ],
-              options: ['Printer A', 'Printer B', 'They cost the same'],
-              a: 0,
-              why: ['', 'B costs 18 dollars. What does A cost?', 'That is so for 4 posters.'],
+              options: ['Printer B', 'Printer A', 'They cost the same'],
+              a: 1,
+              why: ['B costs 18 dollars. What does A cost?', '', 'That is so for 4 posters.'],
               hint: 'Go up from 6. Which line do you meet first?',
               ok: 'A costs 14 dollars, B 18 dollars. Up to 4 posters it is the other way round.',
             },
@@ -4053,19 +4133,25 @@
               ok: 'The crossing is the solution of both equations.',
             },
             {
-              q: 'Where do these lines cross?',
-              eq: '*y* = 3*x* − 1\n*y* = *x* + 5',
-              cols: 2,
-              options: ['(1, 2)', '(2, 5)', '(3, 9)', '(3, 8)'],
-              a: 3,
-              why: [
-                '(1, 2) is only on the first line.',
-                '(2, 5) is only on the first line.',
-                '(3, 9) is on neither line.',
-                '',
+              q: 'The graph shows the price of a rope.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 10, 1, 2],
+                  y: [0, 16, 2, 2],
+                  xn: 'Metres',
+                  yn: 'Price in dollars',
+                  lines: [{ m: 1.5, c: 0 }],
+                },
               ],
-              hint: 'Try every point in both rules.',
-              ok: '3 × 3 − 1 = 8 and 3 + 5 = 8.',
+              parts: ['1 m costs ', 1.5, ' dollars\n26 m cost ', 39, ' dollars'],
+              why: [
+                [[6, 156], '6 dollars is the price of 4 m.'],
+                [[1.5, 27.5], 'Multiply, do not add.'],
+                [[0.67, 17.3], 'You divided metres by dollars.'],
+              ],
+              hint: 'Read a point on the grid: 4 m cost 6 dollars.',
+              ok: 'The gradient is the price of one metre.',
             },
             {
               q: 'How many crossings do these two lines have?',
@@ -4151,11 +4237,11 @@
                   ],
                 },
               ],
-              options: ['After 6 minutes', 'Before 6 minutes', 'Always', 'Only at 6 minutes'],
-              a: 1,
+              options: ['Before 6 minutes', 'After 6 minutes', 'Always', 'Only at 6 minutes'],
+              a: 0,
               why: [
-                'After 6 minutes the line of B is higher.',
                 '',
+                'After 6 minutes the line of B is higher.',
                 'Look on the right of the crossing.',
                 'At 6 minutes both are at 70%.',
               ],
@@ -4220,6 +4306,17 @@
                   'Check the point in both rules.',
                 ],
                 rounds: DATA.work,
+              },
+              {
+                id: 'real',
+                tab: 'Real life',
+                how: [
+                  'Good to know',
+                  'The intercept is the start.',
+                  'The gradient is the change in one hour, or for one metre.',
+                  'Start + change × time.',
+                ],
+                rounds: DATA.real,
               },
             ],
           }),
