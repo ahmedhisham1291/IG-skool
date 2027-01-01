@@ -1,0 +1,14 @@
+/* Styles of the figures part of the plain lab kit (kit/figures.js): the squares of a view, close together. */
+.tile.cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+.board:has(.cell) {
+  gap: 2px;
+}
+.board:has(.of2) {
+  max-width: 108px;
+}
+.board:has(.of3) {
+  max-width: 162px;
+}

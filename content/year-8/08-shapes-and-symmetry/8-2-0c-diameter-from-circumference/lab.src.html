@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Diameter from circumference lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Diameter from circumference<small>Level 8, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles circles figures -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'From the way round to the way across',
+          intro:
+            'You know the circumference? Divide it by π: that is the diameter. Halve it only for the radius.',
+          words: [
+            ['*d* = C ÷ π', 'divide, do not multiply'],
+            ['*r* = C ÷ π ÷ 2', 'halve the diameter'],
+            ['In terms of π', 'C = 15π: then *d* = 15'],
+            ['Check', '*d* × π gives C again'],
+          ],
+          wire: [
+            {
+              q: 'Bend the whole wire into a circle. Use π = 3.14.',
+              wire: 34.54,
+              pi: 3.14,
+              d: 8,
+              by: 1,
+              max: 16,
+              ok: '34.54 ÷ 3.14 = 11.',
+            },
+            {
+              q: 'Another wire. What is the radius at the end?',
+              wire: 21.98,
+              pi: 3.14,
+              d: 5,
+              by: 1,
+              max: 16,
+              half: true,
+              ok: 'First divide, then halve.',
+            },
+            {
+              q: 'Here the diameter is not a whole number.',
+              wire: 23.55,
+              pi: 3.14,
+              d: 6,
+              by: 0.5,
+              max: 12,
+              half: true,
+              ok: '23.55 ÷ 3.14 = 7.5.',
+            },
+          ],
+          work: [
+            {
+              q: 'The circumference is 50.24 cm. Use π = 3.14.',
+              pic: ['ring', { show: 'circumference', t: 'C = 50.24 cm' }],
+              parts: ['*d* = ', 16, ' cm\n*r* = ', 8, ' cm'],
+              why: [
+                [[8, 4], 'C ÷ π is the diameter, not the radius.'],
+                [[16, 32], 'The radius is half of the diameter.'],
+              ],
+              hint: '50.24 ÷ 3.14.',
+              ok: 'Check: 3.14 × 16 = 50.24.',
+            },
+            {
+              q: 'The circumference is given in terms of π. You need no calculator.',
+              pic: ['ring', { show: 'circumference', t: 'C = 22π cm' }],
+              parts: ['*d* = ', 22, ' cm\n*r* = ', 11, ' cm'],
+              why: [
+                [[11, 5.5], '22π ÷ π = 22, not 11.'],
+                [[22, 44], 'The radius is half of the diameter.'],
+              ],
+              hint: '22π ÷ π.',
+              ok: 'π cancels.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the diameter. Use π = 3.14.',
+              pic: ['ring', { show: 'circumference', t: 'C = 40.82 cm' }],
+              parts: [13, ' cm'],
+              why: [
+                [[6.5], 'That is the radius.'],
+                [[128.1748], 'Divide, do not multiply.'],
+                [[37.68], 'Divide, do not subtract.'],
+              ],
+              hint: '40.82 ÷ 3.14.',
+              ok: '3.14 × 13 = 40.82.',
+            },
+            {
+              q: 'Find the diameter.',
+              pic: ['ring', { show: 'circumference', t: 'C = 15π cm' }],
+              parts: [15, ' cm'],
+              why: [
+                [[7.5], 'That is the radius.'],
+                [[30], 'Divide by π only. Do not double.'],
+                [[47.1], 'That is C as a decimal.'],
+              ],
+              hint: '15π ÷ π.',
+              ok: 'C = π*d*, so *d* = 15.',
+            },
+            {
+              q: 'Find the radius. Use π = 3.14.',
+              pic: ['ring', { show: 'circumference', t: 'C = 53.38 cm' }],
+              parts: [8.5, ' cm'],
+              why: [
+                [[17], 'That is the diameter. Halve it.'],
+                [[34], 'Halve the diameter, do not double it.'],
+              ],
+              hint: '53.38 ÷ 3.14 = 17.',
+              ok: '17 ÷ 2.',
+            },
+            {
+              q: 'Find the radius.',
+              pic: ['ring', { show: 'circumference', t: 'C = 26π cm' }],
+              parts: [13, ' cm'],
+              why: [
+                [[26], 'That is the diameter.'],
+                [[52], 'Halve it, do not double it.'],
+              ],
+              hint: '2π*r* = 26π.',
+              ok: '2 × 13 = 26.',
+            },
+            {
+              q: 'The circumference is 40 cm. Which sum gives the diameter?',
+              cols: 2,
+              options: ['40 × π', '40 ÷ π', '40 ÷ 2', 'π ÷ 40'],
+              a: 1,
+              why: [
+                'Then the diameter would be longer than the way round.',
+                '',
+                'You need about a third, not a half.',
+                'It is the other way round.',
+              ],
+              hint: 'C = π*d*. Undo the × π.',
+              ok: 'About 12.7 cm.',
+            },
+            {
+              q: 'Find the diameter. Use π = [[22/7]].',
+              pic: ['ring', { show: 'circumference', t: 'C = 44 cm' }],
+              parts: [14, ' cm'],
+              why: [
+                [[7], 'That is the radius.'],
+                [[2], '44 ÷ 22 = 2. Then multiply by 7.'],
+              ],
+              hint: '44 ÷ [[22/7]] = 44 × [[7/22]].',
+              ok: '2 × 7.',
+            },
+            {
+              q: 'A rope lies once round a round pool. It is 39.25 m long. How wide is the pool? Use π = 3.14.',
+              parts: [12.5, ' m'],
+              why: [
+                [[6.25], 'That is from the edge to the middle.'],
+                [[123.245], 'Divide, do not multiply.'],
+              ],
+              hint: '39.25 ÷ 3.14.',
+              ok: 'How wide: that is the diameter.',
+            },
+            {
+              q: 'The circumference is 20 cm. Find the diameter to 1 decimal place. Use π = 3.14.',
+              parts: [6.4, ' cm'],
+              why: [
+                [[6.3], '20 ÷ 3.14 = 6.369…: round up.'],
+                [[3.2], 'That is the radius.'],
+                [[62.8], 'Divide, do not multiply.'],
+              ],
+              hint: '20 ÷ 3.14 = 6.369…',
+              ok: 'The next digit is 6, so round up.',
+            },
+            {
+              q: 'A wheel rolls 31.4 m in 20 turns. Find its diameter. Use π = 3.14.',
+              parts: ['One turn: ', 1.57, ' m\n*d* = ', 0.5, ' m'],
+              why: [
+                [[1.57, 0.25], 'That is the radius.'],
+                [[628, 200], 'One turn is shorter than 20 turns: divide.'],
+                [[1.57, 4.9298], 'Divide by π, do not multiply.'],
+              ],
+              hint: '31.4 ÷ 20, then ÷ 3.14.',
+              ok: 'One turn is one circumference.',
+            },
+            {
+              q: 'A wire is bent into a square with sides of 15.7 cm. Then it is bent into a circle. Find its diameter. Use π = 3.14.',
+              parts: ['Wire: ', 62.8, ' cm\n*d* = ', 20, ' cm'],
+              why: [
+                [[62.8, 10], 'That is the radius.'],
+                [[15.7, 5], 'The wire goes round all four sides.'],
+                [[31.4, 10], 'The wire goes round all four sides, not two.'],
+              ],
+              hint: '4 × 15.7, then ÷ 3.14.',
+              ok: 'The wire keeps its length.',
+            },
+          ],
+          end: 'You can go back from C to *d* and *r*.',
+          how: [
+            'For every question',
+            'Divide the circumference by π.',
+            'Diameter or radius? Halve only for *r*.',
+            'Check: multiply by π again.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Figures.pictures,
+            steps: [
+              Figures.wireStep(
+                {
+                  id: 'wire',
+                  tab: 'Bend',
+                  how: [
+                    'What to look for',
+                    'Is there wire left? Make it bigger.',
+                    'Too short? Make it smaller.',
+                    'The wire is the circumference.',
+                  ],
+                },
+                DATA.wire,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'C ÷ π = *d*.',
+                  '*d* ÷ 2 = *r*.',
+                  'About a third of C is *d*.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

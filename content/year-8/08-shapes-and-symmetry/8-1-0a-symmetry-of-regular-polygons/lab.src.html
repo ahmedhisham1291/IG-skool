@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Symmetry of regular polygons lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Symmetry of regular polygons<small>Level 8, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles circles figures -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Fold it, turn it',
+          intro:
+            'Fold a shape along a line: do both halves fit? Turn it: how many times does it fit in one full turn?',
+          words: [
+            ['Line of symmetry', 'fold here, and both halves fit'],
+            ['Order', 'how many times it fits in one full turn'],
+            ['Regular', 'equal sides and equal angles'],
+            ['*n* sides, regular', '*n* lines and order *n*'],
+            ['Order 1', 'it fits only after the full turn'],
+          ],
+          fold: [
+            {
+              q: 'Find all lines of symmetry of this triangle.',
+              shape: { n: 3 },
+              by: 30,
+              ok: 'Three sides, three lines. Each line goes through a corner and the middle of a side.',
+            },
+            {
+              q: 'And of this regular pentagon.',
+              shape: { n: 5 },
+              by: 18,
+              ok: 'Five sides, five lines.',
+            },
+            {
+              q: 'Be careful: a rectangle.',
+              shape: {
+                pts: [
+                  [0, 0],
+                  [5, 0],
+                  [5, 3],
+                  [0, 3],
+                ],
+              },
+              by: 45,
+              from: 45,
+              ok: 'Only two lines. A fold along a diagonal does not fit.',
+            },
+            {
+              q: 'How many lines does this parallelogram have?',
+              shape: {
+                pts: [
+                  [0, 0],
+                  [5, 0],
+                  [7, 3],
+                  [2, 3],
+                ],
+              },
+              by: 45,
+              ok: 'None at all. But it still has rotational symmetry.',
+            },
+          ],
+          spin: [
+            {
+              q: 'Turn the hexagon once round. How many times does it fit?',
+              shape: { n: 6 },
+              by: 30,
+              ok: 'Order 6: it fits after every 60°.',
+            },
+            {
+              q: 'Turn the parallelogram once round.',
+              shape: {
+                pts: [
+                  [0, 0],
+                  [5, 0],
+                  [7, 3],
+                  [2, 3],
+                ],
+              },
+              by: 90,
+              ok: 'Order 2: it has no lines, but it fits after half a turn.',
+            },
+            {
+              q: 'And this kite?',
+              shape: {
+                pts: [
+                  [0, 2],
+                  [2, 0],
+                  [0, -5],
+                  [-2, 0],
+                ],
+              },
+              by: 90,
+              ok: 'Order 1: it fits only after the full turn. The order is never 0.',
+            },
+          ],
+          work: [
+            {
+              q: 'A regular polygon has 9 sides.',
+              pic: ['shape', { n: 9 }],
+              parts: ['Lines of symmetry: ', 9, '\nSmallest turn: ', 40, '°'],
+              why: [
+                [[18, 40], 'Count each line only once.'],
+                [[9, 20], 'Divide 360 by 9, not by 18.'],
+                [[9, 140], 'That is an angle inside the polygon.'],
+              ],
+              hint: '360° ÷ 9.',
+              ok: 'It fits 9 times in 360°.',
+            },
+            {
+              q: 'A regular polygon fits again after each turn of 30°. How many sides does it have?',
+              parts: [12, ' sides'],
+              why: [
+                [[30], '30° is the turn. How many such turns make 360°?'],
+                [[6], 'The full turn is 360°, not 180°.'],
+              ],
+              hint: '360 ÷ 30.',
+              ok: 'The order is 12, so it has 12 sides.',
+            },
+          ],
+          practice: [
+            {
+              q: 'How many lines of symmetry does this regular heptagon have?',
+              pic: ['shape', { n: 7 }],
+              parts: [7, ' lines'],
+              why: [
+                [[14], 'Each line goes through a corner and a side. Count it once.'],
+                [[1], 'You can fold it in other directions too.'],
+              ],
+              hint: 'A regular polygon has as many lines as sides.',
+              ok: 'Seven sides, seven lines.',
+            },
+            {
+              q: 'What is the order of rotational symmetry of a square?',
+              pic: ['shape', { n: 4 }],
+              parts: [4, ''],
+              why: [
+                [[2], 'It fits after a quarter of a turn too.'],
+                [[1], 'It fits before the full turn.'],
+                [[8], 'It fits after each 90°.'],
+              ],
+              hint: 'Turn it by 90° again and again.',
+              ok: '90°, 180°, 270° and 360°.',
+            },
+            {
+              q: 'Someone draws these two lines. Are they lines of symmetry?',
+              pic: [
+                'shape',
+                {
+                  pts: [
+                    [0, 0],
+                    [5, 0],
+                    [5, 3],
+                    [0, 3],
+                  ],
+                  lines: [31, 149],
+                },
+              ],
+              options: [
+                'Yes, they cut it into equal halves',
+                'Only one of them is',
+                'No, the halves do not fit when you fold',
+              ],
+              a: 2,
+              why: [
+                'Equal halves are not enough. They must fit when you fold.',
+                'Both are diagonals: they behave alike.',
+                '',
+              ],
+              hint: 'Fold a sheet of paper from corner to corner.',
+              ok: 'A rectangle has only two lines: through the middles of its sides.',
+            },
+            {
+              q: 'How many lines of symmetry does this parallelogram have?',
+              pic: [
+                'shape',
+                {
+                  pts: [
+                    [0, 0],
+                    [6, 0],
+                    [8, 3],
+                    [2, 3],
+                  ],
+                },
+              ],
+              parts: [0, ' lines'],
+              why: [
+                [[2], 'It fits twice when you turn it. But can you fold it?'],
+                [[1], 'Fold it in the middle: the corners do not meet.'],
+                [[4], 'Try to fold it. The corners do not meet.'],
+              ],
+              hint: 'Does any fold fit?',
+              ok: 'No lines, but order 2.',
+            },
+            {
+              q: 'What is the smallest turn after which this triangle fits?',
+              pic: ['shape', { n: 3 }],
+              parts: [120, '°'],
+              why: [
+                [[60], 'That is an angle inside the triangle.'],
+                [[90], 'It fits 3 times in 360°.'],
+                [[180], 'Then it is upside down.'],
+              ],
+              hint: '360° ÷ 3.',
+              ok: 'All three sides are equal, so it fits 3 times.',
+            },
+            {
+              q: 'Which one has rotational symmetry of order 1?',
+              options: [
+                'A rectangle',
+                'A triangle with exactly two equal sides',
+                'A rhombus',
+                'A triangle with three equal sides',
+              ],
+              a: 1,
+              why: [
+                'It fits after half a turn.',
+                '',
+                'It fits after half a turn.',
+                'It fits three times.',
+              ],
+              hint: 'Which one fits only after the full turn?',
+              ok: 'It has a line of symmetry, but it fits only once.',
+            },
+            {
+              q: 'Look at the rhombus. Find both numbers.',
+              pic: [
+                'shape',
+                {
+                  pts: [
+                    [0, 2],
+                    [3, 0],
+                    [0, -2],
+                    [-3, 0],
+                  ],
+                },
+              ],
+              parts: ['Lines: ', 2, '\nOrder: ', 2],
+              why: [
+                [[4, 4], 'The square has these numbers. Here the angles are not equal.'],
+                [[2, 4], 'After a quarter of a turn it lies the wrong way.'],
+                [[0, 2], 'Fold it along a diagonal.'],
+              ],
+              hint: 'Fold along the diagonals. Turn it by 180°.',
+              ok: 'Its lines are the two diagonals.',
+            },
+            {
+              q: 'A regular polygon has 20 lines of symmetry. Find the smallest turn after which it fits.',
+              parts: [18, '°'],
+              why: [
+                [[20], '20 is the number of lines. Divide 360 by it.'],
+                [[9], 'Divide 360, not 180.'],
+                [[162], 'That is an angle inside the polygon.'],
+              ],
+              hint: '20 lines, so order 20.',
+              ok: '360° ÷ 20.',
+            },
+            {
+              q: 'All four sides of this shape are equal. Why is it not regular?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [6.71, 4.698], D: [1.71, 4.698] },
+                  shapes: ['ABCD'],
+                  same: [
+                    ['A', 'B'],
+                    ['B', 'C'],
+                    ['C', 'D'],
+                    ['D', 'A'],
+                  ],
+                },
+              ],
+              options: [
+                'It has only four sides',
+                'Its diagonals cross',
+                'It is regular',
+                'Its angles are not all equal',
+              ],
+              a: 3,
+              why: [
+                'A regular polygon can have any number of sides from 3.',
+                'Diagonals cross in a square too.',
+                'Look at the angles.',
+                '',
+              ],
+              hint: 'Regular needs two things.',
+              ok: 'Equal sides and equal angles: only the square has both.',
+            },
+            {
+              q: 'A shape has 5 lines of symmetry. Which one can it be?',
+              cols: 2,
+              options: ['A regular decagon', 'A regular pentagon', 'A rectangle', 'A kite'],
+              a: 1,
+              why: [
+                'A decagon has 10 sides and 10 lines.',
+                '',
+                'A rectangle has 2 lines.',
+                'A kite has 1 line.',
+              ],
+              hint: 'As many lines as sides.',
+              ok: 'Five sides and five lines.',
+            },
+          ],
+          end: 'You can find the symmetry of a polygon.',
+          how: [
+            'For every question',
+            'Fold it in your head: do the halves fit?',
+            'Turn it once round: how many times does it fit?',
+            'Regular: both numbers are the number of sides.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Figures.pictures,
+            steps: [
+              Figures.foldStep(
+                {
+                  id: 'fold',
+                  tab: 'Fold',
+                  how: [
+                    'What to look for',
+                    'Turn the line, then fold.',
+                    'Red: the folded shape does not fit.',
+                    'Stop when there are no more lines.',
+                  ],
+                },
+                DATA.fold,
+              ),
+              Figures.spinStep(
+                {
+                  id: 'spin',
+                  tab: 'Turn',
+                  how: [
+                    'What to look for',
+                    'The red corner shows the turn.',
+                    'Green: it fits.',
+                    'The full turn counts too.',
+                  ],
+                },
+                DATA.spin,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'A full turn is 360°.',
+                  'Smallest turn = 360° ÷ order.',
+                  'Order = 360° ÷ smallest turn.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

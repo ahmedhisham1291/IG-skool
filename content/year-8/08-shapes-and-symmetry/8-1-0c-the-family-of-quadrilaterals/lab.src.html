@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The family of quadrilaterals lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The family of quadrilaterals<small>Level 8, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles circles figures -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The family tree',
+          intro:
+            'Go down the tree: each new fact leads to a more exact name. Everything that is true above stays true below.',
+          words: [
+            ['Trapezium', 'exactly one pair of parallel sides'],
+            ['Going down', 'more facts, a more exact name'],
+            ['Every square', 'is a rectangle and a rhombus'],
+            ['Not backwards', 'not every rectangle is a square'],
+            ['Most exact name', 'the lowest place that the facts prove'],
+          ],
+          tree: [
+            {
+              q: 'Follow the facts.',
+              moves: [
+                {
+                  say: 'both pairs of opposite sides are parallel.',
+                  to: 'parallelogram',
+                  no: {
+                    trapezium: 'A trapezium has only one pair.',
+                    rectangle: 'You do not know the angles yet.',
+                    rhombus: 'You do not know yet if all sides are equal.',
+                  },
+                },
+                {
+                  say: 'all angles are 90°.',
+                  to: 'rectangle',
+                  no: {
+                    rhombus: 'This fact is about angles, not about sides.',
+                    square: 'You do not know yet if all sides are equal.',
+                    kite: 'You can only go down from here.',
+                  },
+                },
+                {
+                  say: 'all sides are equal.',
+                  to: 'square',
+                  no: {
+                    rhombus: 'It is a rhombus too, but it has right angles as well.',
+                    rectangle: 'Now there is a more exact name.',
+                    parallelogram: 'Now there is a more exact name.',
+                  },
+                },
+              ],
+              ok: 'Square: below the rectangle and below the rhombus.',
+            },
+            {
+              q: 'Not every fact leads further down.',
+              moves: [
+                {
+                  say: 'both pairs of opposite sides are parallel.',
+                  to: 'parallelogram',
+                  no: {
+                    trapezium: 'A trapezium has only one pair.',
+                    square: 'You need to know more for that.',
+                    kite: 'This kite has no parallel sides.',
+                  },
+                },
+                {
+                  say: 'all four sides are equal.',
+                  to: 'rhombus',
+                  no: {
+                    square: 'You do not know the angles yet.',
+                    rectangle: 'This fact is about sides, not about angles.',
+                    parallelogram: 'Now there is a more exact name.',
+                  },
+                },
+                {
+                  say: 'one angle is 70°.',
+                  to: 'rhombus',
+                  no: {
+                    square: 'Then every angle would be 90°.',
+                    rectangle: 'Then every angle would be 90°.',
+                    parallelogram: 'It is still a rhombus. Do not go back up.',
+                  },
+                },
+              ],
+              ok: 'It stays a rhombus. Now you even know that it is not a square.',
+            },
+            {
+              q: 'And this one?',
+              moves: [
+                {
+                  say: 'exactly one pair of sides is parallel.',
+                  to: 'trapezium',
+                  no: {
+                    parallelogram: 'You need two pairs for that.',
+                    kite: 'This kite has no parallel sides.',
+                    rectangle: 'You need two pairs for that.',
+                  },
+                },
+              ],
+              ok: 'From here nothing leads to the square.',
+            },
+          ],
+          always: [
+            {
+              q: 'Always, sometimes or never?',
+              groups: ['Always', 'Sometimes', 'Never'],
+              items: [
+                ['A square is a rectangle.', 0, 'A square has four right angles.'],
+                ['A rectangle is a square.', 1, 'Only when its sides are all equal.'],
+                ['A trapezium is a parallelogram.', 2, 'One pair is not two pairs.'],
+                ['The diagonals of a rhombus are equal.', 1, 'Only when it is a square.'],
+                [
+                  'Opposite sides of a parallelogram are equal.',
+                  0,
+                  'This is true for every parallelogram.',
+                ],
+              ],
+              ok: 'Going down the tree: always. Going up: sometimes.',
+            },
+          ],
+          work: [
+            {
+              q: 'This is a parallelogram. For which *x* is it a rhombus?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [7.5, 4.33], D: [2.5, 4.33] },
+                  shapes: ['ABCD'],
+                  sides: [
+                    ['A', 'B', '11 cm'],
+                    ['B', 'C', '(2x + 3) cm'],
+                  ],
+                  par: [
+                    ['A', 'B'],
+                    ['D', 'C'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 4],
+              why: [
+                [[11], '11 is the length of the side. Solve 2*x* + 3 = 11.'],
+                [[7], 'Take away 3, then divide by 2.'],
+                [[8], 'Now divide by 2.'],
+              ],
+              hint: '2*x* + 3 = 11.',
+              ok: '2 × 4 + 3 = 11: the sides are equal.',
+            },
+            {
+              q: 'This is a parallelogram. For which *y* is it a rectangle?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [6, 0], C: [6.0, 3.5], D: [0.0, 3.5] },
+                  shapes: ['ABCD'],
+                  arcs: [['B', 'A', 'D', '5y°']],
+                  par: [
+                    ['A', 'B'],
+                    ['D', 'C'],
+                  ],
+                },
+              ],
+              parts: ['*y* = ', 18],
+              why: [
+                [[90], '90 is the angle. Solve 5*y* = 90.'],
+                [[85], 'Divide by 5, do not subtract.'],
+                [[36], 'The angle must be 90°, not 180°.'],
+              ],
+              hint: '5*y* = 90.',
+              ok: '5 × 18 = 90.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which sentence is true?',
+              options: [
+                'Every rhombus is a square',
+                'Every square is a rhombus',
+                'Every rectangle is a square',
+                'Every trapezium is a rectangle',
+              ],
+              a: 1,
+              why: [
+                'A rhombus need not have right angles.',
+                '',
+                'A rectangle can be long.',
+                'A trapezium has only one pair of parallel sides.',
+              ],
+              hint: 'Go up the tree, not down.',
+              ok: 'A square has four equal sides.',
+            },
+            {
+              q: 'Tap every name that fits a square.',
+              cols: 2,
+              options: ['Rhombus', 'Rectangle', 'Trapezium', 'Parallelogram', 'Quadrilateral'],
+              a: ['Rhombus', 'Rectangle', 'Parallelogram', 'Quadrilateral'],
+              why: { Trapezium: 'A square has two pairs of parallel sides, not exactly one.' },
+              hint: 'Which names stand above it in the tree?',
+              ok: 'Square is only the most exact name.',
+            },
+            {
+              q: 'A rhombus has one right angle. What is its most exact name?',
+              cols: 2,
+              options: ['Square', 'Rhombus', 'Rectangle', 'Kite'],
+              a: 0,
+              why: [
+                '',
+                'One right angle makes all four right.',
+                'All its sides are equal too.',
+                'There is a more exact name.',
+              ],
+              hint: 'If one angle is 90°, what are the others?',
+              ok: 'Opposite angles are equal, and neighbours make 180°.',
+            },
+            {
+              q: 'How many of these are parallelograms: square, kite, rhombus, trapezium, rectangle?',
+              parts: [3, ''],
+              why: [
+                [
+                  [1],
+                  'The square and the rhombus and the rectangle have two pairs of parallel sides.',
+                ],
+                [[4], 'A trapezium has only one pair.'],
+                [[5], 'Look at the kite and the trapezium again.'],
+              ],
+              hint: 'Which ones stand below the parallelogram?',
+              ok: 'Square, rhombus and rectangle.',
+            },
+            {
+              q: 'The angles are all 90°. Two sides are 6 cm and 9 cm long. What is its most exact name?',
+              cols: 2,
+              options: ['Square', 'Rhombus', 'Rectangle', 'Parallelogram'],
+              a: 2,
+              why: [
+                'The sides are not all equal.',
+                'The sides are not all equal.',
+                '',
+                'It is right, but there is a more exact name.',
+              ],
+              hint: 'Right angles, but not all sides equal.',
+              ok: 'It stops at the rectangle.',
+            },
+            {
+              q: 'Which sentence is false?',
+              options: [
+                'Every rectangle is a parallelogram',
+                'Every square is a parallelogram',
+                'Every parallelogram is a rectangle',
+                'Every rhombus is a quadrilateral',
+              ],
+              a: 2,
+              why: [
+                'It has two pairs of parallel sides, so this is true.',
+                'It has two pairs of parallel sides, so this is true.',
+                '',
+                'It has four sides, so this is true.',
+              ],
+              hint: 'Which sentence goes down the tree?',
+              ok: 'A parallelogram need not have right angles.',
+            },
+            {
+              q: 'The diagonals are equal and cut each other in half. They do not cross at 90°. What is it?',
+              cols: 2,
+              options: ['Square', 'Rectangle', 'Rhombus', 'Kite'],
+              a: 1,
+              why: [
+                'There they cross at 90°.',
+                '',
+                'There they cross at 90°.',
+                'There only one is cut in half.',
+              ],
+              hint: 'Two equal sticks that cross in the middle.',
+              ok: 'Join the four ends: all angles are 90°.',
+            },
+            {
+              q: 'What is always true for a rhombus, but not for every rectangle?',
+              options: [
+                'The diagonals cut each other in half',
+                'Opposite sides are parallel',
+                'Opposite angles are equal',
+                'The diagonals cross at 90°',
+              ],
+              a: 3,
+              why: [
+                'This is true for both.',
+                'This is true for both.',
+                'This is true for both.',
+                '',
+              ],
+              hint: 'Three of them are true for every parallelogram.',
+              ok: 'It comes from the four equal sides.',
+            },
+            {
+              q: 'What do all rectangles and all rhombuses have in common?',
+              options: [
+                'Four right angles',
+                'Two pairs of parallel sides',
+                'Four equal sides',
+                'Equal diagonals',
+              ],
+              a: 1,
+              why: [
+                'Only the rectangles have them.',
+                '',
+                'Only the rhombuses have them.',
+                'Only the rectangles have them.',
+              ],
+              hint: 'Look at the name above both.',
+              ok: 'Both are parallelograms.',
+            },
+            {
+              q: 'Omar says: "This is not a rectangle, it is a square." Why is he wrong?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [4, 0], C: [4.0, 4.0], D: [0.0, 4.0] },
+                  shapes: ['ABCD'],
+                  same: [
+                    ['A', 'B'],
+                    ['B', 'C'],
+                    ['C', 'D'],
+                    ['D', 'A'],
+                  ],
+                  arcs: [['B', 'A', 'D', '90']],
+                },
+              ],
+              options: [
+                'A square has everything that a rectangle needs',
+                'It is not a square',
+                'A rectangle must be long',
+                'He is right',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Four equal sides and right angles: it is one.',
+                'A rectangle needs only four right angles.',
+                'What does a rectangle need?',
+              ],
+              hint: 'What does a rectangle need?',
+              ok: 'It is both. Square is the more exact name.',
+            },
+          ],
+          end: 'You know the family of quadrilaterals.',
+          how: [
+            'For every question',
+            'Start at the top of the tree.',
+            'Go down only when a fact proves it.',
+            'Going up is always allowed.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Figures.pictures,
+            steps: [
+              Figures.treeStep(
+                {
+                  id: 'tree',
+                  tab: 'Tree',
+                  how: [
+                    'What to look for',
+                    'Read one fact.',
+                    'Is there a more exact name below?',
+                    'If not, stay where you are.',
+                  ],
+                },
+                DATA.tree,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'always',
+                  tab: 'Sort',
+                  how: [
+                    'What to look for',
+                    'Can you draw one that fits?',
+                    'Can you draw one that does not?',
+                    'Both: sometimes.',
+                  ],
+                },
+                DATA.always,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Rhombus: the sides are equal.',
+                  'Rectangle: the angle is 90°.',
+                  'Write an equation and solve it.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

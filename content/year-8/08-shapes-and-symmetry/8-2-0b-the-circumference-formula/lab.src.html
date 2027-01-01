@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The circumference formula lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The circumference formula<small>Level 8, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles circles figures -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Once round: C = π*d*',
+          intro:
+            'The circumference is π diameters long. With a radius, double it first: C = 2π*r*.',
+          words: [
+            ['C = π*d*', 'when you know the diameter'],
+            ['C = 2π*r*', 'when you know the radius'],
+            ['"In terms of π"', 'leave π in the answer: 7π cm'],
+            ['Check', 'a little more than 3 diameters'],
+          ],
+          size: [
+            {
+              q: 'Change the diameter. Make a circumference of 11π cm.',
+              from: 'd',
+              v: 5,
+              max: 16,
+              want: 11,
+              ok: 'The number before π is the diameter.',
+            },
+            {
+              q: 'Now you change the radius. Make a circumference of 26π cm.',
+              from: 'r',
+              v: 10,
+              max: 16,
+              want: 26,
+              ok: 'The number before π is twice the radius: 2 × 13.',
+            },
+            {
+              q: 'And a circumference of 30π cm.',
+              from: 'r',
+              v: 11,
+              max: 16,
+              want: 30,
+              ok: '2 × 15 = 30.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out the circumference. Use π = 3.14.',
+              pic: ['circle', { r: 7.5, d: true }],
+              parts: ['C = 3.14 × ', 15, ' = ', 47.1, ' cm'],
+              why: [
+                [[7.5, 23.55], 'π*d* needs the whole diameter.'],
+                [[30, 94.2], '15 cm is the diameter already. Do not double it.'],
+              ],
+              hint: '3.14 × 10 + 3.14 × 5.',
+              ok: '31.4 + 15.7.',
+            },
+            {
+              q: 'Work out the circumference. Use π = 3.14.',
+              pic: ['circle', { r: 8.5 }],
+              parts: ['*d* = ', 17, ' cm\nC = ', 53.38, ' cm'],
+              why: [
+                [[8.5, 26.69], 'That is the radius. Double it first.'],
+                [[17, 106.76], 'You doubled twice.'],
+              ],
+              hint: '2 × 8.5, then × 3.14.',
+              ok: '3.14 × 17.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write the circumference in terms of π.',
+              pic: ['circle', { r: 15.5, d: true }],
+              parts: [31, 'π cm'],
+              why: [
+                [[62], '31 cm is the diameter already.'],
+                [[15.5], 'Use the whole diameter.'],
+                [[961], 'Do not square it.'],
+              ],
+              hint: 'C = π*d*.',
+              ok: 'π × 31 = 31π.',
+            },
+            {
+              q: 'Write the circumference in terms of π.',
+              pic: ['circle', { r: 14 }],
+              parts: [28, 'π cm'],
+              why: [
+                [[14], 'Double the radius first.'],
+                [[196], 'Do not square it.'],
+                [[56], 'You doubled twice.'],
+              ],
+              hint: 'C = 2π*r*.',
+              ok: '2 × 14 = 28.',
+            },
+            {
+              q: 'Use π = 3.14.',
+              pic: ['circle', { r: 20, d: true }],
+              parts: [125.6, ' cm'],
+              why: [
+                [[62.8], 'That is π × 20. The diameter is 40.'],
+                [[251.2], '40 cm is the diameter already.'],
+                [[43.14], 'Multiply, do not add.'],
+              ],
+              hint: '3.14 × 40.',
+              ok: '3.14 × 4 = 12.56, then × 10.',
+            },
+            {
+              q: 'Use π = 3.14.',
+              pic: ['circle', { r: 11.5 }],
+              parts: [72.22, ' cm'],
+              why: [
+                [[36.11], 'Double the radius first.'],
+                [[144.44], 'You doubled twice.'],
+                [[415.265], 'Do not square the radius. That is for the area.'],
+              ],
+              hint: '*d* = 23 cm.',
+              ok: '3.14 × 23.',
+            },
+            {
+              q: 'Use π = [[22/7]]. The numbers cancel.',
+              pic: ['circle', { r: 10.5 }],
+              parts: [66, ' cm'],
+              why: [
+                [[33], 'Double the radius first.'],
+                [[462], 'Divide by 7 too.'],
+                [[132], 'You doubled twice.'],
+              ],
+              hint: '*d* = 21 cm.',
+              ok: '21 ÷ 7 = 3, and 22 × 3 = 66.',
+            },
+            {
+              q: 'Nour writes: "C = 17π cm". What went wrong?',
+              pic: ['circle', { r: 17 }],
+              options: [
+                'Nour forgot π',
+                'Nour squared the radius',
+                'Nour used the radius as the diameter',
+                'Nothing, it is right',
+              ],
+              a: 2,
+              why: [
+                'π is there.',
+                'Then it would be 289π.',
+                '',
+                'The radius is 17 cm. What is the diameter?',
+              ],
+              hint: 'What is the diameter?',
+              ok: 'It must be 34π cm.',
+            },
+            {
+              q: 'A wheel has a diameter of 0.6 m. How far does it roll in 50 turns? Use π = 3.14.',
+              parts: ['One turn: ', 1.884, ' m\n50 turns: ', 94.2, ' m'],
+              why: [
+                [[1.884, 1.884], 'That is one turn. Multiply by 50.'],
+                [[3.768, 188.4], '0.6 m is the diameter already.'],
+                [[0.942, 47.1], 'π*d* needs the whole diameter.'],
+              ],
+              hint: '3.14 × 0.6, then × 50.',
+              ok: 'One turn is one circumference.',
+            },
+            {
+              q: 'Which way round is longer?',
+              pic: [
+                'draw',
+                {
+                  pieces: [
+                    ['arc', 5, 5, 5, 0, 360, 'blue'],
+                    [
+                      'poly',
+                      [
+                        [13, 1],
+                        [21, 1],
+                        [21, 9],
+                        [13, 9],
+                      ],
+                      'gold',
+                    ],
+                  ],
+                  text: [
+                    [5, 5, 'd = 30 cm'],
+                    [17, 5, '24 cm'],
+                  ],
+                },
+              ],
+              options: ['Round the circle', 'Round the square', 'They are equal'],
+              a: 1,
+              why: ['3.14 × 30 = 94.2 cm.', '', '4 × 24 = 96 cm. And the circle?'],
+              hint: '4 × 24, and 3.14 × 30.',
+              ok: '96 cm is more than 94.2 cm.',
+            },
+            {
+              q: 'You make the radius of a circle 1 cm longer. How much longer is the circumference?',
+              options: [
+                'π cm, for every circle',
+                '1 cm',
+                'It depends on the circle',
+                '2π cm, for every circle',
+              ],
+              a: 3,
+              why: [
+                'The diameter gets 2 cm longer, not 1 cm.',
+                'The way round grows more than the radius.',
+                'Try 3 cm and 4 cm: 6π and 8π. Try 9 cm and 10 cm.',
+                '',
+              ],
+              hint: 'How much longer is the diameter?',
+              ok: 'The diameter gets 2 cm longer, so C gets 2π cm longer.',
+            },
+            {
+              q: 'Two circles have the same centre. How much longer is the outer one, in terms of π?',
+              pic: [
+                'draw',
+                {
+                  pieces: [
+                    ['arc', 0, 0, 17, 0, 360, 'gold'],
+                    ['arc', 0, 0, 15, 0, 360, 'white'],
+                  ],
+                  lines: [[-15, 0, 15, 0]],
+                  text: [
+                    [0, 0, '30 m', 'deep', 0, -14],
+                    [0, 17, '34 m', 'deep', 0, -14],
+                  ],
+                },
+              ],
+              parts: [4, 'π m'],
+              why: [
+                [[2], 'The numbers are diameters. Do not halve them.'],
+                [[8], 'The numbers are diameters already: do not double.'],
+                [[64], 'Subtract, do not add.'],
+              ],
+              hint: '34π − 30π.',
+              ok: 'About 12.6 m more on the outside.',
+            },
+          ],
+          end: 'You can work out a circumference.',
+          how: [
+            'For every question',
+            'Is it the radius or the diameter?',
+            'Radius: double it first.',
+            'Then multiply by π.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Figures.pictures,
+            steps: [
+              Figures.sizeStep(
+                {
+                  id: 'size',
+                  tab: 'Change',
+                  how: [
+                    'What to look for',
+                    'Look at the number before π.',
+                    'With *d*: it is the same number.',
+                    'With *r*: it is twice as large.',
+                  ],
+                },
+                DATA.size,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '3.14 × 10 = 31.4.',
+                  '3.14 × 5 = 15.7.',
+                  'Check: a little more than 3 × *d*.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
