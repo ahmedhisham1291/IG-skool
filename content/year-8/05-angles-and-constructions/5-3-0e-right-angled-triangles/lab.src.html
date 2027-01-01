@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Right-angled triangles lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Right-angled triangles<small>Level 8, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles builds -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A right angle and the longest side',
+          intro:
+            'The hypotenuse is opposite the right angle. Draw the given short side and the right angle first, then an arc for the hypotenuse.',
+          words: [
+            ['Hypotenuse', 'opposite the right angle, the longest side'],
+            ['Arc', 'from the other end of the given side'],
+            ['Perpendicular', 'at 90°, the shortest way to a line'],
+            ['Two small angles', 'together 90°'],
+          ],
+          arms: [
+            {
+              q: 'AB is 4 cm, and there is a right angle at A. How wide must the compasses be at B?',
+              ab: 4,
+              ac: 0,
+              right: true,
+              start: 2,
+              ok: 'The hypotenuse must be longer than 4 cm. Then the arc reaches the line.',
+            },
+            {
+              q: 'AB is 3 cm. Open the compasses until AC is 4 cm.',
+              ab: 3,
+              ac: 0,
+              right: true,
+              start: 3,
+              high: 4,
+              ok: 'The hypotenuse is 5 cm. 3, 4 and 5 make a right-angled triangle.',
+            },
+            {
+              q: 'AB is 6 cm. Open the compasses until AC is 8 cm.',
+              ab: 6,
+              ac: 0,
+              right: true,
+              start: 7,
+              high: 8,
+              ok: 'The hypotenuse is 10 cm. 6, 8 and 10 is twice as large as 3, 4 and 5.',
+            },
+          ],
+          build: [
+            {
+              q: 'Draw a triangle with a right angle at A, AB = 4 cm and BC = 7 cm.',
+              fig: { p: { A: [0, 0], B: [4, 0], C: [0, 5.74], G: [0, 6.6] }, high: 170 },
+              moves: [
+                {
+                  tiles: [
+                    ['Draw BC = 7 cm', 'Then you do not know where the right angle is.'],
+                    ['Draw AB = 4 cm', ''],
+                  ],
+                  add: { lines: [['A', 'B']], names: 'AB' },
+                },
+                {
+                  tiles: [
+                    ['A right angle at B', 'The right angle is at A.'],
+                    ['An arc of 7 cm from A', '7 cm is from B to C.'],
+                    ['A right angle at A, and a long line up', ''],
+                  ],
+                  add: { lines: [['A', 'G', 'dash']], arcs: [['B', 'A', 'G', '90']] },
+                },
+                {
+                  tiles: [
+                    ['Measure 7 cm up from A', '7 cm is the side opposite the right angle.'],
+                    ['An arc of 7 cm from B', ''],
+                    ['An arc of 4 cm from B', '4 cm is AB. It is drawn already.'],
+                  ],
+                  add: { sweeps: [['B', 7, 110.8, 138.8]], dots: 'C', names: 'C' },
+                },
+                {
+                  tiles: [
+                    ['Join A with the end of the long line', 'C is where the arc meets it.'],
+                    ['Join C with A and B', ''],
+                  ],
+                  add: {
+                    lines: [
+                      ['A', 'C', 'new'],
+                      ['B', 'C', 'new'],
+                    ],
+                    sides: [
+                      ['A', 'B', '4 cm'],
+                      ['B', 'C', '7 cm'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'BC is the longest side. It is opposite the right angle.',
+            },
+            {
+              q: 'Draw the shortest way from P to the line.',
+              fig: {
+                p: {
+                  P: [3, 3],
+                  L: [-1, 0],
+                  R: [7, 0],
+                  F: [3, 0],
+                  A: [1.01, 0],
+                  B: [4.99, 0],
+                  Q: [3, -2.25],
+                },
+                lines: [['L', 'R']],
+                names: 'P',
+                dots: 'P',
+                high: 170,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['A wide arc from P that cuts the line twice', ''],
+                    [
+                      'A small arc from P that does not reach the line',
+                      'It must cut the line in two points.',
+                    ],
+                    ['A line from P to the end of the line', 'That way is longer.'],
+                  ],
+                  add: { sweeps: [['P', 3.6, 226.4, 313.6]], dots: 'AB' },
+                },
+                {
+                  tiles: [
+                    [
+                      'Arcs with different widths from the two points',
+                      'Then the crossing is not below P.',
+                    ],
+                    ['Arcs with the same width from the two points', ''],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 3, 299.6, 323.6],
+                      ['B', 3, 216.4, 240.4],
+                    ],
+                    dots: 'Q',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join P with the crossing', ''],
+                    [
+                      'Join P with one of the two points',
+                      'That way is as long as the arc is wide.',
+                    ],
+                  ],
+                  add: { lines: [['P', 'F', 'new']], arcs: [['R', 'F', 'P', '90']] },
+                },
+              ],
+              ok: 'The shortest way makes a right angle with the line.',
+            },
+          ],
+          work: [
+            {
+              q: 'A right-angled triangle has sides of 5 cm, 12 cm and 13 cm. You draw the side of 5 cm first.',
+              parts: ['The hypotenuse: ', 13, ' cm\nThe angle opposite it: ', 90, '°'],
+              why: [
+                [[12, 90], 'The hypotenuse is the longest side.'],
+                [[5, 90], '5 cm is the shortest side.'],
+                [[13, 45], 'The hypotenuse is opposite the right angle.'],
+              ],
+              hint: 'The longest side is the hypotenuse.',
+              ok: 'So the compasses are 13 cm wide, and the arc starts at the end without the right angle.',
+            },
+            {
+              q: 'A right-angled triangle has an angle of 34°.',
+              parts: ['The third angle: ', 56, '°'],
+              why: [
+                [[146], 'Take away the right angle too.'],
+                [[66], '90 − 34 = 56.'],
+                [[34], 'They are equal only when both are 45°.'],
+              ],
+              hint: '180 − 90 − 34.',
+              ok: '34 + 56 = 90.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which side is the hypotenuse?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [0, 3.6] },
+                  shapes: ['ABC'],
+                  arcs: [
+                    ['B', 'A', 'C', '90'],
+                    ['C', 'B', 'A', 'c'],
+                    ['A', 'C', 'B', 'b'],
+                  ],
+                  names: 'ABC',
+                  high: 140,
+                },
+              ],
+              options: ['AB', 'AC', 'BC'],
+              a: 2,
+              why: ['AB touches the right angle.', 'AC touches the right angle.', ''],
+              hint: 'Which side does not touch the right angle?',
+              ok: 'It is opposite the right angle at A.',
+            },
+            {
+              q: 'The right angle is at A, and AB is drawn. Where does the arc of the hypotenuse start?',
+              options: ['At A', 'In the middle of AB', 'At B', 'At C'],
+              a: 2,
+              why: [
+                'The hypotenuse does not touch A.',
+                'No side starts there.',
+                '',
+                'You do not know C yet.',
+              ],
+              hint: 'The hypotenuse goes from B to C.',
+              ok: 'Always at the other end of the side.',
+            },
+            {
+              q: 'A side is 6 cm and the hypotenuse is 5 cm. What happens?',
+              options: [
+                'You get a small triangle',
+                'The arc does not reach the line',
+                'You get an isosceles triangle',
+              ],
+              a: 1,
+              why: [
+                'Which side must be the longest one?',
+                '',
+                'Which side must be the longest one?',
+              ],
+              hint: 'The hypotenuse is always the longest side.',
+              ok: 'There is no such triangle.',
+            },
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [0, 2.66] },
+                  shapes: ['ABC'],
+                  arcs: [
+                    ['B', 'A', 'C', '90'],
+                    ['C', 'B', 'A', '28°'],
+                    ['A', 'C', 'B', 'x'],
+                  ],
+                  high: 140,
+                },
+              ],
+              parts: [62, '°'],
+              why: [
+                [[152], 'Take away the right angle too.'],
+                [[72], '90 − 28 = 62.'],
+                [[28], 'They are equal only when both are 45°.'],
+              ],
+              hint: '90 − 28.',
+              ok: '28 + 62 = 90.',
+            },
+            {
+              q: 'You stand at P and want to go to a straight road. Which way is the shortest?',
+              options: [
+                'The one to the nearest house',
+                'The one that makes 45° with the road',
+                'All are equal',
+                'The one that makes 90° with the road',
+              ],
+              a: 3,
+              why: [
+                'It depends on where the house is.',
+                'It is longer than the way straight to the road.',
+                'Try two of them with a ruler.',
+                '',
+              ],
+              hint: 'Draw some ways from P and measure them.',
+              ok: 'The perpendicular from P.',
+            },
+            {
+              q: 'For a right angle at P on a line, an arc of 3.5 cm from P cuts the line at A and B. How long is AB?',
+              parts: [7, ' cm'],
+              why: [
+                [[3.5], 'That is only from P to A.'],
+                [[1.75], 'P is in the middle: 3.5 cm on each side.'],
+              ],
+              hint: 'PA = PB = 3.5 cm.',
+              ok: 'Then equal arcs from A and B give the right angle at P.',
+            },
+            {
+              q: 'A right-angled triangle has sides of 6 cm and 8 cm and a hypotenuse of 10 cm. Work out its perimeter and its area.',
+              parts: ['Perimeter: ', 24, ' cm\nArea: ', 24, ' cm²'],
+              why: [
+                [[24, 48], 'A triangle is half of the rectangle.'],
+                [[14, 24], 'Add the hypotenuse too.'],
+                [[24, 40], 'Use the two sides at the right angle: 6 and 8.'],
+              ],
+              hint: '6 + 8 + 10. Then 6 × 8 ÷ 2.',
+              ok: 'For the area you need the two sides at the right angle.',
+            },
+            {
+              q: 'A ladder of 5 m stands against a wall. You draw it with 1 cm for 1 m. Which side of the triangle is 5 cm?',
+              options: ['The side on the ground', 'The hypotenuse', 'The side on the wall'],
+              a: 1,
+              why: [
+                'The ground and the wall make the right angle.',
+                '',
+                'The ground and the wall make the right angle.',
+              ],
+              hint: 'Where is the right angle?',
+              ok: 'The ladder is opposite the right angle.',
+            },
+            {
+              q: 'The two sides at the right angle are equal. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [4, 0], C: [0, 4] },
+                  shapes: ['ABC'],
+                  arcs: [
+                    ['B', 'A', 'C', '90'],
+                    ['C', 'B', 'A', 'x'],
+                  ],
+                  same: [
+                    ['A', 'B'],
+                    ['A', 'C'],
+                  ],
+                  high: 140,
+                },
+              ],
+              parts: [45, '°'],
+              why: [
+                [[90], 'That is for both angles together.'],
+                [[60], 'That is for three equal sides.'],
+              ],
+              hint: '90 ÷ 2.',
+              ok: 'Two equal sides, two equal angles.',
+            },
+            {
+              q: 'Two students draw a right-angled triangle with a side of 4 cm and a hypotenuse of 7 cm. What is true?',
+              options: [
+                'Both triangles are the same size',
+                'One can be larger',
+                'The angles can be different',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The arc meets the line at one place only.',
+                'The arc meets the line at one place only.',
+              ],
+              hint: 'Where can the arc meet the line?',
+              ok: 'Side, hypotenuse and right angle give exactly one triangle. It can only be turned or mirrored.',
+            },
+          ],
+          end: 'You can construct a right-angled triangle.',
+          how: [
+            'For every question',
+            'Where is the right angle?',
+            'The hypotenuse is opposite.',
+            'Its arc starts at the other end.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Builds.pictures,
+            steps: [
+              Builds.armsStep(
+                {
+                  id: 'arms',
+                  tab: 'Open',
+                  how: [
+                    'What to look for',
+                    'C must be on the dashed line.',
+                    'C must be on the red arc.',
+                    'The hypotenuse is longer than AB.',
+                  ],
+                },
+                DATA.arms,
+              ),
+              Angles.buildStep(
+                {
+                  id: 'build',
+                  tab: 'Draw',
+                  how: [
+                    'What to look for',
+                    'First the side, then the right angle.',
+                    'The arc comes from the other end.',
+                    'Equal arcs make a perpendicular.',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'The hypotenuse is the longest side.',
+                  'The two small angles make 90°.',
+                  'Draw the right angle exactly.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

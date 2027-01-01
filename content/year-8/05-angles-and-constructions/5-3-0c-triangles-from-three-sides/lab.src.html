@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Triangles from three sides lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Triangles from three sides<small>Level 8, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles builds -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Do the arcs meet?',
+          intro:
+            'With three sides you draw one of them, and then two arcs. The third corner is where the arcs meet.',
+          words: [
+            ['First', 'draw one side'],
+            ['An arc', 'all points with the same distance'],
+            ['The crossing', 'the third corner'],
+            ['No triangle', 'the two shorter sides together are too short'],
+          ],
+          arms: [
+            {
+              q: 'AB is 8 cm and AC is 5 cm. Open the compasses at B until the arcs meet.',
+              ab: 8,
+              ac: 5,
+              start: 1,
+              ok: 'With 3 cm they only touch, on AB: 3 + 5 = 8. It must be more than 3 cm.',
+            },
+            {
+              q: 'AB is 7 cm and AC is 3 cm. Now the compasses are open too wide.',
+              ab: 7,
+              ac: 3,
+              start: 12,
+              ok: 'It must be less than 10 cm, because 7 + 3 = 10.',
+            },
+            {
+              q: 'AB is 6 cm and AC is 6 cm. Make BC so that a triangle is possible.',
+              ab: 6,
+              ac: 6,
+              start: 13,
+              ok: 'Everything between 0 and 12 cm works here. With 6 cm all three sides are equal.',
+            },
+          ],
+          build: [
+            {
+              q: 'Draw a triangle with AB = 7 cm, AC = 5 cm and BC = 4 cm.',
+              fig: { p: { A: [0, 0], B: [7, 0], C: [4.14, 2.8] }, high: 160 },
+              moves: [
+                {
+                  tiles: [
+                    ['Draw the side AB with the ruler', ''],
+                    [
+                      'Draw two sides and measure the gap',
+                      'Nobody knows the angle between them yet.',
+                    ],
+                    ['Begin with the arcs', 'The arcs need A and B first.'],
+                  ],
+                  add: { lines: [['A', 'B']], names: 'AB', dots: 'AB' },
+                },
+                {
+                  tiles: [
+                    ['Compasses to 5 cm, arc from B', '5 cm is AC. This arc starts at A.'],
+                    ['Compasses to 5 cm, arc from A', ''],
+                    ['Draw 5 cm up from A', 'You do not know the direction of AC.'],
+                  ],
+                  add: { sweeps: [['A', 5, 12, 56]] },
+                },
+                {
+                  tiles: [
+                    ['Compasses to 4 cm, arc from B', ''],
+                    ['Compasses to 5 cm, arc from B', 'BC is 4 cm long.'],
+                    ['Compasses to 4 cm, arc from A', '4 cm is BC. This arc starts at B.'],
+                  ],
+                  add: { sweeps: [['B', 4, 113.6, 157.6]], dots: 'C', names: 'C' },
+                },
+                {
+                  tiles: [
+                    ['Join A and B again', 'They are joined already.'],
+                    ['Join the crossing with A and B', ''],
+                  ],
+                  add: {
+                    lines: [
+                      ['A', 'C', 'new'],
+                      ['B', 'C', 'new'],
+                    ],
+                    sides: [
+                      ['A', 'B', '7 cm'],
+                      ['A', 'C', '5 cm'],
+                      ['B', 'C', '4 cm'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'C is 5 cm from A and 4 cm from B. Only this triangle fits.',
+            },
+          ],
+          work: [
+            {
+              q: 'Two sides of a triangle are 5 cm and 9 cm. What can the third side be?',
+              parts: ['More than ', 4, ' cm\nLess than ', 14, ' cm'],
+              why: [
+                [[5, 9], 'It can be shorter than 5 cm, and longer than 9 cm.'],
+                [[14, 4], 'It is the other way round.'],
+                [[0, 14], 'With 1 cm the sides of 5 and 9 cm do not close.'],
+              ],
+              hint: '9 − 5, and 9 + 5.',
+              ok: 'With exactly 4 cm or 14 cm you get a straight line.',
+            },
+            {
+              q: 'A triangle has a perimeter of 20 cm. Two sides are 6 cm each.',
+              parts: ['Third side: ', 8, ' cm\nThe two shorter sides together: ', 12, ' cm'],
+              why: [
+                [[14, 12], 'There are two sides of 6 cm.'],
+                [[8, 14], 'The two shorter ones are 6 cm and 6 cm.'],
+                [[8, 20], 'That is all three.'],
+              ],
+              hint: '20 − 6 − 6.',
+              ok: '12 is more than 8, so the triangle is possible.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Tap every set of lengths that makes a triangle.',
+              options: ['4, 5, 6', '2, 3, 6', '5, 5, 9', '3, 4, 7', '7, 8, 14'],
+              a: ['4, 5, 6', '5, 5, 9', '7, 8, 14'],
+              why: {
+                '2, 3, 6': '2 + 3 = 5 is less than 6.',
+                '3, 4, 7': '3 + 4 = 7: that is a straight line.',
+              },
+              hint: 'The two shorter ones together must be more than the longest.',
+              ok: '4 + 5 > 6, 5 + 5 > 9 and 7 + 8 > 14.',
+              cols: 3,
+            },
+            {
+              q: 'You want a triangle with sides of 9 cm, 6 cm and 5 cm. What do you do first?',
+              options: [
+                'Draw an arc of 6 cm',
+                'Measure an angle',
+                'Draw one side with the ruler',
+                'Draw all three sides',
+              ],
+              a: 2,
+              why: [
+                'The arc needs a point to start from.',
+                'You do not know any angle.',
+                '',
+                'You do not know their directions yet.',
+              ],
+              hint: 'The arcs need two points.',
+              ok: 'It is easiest to begin with the longest side.',
+            },
+            {
+              q: 'AB = 8 cm, AC = 6 cm and BC = 5.5 cm. How wide are the compasses for the arc from B?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [8, 0], C: [4.36, 4.12] },
+                  lines: [['A', 'B']],
+                  sweeps: [
+                    ['A', 6, 25.4, 61.4],
+                    ['B', 5.5, 113.4, 149.4],
+                  ],
+                  dots: 'ABC',
+                  names: 'ABC',
+                  sides: [['A', 'B', '8 cm']],
+                  high: 150,
+                },
+              ],
+              options: ['6 cm', '5.5 cm', '8 cm', '2.5 cm'],
+              a: 1,
+              why: [
+                '6 cm is for the arc from A.',
+                '',
+                '8 cm is AB. It is drawn already.',
+                'There is no side of 2.5 cm.',
+              ],
+              hint: 'The arc from B shows where C can be.',
+              ok: 'BC = 5.5 cm.',
+            },
+            {
+              q: 'Two sides are 10 cm and 4 cm. What is the smallest whole number of cm for the third side?',
+              parts: [7, ' cm'],
+              why: [
+                [[6], 'With 6 cm it is a straight line: 6 + 4 = 10.'],
+                [[1], '1 + 4 is less than 10.'],
+                [[5], '5 + 4 is less than 10.'],
+              ],
+              hint: 'More than 10 − 4.',
+              ok: '7 + 4 = 11, and that is more than 10.',
+            },
+            {
+              q: 'Two sides are 10 cm and 4 cm. What is the largest whole number of cm for the third side?',
+              parts: [13, ' cm'],
+              why: [
+                [[14], 'With 14 cm it is a straight line: 10 + 4 = 14.'],
+                [[10], 'It can be the longest side.'],
+              ],
+              hint: 'Less than 10 + 4.',
+              ok: '13 is less than 14.',
+            },
+            {
+              q: 'The two arcs meet twice, above and below AB. Which crossing do you take?',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [6, 0], C: [3.35, 3], D: [3.35, -3] },
+                  lines: [
+                    ['A', 'B'],
+                    ['A', 'C'],
+                    ['B', 'C'],
+                    ['A', 'D', 'dash'],
+                    ['B', 'D', 'dash'],
+                  ],
+                  names: 'ABCD',
+                  high: 150,
+                },
+              ],
+              options: [
+                'Only the upper one',
+                'Only the lower one',
+                'Both, and join them',
+                'Either: both triangles are the same size',
+              ],
+              a: 3,
+              why: [
+                'The lower triangle is the mirror image.',
+                'The upper triangle is the mirror image.',
+                'Then you get a kite.',
+                '',
+              ],
+              hint: 'Turn the page round.',
+              ok: 'One is the mirror image of the other.',
+            },
+            {
+              q: 'You construct an equilateral triangle with AB = 5.2 cm. How wide are the compasses for both arcs?',
+              parts: [5.2, ' cm'],
+              why: [
+                [[2.6], 'All three sides are equal.'],
+                [[10.4], 'All three sides are equal.'],
+              ],
+              hint: 'How long are AC and BC?',
+              ok: 'The same width all the time.',
+            },
+            {
+              q: 'The perimeter of a triangle is 18 cm. Two sides are 5 cm and 7 cm. Find the third one.',
+              parts: [6, ' cm'],
+              why: [
+                [[12], 'That is 5 + 7.'],
+                [[30], 'Subtract, do not add.'],
+                [[11], 'Take both sides away.'],
+              ],
+              hint: '18 − 5 − 7.',
+              ok: '5 + 6 is more than 7, so it is possible.',
+            },
+            {
+              q: 'An isosceles triangle has sides of 3 cm and 8 cm. How long is the third side?',
+              parts: [8, ' cm'],
+              why: [
+                [[3], '3 + 3 = 6 is less than 8: no triangle.'],
+                [[11], 'Two sides must be equal.'],
+                [[5], 'Two sides must be equal.'],
+              ],
+              hint: 'It is 3 cm or 8 cm. Try both.',
+              ok: '3, 8 and 8 works. 3, 3 and 8 does not.',
+            },
+            {
+              q: 'What happens with 9 cm, 4 cm and 5 cm?',
+              options: [
+                'A triangle with a small angle',
+                'The arcs touch on AB: a straight line',
+                'The arcs do not meet at all',
+                'A right-angled triangle',
+              ],
+              a: 1,
+              why: [
+                'Compare 4 + 5 with 9.',
+                '',
+                'They are long enough to touch.',
+                'Compare 4 + 5 with 9.',
+              ],
+              hint: '4 + 5 = ?',
+              ok: '4 + 5 = 9, and not more.',
+            },
+          ],
+          end: 'You can construct a triangle from three sides.',
+          how: [
+            'For every question',
+            'Are the two shorter sides long enough?',
+            'Draw one side.',
+            'One arc from each end.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Builds.pictures,
+            steps: [
+              Builds.armsStep(
+                {
+                  id: 'arms',
+                  tab: 'Open',
+                  how: [
+                    'What to look for',
+                    'Blue arc: where C can be for A.',
+                    'Red arc: where C can be for B.',
+                    'C is on both arcs.',
+                  ],
+                },
+                DATA.arms,
+              ),
+              Angles.buildStep(
+                {
+                  id: 'build',
+                  tab: 'Draw',
+                  how: [
+                    'Four steps',
+                    'One side with the ruler.',
+                    'An arc from each end.',
+                    'Join the crossing with both ends.',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Third side: less than the sum.',
+                  'Third side: more than the difference.',
+                  'Check before you draw.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

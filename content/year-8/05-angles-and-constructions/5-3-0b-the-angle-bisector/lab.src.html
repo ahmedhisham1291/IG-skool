@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The angle bisector lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The angle bisector<small>Level 8, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers angles builds -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Two equal angles',
+          intro:
+            'The bisector of an angle cuts it in two equal angles. Each of its points is equally far from both arms.',
+          words: [
+            ['Angle bisector', 'two equal angles'],
+            ['Arms', 'the two sides of an angle'],
+            ['Vertex', 'the corner where the arms meet'],
+            ['First arc', 'from the vertex, through both arms'],
+          ],
+          equal: [
+            {
+              q: 'Move P. Find three points that are equally far from both arms.',
+              size: [6, 6],
+              o: [0, 0],
+              arms: [
+                [1, 0],
+                [0, 1],
+              ],
+              from: [4, 1],
+              need: 3,
+              ends: [
+                [0, 0],
+                [6, 6],
+              ],
+              ok: 'They lie on one line from the corner. It makes 45° with each arm.',
+            },
+            {
+              q: 'Now the angle is smaller. Find three points again.',
+              size: [8, 6],
+              o: [0, 0],
+              arms: [
+                [1, 0],
+                [3, 4],
+              ],
+              from: [3, 3],
+              need: 3,
+              ends: [
+                [0, 0],
+                [8, 4],
+              ],
+              ok: 'One line again, through the corner: the bisector of this angle.',
+            },
+          ],
+          build: [
+            {
+              q: 'Draw the bisector of angle ABC.',
+              fig: {
+                p: {
+                  B: [0, 0],
+                  D: [3, 0],
+                  E: [1.03, 2.82],
+                  F: [4.03, 2.82],
+                  A: [1.71, 4.7],
+                  C: [5.4, 0],
+                  H: [4.91, 3.44],
+                },
+                lines: [
+                  ['B', 'A'],
+                  ['B', 'C'],
+                ],
+                names: 'ABC',
+                high: 170,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['An arc from B that cuts both arms', ''],
+                    [
+                      'Arcs from A and C',
+                      'A and C are only names. They need not be equally far from B.',
+                    ],
+                    ['Measure the angle with a protractor', 'That is measuring, not constructing.'],
+                  ],
+                  add: { sweeps: [['B', 3, -6, 76]], dots: 'DE' },
+                },
+                {
+                  tiles: [
+                    ['Arcs from B again', 'They must come from the two points on the arms.'],
+                    ['Arcs with the same width from the two points on the arms', ''],
+                    [
+                      'Arcs with two different widths from these points',
+                      'Then the crossing is nearer to one arm.',
+                    ],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['D', 3, 58, 82],
+                      ['E', 3, -12, 12],
+                    ],
+                    dots: 'F',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join the two points on the arms', 'That line does not go through B.'],
+                    ['Draw a line from B through the crossing', ''],
+                  ],
+                  add: {
+                    lines: [['B', 'H', 'new']],
+                    arcs: [
+                      ['C', 'B', 'H', '35°'],
+                      ['H', 'B', 'A', '35°'],
+                    ],
+                  },
+                },
+              ],
+              ok: '70° ÷ 2 = 35°: two equal angles.',
+            },
+          ],
+          work: [
+            {
+              q: 'Angle ABC is 76°. BD is its bisector.',
+              pic: [
+                'fig',
+                {
+                  p: { B: [0, 0], C: [5, 0], D: [3.94, 3.08], A: [1.21, 4.85] },
+                  lines: [
+                    ['B', 'C'],
+                    ['B', 'D', 'new'],
+                    ['B', 'A'],
+                  ],
+                  names: 'ABCD',
+                  arcs: [],
+                  high: 150,
+                },
+              ],
+              parts: ['Angle ABD = ', 38, '°'],
+              why: [
+                [[76], 'That is the whole angle.'],
+                [[152], 'Half, not double.'],
+                [[104], 'Divide by 2, do not subtract from 180°.'],
+              ],
+              hint: '76 ÷ 2.',
+              ok: '38 + 38 = 76.',
+            },
+            {
+              q: 'You bisect an angle of 104°. Then you bisect one of the halves.',
+              parts: ['First: ', 52, '°\nThen: ', 26, '°'],
+              why: [
+                [[52, 52], 'Divide by 2 once more.'],
+                [[26, 13], 'First 104 ÷ 2.'],
+              ],
+              hint: '104 ÷ 2, then ÷ 2 again.',
+              ok: 'Two bisectors make a quarter of the angle.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The bisector cuts an angle of 134°. How large is each part?',
+              parts: [67, '°'],
+              why: [
+                [[46], 'Divide by 2, do not subtract from 180°.'],
+                [[62], 'Half of 130 is 65, and half of 4 is 2.'],
+              ],
+              hint: '134 ÷ 2.',
+              ok: '67 + 67 = 134.',
+            },
+            {
+              q: 'BD is the bisector of angle ABC. How large is angle ABC?',
+              pic: [
+                'fig',
+                {
+                  p: { B: [0, 0], C: [5, 0], D: [4.37, 2.42], A: [2.65, 4.24] },
+                  lines: [
+                    ['B', 'C'],
+                    ['B', 'D', 'new'],
+                    ['B', 'A'],
+                  ],
+                  names: 'ABCD',
+                  arcs: [['C', 'B', 'D', '29°']],
+                  high: 150,
+                },
+              ],
+              parts: [58, '°'],
+              why: [
+                [[29], 'That is one half.'],
+                [[14.5], '29° is already a half.'],
+              ],
+              hint: '2 × 29.',
+              ok: 'The whole angle is twice as large.',
+            },
+            {
+              q: 'What is the first step for the bisector of an angle?',
+              options: [
+                'Two arcs from the vertex with different widths',
+                'Join the ends of the arms',
+                'An arc from the vertex that cuts both arms',
+                'Measure the angle',
+              ],
+              a: 2,
+              why: [
+                'Then the two points are not equally far from the vertex.',
+                'The ends are not equally far from the vertex.',
+                '',
+                'A construction needs no measuring.',
+              ],
+              hint: 'You need two points that are equally far from the vertex.',
+              ok: 'It makes one point on each arm.',
+            },
+            {
+              q: 'The last two arcs have different widths. What happens?',
+              options: [
+                'Nothing, it is still the bisector',
+                'The line is nearer to one arm',
+                'The arcs never meet',
+              ],
+              a: 1,
+              why: [
+                'Then the crossing is not equally far from the two points.',
+                '',
+                'They can meet, but at the wrong place.',
+              ],
+              hint: 'Is the crossing equally far from both points?',
+              ok: 'Use the same width for both arcs.',
+            },
+            {
+              q: 'You construct an angle of 90° and bisect it. Which angle do you get?',
+              parts: [45, '°'],
+              why: [
+                [[180], 'Half, not double.'],
+                [[30], 'Divide by 2, not by 3.'],
+              ],
+              hint: '90 ÷ 2.',
+              ok: 'A way to draw 45° with compasses only.',
+            },
+            {
+              q: 'A straight line is an angle of 180°. You bisect it at a point P. How large is each angle?',
+              parts: [90, '°'],
+              why: [
+                [[180], 'That is the whole angle.'],
+                [[45], 'Divide by 2 only once.'],
+              ],
+              hint: '180 ÷ 2.',
+              ok: 'So this is a way to draw a right angle at a point of a line.',
+            },
+            {
+              q: 'P lies on the bisector of an angle. It is 5 cm away from one arm. How far is it from the other arm?',
+              parts: [5, ' cm'],
+              why: [
+                [[10], 'Equally far from both arms.'],
+                [[2.5], 'Equally far from both arms.'],
+              ],
+              hint: 'What is special about the points of the bisector?',
+              ok: 'Every point of the bisector is equally far from both arms.',
+            },
+            {
+              q: 'BDFE comes from the arcs: BD = BE and DF = EF. What is its name?',
+              pic: [
+                'fig',
+                {
+                  p: { B: [0, 0], D: [4, 0], E: [1.75, 3.6], F: [4.75, 2.97] },
+                  lines: [
+                    ['B', 'D'],
+                    ['D', 'F'],
+                    ['F', 'E'],
+                    ['E', 'B'],
+                    ['B', 'F', 'dash'],
+                  ],
+                  names: 'BDEF',
+                  same: [
+                    ['B', 'D'],
+                    ['B', 'E'],
+                  ],
+                  high: 150,
+                },
+              ],
+              options: ['Rectangle', 'Trapezium', 'Parallelogram that is no rhombus', 'Kite'],
+              a: 3,
+              why: [
+                'It has no right angles.',
+                'No sides are parallel here.',
+                'Opposite sides are not equal here.',
+                '',
+              ],
+              hint: 'Two pairs of equal sides that stand next to each other.',
+              ok: 'BF is its line of symmetry, so it halves the angle at B.',
+            },
+            {
+              q: 'BD is the bisector of angle ABC. The other half is 2*x* + 10 degrees. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { B: [0, 0], C: [5, 0], D: [3.72, 3.35], A: [0.52, 4.97] },
+                  lines: [
+                    ['B', 'C'],
+                    ['B', 'D', 'new'],
+                    ['B', 'A'],
+                  ],
+                  names: 'ABCD',
+                  arcs: [['C', 'B', 'D', '42°']],
+                  high: 150,
+                },
+              ],
+              parts: ['2*x* + 10 = ', 42, '\n*x* = ', 16],
+              why: [
+                [[84, 37], '42° is one half. The other half is equal.'],
+                [[42, 32], 'Now divide by 2.'],
+                [[42, 26], 'Take 10 away first.'],
+              ],
+              hint: 'Both halves are 42°.',
+              ok: '2 × 16 + 10 = 42.',
+            },
+            {
+              q: 'You have an angle of 60°. How many times must you bisect to get 15°?',
+              parts: [2, ' times'],
+              why: [
+                [[4], '60 ÷ 15 = 4, but each time you divide by 2.'],
+                [[3], '60, 30, 15: count the steps.'],
+                [[1], 'After one step it is 30°.'],
+              ],
+              hint: '60 → 30 → ?',
+              ok: '60 ÷ 2 ÷ 2 = 15.',
+            },
+          ],
+          end: 'You can construct an angle bisector.',
+          how: [
+            'For every question',
+            'Arc from the vertex.',
+            'Equal arcs from both arms.',
+            'Join the vertex with the crossing.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Builds.pictures,
+            steps: [
+              Builds.equalStep(
+                {
+                  id: 'equal',
+                  tab: 'Find',
+                  how: [
+                    'What to look for',
+                    'How far is P from each arm?',
+                    'Keep a point when both are equal.',
+                    'Where do these points lie?',
+                  ],
+                },
+                DATA.equal,
+              ),
+              Angles.buildStep(
+                {
+                  id: 'build',
+                  tab: 'Draw',
+                  how: [
+                    'Three steps',
+                    'One arc from the vertex.',
+                    'Two equal arcs from the arms.',
+                    'A line from the vertex through the crossing.',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Each part is half of the angle.',
+                  'The whole is 2 × one part.',
+                  'Leave your arcs on the page.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
