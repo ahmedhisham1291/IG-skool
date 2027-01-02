@@ -3600,7 +3600,8 @@ CREATE OR REPLACE FUNCTION "public"."kid_outline"("p_kid" "uuid") RETURNS "jsonb
       from public.lesson_recap_covers c),
     'free_lessons', (
       select coalesce(jsonb_agg(l.id order by l.id), '[]') from public.lessons l where l.is_free),
-    'free_period', (select s.value from public.app_settings s where s.key = 'free_period')
+    'free_period', (select s.value from public.app_settings s where s.key = 'free_period'),
+    'school_year', (select p.school_year from public.profiles p where p.id = p_kid)
   )
 $$;
 
@@ -3608,7 +3609,7 @@ $$;
 ALTER FUNCTION "public"."kid_outline"("p_kid" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons and the free_period setting. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157).';
+COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons, the free_period setting and the school year of the kid. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157, 0203).';
 
 
 
