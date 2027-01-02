@@ -4,16 +4,16 @@ import { create } from 'zustand';
 import { keptKeys } from '@/lib/keptKeys';
 import { logger } from '@/lib/logger';
 import { secureStorage } from '@/lib/secureStorage';
-import { NOTHING_SEEN, afterTour, readSeen, withSeen, type SeenFile } from '../model/seen';
+import { NOTHING_SEEN, readSeen, withSeen, type SeenFile } from '../model/seen';
 import type { TourId } from '../model/tours';
 
 interface SeenStore {
   /** Null until read; when it cannot be read no tour shows, so none comes back at every start. */
   file: SeenFile | null;
-  /** Skipped without the checkbox, as `<user>:<tour>`: back when the app is opened again. */
+  /** Ended without the checkbox, as `<user>:<tour>`: back when the app is opened again (docs/adr/0201). */
   aside: ReadonlySet<string>;
   load: () => Promise<void>;
-  end: (userId: string, tour: TourId, end: { finished: boolean; never: boolean }) => void;
+  end: (userId: string, tour: TourId, never: boolean) => void;
   replay: (userId: string) => void;
 }
 
@@ -35,10 +35,11 @@ export const useSeenStore = create<SeenStore>((set, get) => ({
       logger.error('tours.unread');
     }
   },
-  end: (userId, tour, end) => {
-    const file = get().file ?? {};
-    const next = withSeen(file, userId, afterTour(file[userId] ?? NOTHING_SEEN, tour, end));
-    set({ file: next, aside: new Set([...get().aside, `${userId}:${tour}`]) });
+  end: (userId, tour, never) => {
+    set({ aside: new Set([...get().aside, `${userId}:${tour}`]) });
+    if (!never) return;
+    const next = withSeen(get().file ?? {}, userId, { never });
+    set({ file: next });
     save(next);
   },
   replay: (userId) => {
@@ -55,5 +56,5 @@ export function useTourDue(userId: string | null, tour: TourId | undefined): boo
   useEffect(() => void load(), [load]);
   if (!file || !userId || !tour) return false;
   const seen = file[userId] ?? NOTHING_SEEN;
-  return !seen.never && !seen.done.includes(tour) && !aside.has(`${userId}:${tour}`);
+  return !seen.never && !aside.has(`${userId}:${tour}`);
 }

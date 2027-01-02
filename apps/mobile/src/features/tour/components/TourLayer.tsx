@@ -21,7 +21,8 @@ const CARD_GUESS = 280;
 
 export interface TourLayerProps {
   steps: readonly TourStep[];
-  onEnd: (end: { finished: boolean; never: boolean }) => void;
+  /** `never`: the checkbox was ticked. */
+  onEnd: (never: boolean) => void;
   /** The step to begin with (gallery). */
   start?: number;
 }
@@ -78,9 +79,8 @@ export function TourLayer({ steps, onEnd, start = 0 }: TourLayerProps) {
     if (step) AccessibilityInfo.announceForAccessibility(`${step.title}. ${step.body}`);
   }, [step]);
 
-  const back = () => (index > 0 ? setIndex(index - 1) : onEnd({ finished: false, never }));
-  const next = () =>
-    index < steps.length - 1 ? setIndex(index + 1) : onEnd({ finished: true, never });
+  const back = () => (index > 0 ? setIndex(index - 1) : onEnd(never));
+  const next = () => (index < steps.length - 1 ? setIndex(index + 1) : onEnd(never));
   const onBackKey = useRef(back);
   useEffect(() => {
     onBackKey.current = back;
@@ -126,7 +126,7 @@ export function TourLayer({ steps, onEnd, start = 0 }: TourLayerProps) {
             onNever={() => setNever(!never)}
             onBack={back}
             onNext={next}
-            onSkip={() => onEnd({ finished: false, never })}
+            onSkip={() => onEnd(never)}
           />
         </View>
       ) : null}

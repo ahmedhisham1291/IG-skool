@@ -697,6 +697,10 @@ Approved by the owner on 1 January 2027 ("we need to start on level 9 questions 
 
 Approved by the owner on 1 January 2027, after W551: every slot of the 26 training exams gets a third question that no lesson quiz holds. Done when: every slot has one, no old question has changed, each answer has been read, the pictures have been looked at, a test holds the exams to it, and CI is green (docs/adr/0191).
 
+## W570 The tour shows until the checkbox is ticked
+
+Asked by the owner on 2 January 2027. Done when: a tour comes back at each opening of the app, also after its last step, until the checkbox is ticked, and CI is green. ADR 0201.
+
 ## W560 Pictures for the shape questions of the other Level 8 chapters
 
 Approved as W557. 37 questions of Chapters 1, 2, 4, 9 and 11: number pyramids, rectangles and angles with letters, number lines, a matchstick pattern, straight lines and real-life graphs. The other chapters have no question about a shape without a picture, or only ones where it would be the answer. Three questions that compare two graphs stay without one: the names of the lines would lie on each other. Done when: as in W556.

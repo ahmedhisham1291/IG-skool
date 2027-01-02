@@ -4,12 +4,10 @@ import { z } from 'zod';
 const seenSchema = z.object({
   /** "Don't show this again": no tour at all. */
   never: z.boolean(),
-  /** The tours followed to their end. */
-  done: z.array(z.string().max(40)).max(20),
 });
 export type Seen = z.infer<typeof seenSchema>;
 
-export const NOTHING_SEEN: Seen = { never: false, done: [] };
+export const NOTHING_SEEN: Seen = { never: false };
 /** A phone keeps this many people: a family and more. */
 export const SEEN_PEOPLE_MAX = 20;
 
@@ -31,12 +29,4 @@ export function readSeen(text: string | null): SeenFile {
 export function withSeen(file: SeenFile, userId: string, seen: Seen): SeenFile {
   const others = Object.entries(file).filter(([id]) => id !== userId);
   return Object.fromEntries([...others, [userId, seen] as const].slice(-SEEN_PEOPLE_MAX));
-}
-
-/** After a tour: followed to its end it is done, and the checkbox ends them all. */
-export function afterTour(seen: Seen, tour: string, end: { finished: boolean; never: boolean }) {
-  return {
-    never: seen.never || end.never,
-    done: end.finished && !seen.done.includes(tour) ? [...seen.done, tour] : seen.done,
-  };
 }
