@@ -67,9 +67,12 @@ export function completionSteps(
   };
 }
 
-/** A lesson's parts in the owner's order (docs/adr/0112); a chapter's exam is not one of them. */
+/**
+ * A lesson's parts in the owner's order, the lab before the quiz (docs/adr/0198); a chapter's exam
+ * is not one of them.
+ */
 export type LessonTab = 'notes' | 'mistakes' | 'quiz' | 'lab' | 'files';
-export const LESSON_TABS: readonly LessonTab[] = ['notes', 'mistakes', 'quiz', 'lab', 'files'];
+export const LESSON_TABS: readonly LessonTab[] = ['notes', 'mistakes', 'lab', 'quiz', 'files'];
 
 /** The tabs a lesson shows: each only when it has something to show, and Notes always. */
 export function lessonTabs(

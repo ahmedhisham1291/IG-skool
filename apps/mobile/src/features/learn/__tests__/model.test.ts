@@ -296,8 +296,8 @@ describe('completion and tabs (docs/adr/0112)', () => {
     expect(lessonTabs(sampleLesson, { lab: true, files: true })).toEqual([
       'notes',
       'mistakes',
-      'quiz',
       'lab',
+      'quiz',
       'files',
     ]);
     expect(lessonTabs({ ...sampleLesson, mistakes: [] }, { lab: false, files: false })).toEqual([

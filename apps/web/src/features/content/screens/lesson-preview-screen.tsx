@@ -17,7 +17,7 @@ import type { LessonDetail } from '../model/types';
 import { hiddenNote } from '../model/visibility';
 
 const t = strings.content.preview;
-const TABS = ['notes', 'quiz', 'lab', 'files'] as const;
+const TABS = ['notes', 'lab', 'quiz', 'files'] as const;
 type Tab = (typeof TABS)[number];
 
 /**

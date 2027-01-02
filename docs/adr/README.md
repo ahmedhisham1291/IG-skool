@@ -185,3 +185,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0195](0195-mistakes-by-chapter.md) | Master My Mistakes opens with what it is and a list of chapters; the parent sees the same list |
 | [0196](0196-first-time-tour.md) | The first time, a tour in steps lights up the real buttons of the kid's and the parent's pages |
 | [0197](0197-files-tab-with-files-only.md) | A lesson shows the Files tab only when it has a file or a link |
+| [0198](0198-lab-before-quiz.md) | In a lesson the Lab tab stands before the Quiz tab |
