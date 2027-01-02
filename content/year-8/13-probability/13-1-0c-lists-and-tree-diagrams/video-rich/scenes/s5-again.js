@@ -107,7 +107,7 @@
             },
           }).replace(/^/, t < tDiv ? '<g display="none">' : '<g>') + '</g>';
         const X = 1130;
-        s += ink(t, t33, X, 300, '3 × 3 = 9 outcomes', J(68));
+        s += ink(t, t33, X, 300, '3 × 3 = 9 outcomes', { ...J(68), ans: S.said('is nine', t33) });
         s += ink(t, tQ, X, 440, 'P(lemon at least once)', J(64, W.SKY_D));
         s += ink(t, tMean, X, 520, 'one time, or two times', { size: 48 });
         s += eq(t, t5, X, 670, ['=', ['5', '9']], { size: 104, fill: t > t59 ? W.GREEN_D : W.INK });
@@ -173,7 +173,10 @@
           },
         });
       const X = 1130;
-      s += ink(t, t43, X, 690, '4 × 3 = 12 outcomes', J(68, W.GREEN_D));
+      s += ink(t, t43, X, 690, '4 × 3 = 12 outcomes', {
+        ...J(68, W.GREEN_D),
+        ans: S.said('is twelve', t43),
+      });
       s += ink(t, tSame, X, 800, 'same kind of tree,', { size: 50 });
       s += ink(t, tSame + 1, X, 865, 'one branch fewer', { size: 50 });
       return s;
