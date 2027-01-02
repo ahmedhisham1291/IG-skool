@@ -42,4 +42,4 @@ as $$
 $$;
 
 comment on function public.kid_outline(uuid) is
-  'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons, the free_period setting and the kid's school year. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157, 0203).';
+  'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons, the free_period setting and the school year of the kid. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157, 0203).';
