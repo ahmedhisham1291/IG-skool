@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Chance experiments",
     "summary": "Compare relative frequency with probability as samples grow.",
-    "notes_md": "## Remember\n\n**Relative frequency** ${=}$ how often it happened ${\\div}$ number of trials. With many trials it comes close to the probability.\n\n## Key points\n\n- Expected number ${=}$ probability ${\\times}$ trials.\n- On a graph it jumps at first and then settles.\n- A flat line on the graph shows the theoretical probability.\n- Far away after many trials: perhaps not fair.\n- **Simulate** with random digits $0$ to $9$: three of them stand for a probability of $0.3$.\n\n## Example\n\n$200$ throws, $38$ sixes: ${38 \\div 200 = 0.19}$\n\nTheoretical: ${\\frac{1}{6} \\approx 0.17}$. They are close.\n\n## Watch out\n\nA few trials tell you little.\n",
+    "notes_md": "## Remember\n\n**Relative frequency** ${=}$ how often it happened ${\\div}$ number of trials. With many trials it comes close to the probability.\n\n## Key points\n\n- Expected number ${=}$ probability ${\\times}$ trials.\n- On a graph it jumps at first and then settles.\n- A flat line on the graph shows the theoretical probability.\n- Far away after many trials: perhaps not fair.\n- **Simulate** with random digits $0$ to $9$: three digits stand for $0.3$. Leave out digits that you do not need.\n\n## Example\n\n$200$ throws, $38$ sixes: ${38 \\div 200 = 0.19}$\n\nTheoretical: ${\\frac{1}{6} \\approx 0.17}$. They are close.\n\n## Watch out\n\nA few trials tell you little.\n",
     "skill": [],
     "mistakes": [
       {
@@ -548,7 +548,7 @@
         },
         {
           "id": "b",
-          "text_md": "Stop the simulation"
+          "text_md": "Count them as $3$ and $4$"
         },
         {
           "id": "c",

@@ -199,14 +199,14 @@ mc(1, [
     r`Look for a pair with no prime in common: $14 = 2 \times 7$, $33 = 3 \times 11$, $35 = 5 \times 7$, $15 = 3 \times 5$, $22 = 2 \times 11$.`,
   ],
   [
-    'Mariam says: "$25$ and $36$ are not prime, so their highest common factor is more than $1$." Is she right?',
+    'Mariam says: "$35$ and $48$ are not prime, so their highest common factor is more than $1$." Is she right?',
     [
       'No, they share no prime factor',
-      'Yes, it is $5$',
+      'Yes, it is $7$',
       'Yes, it is $6$',
       'No, two numbers never have a common factor',
     ],
-    r`Do not ask if the numbers are prime. Ask if they share a prime: $25 = 5^2$ and $36 = 2^2 \times 3^2$.`,
+    r`Do not ask if the numbers are prime. Ask if they share a prime: $35 = 5 \times 7$ and $48 = 2^4 \times 3$.`,
   ],
   [
     'The highest common factor of $20$ and $n$ is $1$. Which number can $n$ be?',
@@ -268,10 +268,10 @@ mc(1, [
     drawn([[1, 1]], 'heights are upright, the two other directions slant'),
   ],
   [
-    'This shape is drawn on isometric paper. In how many directions do its edges go?',
-    ['$3$', '$2$', '$4$', '$6$'],
-    'A cube has length, width and height. Every edge in the drawing goes along one of these, upright or slanting.',
-    drawn([[2, 1]], 'length, width and height'),
+    'This shape is drawn on isometric paper. Some edges are upright and the others slant. In how many different ways do they slant?',
+    ['$2$', '$1$', '$3$', '$4$'],
+    'Find two edges that are parallel in the drawing: they count as one way. The heights are upright, so look at the lengths and the widths.',
+    drawn([[2, 1]], 'lengths slant one way, widths the other'),
   ],
   [
     'This shape is drawn on isometric paper. Why are right angles of the cubes not drawn as right angles?',
@@ -290,13 +290,13 @@ lesson('10:10-1-0a');
 num(
   1,
   [
-    [84, 97, 'The mass of a calf goes from $84$ kg to $97$ kg.', 'kg'],
-    [530, 475, 'The water in a tank goes from $530$ litres to $475$ litres.', 'litres'],
-    [146, 172, 'The height of a plant goes from $146$ cm to $172$ cm.', 'cm'],
-    [920, 785, 'The mass of a bag of flour goes from $920$ g to $785$ g.', 'g'],
+    [84, 97, 'The mass of a calf goes up from $84$ kg to $97$ kg.', 'kg'],
+    [530, 475, 'The water in a tank goes down from $530$ litres to $475$ litres.', 'litres'],
+    [146, 172, 'The height of a plant goes up from $146$ cm to $172$ cm.', 'cm'],
+    [920, 785, 'The mass of a bag of flour goes down from $920$ g to $785$ g.', 'g'],
   ],
   (a, b, text, unit) => [
-    `${text}¶Work out the absolute change.`,
+    `${text}¶By how much does it ${b > a ? 'go up' : 'go down'}? Work out the absolute change.`,
     Math.abs(b - a),
     r`The absolute change is how much the amount goes up or down, in its own unit and not in percent. Subtract the smaller value from the larger one: $${Math.max(a, b)} - ${Math.min(a, b)}$.`,
     { units: [unit] },
@@ -363,7 +363,7 @@ ex(
     const span = (u, v, w) => ({ min: Math.min(u, v, w, 0) - 1, max: Math.max(u, v, w, 0) + 1 });
     return [
       r`The point $${name}(${x}, ${y})$ is rotated $270^\circ$ ${way} about the centre $(${a}, ${b})$.¶Write the coordinates of its image.`,
-      [`(${p}, ${q})`],
+      [`(${p}, ${q})`, `${p}, ${q}`],
       r`Three quarters of a turn ${way} ends in the same place as one quarter ${other}, because $360 - 270 = 90$. So turn $90^\circ$ ${other}.¶From the centre to $${name}$ is ${go(x - a, y - b)}. After the turn this is ${go(p - a, q - b)}. Count it from $(${a}, ${b})$.`,
       {},
       {
@@ -414,7 +414,7 @@ mc(1, [
       'Where it started',
       'A quarter turn from the start',
       'Half a turn from the start',
-      'It moved to another centre',
+      'Three quarters of a turn from the start',
     ],
     r`Both turns go the same way about the same point, so add the angles: $270 + 90 = 360$. Think of what a turn of this size does.`,
   ],
@@ -445,8 +445,8 @@ sums([
 mc(1, [
   [
     r`What is another name for standard form, such as $4.5 \times 10^6$?`,
-    ['Scientific notation', 'Ordinary numbers', 'Expanded form', 'Index notation'],
-    'Think of the people who need very large and very small numbers in their work, and of the key on a calculator.',
+    ['Scientific notation', 'Ordinary notation', 'Expanded form', 'Decimal notation'],
+    'Scientists write very large and very small numbers in this way, and the name comes from them.',
   ],
   [
     r`Which number is written in scientific notation?`,
@@ -456,17 +456,17 @@ mc(1, [
   [
     r`Adam writes $(2 \times 10^5) + (3 \times 10^4) = 5 \times 10^9$. What did he do wrong?`,
     [
-      'He added numbers with different powers, and added the powers too',
+      'He added the powers of $10$',
       'He must write $6$ and not $5$',
       r`The answer must be $5 \times 10^5$`,
-      'Nothing, it is right',
+      'Nothing is wrong',
     ],
     r`Write both as ordinary numbers: $200\,000 + 30\,000$. Compare the sum with his answer.`,
   ],
   [
     r`You want to add $6 \times 10^7$ and $2 \times 10^5$. What can you write for $2 \times 10^5$ first?`,
     [r`$0.02 \times 10^7$`, r`$0.2 \times 10^7$`, r`$200 \times 10^7$`, r`$2 \times 10^7$`],
-    r`Both numbers need the same power. From $10^5$ to $10^7$ the power is $100$ times as big, so the first number must be $100$ times as small.`,
+    r`Both numbers need the same power. $10^7$ is $100$ times as big as $10^5$, so the first number must be $100$ times as small.`,
   ],
 ]);
 
@@ -512,7 +512,7 @@ num(
     ['A camera costs', 1250, 40, 12],
   ],
   (text, a, up, down) => [
-    r`${text} $${a}$ dollars. The price goes up by $${up}\%$. Later the new price goes down by $${down}\%$.¶Work out the last price.`,
+    r`${text} $${a}$ dollars. The price goes up by $${up}\%$. Later the new price goes down by $${down}\%$.¶Work out the final price.`,
     R((a * (100 + up) * (100 - down)) / 10000),
     r`Use one multiplier for each change: $${R(1 + up / 100)}$ for the increase and $${R(1 - down / 100)}$ for the decrease.¶$${a} \times ${R(1 + up / 100)} = ${R((a * (100 + up)) / 100)}$. The decrease is a part of this new price, so multiply it by $${R(1 - down / 100)}$.`,
     { units: ['dollars', '$'] },
@@ -538,11 +538,11 @@ lesson('104:4-2-0a');
 mc(1, [
   [
     'You subtract one equation from the other so that one letter goes away. What is this method called?',
-    ['Elimination', 'Substitution', 'Expansion', 'Estimation'],
+    ['Elimination', 'Substitution', 'Expansion', 'Factorising'],
     'Think of what happens to the letter: you remove it. Substitution is different, because there you put an expression in its place.',
   ],
   [
-    '$5x + 3y = 31$ and $2x + 3y = 19$. What is the first step of elimination?',
+    '$5x + 3y = 29$ and $2x + 3y = 17$. What is the first step of elimination?',
     [
       'Subtract the equations, so $y$ goes away',
       'Add the equations, so $y$ goes away',
@@ -595,7 +595,7 @@ mc(1, [
     [
       'The sample is small and not random',
       'She asked too many people',
-      'Sport is not data',
+      'Her friends are too young',
       'She must ask only adults',
     ],
     'Look at who was asked and how many. Then ask if they are like the whole group that she talks about.',
@@ -670,7 +670,7 @@ mc(1, [
   ],
   [
     'A child gets older. How does the height change with the age?',
-    ['Neither of them', 'In direct proportion', 'In inverse proportion', 'It is halved each year'],
+    ['Neither of them', 'In direct proportion', 'In inverse proportion', 'Both, at different ages'],
     'Test it: is a child of $10$ twice as tall as a child of $5$? Growing together is not enough for a proportion.',
   ],
   [
@@ -703,7 +703,7 @@ mc(1, [
       'Leave them out and take the next digit',
       'Count them as $6$',
       'Count them as $1$',
-      'Stop the simulation',
+      'Count them as $3$ and $4$',
     ],
     'Each of the six numbers must stay equally likely. Ask which choice gives no number an extra chance.',
   ],

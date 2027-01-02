@@ -952,10 +952,10 @@
     },
     {
       "ref": "own-8-8-3-0b-k5-3",
-      "stem_md": "This shape is drawn on isometric paper. In how many directions do its edges go?",
+      "stem_md": "This shape is drawn on isometric paper. Some edges are upright and the others slant. In how many different ways do they slant?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A cube has length, width and height. Every edge in the drawing goes along one of these, upright or slanting.",
+      "solution_md": "Find two edges that are parallel in the drawing: they count as one way. The heights are upright, so look at the lengths and the widths.",
       "tags": ["level-1"],
       "type": "mcq",
       "figure": {
@@ -967,28 +967,28 @@
         }
       },
       "figure_check": {
-        "by_eye": "length, width and height"
+        "by_eye": "lengths slant one way, widths the other"
       },
       "options": [
         {
           "id": "a",
-          "text_md": "$3$"
-        },
-        {
-          "id": "b",
-          "text_md": "$2$"
-        },
-        {
-          "id": "c",
           "text_md": "$4$"
         },
         {
+          "id": "b",
+          "text_md": "$3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$"
+        },
+        {
           "id": "d",
-          "text_md": "$6$"
+          "text_md": "$2$"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       }
     },
     {
