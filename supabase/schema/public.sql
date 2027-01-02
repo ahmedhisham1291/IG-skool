@@ -4782,8 +4782,9 @@ CREATE OR REPLACE FUNCTION "public"."open_mistakes"("p_kid" "uuid") RETURNS TABL
     where public.section_exam_is_live(e.section_id)
       and (public.section_is_free(e.section_id) or public.content_open_for(p_kid))
   ), exam_latest as (
-    -- Every question of an exam handed in, also one left empty. Of an exam handed in late, or never,
-    -- only what was answered.
+    -- Every question of an exam the kid handed in, also one left empty. Of an exam handed in late, or
+    -- never, only what was answered: one closed from the saved answers (docs/adr/0204) is handed in as
+    -- of its very deadline.
     select distinct on (q.id)
       q.id as question_id, ql.lesson_id, a.id as attempt_id, aq.marks,
       coalesce(aa.answered_at, a.submitted_at) as answered_at, coalesce(aa.is_correct, false) as is_correct
@@ -4794,7 +4795,9 @@ CREATE OR REPLACE FUNCTION "public"."open_mistakes"("p_kid" "uuid") RETURNS TABL
     join public.question_lessons ql on ql.question_id = q.id
     left join public.attempt_answers aa on aa.attempt_id = a.id and aa.question_id = q.id
     where a.kid_id = p_kid
-      and (a.status = 'submitted' or (a.status = 'expired' and aa.question_id is not null))
+      and a.status <> 'in_progress'
+      and (aa.question_id is not null
+        or (a.status = 'submitted' and a.submitted_at is distinct from a.deadline_at))
     order by q.id, coalesce(aa.answered_at, a.submitted_at) desc, a.id
   ), latest as (
     select l.*, false as in_exam from quiz_latest l
@@ -4829,7 +4832,7 @@ $$;
 ALTER FUNCTION "public"."open_mistakes"("p_kid" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."open_mistakes"("p_kid" "uuid") IS 'The questions a kid did not solve in their last quiz or exam with them, or solved only after help, and has not put right in practice without help (docs/adr/0160, 0178, 0192). lesson_open: the kid may open the lesson. Service role only.';
+COMMENT ON FUNCTION "public"."open_mistakes"("p_kid" "uuid") IS 'The questions a kid did not solve in their last quiz or exam with them, or solved only after help, and has not put right in practice without help (docs/adr/0160, 0178, 0192, 0204). lesson_open: the kid may open the lesson. Service role only.';
 
 
 

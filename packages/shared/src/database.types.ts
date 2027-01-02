@@ -1594,6 +1594,40 @@ export type Database = {
           },
         ];
       };
+      exam_drafts: {
+        Row: {
+          answers: Json;
+          attempt_id: string;
+          saved_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answers: Json;
+          attempt_id: string;
+          saved_at: string;
+        };
+        Update: {
+          answers?: Json;
+          attempt_id?: string;
+          saved_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'exam_drafts_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: true;
+            referencedRelation: 'attempts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'exam_drafts_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_attempt_history';
+            referencedColumns: ['attempt_id'];
+          },
+        ];
+      };
       family_billing: {
         Row: {
           parent_id: string;
@@ -5201,6 +5235,10 @@ export type Database = {
       };
       save_email_code: {
         Args: { p_address: string; p_code_hash: string; p_expires_at: string };
+        Returns: boolean;
+      };
+      save_exam_draft: {
+        Args: { p_answers: Json; p_at: string; p_attempt: string };
         Returns: boolean;
       };
       save_lab_progress: {
