@@ -21,7 +21,7 @@
         tHT = S.said('Heads, tails', tBut),
         tTH = S.said('tails, heads', tBut),
         tFour = S.said('So there are four'),
-        tTwo = S.said('One of each is two'),
+        tTwo = S.said('One of each is two', tFour),
         tHalf = S.said('A half'),
         tHook = S.said('Count the paths');
       let s = Board.board(t, { label: 'A common mistake' });

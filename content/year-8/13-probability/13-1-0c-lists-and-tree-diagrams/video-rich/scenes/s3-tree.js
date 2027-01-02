@@ -25,7 +25,8 @@
           S.said('Heads, heads', tFol),
           S.said('Heads, tails', tFol),
           S.said('Tails, heads', tFol),
-          S.said('Tails, tails', tFol),
+          // from the end of the path before it: "Heads, tails. Tails, heads." also holds these words
+          S.said('Tails, tails', S.end('Tails, heads', tFol)),
         ],
         tFour = S.said('Four paths'),
         tFair = S.said('The coin is fair'),

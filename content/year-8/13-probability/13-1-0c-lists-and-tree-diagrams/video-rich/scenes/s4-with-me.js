@@ -21,7 +21,7 @@
         tMean = S.said('That means two'),
         hit = {
           HHT: S.said('Heads, heads, tails', tQ2),
-          HTH: S.said('Heads, tails, heads', tQ2),
+          HTH: S.said('Heads, tails, heads', S.end('Heads, heads, tails', tQ2)),
           THH: S.said('Tails, heads, heads', tQ2),
         },
         a2 = S.said('Three paths'),

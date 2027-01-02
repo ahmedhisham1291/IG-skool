@@ -11,12 +11,8 @@
     id: 's7',
     draw(t, S) {
       const tTeam = S.said('A team has'),
-        st = [
-          S.said('One,', tTeam),
-          S.said('four,', tTeam),
-          S.said('seven', tTeam),
-          S.said('eight', tTeam + 2),
-        ],
+        tOne = S.said('One,', tTeam),
+        st = [tOne, S.said('four,', tOne), S.said('seven', tTeam), S.said('eight', tTeam + 2)],
         tCoach = S.said('The coach takes'),
         tPut = S.said('and puts them'),
         qA = S.said('Part A'),
@@ -61,7 +57,7 @@
         d2 = S.said('So two', aD),
         d8 = S.said('Eight codes', aD);
       let s = Board.board(t, { label: 'Exam practice' });
-      const go = tR + 0.3;
+      const go = at[0][0] - 0.7;
       // the question: stickers, a shirt, a lock
       ['1', '4', '7', '8'].forEach((n, i) => {
         s += group(
@@ -73,7 +69,12 @@
           }),
         );
       });
-      s += group(vis(t, tPut, qD - 0.1), shirt(445, 640, 1.35, '4', '7'));
+      s += ink(t, tCoach, 445, 380, 'take 2, one after the other', {
+        size: 42,
+        anchor: 'middle',
+        out: go,
+      });
+      s += group(vis(t, tPut, qD - 0.1), shirt(445, 652, 1.32, '4', '7'));
       s += group(vis(t, qD, go), Club.lock(445, 830, 0.6, ['5', '6', '5']));
       s += group(
         vis(t, aD),
@@ -123,7 +124,8 @@
       s += ink(t, dAg, X + 80, 850, 'a digit can come again', { size: 42, fill: W.SKY_D, out: d2 });
       s += ink(t, d2, X + 80, 865, '2 × 2 × 2', J(66));
       s += ink(t, d8, X + 390, 865, '=  8 codes', J(66, W.GREEN_D));
-      s += HUD.pauseCard(t, tPause, 5, 450, 482);
+      // small, under the stickers: nothing of the question is hidden during the pause
+      s += `<g transform="translate(445 528) scale(0.64)">${HUD.pauseCard(t, tPause, 5, 0, 0)}</g>`;
       return s;
     },
   });

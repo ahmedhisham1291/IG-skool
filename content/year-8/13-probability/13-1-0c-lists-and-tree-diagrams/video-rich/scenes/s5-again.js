@@ -24,8 +24,9 @@
           ML: S.said('Mango, lemon', tMean),
           GL: S.said('Guava, lemon', tMean),
           LM: S.said('Lemon, mango', tMean),
-          LG: S.said('Lemon, guava', tMean),
-          LL: S.said('lemon, lemon', tMean),
+          // each from the end of the path before it: "Mango, lemon. Guava, lemon." also holds these words
+          LG: S.said('Lemon, guava', S.end('Lemon, mango', tMean)),
+          LL: S.said('lemon, lemon', S.said('And lemon', tMean)),
         },
         t5 = S.said('Five paths'),
         t59 = S.said('Five ninths'),
