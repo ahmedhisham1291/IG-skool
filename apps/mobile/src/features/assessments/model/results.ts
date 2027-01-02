@@ -45,3 +45,10 @@ export function filterReview(questions: ReviewQuestion[], filter: ReviewFilter):
 export function gradeShare(summary: ResultSummary): number {
   return summary.percent === null ? 0 : Math.min(1, Math.max(0, summary.percent / 100));
 }
+
+/** Below this a quiz earns no points either (docs/adr/0171): the lab is the better next step. */
+export const WEAK_QUIZ_PCT = 70;
+
+export function isWeakQuiz(attempt: { kind: string; percent: number | null }): boolean {
+  return attempt.kind === 'quiz' && attempt.percent !== null && attempt.percent < WEAK_QUIZ_PCT;
+}

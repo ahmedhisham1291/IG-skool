@@ -194,10 +194,23 @@ describe('LabPanelView', () => {
     await fireEvent.press(screen.getByRole('button', { name: words.open }));
     expect(onOpen).toHaveBeenCalled();
     await view.rerender(
-      <LabPanelView title="A lab" progress={{ done: 3, total: 6 }} onOpen={onOpen} />,
+      <LabPanelView
+        title="A lab"
+        progress={{ done: 3, total: 6, finished: false }}
+        onOpen={onOpen}
+      />,
     );
     expect(screen.getByText(words.progress(3, 6))).toBeTruthy();
     expect(screen.getByRole('button', { name: words.openAgain })).toBeTruthy();
+    await view.rerender(
+      <LabPanelView
+        title="A lab"
+        progress={{ done: 6, total: 6, finished: true }}
+        onOpen={onOpen}
+      />,
+    );
+    expect(screen.getByText(words.finished)).toBeTruthy();
+    expect(screen.getByRole('button', { name: words.playAgain })).toBeTruthy();
   });
 });
 

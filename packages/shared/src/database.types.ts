@@ -1777,6 +1777,101 @@ export type Database = {
           },
         ];
       };
+      lab_progress: {
+        Row: {
+          done: number;
+          finished_at: string | null;
+          kid_id: string;
+          lesson_id: string;
+          tasks: string | null;
+          total: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          done: number;
+          finished_at?: string | null;
+          kid_id: string;
+          lesson_id: string;
+          tasks?: string | null;
+          total: number;
+          updated_at?: string;
+        };
+        Update: {
+          done?: number;
+          finished_at?: string | null;
+          kid_id?: string;
+          lesson_id?: string;
+          tasks?: string | null;
+          total?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'lab_progress_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lab_progress_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'lab_progress_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'lab_progress_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'lab_progress_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'lab_progress_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lab_progress_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'lab_progress_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'lab_progress_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_state';
+            referencedColumns: ['lesson_id'];
+          },
+        ];
+      };
       lesson_placements: {
         Row: {
           created_at: string;
@@ -4680,6 +4775,17 @@ export type Database = {
         }[];
       };
       kid_has_access: { Args: { kid: string }; Returns: boolean };
+      kid_labs: {
+        Args: { p_kid: string };
+        Returns: {
+          done: number;
+          finished_at: string;
+          lab_slug: string;
+          lesson_id: string;
+          tasks: string;
+          total: number;
+        }[];
+      };
       kid_lesson_placements: {
         Args: { p_kid: string };
         Returns: {
@@ -5102,6 +5208,10 @@ export type Database = {
         Returns: undefined;
       };
       save_pack_questions: { Args: { p_pack: Json; p_refs: Json }; Returns: Json };
+      save_lab_progress: {
+        Args: { p_done: number; p_slug: string; p_tasks?: string; p_total: number };
+        Returns: undefined;
+      };
       save_question: {
         Args: {
           p_answer_key: Json;

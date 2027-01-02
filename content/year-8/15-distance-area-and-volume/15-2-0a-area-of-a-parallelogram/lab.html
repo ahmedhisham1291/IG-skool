@@ -652,10 +652,11 @@
           if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
           return bad.length === 0;
         }
-        function progress(done, total) {
+        /** tasks: which questions are finished, as '0110' (a plain lab); left out, only how many. */
+        function progress(done, total, tasks) {
           if (window.ReactNativeWebView) {
             window.ReactNativeWebView.postMessage(
-              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+              JSON.stringify({ type: 'lab-progress', done: done, total: total, tasks: tasks }),
             );
           }
         }

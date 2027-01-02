@@ -12,6 +12,8 @@ import { labNavigation, withLabPolicy } from '../model/page';
 export interface LabPageProps {
   html: string;
   title: string;
+  /** The questions finished before, as '0110'; the page must not get another value while open. */
+  tasks?: string | null;
   onProgress: (progress: LabProgress) => void;
   onLoaded: () => void;
   onFailed: () => void;
@@ -24,11 +26,11 @@ export interface LabPageProps {
  */
 const PASS_TO_OUR_CHECK = ['*'];
 
-export function LabPage({ html, title, onProgress, onLoaded, onFailed }: LabPageProps) {
+export function LabPage({ html, title, tasks, onProgress, onLoaded, onFailed }: LabPageProps) {
   // One navigation gate per page, so a new page gets its own first load.
   const { source, navigation } = useMemo(
-    () => ({ source: { html: withLabPolicy(html) }, navigation: labNavigation() }),
-    [html],
+    () => ({ source: { html: withLabPolicy(html, tasks) }, navigation: labNavigation() }),
+    [html, tasks],
   );
 
   const allowLoad = (request: ShouldStartLoadRequest) => navigation.allow(request.url);

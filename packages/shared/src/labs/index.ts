@@ -55,20 +55,50 @@ export function headEnd(html: string): number {
 /** Most steps a lab may report; a larger number is not a lab's progress. */
 export const LAB_STEPS_MAX = 500;
 
+/** Noughts and ones only: it is written into the page of a lab. */
+export const labTasksSchema = z
+  .string()
+  .max(LAB_STEPS_MAX)
+  .regex(/^[01]+$/);
+
+function tasksAddUp(tasks: string, m: { done: number; total: number }): boolean {
+  return tasks.length === m.total && [...tasks].filter((t) => t === '1').length === m.done;
+}
+
 /** The one message a lab may send: how many of its steps are done. */
 export const labProgressMessageSchema = z
   .strictObject({
     type: z.literal('lab-progress'),
     done: z.number().int().min(0).max(LAB_STEPS_MAX),
     total: z.number().int().min(1).max(LAB_STEPS_MAX),
+    /** Which questions are finished, 1 for each: a plain lab goes on where it stopped (docs/adr/0199). */
+    tasks: labTasksSchema.optional(),
   })
-  .refine((m) => m.done <= m.total, { message: 'done is more than total' });
+  .refine((m) => m.done <= m.total, { message: 'done is more than total' })
+  .refine((m) => m.tasks === undefined || tasksAddUp(m.tasks, m), {
+    message: 'the tasks do not add up',
+  });
 
-export type LabProgress = { done: number; total: number };
+export type LabProgress = { done: number; total: number; tasks?: string };
+
+/** The functions of a kid's labs (docs/adr/0199). */
+export const LAB_RPC = { kidLabs: 'kid_labs', save: 'save_lab_progress' } as const;
+
+/** A row of kid_labs(p_kid): a lab the kid has begun. */
+export const kidLabRow = z.object({
+  lesson_id: z.uuid(),
+  lab_slug: z.string(),
+  /** The most questions done at once: Reset does not take them back. */
+  done: z.number().int().min(0),
+  total: z.number().int().min(1),
+  tasks: labTasksSchema.nullable(),
+  finished_at: z.string().nullable(),
+});
+export type KidLabRow = z.infer<typeof kidLabRow>;
 
 /** Reads a message from a lab's page; anything but a valid `lab-progress` is null. Never throws. */
 export function parseLabMessage(data: unknown): LabProgress | null {
-  if (typeof data !== 'string' || data.length > 200) return null;
+  if (typeof data !== 'string' || data.length > 200 + LAB_STEPS_MAX) return null;
   let json: unknown;
   try {
     json = JSON.parse(data);
@@ -76,5 +106,7 @@ export function parseLabMessage(data: unknown): LabProgress | null {
     return null;
   }
   const parsed = labProgressMessageSchema.safeParse(json);
-  return parsed.success ? { done: parsed.data.done, total: parsed.data.total } : null;
+  if (!parsed.success) return null;
+  const { done, total, tasks } = parsed.data;
+  return tasks === undefined ? { done, total } : { done, total, tasks };
 }

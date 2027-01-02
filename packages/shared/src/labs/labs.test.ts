@@ -34,6 +34,12 @@ describe('parseLabMessage', () => {
       total: 6,
     });
   });
+  it('reads which questions are finished, when they add up', () => {
+    const read = (tasks: unknown) =>
+      parseLabMessage(JSON.stringify({ type: 'lab-progress', done: 2, total: 4, tasks }));
+    expect(read('0110')).toEqual({ done: 2, total: 4, tasks: '0110' });
+    for (const bad of ['011', '0111', '01x1', '', 110]) expect(read(bad)).toBeNull();
+  });
   it.each([
     '{"type":"lab-progress","done":7,"total":6}',
     '{"type":"lab-progress","done":-1,"total":6}',

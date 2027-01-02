@@ -709,6 +709,10 @@ Asked by the owner on 2 January 2027. Steps that light up the real buttons and s
 
 From the review of 1 January 2027: questions of the bank name a shape and have no picture (the owner's rule of 28 December 2026). Here: 14 templates get one, in every quiz and exam that asks them; `tooling/exam-bank/pictures.mjs` says which templates have none on purpose, and why. Done when: 190 questions have their picture and have changed in nothing else, no quiz or exam has changed its slots, every picture has been looked at, and CI is green.
 
+## W569 Finish the lab, and a maths keypad that comes and goes
+
+Agreed with the owner on 2 January 2027. Done when: what a kid finishes in a lab is kept and pays once, the lesson, the quiz and a weak result lead to the lab, the parent sees the labs of a chapter, the keypad opens and closes at the kid's wish, and CI is green. ADR 0199, 0200.
+
 ## W559 Pictures for the shape questions of Level 8 Chapter 14
 
 Approved as W557. 212 questions on bearings, midpoints, translations, reflections, rotations and enlargements, among them one template of the question bank (reflection in a vertical line). Each shows what the question gives, never the image or the point asked for. Questions on rules, wording and method stay without a picture, and five whose labels would lie on each other. Done when: as in W556.

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ScrollView } from 'react-native';
 import { strings } from '@/strings';
+import { useKeypadStore } from '../hooks/useKeypadOpen';
 import { EMPTY_EXAM } from '../model/exam';
 import { ExamSubmitView } from '../screens/ExamScreen';
 import { ExamView, type ExamViewProps } from '../screens/ExamView';
@@ -37,6 +38,9 @@ function quiz(over: Partial<QuizViewProps> = {}): QuizViewProps {
     ...over,
   };
 }
+
+// These pages are tested with the keypad up; keypadOpen.test.tsx has the way there.
+beforeEach(() => useKeypadStore.setState({ open: true }));
 
 describe('QuizView', () => {
   it('checks only once a choice is made', async () => {

@@ -364,6 +364,10 @@ export const strings = {
       preview: 'Preview',
       keyboard: 'Full keyboard',
       useKeypad: 'Use the maths keypad',
+      show: 'Show the maths keypad',
+      hide: 'Hide the maths keypad',
+      tapToAnswer: 'Tap here to answer',
+      openHint: 'Brings up the maths keypad',
       keys: {
         fraction: 'Fraction',
         power: 'Power',
@@ -581,7 +585,7 @@ export const strings = {
       title: 'Your points',
       total: (n: number) => (n === 1 ? '1 point' : `${n} points`),
       cell: (n: number) => (n === 1 ? 'point' : 'points'),
-      earn: 'Earn points for lessons, quizzes and fixed mistakes.',
+      earn: 'Earn points for lessons, labs, quizzes and fixed mistakes.',
       arc: 'Points towards your gift',
       toGo: (n: number, gift: string) => `${n} more for “${gift}”`,
       reached: (gift: string) => `You did it: “${gift}” is yours. Your parent has been told.`,
@@ -590,13 +594,14 @@ export const strings = {
       how: [
         ['Finish a lesson', '20'],
         ['Score 70% or more in a quiz', '10'],
+        ['Finish a lab', '10'],
         ['Finish the daily challenge', '15'],
         ['Fix a mistake', '5'],
         ['Reach your weekly goal, for each lesson in it', '10'],
         ['Keep a streak: 3, 7, 14, 30, 60 or 100 days', '20 to 1000'],
       ],
       limits:
-        'Each lesson, quiz and question earns points once. You can earn up to 200 points a day, and streak rewards come on top.',
+        'Each lesson, quiz, lab and question earns points once. You can earn up to 200 points a day, and streak rewards come on top.',
       givenTitle: 'Gifts you earned',
     },
     /** For a finished chapter (docs/adr/0175). */
@@ -775,7 +780,7 @@ export const strings = {
       },
       figures: {
         title: 'Your streak, points and week',
-        body: 'Study each day to keep your streak. Lessons, quizzes and mistakes put right earn points. The arc shows how close you are to your goal for the week. Tap a figure to see more.',
+        body: 'Study each day to keep your streak. Lessons, labs, quizzes and mistakes put right earn points. The arc shows how close you are to your goal for the week. Tap a figure to see more.',
       },
       placement: {
         title: 'Not sure where to begin?',
@@ -815,6 +820,10 @@ export const strings = {
       steps: {
         title: 'What is left to do',
         body: 'A lesson is complete when you have watched its video and handed in its quiz once. Your best quiz grade counts.',
+      },
+      lab: {
+        title: 'The lab',
+        body: 'Here you learn by doing. The app remembers what you finish, and a finished lab earns 10 points.',
       },
       parts: {
         title: 'Notes, lab and quiz',
@@ -1172,7 +1181,28 @@ export const strings = {
     progressLabel: 'Lab progress',
     progress: (done: number, total: number) => `${done} of ${total} done`,
     notStarted: 'Not started',
-    sessionNote: 'Your lab progress is kept until you close the app.',
+    finished: 'Finished',
+    playAgain: 'Play the lab again',
+    keptNote: 'What you finish is kept. Come back any time to do the rest.',
+    /** The ways to the lab on the lesson, before the quiz and after a weak one (docs/adr/0199). */
+    card: {
+      start: 'Try the lab',
+      startBody: 'Learn it by doing it. Finish the lab to earn 10 points.',
+      goOn: 'Go on with the lab',
+      toFinish: (progress: string) => `${progress}. Finish it to earn 10 points.`,
+      finished: 'Lab finished',
+      again: 'Play it again whenever you like.',
+      before: {
+        title: 'Warm up in the lab first',
+        body: 'The questions there make the quiz easier.',
+      },
+      after: {
+        title: 'Go back to the lab',
+        body: 'Practise there, then take the quiz again.',
+      },
+    },
+    /** The labs of a chapter on the parent's page. */
+    kid: { title: 'Labs' },
     close: 'Close the lab',
     // Android back asks first; the X closes at once (docs/adr/0082).
     leave: {

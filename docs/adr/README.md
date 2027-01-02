@@ -186,3 +186,5 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0196](0196-first-time-tour.md) | The first time, a tour in steps lights up the real buttons of the kid's and the parent's pages |
 | [0197](0197-files-tab-with-files-only.md) | A lesson shows the Files tab only when it has a file or a link |
 | [0198](0198-lab-before-quiz.md) | In a lesson the Lab tab stands before the Quiz tab |
+| [0199](0199-finish-the-lab.md) | A lab is there to be finished: a card on the lesson, kept progress, 10 points once, reminders around the quiz, a list for the parent |
+| [0200](0200-the-keypad-comes-and-goes.md) | The maths keypad is away until the kid opens it, and one button puts it away again |

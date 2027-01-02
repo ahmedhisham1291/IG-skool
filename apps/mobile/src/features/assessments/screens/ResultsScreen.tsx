@@ -2,6 +2,7 @@
 import { isAppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
 import { Send } from '@/ui/icons';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { showError } from '@/lib/errors';
 import { formatPercent } from '@/lib/format';
@@ -18,12 +19,13 @@ import {
   Skeleton,
   SkeletonGroup,
   SkeletonRow,
+  Slot,
   Text,
   space,
 } from '@/ui';
 import { handedInUnseen, useAttemptReview } from '../hooks/useAttempts';
 import { leave } from '../hooks/useLeave';
-import { gradeShare, summarise, type ResultSummary } from '../model/results';
+import { gradeShare, isWeakQuiz, summarise, type ResultSummary } from '../model/results';
 import { assessmentRoutes } from '../model/routes';
 
 const words = strings.assessments.results;
@@ -34,6 +36,8 @@ export interface ResultsViewProps {
   onReview: () => void;
   onTryAgain?: () => void;
   onDone: () => void;
+  /** After a weak quiz: the way back to the lab (docs/adr/0199). */
+  lab?: ReactNode;
   /** Draw the grade arc once (off in the gallery, for a still picture). */
   animate?: boolean;
 }
@@ -44,6 +48,7 @@ export function ResultsView({
   onReview,
   onTryAgain,
   onDone,
+  lab,
   animate = true,
 }: ResultsViewProps) {
   const percent = summary.percent === null ? '–' : formatPercent(summary.percent);
@@ -85,6 +90,7 @@ export function ResultsView({
       }
     >
       {summary.late ? <Notice tone="danger" message={words.late} /> : null}
+      {lab}
       <View>
         <Row title={words.marks} value={words.score(summary.score, summary.maxScore)} />
         <Row
@@ -170,6 +176,11 @@ export function ResultsScreen({ attemptId }: { attemptId: string }) {
           : undefined
       }
       onDone={leave}
+      lab={
+        isWeakQuiz(attempt) ? (
+          <Slot name="labAfterQuiz" assessmentId={attempt.assessment_id} />
+        ) : undefined
+      }
     />
   );
 }

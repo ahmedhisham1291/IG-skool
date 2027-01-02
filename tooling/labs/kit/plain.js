@@ -293,7 +293,38 @@ var Lab = (function () {
     st.done = ok;
     st.note = ok ? '' : why;
     st.kind = ok ? 'good' : 'bad';
-    if (S.tab === 'practice' && ok) Kit.progress(count(S.practice.list), L.practice.length);
+    if (S.tab === 'practice' && ok) report();
+  }
+  /** How many questions of the practice are finished, and which. */
+  function report() {
+    var list = S.practice.list;
+    Kit.progress(
+      count(list),
+      list.length,
+      list
+        .map(function (x) {
+          return x.done ? '1' : '0';
+        })
+        .join(''),
+    );
+  }
+  /** The app says which questions were finished before, as '0110': they show their answer. */
+  function resume() {
+    var was = window.LAB_TASKS;
+    var list = S.practice.list;
+    if (typeof was !== 'string' || was.length !== list.length) return;
+    list.forEach(function (st, i) {
+      if (was[i] !== '1') return;
+      st.done = true;
+      st.typed = slots(L.practice[i]).map(function (p) {
+        // 0.000001 in full, as it is typed, not as 1e-6.
+        var t = String(p.v);
+        if (t.indexOf('e') >= 0) t = p.v.toFixed(20).replace(/0+$/, '');
+        return t.replace('-', '−');
+      });
+    });
+    S.practice.at = Math.max(0, was.indexOf('0'));
+    if (count(list)) S.tab = 'practice';
   }
   function valueOf(t) {
     return Number(t.replace('−', '-'));
@@ -644,7 +675,7 @@ var Lab = (function () {
       b.textContent = 'Reset';
       S = fresh();
       open(S.tab);
-      Kit.progress(0, L.practice.length);
+      report();
     });
   }
   /** options from a range, and the right tiles by their text. */
@@ -697,6 +728,7 @@ var Lab = (function () {
     });
     shell();
     S = fresh();
+    resume();
     resetAsks();
     /* A piece that a step makes with Kit.piece('h', id, label) is dragged or tapped. */
     var act = function (kind) {
@@ -723,7 +755,7 @@ var Lab = (function () {
       },
     });
     open(S.tab);
-    Kit.progress(0, L.practice.length);
+    report();
   }
   /* ---- Drawings that several labs share: numbers and escaped text only ---- */
   var C = {

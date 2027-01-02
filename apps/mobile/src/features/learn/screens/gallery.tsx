@@ -104,6 +104,8 @@ function lesson(
     stats?: OutlineLesson | null;
     files?: ReactNode;
     lab?: ReactNode;
+    labCard?: ReactNode;
+    labBeforeQuiz?: ReactNode;
     save?: ReactNode;
     notePictures?: ImageUrlResponse;
     context?: string;
@@ -126,6 +128,8 @@ function lesson(
       files={options.files === null ? undefined : (options.files ?? files('ready'))}
       notePictures={options.notePictures}
       lab={options.lab}
+      labCard={options.labCard}
+      labBeforeQuiz={options.labBeforeQuiz}
       save={options.save ?? <SaveButtonView saved={false} onPress={noop} />}
     />
   );
@@ -419,7 +423,12 @@ export const learnGallery: GalleryEntry[] = [
     id: 'lesson-quiz',
     title: 'Lesson, quiz, new questions each try',
     group: g,
-    render: () => lesson('quiz', { freshQuiz: true }),
+    render: () =>
+      lesson('quiz', {
+        freshQuiz: true,
+        labCard: <Slot name="labCard" slug="y8-1-3-square-cube-roots" sample="empty" />,
+        labBeforeQuiz: <Slot name="labBeforeQuiz" slug="y8-1-3-square-cube-roots" sample="ready" />,
+      }),
   },
   {
     id: 'lesson-quiz-same-questions',
@@ -557,6 +566,7 @@ export const learnGallery: GalleryEntry[] = [
         state: { status: 'ready', data: sampleLabLesson },
         context: 'Integers',
         lab: <Slot name="lessonLab" slug="y8-1-3-square-cube-roots" sample="ready" />,
+        labCard: <Slot name="labCard" slug="y8-1-3-square-cube-roots" sample="ready" />,
       }),
   },
   {

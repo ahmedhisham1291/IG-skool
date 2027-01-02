@@ -1,28 +1,18 @@
 // An exam in progress: the timer, one question, the keypad, and the way between questions.
 import { ChevronLeft, Flag, LayoutGrid } from '@/ui/icons';
-import type { LucideIcon } from 'lucide-react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import {
-  Button,
-  FigureAside,
-  Icon,
-  Screen,
-  Sheet,
-  Text,
-  colors,
-  haptics,
-  layout,
-  radius,
-  space,
-} from '@/ui';
+import { Button, FigureAside, Screen, Sheet, Text, space } from '@/ui';
 import { AnswerBox } from '../components/AnswerBox';
 import { ChoiceList } from '../components/ChoiceList';
 import { ExamTimer } from '../components/ExamTimer';
+import { KeypadButton } from '../components/KeypadButton';
 import { MathKeypad } from '../components/MathKeypad';
 import { PlayerHeader } from '../components/PlayerHeader';
 import { QuestionBody } from '../components/QuestionBody';
 import { QuestionNavigator } from '../components/QuestionNavigator';
+import { SquareButton } from '../components/SquareButton';
+import { useKeypadOpen } from '../hooks/useKeypadOpen';
 import {
   draftCaret,
   draftChoice,
@@ -46,6 +36,8 @@ export interface ExamViewProps {
   leftMs: number;
   totalMs: number;
   keyboard: boolean;
+  /** Fixes the maths keypad open or away (gallery); left out, the kid decides. */
+  keypadOpen?: boolean;
   sheet: ExamSheet;
   onSheet: (sheet: ExamSheet) => void;
   onKeyboard: (on: boolean) => void;
@@ -60,36 +52,8 @@ export interface ExamViewProps {
   onClose: () => void;
 }
 
-function SquareButton(props: {
-  icon: LucideIcon;
-  label: string;
-  onPress: () => void;
-  disabled?: boolean;
-  active?: boolean;
-}) {
-  return (
-    <Pressable
-      onPress={() => {
-        haptics.selection();
-        props.onPress();
-      }}
-      disabled={props.disabled}
-      accessibilityRole="button"
-      accessibilityLabel={props.label}
-      accessibilityState={{ disabled: props.disabled, selected: props.active }}
-      style={({ pressed }) => [
-        styles.square,
-        props.active && styles.squareActive,
-        pressed && styles.pressed,
-        props.disabled && styles.disabled,
-      ]}
-    >
-      <Icon icon={props.icon} tone={props.active ? 'brassText' : 'text'} />
-    </Pressable>
-  );
-}
-
 export function ExamView(p: ExamViewProps) {
+  const pad = useKeypadOpen(p.keypadOpen);
   const question = p.questions[p.state.index];
   if (!question) return null;
   const total = p.questions.length;
@@ -105,7 +69,7 @@ export function ExamView(p: ExamViewProps) {
       typed={typedMark(p.draft)}
       footer={
         <>
-          {keypad && !p.keyboard ? (
+          {keypad && !p.keyboard && pad.open ? (
             <MathKeypad onKey={p.onKey} onKeyboard={() => p.onKeyboard(true)} />
           ) : null}
           <View style={styles.nav}>
@@ -120,6 +84,7 @@ export function ExamView(p: ExamViewProps) {
               label={words.openNavigator}
               onPress={() => p.onSheet('navigator')}
             />
+            {keypad && !p.keyboard ? <KeypadButton open={pad.open} onToggle={pad.toggle} /> : null}
             <View style={styles.flex}>
               <Button
                 label={isLast ? words.reviewSubmit : words.next}
@@ -153,6 +118,7 @@ export function ExamView(p: ExamViewProps) {
               keyboard={p.keyboard}
               onChangeText={p.onChangeText}
               onUseKeypad={() => p.onKeyboard(false)}
+              onOpen={pad.open ? undefined : pad.show}
             />
           ) : (
             <ChoiceList
@@ -204,19 +170,6 @@ export function ExamView(p: ExamViewProps) {
 const styles = StyleSheet.create({
   nav: { flexDirection: 'row', gap: space(2), alignItems: 'center' },
   flex: { flex: 1 },
-  square: {
-    width: layout.buttonHeight,
-    height: layout.buttonHeight,
-    borderRadius: radius.control,
-    borderWidth: layout.hairline,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  squareActive: { borderColor: colors.brass },
-  pressed: { backgroundColor: colors.paper },
-  disabled: { opacity: 0.45 },
   warnings: { gap: space(1) },
   actions: { gap: space(3) },
 });

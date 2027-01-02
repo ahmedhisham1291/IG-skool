@@ -74,6 +74,9 @@ export interface LessonViewProps {
   files?: ReactNode;
   /** The Lab tab: the lesson's bundled lab. Without it (no lab in this app) the tab is not shown. */
   lab?: ReactNode;
+  /** The highlighted way to the lab, and the line to it before the quiz (docs/adr/0199). */
+  labCard?: ReactNode;
+  labBeforeQuiz?: ReactNode;
   /** The mini player's layout (switch on); the gallery fixes it. */
   floating?: FloatingTop;
 }
@@ -132,6 +135,7 @@ function LessonLead(props: LessonViewProps & { lesson: LessonDetail; soon: boole
           />
         </TourTarget>
       )}
+      {props.labCard ? <TourTarget id="lesson.lab">{props.labCard}</TourTarget> : null}
     </>
   );
 }
@@ -155,6 +159,7 @@ function LessonPart(props: LessonViewProps & { lesson: LessonDetail }) {
           stats={stats}
           fresh={props.freshQuiz}
           onStart={props.onStartQuiz}
+          before={props.labBeforeQuiz}
         />
       ) : null}
       {tab === 'mistakes' ? <MistakesPanel mistakes={lesson.mistakes} /> : null}
@@ -296,6 +301,8 @@ export function LessonScreen() {
       onOpenLesson={(id) => router.push(learnRoutes.lesson(id))}
       save={detail ? <SaveButton lessonId={detail.id} /> : undefined}
       files={filesShown ? <Slot name="lessonFiles" lessonId={lessonId} /> : undefined}
+      labCard={labSlug && labShown ? <Slot name="labCard" slug={labSlug} /> : undefined}
+      labBeforeQuiz={labSlug && labShown ? <Slot name="labBeforeQuiz" slug={labSlug} /> : undefined}
       lab={labSlug && labShown ? <Slot name="lessonLab" slug={labSlug} /> : undefined}
     />
   );

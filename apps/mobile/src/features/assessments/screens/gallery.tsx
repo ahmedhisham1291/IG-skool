@@ -1,5 +1,5 @@
 // Screen states of the quiz and exam players for the development gallery, with mock data only.
-import type { GalleryEntry } from '@/ui';
+import { Slot, type GalleryEntry } from '@/ui';
 import { strings } from '@/strings';
 import { PlayerError, PlayerLoading } from '../components/PlayerStates';
 import type { ExamState } from '../model/exam';
@@ -175,6 +175,7 @@ export const assessmentsGallery: GalleryEntry[] = [
         number={3}
         answered={2}
         keypadPage="signs"
+        keypadOpen
         draft={{ text: 'x≥-4' }}
       />
     ),
@@ -355,6 +356,20 @@ export const assessmentsGallery: GalleryEntry[] = [
         title="Circles: quiz"
         summary={{ ...SAMPLE_SUMMARY, kind: 'quiz', percent: 100, score: 6, correct: 4 }}
         onTryAgain={noop}
+      />
+    ),
+  },
+  {
+    id: 'results-quiz-weak',
+    title: 'Results, a weak quiz with the way to the lab',
+    group: g,
+    render: () => (
+      <ResultsView
+        {...results}
+        title="Circles: quiz"
+        summary={{ ...SAMPLE_SUMMARY, kind: 'quiz', percent: 50, score: 3, correct: 2 }}
+        onTryAgain={noop}
+        lab={<Slot name="labAfterQuiz" assessmentId="" sample="ready" />}
       />
     ),
   },

@@ -14,6 +14,14 @@ export interface SlotProps {
   classFiles: { classId: string };
   /** The Lab tab of a lesson, for the lab the lesson names. */
   lessonLab: { slug: string };
+  /** The highlighted way to the lab of a lesson, at the top of the lesson (docs/adr/0199). */
+  labCard: { slug: string };
+  /** A line to the lab before the lesson's quiz; nothing once the lab is finished. */
+  labBeforeQuiz: { slug: string };
+  /** A line to the lab after a weak quiz, of which only the quiz is known. */
+  labAfterQuiz: { assessmentId: string };
+  /** The labs of a chapter's lessons for one child, on the parent's page. */
+  kidLabs: { kidId: string; lessons: readonly { id: string; title: string }[] };
   /** One lab in a chapter's list of labs, under its lesson's title. */
   labRow: { slug: string; title: string; number: number; last: boolean };
 }
