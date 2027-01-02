@@ -64,6 +64,13 @@ const WALKS: Walk[] = [
           ['55°: same side, inside', '55°: vertically opposite to y'],
           'Only two sizes',
         );
+        await lab.tap('67°: alternate angles');
+        await says(lab, 'the angle at A, not at B');
+        await play(
+          lab,
+          ['52°: alternate angles', '67°: alternate angles', '61°: straight line'],
+          'This works for every triangle',
+        );
       },
       'work',
     ],

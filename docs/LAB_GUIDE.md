@@ -294,7 +294,7 @@ Say yes to each before the pull request. This is what makes two labs by two agen
 ## 10. Never
 
 - Never plan or write from a published book or an exam paper, and never commit or paste anything from one
-- Never change a recap lab that is there (a recap without one gets one lab over all its lessons, see the top of this page); never delete an old lab from history: a new one replaces the file
+- Never change a recap lab that is there, except for a mistake the owner asks to have fixed (a recap without one gets one lab over all its lessons, see the top of this page); never delete an old lab from history: a new one replaces the file
 - Never edit `lab.html` or a `*.generated.ts` file, and never print one
 - Never bring back a story, a character, a timer, points or confetti
 - Never say a lab is finished when its views were not looked at

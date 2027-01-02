@@ -10,8 +10,7 @@ worked solutions, a 14-question practice quiz, a 20-question exam of other quest
 minutes, 2 attempts) and 4 spare questions. `diagrams/` holds the 4 SVG pictures the notes use (the
 perpendicular bisector, the angle bisector, a triangle from three sides, the rhombus and the kite),
 each with its PNG. `lab.html` is a self-contained lab on a grid with draggable points and compass
-sliders (Bisect a line, Bisect an angle, Triangles and Perpendiculars, then 6 practice
-challenges); its Perpendiculars stage previews part 2. `video/script.md` and `video/scenes.js` are
+sliders (Bisect a line, Bisect an angle and Triangles, then 6 practice challenges). `video/script.md` and `video/scenes.js` are
 a narrated animation in 8 scenes.
 
 ## Coverage

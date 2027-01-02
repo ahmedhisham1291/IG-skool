@@ -759,3 +759,7 @@ Asked by the owner on 1 January 2027: "Share code" and then Copy put a whole sen
 ## W530 The countdown of a sign-in code
 
 Asked by the owner on 1 January 2027: after making a code the parent sees a 10-minute countdown; when the child signs in the parent is told and the countdown ends; when the time is over a warning says that the code no longer works and a new one is needed. The code screen and the child's page share one code (`useKidCode`, in memory only) and ask every 4 seconds, while it is live, whether the child has a newer sign-in (`kid_sessions`, readable by the parent). Done when: the three endings have tests, the screens are in the gallery, and CI is green.
+
+## W575 Small mistakes in the labs, from the review
+
+Chosen by the owner on 2 January 2027 after the review of all 282 labs. Here: the top line of 20 recap labs names the level and chapter that the app shows; the recap lab of Constructions part 1 has no perpendiculars from or at a point any more (they belong to part 2), with another question in their place; the prime number tip is true for 3, 5, 7 and 11 too; the recap lab of multiplying and dividing integers fits the screen at twice the text size; the lab "Angles and parallel lines" shows why the angles of a triangle make 180°. The other missing ideas of the books are in W573. For this the owner allowed changes in recap labs, which otherwise stay as they are (`LAB_GUIDE.md`, section 10). Done when: the changed labs have been looked at, their tests pass, Fable has reviewed it, and CI is green.

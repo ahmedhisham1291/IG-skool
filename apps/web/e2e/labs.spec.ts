@@ -364,7 +364,7 @@ test('circumference lab: parts, roll, formula, shapes and practice', async ({ pa
   expect(lab.problems).toEqual([]);
 });
 
-test('constructions lab: bisectors, triangles, perpendiculars and practice', async ({ page }) => {
+test('constructions lab: bisectors, triangles and practice', async ({ page }) => {
   const lab = await openLab(page, 'y8-5-6-constructions');
   for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'Next step' }).click();
   await expect(page.locator('#metrics')).toContainText('AM = MB4 cm');
@@ -381,11 +381,7 @@ test('constructions lab: bisectors, triangles, perpendiculars and practice', asy
     'The arcs do not meet: 2 + 5 = 7, which is not more than 7. No triangle has these sides.',
   );
 
-  await page.getByRole('tab', { name: /Perpendiculars/ }).click();
-  await page.getByRole('button', { name: 'At a point' }).click();
-  await page.getByRole('button', { name: 'Show all' }).click();
-  await expect(page.locator('#metrics')).toContainText('Angle at P90°');
-
+  await expect(page.getByRole('tab')).toHaveCount(4);
   await page.getByRole('tab', { name: /Practice/ }).click();
   await page.getByRole('button', { name: 'Challenge 2', exact: true }).click();
   for (const [answer, reply] of [
@@ -397,7 +393,20 @@ test('constructions lab: bisectors, triangles, perpendiculars and practice', asy
     await expect(page.locator('#feedback')).toHaveText(reply);
   }
   await expect(page.locator('#counter')).toHaveText('1 of 6 done');
-  expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  await page.getByRole('button', { name: 'Challenge 6', exact: true }).click();
+  await expect(page.locator('#metrics')).not.toContainText('Angle AOB');
+  for (const [answer, reply] of [
+    ['17', 'Not yet. The bisector makes two equal angles. Angle AOB is both of them together.'],
+    ['68', 'Correct: angle COB is 34° too, and 34 + 34 = 68.'],
+  ] as const) {
+    await page.fill('#ans', answer);
+    await page.getByRole('button', { name: 'Check' }).click();
+    await expect(page.locator('#feedback')).toHaveText(reply);
+  }
+  expect(await lab.messages()).toEqual([
+    '{"type":"lab-progress","done":1,"total":6}',
+    '{"type":"lab-progress","done":2,"total":6}',
+  ]);
   expect(lab.problems).toEqual([]);
 });
 
