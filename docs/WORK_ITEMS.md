@@ -701,6 +701,10 @@ Approved by the owner on 1 January 2027, after W551: every slot of the 26 traini
 
 Approved by the owner on 2 January 2027, after the review of all questions and notes: many questions of the bank used the same numbers as a past paper. Every such set of numbers in the lesson quizzes, chapter exams and training exams gets numbers of our own; the kind of question stays. With it the small mistakes of the review: rounded results are written with "is about", 0 is a natural number in Level 8 1.3c as in the other lessons, one exam question had two right answers, and questions that stood twice. Done when: no set of numbers of a past paper is left that we know of, no quiz or exam has lost a question or changed its marks, every new answer has been worked out again, and CI is green.
 
+## W573 The ideas that the lessons of Levels 8 and 9 left out
+
+Asked by the owner on 2 January 2027, after all old lessons were compared with the topic list and with what exams ask. 22 lessons get the missing idea in their notes, 91 quiz questions of our own (`tooling/quiz-bank/bank/lesson-gaps.mjs`) ask about them, eight labs get the missing words or a question, and each README says what the video of the lesson must also teach. Done when: every check passes, a Fable review is answered, and CI is green.
+
 ## W570 The tour shows until the checkbox is ticked
 
 Asked by the owner on 2 January 2027. Done when: a tour comes back at each opening of the app, also after its last step, until the checkbox is ticked, and CI is green. ADR 0201.

@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Algebraic fractions",
     "summary": "Simplify an algebraic fraction.",
-    "notes_md": "## Remember\n\nAlgebraic fractions follow the rules of number fractions. Add only with the **same denominator**. Cancel only **factors** of the whole top and the whole bottom.\n\n## Key points\n\n- Find a common denominator.\n- Multiply the top by the same number as the bottom.\n- Letters in the denominator work in the same way.\n- Simplify at the end.\n\n## Example\n\n${\\frac{x}{3} + \\frac{x}{4} = \\frac{4x}{12} + \\frac{3x}{12} = \\frac{7x}{12}}$\n\n${\\frac{5}{2y} + \\frac{1}{2y} = \\frac{6}{2y} = \\frac{3}{y}}$\n\n## Watch out\n\n${\\frac{6x + 9}{3} = 2x + 3}$. Divide **both** terms by $3$.\n",
+    "notes_md": "## Remember\n\nAlgebraic fractions follow the rules of number fractions. Add only with the **same denominator**. Cancel only **factors** of the whole top and the whole bottom.\n\n## Key points\n\n- Find a common denominator. If neither is a multiple of the other, multiply them.\n- Multiply the top by the same number as the bottom.\n- Letters in the denominator work in the same way.\n- Simplify at the end.\n\n## Example\n\n${\\frac{x}{3} + \\frac{x}{4} = \\frac{4x}{12} + \\frac{3x}{12} = \\frac{7x}{12}}$\n\n${\\frac{5}{2y} + \\frac{1}{2y} = \\frac{6}{2y} = \\frac{3}{y}}$\n\n## Watch out\n\n${\\frac{6x + 9}{3} = 2x + 3}$. Divide **both** terms by $3$.\n",
     "skill": [],
     "mistakes": [
       {
@@ -336,6 +336,45 @@
         "accepted": ["13/x"],
         "form": "simplest"
       }
+    },
+    {
+      "ref": "own-102-2-5-0a-k5-1",
+      "stem_md": "Simplify $\\dfrac{x}{5} + \\dfrac{x}{2}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "No denominator is a multiple of the other, so multiply them to find a common one: $5 \\times 2 = 10$.\n\n$\\frac{x}{5} = \\frac{2x}{10}$ and $\\frac{x}{2} = \\frac{5x}{10}$. Now add the tops: $2x + 5x$.\n\nThe answer is **$\\dfrac{7x}{10}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7x/10"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k5-2",
+      "stem_md": "Simplify $\\dfrac{m}{4} + \\dfrac{m}{7}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "No denominator is a multiple of the other, so multiply them to find a common one: $4 \\times 7 = 28$.\n\n$\\frac{m}{4} = \\frac{7m}{28}$ and $\\frac{m}{7} = \\frac{4m}{28}$. Now add the tops: $7m + 4m$.\n\nThe answer is **$\\dfrac{11m}{28}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["11m/28"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k5-3",
+      "stem_md": "Simplify $\\dfrac{n}{5} - \\dfrac{n}{6}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "No denominator is a multiple of the other, so multiply them to find a common one: $5 \\times 6 = 30$.\n\n$\\frac{n}{5} = \\frac{6n}{30}$ and $\\frac{n}{6} = \\frac{5n}{30}$. Now subtract the tops: $6n - 5n$.\n\nThe answer is **$\\dfrac{n}{30}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n/30"],
+        "form": "simplest"
+      }
     }
   ],
   "quiz": {
@@ -362,102 +401,117 @@
         "slot": 2
       },
       {
-        "ref": "own-102-2-5-0a-k3-1",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "own-102-2-5-0a-k3-2",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "own-102-2-5-0a-k3-3",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "own-102-2-5-0a-k3-4",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "own-102-2-5-0a-k4-1",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "own-102-2-5-0a-k4-2",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "own-102-2-5-0a-k4-3",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "own-102-2-5-0a-k4-4",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t131-1",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t131-2",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t131-3",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t131-4",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "own-102-2-5-0a-k1-1",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "own-102-2-5-0a-k1-2",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "own-102-2-5-0a-k1-3",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "own-102-2-5-0a-k1-4",
-        "marks": 2,
-        "slot": 8
-      },
-      {
         "ref": "own-102-2-5-0a-k2-1",
         "marks": 2,
-        "slot": 9
+        "slot": 3
       },
       {
         "ref": "own-102-2-5-0a-k2-2",
         "marks": 2,
-        "slot": 9
+        "slot": 3
       },
       {
         "ref": "own-102-2-5-0a-k2-3",
         "marks": 2,
-        "slot": 10
+        "slot": 3
       },
       {
         "ref": "own-102-2-5-0a-k2-4",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "own-102-2-5-0a-k3-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-5-0a-k3-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-5-0a-k3-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-5-0a-k3-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-5-0a-k4-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-102-2-5-0a-k4-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-102-2-5-0a-k4-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-102-2-5-0a-k4-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-102-2-5-0a-k5-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-102-2-5-0a-k5-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-102-2-5-0a-k5-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t131-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t131-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t131-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t131-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-4",
         "marks": 2,
         "slot": 10
       }

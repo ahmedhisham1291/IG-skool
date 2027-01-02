@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Chance experiments",
     "summary": "Compare relative frequency with probability as samples grow.",
-    "notes_md": "## Remember\n\n**Relative frequency** ${=}$ how often it happened ${\\div}$ number of trials. With many trials it comes close to the probability.\n\n## Key points\n\n- Expected number ${=}$ probability ${\\times}$ trials.\n- On a graph it jumps at first and then settles.\n- A flat line on the graph shows the theoretical probability.\n- Far away after many trials: perhaps not fair.\n\n## Example\n\n$200$ throws, $38$ sixes: ${38 \\div 200 = 0.19}$\n\nTheoretical: ${\\frac{1}{6} \\approx 0.17}$. They are close.\n\n## Watch out\n\nA few trials tell you little.\n",
+    "notes_md": "## Remember\n\n**Relative frequency** ${=}$ how often it happened ${\\div}$ number of trials. With many trials it comes close to the probability.\n\n## Key points\n\n- Expected number ${=}$ probability ${\\times}$ trials.\n- On a graph it jumps at first and then settles.\n- A flat line on the graph shows the theoretical probability.\n- Far away after many trials: perhaps not fair.\n- **Simulate** with random digits $0$ to $9$: three digits stand for $0.3$. Leave out digits that you do not need.\n\n## Example\n\n$200$ throws, $38$ sixes: ${38 \\div 200 = 0.19}$\n\nTheoretical: ${\\frac{1}{6} \\approx 0.17}$. They are close.\n\n## Watch out\n\nA few trials tell you little.\n",
     "skill": [],
     "mistakes": [
       {
@@ -472,88 +472,228 @@
       "answer_key": {
         "correct": "d"
       }
+    },
+    {
+      "ref": "own-112-12-4-0a-k5-1",
+      "stem_md": "A spreadsheet gives random digits from $0$ to $9$. You want to simulate an event with a probability of $0.3$. Which digits can stand for it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are ten digits, and each one is equally likely. Count how many digits you need to get a probability of $0.3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ to $9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0$, $1$ and $2$"
+        },
+        {
+          "id": "c",
+          "text_md": "Only $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0$, $1$, $2$ and $3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k5-2",
+      "stem_md": "Random digits from $0$ to $9$ stand for a fair coin: even is heads, odd is tails. Why does this work?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Both sides of the coin need the same probability. Count the digits on each side.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every second random digit is even"
+        },
+        {
+          "id": "b",
+          "text_md": "A digit can never come twice"
+        },
+        {
+          "id": "c",
+          "text_md": "Heads is an even number"
+        },
+        {
+          "id": "d",
+          "text_md": "Five digits are even and five are odd"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k5-3",
+      "stem_md": "You simulate a die with random digits from $0$ to $9$. What do you do with the digits $0$, $7$, $8$ and $9$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the six numbers must stay equally likely. Ask which choice gives no number an extra chance.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Count them as $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "Count them as $3$ and $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Leave them out and take the next digit"
+        },
+        {
+          "id": "d",
+          "text_md": "Count them as $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k5-4",
+      "stem_md": "Why do people simulate an experiment on a computer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Relative frequency needs many trials. Think of how long it takes to throw a die $10\\,000$ times.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They need no probability at all"
+        },
+        {
+          "id": "b",
+          "text_md": "They get many trials in a short time"
+        },
+        {
+          "id": "c",
+          "text_md": "The result is then always exact"
+        },
+        {
+          "id": "d",
+          "text_md": "The probability becomes $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Chance experiments: practice",
     "questions": [
       {
-        "ref": "own-112-12-4-0a-k4-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-112-12-4-0a-k4-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-112-12-4-0a-k4-3",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-112-12-4-0a-k4-4",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t237-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t237-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t237-3",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t237-4",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-112-12-4-0a-k1-1",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-112-12-4-0a-k1-2",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-112-12-4-0a-k1-3",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "own-112-12-4-0a-k1-4",
-        "marks": 1,
-        "slot": 5
-      },
-      {
         "ref": "own-112-12-4-0a-k2-1",
         "marks": 1,
-        "slot": 6
+        "slot": 1
       },
       {
         "ref": "own-112-12-4-0a-k2-2",
         "marks": 1,
-        "slot": 6
+        "slot": 1
       },
       {
         "ref": "own-112-12-4-0a-k2-3",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "own-112-12-4-0a-k2-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-112-12-4-0a-k4-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-112-12-4-0a-k4-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-112-12-4-0a-k4-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-112-12-4-0a-k4-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-112-12-4-0a-k5-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-112-12-4-0a-k5-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-112-12-4-0a-k5-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-112-12-4-0a-k5-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t237-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t237-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t237-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t237-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-112-12-4-0a-k1-1",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-112-12-4-0a-k1-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-112-12-4-0a-k1-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-112-12-4-0a-k1-4",
         "marks": 1,
         "slot": 7
       },

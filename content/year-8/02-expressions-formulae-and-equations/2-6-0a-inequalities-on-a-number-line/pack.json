@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Inequalities on a number line",
     "summary": "Read and draw an inequality with open and closed circles.",
-    "notes_md": "## Remember\n\nAn **open circle** means the end is not included ($<$ or $>$). A **closed circle** means it is included ($\\le$ or $\\ge$).\n\n## Key points\n\n- $<$ less than, $>$ greater than.\n- $\\le$ less than or equal to, $\\ge$ greater than or equal to.\n- The arrow points to the numbers that fit.\n- On the number line, further right is bigger: ${-2 > -6}$.\n\n## Example\n\nA closed circle at $3$ and an arrow to the left.\n\n$3$ is included, and the numbers go down: ${x \\le 3}$.\n\n## Watch out\n\nCheck the circles: for ${-3 < x \\le 2}$, the circle at $-3$ is open and at $2$ it is closed.\n",
+    "notes_md": "## Remember\n\nAn **open circle** means the end is not included ($<$ or $>$). A **closed circle** means it is included ($\\le$ or $\\ge$).\n\n## Key points\n\n- $<$ less than, $>$ greater than; $\\le$ and $\\ge$ add \"or equal to\".\n- **Open interval**: no end included, ${1 < x < 4}$. **Closed interval**: both included, ${1 \\le x \\le 4}$.\n- The arrow points to the numbers that fit.\n- On the number line, further right is bigger: ${-2 > -6}$.\n\n## Example\n\nA closed circle at $3$ and an arrow to the left.\n\n$3$ is included, and the numbers go down: ${x \\le 3}$.\n\n## Watch out\n\nCheck the circles: for ${-3 < x \\le 2}$, the circle at $-3$ is open and at $2$ it is closed.\n",
     "skill": [],
     "mistakes": [
       {
@@ -970,63 +970,203 @@
       "answer_key": {
         "correct": "d"
       }
+    },
+    {
+      "ref": "own-2-2-6-0a-k4-1",
+      "stem_md": "Which of these is an open interval?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check both ends. In an open interval no end is included, so look for two signs without a line under them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3 \\le x \\le 8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3 \\le x < 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3 < x < 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3 < x \\le 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0a-k4-2",
+      "stem_md": "Which of these is a closed interval?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check both ends. In a closed interval both ends are included, so look for two signs with a line under them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-2 \\le x \\le 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2 < x < 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2 < x \\le 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-2 \\le x < 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0a-k4-3",
+      "stem_md": "An open interval goes from $1$ to $6$. Which number is not in it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An open interval holds every number between its ends, but not the ends. Compare each number with $1$ and $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1.01$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5.9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0a-k4-4",
+      "stem_md": "How do you draw the closed interval from $-4$ to $0$ on a number line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask first if the ends are included. Then think of the circle that shows this, and of where the numbers are.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two closed circles and a line between them"
+        },
+        {
+          "id": "b",
+          "text_md": "One closed circle and one open circle"
+        },
+        {
+          "id": "c",
+          "text_md": "Two closed circles and two arrows outwards"
+        },
+        {
+          "id": "d",
+          "text_md": "Two open circles and a line between them"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Inequalities on a number line: quiz",
     "questions": [
       {
-        "ref": "own-2-2-6-0a-k1-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-2-2-6-0a-k1-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-2-2-6-0a-k2-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-2-2-6-0a-k2-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-2-2-6-0a-k3-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-2-2-6-0a-k3-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-2-2-6-0a-k3-3",
-        "marks": 1,
-        "slot": 3
-      },
-      {
         "ref": "bank-t016-1",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
         "ref": "bank-t016-2",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
         "ref": "bank-t016-3",
         "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-2-2-6-0a-k1-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-2-2-6-0a-k1-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-2-2-6-0a-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-2-2-6-0a-k2-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-2-2-6-0a-k2-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-2-2-6-0a-k2-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-2-2-6-0a-k3-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-2-2-6-0a-k3-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-2-2-6-0a-k3-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-2-2-6-0a-k4-1",
+        "marks": 1,
         "slot": 5
       },
       {
-        "ref": "bank-t016-4",
+        "ref": "own-2-2-6-0a-k4-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-2-2-6-0a-k4-3",
         "marks": 1,
         "slot": 5
       },
@@ -1036,7 +1176,7 @@
         "slot": 6
       },
       {
-        "ref": "own-2-2-6-0a-k1-4",
+        "ref": "bank-t016-4",
         "marks": 1,
         "slot": 6
       },
@@ -1046,7 +1186,7 @@
         "slot": 7
       },
       {
-        "ref": "own-2-2-6-0a-k2-4",
+        "ref": "own-2-2-6-0a-k1-4",
         "marks": 1,
         "slot": 7
       },
@@ -1056,7 +1196,7 @@
         "slot": 8
       },
       {
-        "ref": "own-2-2-6-0a-k3-4",
+        "ref": "own-2-2-6-0a-k2-4",
         "marks": 1,
         "slot": 8
       },
@@ -1066,7 +1206,7 @@
         "slot": 9
       },
       {
-        "ref": "own-2-2-6-0a-k1-3",
+        "ref": "own-2-2-6-0a-k3-4",
         "marks": 1,
         "slot": 9
       },
@@ -1076,7 +1216,7 @@
         "slot": 10
       },
       {
-        "ref": "own-2-2-6-0a-k2-3",
+        "ref": "own-2-2-6-0a-k4-4",
         "marks": 1,
         "slot": 10
       }

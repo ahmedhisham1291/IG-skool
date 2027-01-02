@@ -11,7 +11,7 @@ const after = (of, percent) => round(of + part(percent, of));
 const hand = {
   'work 1': [part(15, 240), after(240, 15)],
   'work 2': [part(20, 85), after(85, -20)],
-  'practice 1': [part(10, 370)],
+  'practice 1': [part(20, 65), after(65, -20)],
   'practice 2': [after(60, 25)],
   'practice 3': [after(450, -30)],
   'practice 4': [after(180, 5)],
