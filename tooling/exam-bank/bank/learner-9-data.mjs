@@ -679,7 +679,7 @@ q('115:15-4-0a', 3, G, (g) => {
     calc: true,
     f: gt(g),
     c: { measure: 'grouped_mean' },
-    sol: `Use the middle of each class: $${mid.join(', ')}$.\n\nMultiply each by its frequency and add: $${S}$.\n\nDivide by the total frequency: $${S} \\div ${N} ${long(a, 3)}$, which is $${a.toFixed(1)}$ ${u}. Divide by $${N}$, not by the number of classes.`,
+    sol: `Use the middle of each class: $${mid.join(', ')}$.\n\nMultiply each by its frequency and add: $${S}$.\n\nDivide by the total frequency: $${S} \\div ${N} ${long(a, 3)}$${R(a) === Number(a.toFixed(1)) ? '' : `, which is $${a.toFixed(1)}$`} ${u}. Divide by $${N}$, not by the number of classes.`,
   };
 });
 q('115:15-4-0a', 1, G, (g) => {

@@ -1141,7 +1141,7 @@ q(
       s: `$y = ${m}x ${sg(c)}$\n\n$${k}y = ${n}x + ${d}$\n\nWork out the value of $${p}x - y$.`,
       a: p * x - y,
       k: { form: 'number' },
-      sol: `Put the first equation into the second: $${k}(${m}x ${sg(c)}) = ${n}x + ${d}$.\n\n$${k * m}x ${sg(k * c)} = ${n}x + ${d}$, so $${co(k * m - n, 'x')} = ${d - k * c}$ and $x = ${x}$.\n\n$y = ${m} \\times ${x} ${sg(c)} = ${y}$.\n\n$${p}x - y = ${p * x} - ${y} = ${p * x - y}$.`,
+      sol: `Put the first equation into the second: $${k}(${m}x ${sg(c)}) = ${n}x + ${d}$.\n\n$${k * m}x ${sg(k * c)} = ${n}x + ${d}$, so $${co(k * m - n, 'x')} = ${d - k * c}$${k * m - n === 1 ? '' : ` and $x = ${x}$`}.\n\n$y = ${m} \\times ${x} ${sg(c)} = ${y}$.\n\n$${p}x - y = ${p * x} - ${y} = ${p * x - y}$.`,
     };
   },
 );
