@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Percentage increase and decrease",
     "summary": "Increase or decrease an amount by a percentage.",
-    "notes_md": "## Remember\n\nFind the percentage **of the original amount**. Then add it for an increase, or subtract it for a decrease.\n\n## Key points\n\n- $10\\%$ is the amount ${\\div 10}$. $1\\%$ is the amount ${\\div 100}$.\n- Build others: ${15\\% = 10\\% + 5\\%}$.\n- Increase: add. Decrease: subtract.\n- Read the question: the change, or the new amount?\n\n## Example\n\nIncrease $240$ pounds by $15\\%$.\n\n${24 + 12 = 36}$\n\n${240 + 36 = 276}$ pounds.\n\n## Watch out\n\nThe change is not the answer when the question asks for the **new** price.\n",
+    "notes_md": "## Remember\n\nFind the percentage **of the original amount**. Then add it for an increase, or subtract it for a decrease.\n\n## Key points\n\n- $10\\%$ is the amount ${\\div 10}$. $1\\%$ is the amount ${\\div 100}$.\n- Build others: ${15\\% = 10\\% + 5\\%}$.\n- Increase: add. Decrease: subtract.\n- The **absolute change** is how much it goes up or down, in its own unit, such as $36$ pounds.\n\n## Example\n\nIncrease $240$ pounds by $15\\%$.\n\n${24 + 12 = 36}$\n\n${240 + 36 = 276}$ pounds.\n\n## Watch out\n\nThe change is not the answer when the question asks for the **new** price.\n",
     "skill": ["arithmetic"],
     "mistakes": [
       {
@@ -424,140 +424,356 @@
         "unit_asked": true,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-10-10-1-0a-k1-1",
+      "stem_md": "The mass of a calf goes from $84$ kg to $97$ kg.\n\nWork out the absolute change.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The absolute change is how much the amount goes up or down, in its own unit and not in percent. Subtract the smaller value from the larger one: $97 - 84$.\n\nThe answer is **$13$** kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
+        "units": ["kg"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-10-10-1-0a-k1-2",
+      "stem_md": "The water in a tank goes from $530$ litres to $475$ litres.\n\nWork out the absolute change.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The absolute change is how much the amount goes up or down, in its own unit and not in percent. Subtract the smaller value from the larger one: $530 - 475$.\n\nThe answer is **$55$** litres.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55,
+        "units": ["litres"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-10-10-1-0a-k1-3",
+      "stem_md": "The height of a plant goes from $146$ cm to $172$ cm.\n\nWork out the absolute change.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The absolute change is how much the amount goes up or down, in its own unit and not in percent. Subtract the smaller value from the larger one: $172 - 146$.\n\nThe answer is **$26$** cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "units": ["cm"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-10-10-1-0a-k1-4",
+      "stem_md": "The mass of a bag of flour goes from $920$ g to $785$ g.\n\nWork out the absolute change.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The absolute change is how much the amount goes up or down, in its own unit and not in percent. Subtract the smaller value from the larger one: $920 - 785$.\n\nThe answer is **$135$** g.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 135,
+        "units": ["g"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-10-10-1-0a-k2-1",
+      "stem_md": "A price goes from $50$ pounds to $60$ pounds. Which one is the absolute change?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The absolute change is a difference in the unit of the amount. So leave out the percentages, and compare the old price with the new one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10$ pounds"
+        },
+        {
+          "id": "b",
+          "text_md": "$60$ pounds"
+        },
+        {
+          "id": "c",
+          "text_md": "$20\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$120\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-10-10-1-0a-k2-2",
+      "stem_md": "A bag holds $200$ sweets. Later it holds $15\\%$ fewer. What is the absolute change?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The absolute change is the number of sweets that are gone. Work out $15\\%$ of $200$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15$ sweets"
+        },
+        {
+          "id": "c",
+          "text_md": "$170$ sweets"
+        },
+        {
+          "id": "d",
+          "text_md": "$30$ sweets"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-10-10-1-0a-k2-3",
+      "stem_md": "Two prices both go up by $12$ pounds. One was $40$ pounds and the other $400$ pounds. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the pounds first: each price goes up by the same number. Then compare $12$ with $40$, and $12$ with $400$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The absolute change is the same, the percentage change is not"
+        },
+        {
+          "id": "b",
+          "text_md": "Both changes are the same"
+        },
+        {
+          "id": "c",
+          "text_md": "The percentage change is the same, the absolute change is not"
+        },
+        {
+          "id": "d",
+          "text_md": "Both changes are different"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-10-10-1-0a-k2-4",
+      "stem_md": "Two amounts, $80$ g and $300$ g, both go up by $10\\%$. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out $10\\%$ of each amount. That gives the change in grams, and you can compare.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both changes are the same"
+        },
+        {
+          "id": "b",
+          "text_md": "The percentage change is the same, the absolute change is not"
+        },
+        {
+          "id": "c",
+          "text_md": "Both changes are different"
+        },
+        {
+          "id": "d",
+          "text_md": "The absolute change is the same, the percentage change is not"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Percentage increase and decrease: practice",
     "questions": [
       {
-        "ref": "bank-t279-1",
+        "ref": "own-10-10-1-0a-k1-1",
         "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-10-10-1-0a-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-10-10-1-0a-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-10-10-1-0a-k1-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-10-10-1-0a-k2-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-10-10-1-0a-k2-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-10-10-1-0a-k2-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-10-10-1-0a-k2-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t279-1",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "bank-t279-2",
         "marks": 1,
-        "slot": 1
+        "slot": 3
       },
       {
         "ref": "bank-t279-3",
         "marks": 1,
-        "slot": 2
+        "slot": 4
       },
       {
         "ref": "bank-t279-4",
         "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t067-1",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t067-2",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t067-3",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t067-4",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t070-1",
-        "marks": 2,
         "slot": 4
-      },
-      {
-        "ref": "bank-t070-2",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t070-3",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t070-4",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t075-1",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t075-2",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t075-3",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t075-4",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t278-1",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t278-2",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t278-3",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t278-4",
-        "marks": 2,
-        "slot": 6
       },
       {
         "ref": "bank-t061-1",
         "marks": 2,
-        "slot": 7
+        "slot": 5
       },
       {
         "ref": "bank-t061-2",
         "marks": 2,
-        "slot": 7
+        "slot": 5
       },
       {
         "ref": "bank-t061-3",
         "marks": 2,
-        "slot": 8
+        "slot": 5
       },
       {
         "ref": "bank-t061-4",
         "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t067-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t067-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t067-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t067-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t070-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t070-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t070-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t070-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t075-1",
+        "marks": 2,
         "slot": 8
+      },
+      {
+        "ref": "bank-t075-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t075-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t075-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t278-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t278-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t278-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t278-4",
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "bank-t071-1",
         "marks": 3,
-        "slot": 9
+        "slot": 10
       },
       {
         "ref": "bank-t071-2",
         "marks": 3,
-        "slot": 9
+        "slot": 10
       },
       {
         "ref": "bank-t071-3",

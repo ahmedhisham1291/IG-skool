@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Describing rotations",
     "summary": "Describe a rotation by its angle, direction and centre, and find the centre.",
-    "notes_md": "## Remember\n\nTo **describe** a rotation, give the **angle**, the **direction** and the coordinates of the **centre of rotation**.\n\n## Key points\n\n- For ${180^\\circ}$ no direction is needed: both ways give the same image.\n- A vertex that stays in place is the centre.\n- For ${180^\\circ}$, join matching vertices: the lines cross at the centre.\n- For ${90^\\circ}$, try a point: turn the line from it to each vertex.\n\n## Example\n\nAfter ${180^\\circ}$, $(1, 4)$ moves to $(5, 0)$. Halfway between them is the centre, $(3, 2)$.\n\n## Watch out\n\nThe halfway point is the centre only when the angle is ${180^\\circ}$.",
+    "notes_md": "## Remember\n\nTo **describe** a rotation, give the **angle**, the **direction** and the coordinates of the **centre of rotation**.\n\n## Key points\n\n- For ${180^\\circ}$ no direction is needed: both ways give the same image.\n- A vertex that stays in place is the centre.\n- For ${180^\\circ}$, join matching vertices: the lines cross at the centre.\n- For ${90^\\circ}$, try a point: turn the line from it to each vertex.\n- ${270^\\circ}$ one way is the same as ${90^\\circ}$ the other way.\n\n## Example\n\nAfter ${180^\\circ}$, $(1, 4)$ moves to $(5, 0)$. Halfway between them is the centre, $(3, 2)$.\n\n## Watch out\n\nThe halfway point is the centre only when the angle is ${180^\\circ}$.",
     "skill": [],
     "mistakes": [
       {
@@ -1597,129 +1597,299 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "describe a rotation", "rotation"]
+    },
+    {
+      "ref": "own-14-14-5-0b-k1-1",
+      "stem_md": "Which rotation gives the same image as $270^\\circ$ clockwise about $(3, 2)$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A whole turn is $360^\\circ$. Going $270^\\circ$ one way leaves $360 - 270 = 90^\\circ$ the other way. The centre stays the same.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$90^\\circ$ clockwise about $(3, 2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$90^\\circ$ anticlockwise about $(3, 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$180^\\circ$ about $(3, 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$270^\\circ$ anticlockwise about $(3, 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-14-14-5-0b-k1-2",
+      "stem_md": "Which rotation gives the same image as $270^\\circ$ anticlockwise about $(0, 4)$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A whole turn is $360^\\circ$. Going $270^\\circ$ one way leaves $360 - 270 = 90^\\circ$ the other way. Check that the centre is the same too.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$90^\\circ$ clockwise about $(0, 4)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$270^\\circ$ clockwise about $(0, 4)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$90^\\circ$ anticlockwise about $(0, 4)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$90^\\circ$ clockwise about $(4, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-14-14-5-0b-k1-3",
+      "stem_md": "Ziad describes a turn as $90^\\circ$ anticlockwise about $(1, 5)$. Salma describes the same turn with the word \"clockwise\". Which angle does she write?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two turns end in the same place, so together they make one whole turn. Subtract from $360^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$180^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$270^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$360^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$90^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-14-14-5-0b-k1-4",
+      "stem_md": "A shape turns $270^\\circ$ clockwise about a point, and then $90^\\circ$ clockwise about the same point. Where is it now?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Both turns go the same way about the same point, so add the angles: $270 + 90 = 360$. Think of what a turn of this size does.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Half a turn from the start"
+        },
+        {
+          "id": "b",
+          "text_md": "It moved to another centre"
+        },
+        {
+          "id": "c",
+          "text_md": "A quarter turn from the start"
+        },
+        {
+          "id": "d",
+          "text_md": "Where it started"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Describing rotations: quiz",
     "questions": [
       {
-        "ref": "ro01-what-is-missing",
+        "ref": "own-14-14-5-0b-k1-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-14-14-5-0b-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-14-14-5-0b-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-14-14-5-0b-k1-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "ro01-what-is-missing",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ro02-complete-description",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ro25-missing-direction",
-        "slot": 1
-      },
-      {
-        "ref": "k-too-much-a",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "k-too-much-b",
-        "slot": 2
-      },
-      {
-        "ref": "k-too-much-c",
-        "slot": 2
-      },
-      {
-        "ref": "k-which-turn-a",
-        "slot": 3
-      },
-      {
-        "ref": "k-which-turn-b",
-        "slot": 3
-      },
-      {
-        "ref": "k-which-turn-c",
-        "slot": 3
-      },
-      {
-        "ref": "k-shared-point-a",
-        "slot": 4
-      },
-      {
-        "ref": "k-shared-point-b",
-        "slot": 4
-      },
-      {
-        "ref": "k-shared-point-c",
-        "slot": 4
-      },
-      {
-        "ref": "ro26-describe-a",
-        "slot": 5
-      },
-      {
-        "ref": "ro27-describe-b",
-        "slot": 5
-      },
-      {
-        "ref": "ro28-describe-c",
-        "slot": 5
-      },
-      {
-        "ref": "ro19-find-centre-a",
-        "slot": 6
-      },
-      {
-        "ref": "ro20-find-centre-b",
-        "slot": 6
-      },
-      {
-        "ref": "ro21-find-centre-c",
-        "slot": 6
-      },
-      {
-        "ref": "k-describe-half-a",
-        "slot": 7
-      },
-      {
-        "ref": "k-describe-half-b",
-        "slot": 7
-      },
-      {
-        "ref": "k-describe-half-c",
-        "slot": 7
-      },
-      {
-        "ref": "k-same-property-a",
-        "slot": 8
-      },
-      {
-        "ref": "k-same-property-b",
-        "slot": 8
-      },
-      {
-        "ref": "k-same-property-c",
-        "slot": 8
-      },
-      {
-        "ref": "k-centre-90-a",
-        "slot": 9
-      },
-      {
-        "ref": "k-centre-90-b",
-        "slot": 9
-      },
-      {
-        "ref": "k-centre-90-c",
-        "slot": 9
       },
       {
         "ref": "k-check-description-a",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "k-check-description-b",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "k-check-description-c",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "k-too-much-a",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-too-much-b",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-too-much-c",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-which-turn-a",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "k-which-turn-b",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "k-which-turn-c",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "k-shared-point-a",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "k-shared-point-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "k-shared-point-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ro26-describe-a",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ro27-describe-b",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ro28-describe-c",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ro19-find-centre-a",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ro20-find-centre-b",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ro21-find-centre-c",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "k-describe-half-a",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "k-describe-half-b",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "k-describe-half-c",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "k-same-property-a",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "k-same-property-b",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "k-same-property-c",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "k-centre-90-a",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "k-centre-90-b",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "k-centre-90-c",
+        "marks": 1,
         "slot": 10
       }
     ]

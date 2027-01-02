@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Simultaneous equations",
     "summary": "Solve two equations with two unknowns together.",
-    "notes_md": "## Remember\n\nTwo equations with two letters are true for **one pair** of values. Make one letter go away, then find the other.\n\n## Key points\n\n- Same number of one letter: **add** the equations if the signs differ, **subtract** if they are the same.\n- Not the same: multiply an equation first.\n- Or substitute, when one equation is ${y = \\ldots}$\n- Check in **both** equations.\n\n## Example\n\n${x + y = 9}$ and ${x - y = 5}$\n\nAdd: ${2x = 14}$, so ${x = 7}$.\n\n${7 + y = 9}$, so ${y = 2}$.\n\n## Watch out\n\nGive both values: ${x = 7}$, ${y = 2}$.\n",
+    "notes_md": "## Remember\n\nTwo equations with two letters are true for **one pair** of values. Make one letter go away, then find the other.\n\n## Key points\n\n- **Elimination**, same number of one letter: **add** if the signs differ, **subtract** if they are the same.\n- Not the same: multiply an equation first.\n- Or **substitution**, when one equation is ${y = \\ldots}$\n- Check in **both** equations.\n\n## Example\n\n${x + y = 9}$ and ${x - y = 5}$\n\nAdd: ${2x = 14}$, so ${x = 7}$.\n\n${7 + y = 9}$, so ${y = 2}$.\n\n## Watch out\n\nGive both values: ${x = 7}$, ${y = 2}$.\n",
     "skill": ["arithmetic"],
     "mistakes": [
       {
@@ -272,29 +272,149 @@
         "value": 35,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-1",
+      "stem_md": "You subtract one equation from the other so that one letter goes away. What is this method called?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think of what happens to the letter: you remove it. Substitution is different, because there you put an expression in its place.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Expansion"
+        },
+        {
+          "id": "b",
+          "text_md": "Elimination"
+        },
+        {
+          "id": "c",
+          "text_md": "Estimation"
+        },
+        {
+          "id": "d",
+          "text_md": "Substitution"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-2",
+      "stem_md": "$5x + 3y = 31$ and $2x + 3y = 19$. What is the first step of elimination?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for a letter with the same number in both equations. Then look at the signs in front of it: here they are the same.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply both equations by $3$"
+        },
+        {
+          "id": "b",
+          "text_md": "Add the equations, so $y$ goes away"
+        },
+        {
+          "id": "c",
+          "text_md": "Subtract the equations, so $x$ goes away"
+        },
+        {
+          "id": "d",
+          "text_md": "Subtract the equations, so $y$ goes away"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-3",
+      "stem_md": "$4x - y = 18$ and $3x + y = 17$. What is the first step of elimination?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for a letter with the same number in both equations. Then look at the signs in front of it: here they differ.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add the equations, so $y$ goes away"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract the equations, so $y$ goes away"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the first equation by $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "Add the equations, so $x$ goes away"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-4",
+      "stem_md": "$y = 2x - 5$ and $3x + y = 20$. You write $3x + (2x - 5) = 20$. Which method is this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask what happened to $y$. An expression that is equal to it was put in its place.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Factorising"
+        },
+        {
+          "id": "b",
+          "text_md": "Trial and improvement"
+        },
+        {
+          "id": "c",
+          "text_md": "Elimination"
+        },
+        {
+          "id": "d",
+          "text_md": "Substitution"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Simultaneous equations: practice",
     "questions": [
       {
-        "ref": "own-104-4-2-0a-k1-1",
-        "marks": 2,
+        "ref": "own-104-4-2-0a-k4-1",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "own-104-4-2-0a-k1-2",
-        "marks": 2,
+        "ref": "own-104-4-2-0a-k4-2",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "own-104-4-2-0a-k1-3",
-        "marks": 2,
+        "ref": "own-104-4-2-0a-k4-3",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "own-104-4-2-0a-k1-4",
-        "marks": 2,
+        "ref": "own-104-4-2-0a-k4-4",
+        "marks": 1,
         "slot": 2
       },
       {
@@ -310,50 +430,70 @@
       {
         "ref": "own-104-4-2-0a-k3-3",
         "marks": 2,
-        "slot": 4
+        "slot": 3
       },
       {
         "ref": "own-104-4-2-0a-k3-4",
         "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "own-104-4-2-0a-k1-1",
+        "marks": 2,
         "slot": 4
       },
       {
-        "ref": "bank-t153-1",
-        "marks": 3,
+        "ref": "own-104-4-2-0a-k1-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-104-4-2-0a-k1-3",
+        "marks": 2,
         "slot": 5
       },
       {
-        "ref": "bank-t153-2",
-        "marks": 3,
+        "ref": "own-104-4-2-0a-k1-4",
+        "marks": 2,
         "slot": 5
-      },
-      {
-        "ref": "bank-t153-3",
-        "marks": 3,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t153-4",
-        "marks": 3,
-        "slot": 6
       },
       {
         "ref": "own-104-4-2-0a-k2-1",
         "marks": 3,
-        "slot": 7
+        "slot": 6
       },
       {
         "ref": "own-104-4-2-0a-k2-2",
         "marks": 3,
-        "slot": 7
+        "slot": 6
       },
       {
         "ref": "own-104-4-2-0a-k2-3",
         "marks": 3,
-        "slot": 8
+        "slot": 6
       },
       {
         "ref": "own-104-4-2-0a-k2-4",
+        "marks": 3,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t153-1",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t153-2",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t153-3",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t153-4",
         "marks": 3,
         "slot": 8
       },

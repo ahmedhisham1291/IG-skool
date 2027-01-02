@@ -853,66 +853,6 @@
       }
     },
     {
-      "ref": "exam-111-11-2-0b-k3-1",
-      "stem_md": "$4$ machines need $9$ hours for a job. All the machines work at the same speed.\n\nHow many hours does one machine need for the same job?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "With fewer machines the job takes longer.\n\nOne machine does the work of all $4$, so multiply $9$ by $4$.\n\nThe answer is **$36$** hours.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 36,
-        "units": ["hours", "h"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0b-k3-2",
-      "stem_md": "$5$ machines need $8$ hours for a job. All the machines work at the same speed.\n\nHow many hours does one machine need for the same job?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "With fewer machines the job takes longer.\n\nOne machine does the work of all $5$, so multiply $8$ by $5$.\n\nThe answer is **$40$** hours.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 40,
-        "units": ["hours", "h"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0b-k3-3",
-      "stem_md": "$3$ machines need $14$ hours for a job. All the machines work at the same speed.\n\nHow many hours does one machine need for the same job?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "With fewer machines the job takes longer.\n\nOne machine does the work of all $3$, so multiply $14$ by $3$.\n\nThe answer is **$42$** hours.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 42,
-        "units": ["hours", "h"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-111-11-2-0b-k3-4",
-      "stem_md": "$6$ machines need $7$ hours for a job. All the machines work at the same speed.\n\nHow many hours does one machine need for the same job?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "With fewer machines the job takes longer.\n\nOne machine does the work of all $6$, so multiply $7$ by $6$.\n\nThe answer is **$42$** hours.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 42,
-        "units": ["hours", "h"],
-        "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
       "ref": "exam-111-11-2-0b-k4-1",
       "stem_md": "$x$ and $y$ are in inverse proportion. When $x = 8$, $y = 6$.\n\nWork out the value of $y$ when $x = 4$.",
       "marks": 1,
@@ -1082,6 +1022,186 @@
       ],
       "answer_key": {
         "correct": "c"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0b-k2-1",
+      "stem_md": "The side of a square grows. How does its perimeter change?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test it with numbers: take a side of $2$ cm, and then a side of $4$ cm. Compare the two perimeters.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It stays the same"
+        },
+        {
+          "id": "b",
+          "text_md": "In inverse proportion"
+        },
+        {
+          "id": "c",
+          "text_md": "Neither of them"
+        },
+        {
+          "id": "d",
+          "text_md": "In direct proportion"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0b-k2-2",
+      "stem_md": "The same cake is shared equally. How does the size of a piece change with the number of people?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test it with numbers: take $4$ people, and then $8$. Each person gets a smaller piece, so compare how much smaller.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "In direct proportion"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither of them"
+        },
+        {
+          "id": "c",
+          "text_md": "It stays the same"
+        },
+        {
+          "id": "d",
+          "text_md": "In inverse proportion"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0b-k2-3",
+      "stem_md": "A child gets older. How does the height change with the age?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test it: is a child of $10$ twice as tall as a child of $5$? Growing together is not enough for a proportion.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "In inverse proportion"
+        },
+        {
+          "id": "b",
+          "text_md": "It is halved each year"
+        },
+        {
+          "id": "c",
+          "text_md": "In direct proportion"
+        },
+        {
+          "id": "d",
+          "text_md": "Neither of them"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-111-11-2-0b-k2-4",
+      "stem_md": "In a table, $x$ is $2$, $4$, $5$ and $y$ is $30$, $15$, $12$. How are $x$ and $y$ connected?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Make two tests for every pair: is $y \\div x$ always the same, or is $x \\times y$ always the same?",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y$ is always $28$ more"
+        },
+        {
+          "id": "b",
+          "text_md": "Neither of them"
+        },
+        {
+          "id": "c",
+          "text_md": "In inverse proportion"
+        },
+        {
+          "id": "d",
+          "text_md": "In direct proportion"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0b-k3-1",
+      "stem_md": "$4$ machines need $9$ hours for a job. All the machines work at the same speed.\n\nHow many hours does one machine need for the same job?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With fewer machines the job takes longer.\n\nOne machine does the work of all $4$, so multiply $9$ by $4$.\n\nThe answer is **$36$** hours.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["hours", "h"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0b-k3-2",
+      "stem_md": "$5$ machines need $8$ hours for a job. All the machines work at the same speed.\n\nHow many hours does one machine need for the same job?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With fewer machines the job takes longer.\n\nOne machine does the work of all $5$, so multiply $8$ by $5$.\n\nThe answer is **$40$** hours.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["hours", "h"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0b-k3-3",
+      "stem_md": "$3$ machines need $14$ hours for a job. All the machines work at the same speed.\n\nHow many hours does one machine need for the same job?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With fewer machines the job takes longer.\n\nOne machine does the work of all $3$, so multiply $14$ by $3$.\n\nThe answer is **$42$** hours.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["hours", "h"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-111-11-2-0b-k3-4",
+      "stem_md": "$6$ machines need $7$ hours for a job. All the machines work at the same speed.\n\nHow many hours does one machine need for the same job?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With fewer machines the job takes longer.\n\nOne machine does the work of all $6$, so multiply $7$ by $6$.\n\nThe answer is **$42$** hours.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["hours", "h"],
+        "unit_asked": true,
+        "form": "number"
       }
     },
     {
@@ -1340,58 +1460,6 @@
         "units": ["litres"],
         "form": "number",
         "unit_asked": true
-      }
-    },
-    {
-      "ref": "exam-111-11-1-0a-k3-1",
-      "stem_md": "Red : blue $= 3 : 4$ and blue : green $= 6 : 5$.\n\nWork out red : green. Give your answer in its simplest form.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make the blue parts equal. Multiply the first ratio by $6$: $18 : 24$. Multiply the second by $4$: $24 : 20$.\n\nNow blue is $24$ in both, so red : green is $18 : 20$. Divide both numbers by $2$.\n\nThe answer is **$9:10$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["9:10"],
-        "form": "ratio"
-      }
-    },
-    {
-      "ref": "exam-111-11-1-0a-k3-2",
-      "stem_md": "Red : blue $= 2 : 3$ and blue : green $= 5 : 4$.\n\nWork out red : green. Give your answer in its simplest form.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make the blue parts equal. Multiply the first ratio by $5$: $10 : 15$. Multiply the second by $3$: $15 : 12$.\n\nNow blue is $15$ in both, so red : green is $10 : 12$. Divide both numbers by $2$.\n\nThe answer is **$5:6$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["5:6"],
-        "form": "ratio"
-      }
-    },
-    {
-      "ref": "exam-111-11-1-0a-k3-3",
-      "stem_md": "Red : blue $= 5 : 6$ and blue : green $= 4 : 3$.\n\nWork out red : green. Give your answer in its simplest form.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make the blue parts equal. Multiply the first ratio by $4$: $20 : 24$. Multiply the second by $6$: $24 : 18$.\n\nNow blue is $24$ in both, so red : green is $20 : 18$. Divide both numbers by $2$.\n\nThe answer is **$10:9$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["10:9"],
-        "form": "ratio"
-      }
-    },
-    {
-      "ref": "exam-111-11-1-0a-k3-4",
-      "stem_md": "Red : blue $= 1 : 2$ and blue : green $= 4 : 7$.\n\nWork out red : green. Give your answer in its simplest form.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make the blue parts equal. Multiply the first ratio by $4$: $4 : 8$. Multiply the second by $2$: $8 : 14$.\n\nNow blue is $8$ in both, so red : green is $4 : 14$. Divide both numbers by $2$.\n\nThe answer is **$2:7$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["2:7"],
-        "form": "ratio"
       }
     },
     {
@@ -1781,6 +1849,110 @@
       }
     },
     {
+      "ref": "own-111-11-1-0a-k2-1",
+      "stem_md": "$a : b = 2 : 3$ and $b : c = 6 : 7$.\n\nWrite $a : b : c$ in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$b$ is in both ratios, so give it the same number in each. The lowest common multiple of $3$ and $6$ is $6$.\n\n$2 : 3 = 4 : 6$, and $6 : 7$ stays as it is. Now put the three numbers together.\n\nThe answer is **$4:6:7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4:6:7"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "own-111-11-1-0a-k2-2",
+      "stem_md": "$a : b = 5 : 4$ and $b : c = 8 : 3$.\n\nWrite $a : b : c$ in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$b$ is in both ratios, so give it the same number in each. The lowest common multiple of $4$ and $8$ is $8$.\n\n$5 : 4 = 10 : 8$, and $8 : 3$ stays as it is. Now put the three numbers together.\n\nThe answer is **$10:8:3$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["10:8:3"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "own-111-11-1-0a-k2-3",
+      "stem_md": "$a : b = 3 : 2$ and $b : c = 5 : 4$.\n\nWrite $a : b : c$ in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$b$ is in both ratios, so give it the same number in each. The lowest common multiple of $2$ and $5$ is $10$.\n\n$3 : 2 = 15 : 10$, and $5 : 4 = 10 : 8$. Now put the three numbers together.\n\nThe answer is **$15:10:8$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["15:10:8"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "own-111-11-1-0a-k2-4",
+      "stem_md": "$a : b = 7 : 6$ and $b : c = 4 : 5$.\n\nWrite $a : b : c$ in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$b$ is in both ratios, so give it the same number in each. The lowest common multiple of $6$ and $4$ is $12$.\n\n$7 : 6 = 14 : 12$, and $4 : 5 = 12 : 15$. Now put the three numbers together.\n\nThe answer is **$14:12:15$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["14:12:15"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "exam-111-11-1-0a-k3-1",
+      "stem_md": "Red : blue $= 3 : 4$ and blue : green $= 6 : 5$.\n\nWork out red : green. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the blue parts equal. Multiply the first ratio by $6$: $18 : 24$. Multiply the second by $4$: $24 : 20$.\n\nNow blue is $24$ in both, so red : green is $18 : 20$. Divide both numbers by $2$.\n\nThe answer is **$9:10$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9:10"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "exam-111-11-1-0a-k3-2",
+      "stem_md": "Red : blue $= 2 : 3$ and blue : green $= 5 : 4$.\n\nWork out red : green. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the blue parts equal. Multiply the first ratio by $5$: $10 : 15$. Multiply the second by $3$: $15 : 12$.\n\nNow blue is $15$ in both, so red : green is $10 : 12$. Divide both numbers by $2$.\n\nThe answer is **$5:6$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5:6"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "exam-111-11-1-0a-k3-3",
+      "stem_md": "Red : blue $= 5 : 6$ and blue : green $= 4 : 3$.\n\nWork out red : green. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the blue parts equal. Multiply the first ratio by $4$: $20 : 24$. Multiply the second by $6$: $24 : 18$.\n\nNow blue is $24$ in both, so red : green is $20 : 18$. Divide both numbers by $2$.\n\nThe answer is **$10:9$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["10:9"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "exam-111-11-1-0a-k3-4",
+      "stem_md": "Red : blue $= 1 : 2$ and blue : green $= 4 : 7$.\n\nWork out red : green. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the blue parts equal. Multiply the first ratio by $4$: $4 : 8$. Multiply the second by $2$: $8 : 14$.\n\nNow blue is $8$ in both, so red : green is $4 : 14$. Divide both numbers by $2$.\n\nThe answer is **$2:7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2:7"],
+        "form": "ratio"
+      }
+    },
+    {
       "ref": "bank-t228-1",
       "stem_md": "$5$ kg of grass seed covers $115$ m².\n\nHow many kilograms are needed to cover $1150$ m²?",
       "marks": 2,
@@ -1931,90 +2103,6 @@
       }
     },
     {
-      "ref": "bank-t222-1",
-      "stem_md": "Ali has a jar with $42$ counters. The ratio green : red is $3 : 4$. Nour has another jar, where the ratio green : red is $5 : 2$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $42 \\div 7 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $2$ parts, so one part is $12$.\n\nAll $7$ parts are $7 \\times 12 = 84$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 84,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t222-2",
-      "stem_md": "Ali has a jar with $40$ counters. The ratio green : red is $3 : 5$. Nour has another jar, where the ratio green : red is $7 : 5$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $40 \\div 8 \\times 5 = 25$.\n\nIn Nour's jar $25$ red counters are $5$ parts, so one part is $5$.\n\nAll $12$ parts are $12 \\times 5 = 60$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 60,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t222-3",
-      "stem_md": "Ali has a jar with $54$ counters. The ratio green : red is $5 : 4$. Nour has another jar, where the ratio green : red is $7 : 3$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $54 \\div 9 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $3$ parts, so one part is $8$.\n\nAll $10$ parts are $10 \\times 8 = 80$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 80,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t222-4",
-      "stem_md": "Ali has a jar with $36$ counters. The ratio green : red is $2 : 7$. Nour has another jar, where the ratio green : red is $3 : 4$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $36 \\div 9 \\times 7 = 28$.\n\nIn Nour's jar $28$ red counters are $4$ parts, so one part is $7$.\n\nAll $7$ parts are $7 \\times 7 = 49$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 49,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t222-5",
-      "stem_md": "Ali has a jar with $45$ counters. The ratio green : red is $4 : 5$. Nour has another jar, where the ratio green : red is $3 : 5$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $45 \\div 9 \\times 5 = 25$.\n\nIn Nour's jar $25$ red counters are $5$ parts, so one part is $5$.\n\nAll $8$ parts are $8 \\times 5 = 40$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 40,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t222-6",
-      "stem_md": "Ali has a jar with $56$ counters. The ratio green : red is $3 : 4$. Nour has another jar, where the ratio green : red is $5 : 8$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
-      "marks": 3,
-      "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $56 \\div 7 \\times 4 = 32$.\n\nIn Nour's jar $32$ red counters are $8$ parts, so one part is $4$.\n\nAll $13$ parts are $13 \\times 4 = 52$ counters.",
-      "tags": ["level-3"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 52,
-        "units": ["counters"],
-        "form": "number"
-      }
-    },
-    {
       "ref": "bank-t224-1",
       "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $56$ cm. For $A$, length : width $= 5 : 2$. The length of $B$ is $2.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
       "marks": 3,
@@ -2153,6 +2241,62 @@
       }
     },
     {
+      "ref": "own-111-11-1-0a-k3-1",
+      "stem_md": "The ratio of dogs to cats is $4 : 3$. The ratio of cats to rabbits is $6 : 5$. There are $76$ dogs, cats and rabbits together.\n\nWork out the number of rabbits.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Join the two ratios first: give the cats the same number in both. That makes $8 : 6 : 5$.\n\nThere are $8 + 6 + 5 = 19$ parts, and one part is $76 \\div 19 = 4$. Multiply it by the $5$ parts of the rabbits.\n\nThe answer is **$20$** rabbits.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["rabbits"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-1-0a-k3-2",
+      "stem_md": "The ratio of apples to pears is $3 : 5$. The ratio of pears to plums is $10 : 9$. There are $125$ apples, pears and plums together.\n\nWork out the number of plums.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Join the two ratios first: give the pears the same number in both. That makes $6 : 10 : 9$.\n\nThere are $6 + 10 + 9 = 25$ parts, and one part is $125 \\div 25 = 5$. Multiply it by the $9$ parts of the plums.\n\nThe answer is **$45$** plums.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["plums"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-1-0a-k3-3",
+      "stem_md": "The ratio of red pens to blue pens is $5 : 2$. The ratio of blue pens to green pens is $3 : 4$. There are $87$ red pens, blue pens and green pens together.\n\nWork out the number of green pens.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Join the two ratios first: give the blue pens the same number in both. That makes $15 : 6 : 8$.\n\nThere are $15 + 6 + 8 = 29$ parts, and one part is $87 \\div 29 = 3$. Multiply it by the $8$ parts of the green pens.\n\nThe answer is **$24$** green pens.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["green pens", "pens"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-111-11-1-0a-k3-4",
+      "stem_md": "The ratio of oak trees to palm trees is $1 : 4$. The ratio of palm trees to fig trees is $6 : 5$. There are $200$ oak trees, palm trees and fig trees together.\n\nWork out the number of fig trees.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Join the two ratios first: give the palm trees the same number in both. That makes $3 : 12 : 10$.\n\nThere are $3 + 12 + 10 = 25$ parts, and one part is $200 \\div 25 = 8$. Multiply it by the $10$ parts of the fig trees.\n\nThe answer is **$80$** fig trees.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["fig trees", "trees"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "exam-111-11-1-0a-k1-1",
       "stem_md": "Three friends share $360$ pounds in the ratio $2 : 3 : 4$.\n\nWork out the difference between the largest share and the smallest share, in pounds.",
       "marks": 3,
@@ -2205,6 +2349,90 @@
       "answer_key": {
         "value": 240,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-1",
+      "stem_md": "Ali has a jar with $42$ counters. The ratio green : red is $3 : 4$. Nour has another jar, where the ratio green : red is $5 : 2$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $42 \\div 7 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $2$ parts, so one part is $12$.\n\nAll $7$ parts are $7 \\times 12 = 84$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 84,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-2",
+      "stem_md": "Ali has a jar with $40$ counters. The ratio green : red is $3 : 5$. Nour has another jar, where the ratio green : red is $7 : 5$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $40 \\div 8 \\times 5 = 25$.\n\nIn Nour's jar $25$ red counters are $5$ parts, so one part is $5$.\n\nAll $12$ parts are $12 \\times 5 = 60$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-3",
+      "stem_md": "Ali has a jar with $54$ counters. The ratio green : red is $5 : 4$. Nour has another jar, where the ratio green : red is $7 : 3$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $54 \\div 9 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $3$ parts, so one part is $8$.\n\nAll $10$ parts are $10 \\times 8 = 80$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-4",
+      "stem_md": "Ali has a jar with $36$ counters. The ratio green : red is $2 : 7$. Nour has another jar, where the ratio green : red is $3 : 4$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $36 \\div 9 \\times 7 = 28$.\n\nIn Nour's jar $28$ red counters are $4$ parts, so one part is $7$.\n\nAll $7$ parts are $7 \\times 7 = 49$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-5",
+      "stem_md": "Ali has a jar with $45$ counters. The ratio green : red is $4 : 5$. Nour has another jar, where the ratio green : red is $3 : 5$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $45 \\div 9 \\times 5 = 25$.\n\nIn Nour's jar $25$ red counters are $5$ parts, so one part is $5$.\n\nAll $8$ parts are $8 \\times 5 = 40$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["counters"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t222-6",
+      "stem_md": "Ali has a jar with $56$ counters. The ratio green : red is $3 : 4$. Nour has another jar, where the ratio green : red is $5 : 8$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $56 \\div 7 \\times 4 = 32$.\n\nIn Nour's jar $32$ red counters are $8$ parts, so one part is $4$.\n\nAll $13$ parts are $13 \\times 4 = 52$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 52,
+        "units": ["counters"],
         "form": "number"
       }
     },
@@ -2547,73 +2775,97 @@
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
-      "ref": "exam-111-11-2-0b-k3-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
-    },
-    {
-      "ref": "exam-111-11-2-0b-k3-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
-    },
-    {
-      "ref": "exam-111-11-2-0b-k3-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
-    },
-    {
-      "ref": "exam-111-11-2-0b-k3-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
-    },
-    {
       "ref": "exam-111-11-2-0b-k4-1",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k4-2",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k4-3",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k4-4",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k5-1",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k5-2",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k5-3",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k5-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0b-k2-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0b-k2-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0b-k2-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "own-111-11-2-0b-k2-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "exam-111-11-2-0b-k3-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "exam-111-11-2-0b-k3-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "exam-111-11-2-0b-k3-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "exam-111-11-2-0b-k3-4",
       "slot": 12,
       "marks": 1,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
@@ -2727,184 +2979,208 @@
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
-      "ref": "exam-111-11-1-0a-k3-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
-      "ref": "exam-111-11-1-0a-k3-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
-      "ref": "exam-111-11-1-0a-k3-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
-      "ref": "exam-111-11-1-0a-k3-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
       "ref": "own-111-11-2-0a-k3-1",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k3-2",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k3-3",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k3-4",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k3-5",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k3-6",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k4-1",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k4-2",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k4-3",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "own-111-11-2-0a-k4-4",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "exam-111-11-2-0a-k1-1",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "exam-111-11-2-0a-k1-2",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "exam-111-11-2-0a-k1-3",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "exam-111-11-2-0a-k1-4",
-      "slot": 18,
+      "slot": 17,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k2-1",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k2-2",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k2-3",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k2-4",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "bank-t227-1",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "bank-t227-2",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "bank-t227-3",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "bank-t227-4",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "bank-t307-1",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "bank-t307-2",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "bank-t307-3",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "bank-t307-4",
-      "slot": 19,
+      "slot": 18,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "own-111-11-1-0a-k2-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "own-111-11-1-0a-k2-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "own-111-11-1-0a-k2-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "own-111-11-1-0a-k2-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "exam-111-11-1-0a-k3-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "exam-111-11-1-0a-k3-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "exam-111-11-1-0a-k3-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "exam-111-11-1-0a-k3-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "bank-t228-1",
@@ -2967,121 +3243,145 @@
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
     },
     {
-      "ref": "bank-t222-1",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
-      "ref": "bank-t222-2",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
-      "ref": "bank-t222-3",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
-      "ref": "bank-t222-4",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
-      "ref": "bank-t222-5",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
-      "ref": "bank-t222-6",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
-    },
-    {
       "ref": "bank-t224-1",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "bank-t224-2",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "bank-t224-3",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "bank-t224-4",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "bank-t224-5",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "bank-t224-6",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "exam-111-11-2-0b-k1-1",
-      "slot": 23,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k1-2",
-      "slot": 23,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k1-3",
-      "slot": 23,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
       "ref": "exam-111-11-2-0b-k1-4",
-      "slot": 23,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
     },
     {
+      "ref": "own-111-11-1-0a-k3-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "own-111-11-1-0a-k3-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "own-111-11-1-0a-k3-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "own-111-11-1-0a-k3-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
       "ref": "exam-111-11-1-0a-k1-1",
-      "slot": 24,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "exam-111-11-1-0a-k1-2",
-      "slot": 24,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "exam-111-11-1-0a-k1-3",
-      "slot": 24,
+      "slot": 23,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
     },
     {
       "ref": "exam-111-11-1-0a-k1-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t222-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t222-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t222-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t222-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t222-5",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "bank-t222-6",
       "slot": 24,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"

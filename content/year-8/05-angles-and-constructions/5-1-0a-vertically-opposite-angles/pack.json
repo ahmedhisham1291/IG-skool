@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Vertically opposite angles",
     "summary": "Use the fact that vertically opposite angles are equal.",
-    "notes_md": "## Remember\n\nWhen two straight lines cross, the angles that face each other are **equal**. They are **vertically opposite**.\n\n## Key points\n\n- Two angles next to each other make a straight line: $180^\\circ$.\n- All four angles make $360^\\circ$.\n- One angle gives you the other three.\n- Give the reason with your answer.\n\n## Example\n\nTwo lines cross, and one angle is $65^\\circ$.\n\nThe opposite angle is $65^\\circ$. The other two are ${180 - 65 = 115^\\circ}$ each.\n\n## Watch out\n\nThe lines must be straight. Angles at a bent line are not vertically opposite.\n",
+    "notes_md": "## Remember\n\nWhen two straight lines cross, the angles that face each other are **equal**. They are **vertically opposite**.\n\n## Key points\n\n- Two angles next to each other make a straight line: $180^\\circ$.\n- All four angles make $360^\\circ$.\n- One angle gives you the other three.\n- Give the reason in words, such as \"vertically opposite angles are equal\".\n\n## Example\n\nTwo lines cross, and one angle is $65^\\circ$.\n\nThe opposite angle is $65^\\circ$. The other two are ${180 - 65 = 115^\\circ}$ each.\n\n## Watch out\n\nThe lines must be straight. Angles at a bent line are not vertically opposite.\n",
     "skill": [],
     "mistakes": [
       {
@@ -724,108 +724,334 @@
       "figure_check": {
         "by_eye": "5x + 20 = 55, so x = (55 - 20)/5"
       }
+    },
+    {
+      "ref": "own-5-5-1-0a-k5-1",
+      "stem_md": "Two straight lines cross. Which reason tells you that $a = b$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at where the two angles are. They face each other where the lines cross, and they do not share a side.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "cross",
+          "angle": 56,
+          "labels": [
+            {
+              "spot": "above_right",
+              "text": "a"
+            },
+            {
+              "spot": "below_left",
+              "text": "b"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "a faces b"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Alternate angles are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Angles round a point add up to $360^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "Vertically opposite angles are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0a-k5-2",
+      "stem_md": "Two straight lines cross. Which reason tells you that $c + d = 180^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at where the two angles are. They stand next to each other, and together they fill one side of a straight line.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "cross",
+          "angle": 68,
+          "labels": [
+            {
+              "spot": "above_right",
+              "text": "c"
+            },
+            {
+              "spot": "above_left",
+              "text": "d"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "c and d are side by side on a line"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angles of a triangle add up to $180^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "Vertically opposite angles are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "Angles round a point add up to $360^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0a-k5-3",
+      "stem_md": "Three angles meet at a point. Which reason tells you that $p + q + r = 360^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go round the point once. The three angles fill the whole turn, with no gap.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "point",
+          "angles": [
+            {
+              "size": 140,
+              "text": "p"
+            },
+            {
+              "size": 95,
+              "text": "q"
+            },
+            {
+              "size": 125,
+              "text": "r"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "the three angles fill a whole turn"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "The angles of a triangle add up to $180^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "Angles round a point add up to $360^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "Vertically opposite angles are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0a-k5-4",
+      "stem_md": "Two straight lines cross. Youssef writes $w = 180 - 43 = 137^\\circ$. Which reason must he give?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the calculation: he takes the angle away from $180^\\circ$. So the two angles are next to each other and make half a turn.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "cross",
+          "angle": 43,
+          "labels": [
+            {
+              "spot": "above_right"
+            },
+            {
+              "spot": "above_left",
+              "text": "w"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "w is beside 43 on a straight line"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Vertically opposite angles are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Alternate angles are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "Angles round a point add up to $360^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "Vertically opposite angles: practice",
     "questions": [
       {
-        "ref": "own-5-5-1-0a-k1-1",
+        "ref": "own-5-5-1-0a-k5-1",
         "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0a-k5-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0a-k5-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0a-k5-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0a-k1-1",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "own-5-5-1-0a-k1-2",
         "marks": 1,
-        "slot": 1
+        "slot": 2
       },
       {
         "ref": "own-5-5-1-0a-k1-3",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "own-5-5-1-0a-k1-4",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "own-5-5-1-0a-k2-1",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-5-5-1-0a-k2-2",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-5-5-1-0a-k2-3",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "own-5-5-1-0a-k2-4",
         "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t309-1",
-        "marks": 2,
         "slot": 5
-      },
-      {
-        "ref": "bank-t309-2",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t309-3",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t309-4",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "own-5-5-1-0a-k3-1",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "own-5-5-1-0a-k3-2",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "own-5-5-1-0a-k3-3",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "own-5-5-1-0a-k3-4",
-        "marks": 2,
-        "slot": 8
       },
       {
         "ref": "own-5-5-1-0a-k4-1",
         "marks": 2,
-        "slot": 9
+        "slot": 6
       },
       {
         "ref": "own-5-5-1-0a-k4-2",
         "marks": 2,
-        "slot": 9
+        "slot": 6
       },
       {
         "ref": "own-5-5-1-0a-k4-3",
         "marks": 2,
-        "slot": 10
+        "slot": 6
       },
       {
         "ref": "own-5-5-1-0a-k4-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t309-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t309-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t309-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t309-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-5-5-1-0a-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-1-0a-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-1-0a-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-5-5-1-0a-k3-4",
         "marks": 2,
         "slot": 10
       }

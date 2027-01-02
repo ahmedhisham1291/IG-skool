@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Standard form for small numbers",
     "summary": "Write a small number in standard form.",
-    "notes_md": "## Remember\n\nSmall numbers have a **negative** power: ${a \\times 10^{-n}}$, with ${1 \\le a < 10}$.\n\n## Key points\n\n- Put the point after the first digit that is not $0$.\n- Count how many places the digits move. Write a minus in front.\n- ${10^{-1} = 0.1}$, ${10^{-2} = 0.01}$.\n- The more negative the power, the smaller the number. So $10^{-6}$ is very small.\n\n## Example\n\n${0.00052 = 5.2 \\times 10^{-4}}$\n\n${7 \\times 10^{-3} = 0.007}$\n\n## Watch out\n\n$10^{-4}$ is a small **positive** number. It is not a negative number.\n",
+    "notes_md": "## Remember\n\nSmall numbers have a **negative** power: ${a \\times 10^{-n}}$, with ${1 \\le a < 10}$.\n\n## Key points\n\n- Put the point after the first digit that is not $0$.\n- Count how many places the digits move. Write a minus in front.\n- ${10^{-1} = 0.1}$, ${10^{-2} = 0.01}$.\n- The more negative the power, the smaller the number. So $10^{-6}$ is very small.\n- To add, use the same power: ${4 \\times 10^{-3} + 5 \\times 10^{-4} = 4.5 \\times 10^{-3}}$.\n\n## Example\n\n${0.00052 = 5.2 \\times 10^{-4}}$\n\n${7 \\times 10^{-3} = 0.007}$\n\n## Watch out\n\n$10^{-4}$ is a small **positive** number. It is not a negative number.\n",
     "skill": [],
     "mistakes": [
       {
@@ -488,109 +488,181 @@
       "answer_key": {
         "correct": "d"
       }
+    },
+    {
+      "ref": "own-101-1-2-0b-k3-1",
+      "stem_md": "Work out $(4.6 \\times 10^{-3}) + (7 \\times 10^{-4})$.\n\nWrite your answer in standard form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "You can only add when the powers of $10$ are the same. So write the second number with $10^{-3}$: $7 \\times 10^{-4} = 0.7 \\times 10^{-3}$.\n\nNow add the first numbers and keep the power: $4.6 + 0.7 = 5.3$.\n\nThe answer is **$5.3 \\times 10^{-3}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5.3*10^-3"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0b-k3-2",
+      "stem_md": "Work out $(5.3 \\times 10^{-5}) + (2 \\times 10^{-6})$.\n\nWrite your answer in standard form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "You can only add when the powers of $10$ are the same. So write the second number with $10^{-5}$: $2 \\times 10^{-6} = 0.2 \\times 10^{-5}$.\n\nNow add the first numbers and keep the power: $5.3 + 0.2 = 5.5$.\n\nThe answer is **$5.5 \\times 10^{-5}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5.5*10^-5"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0b-k3-3",
+      "stem_md": "Work out $(8.4 \\times 10^{-2}) - (6 \\times 10^{-3})$.\n\nWrite your answer in standard form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "You can only subtract when the powers of $10$ are the same. So write the second number with $10^{-2}$: $6 \\times 10^{-3} = 0.6 \\times 10^{-2}$.\n\nNow subtract the first numbers and keep the power: $8.4 - 0.6 = 7.8$.\n\nThe answer is **$7.8 \\times 10^{-2}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7.8*10^-2"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0b-k3-4",
+      "stem_md": "Work out $(3.9 \\times 10^{-7}) - (5 \\times 10^{-8})$.\n\nWrite your answer in standard form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "You can only subtract when the powers of $10$ are the same. So write the second number with $10^{-7}$: $5 \\times 10^{-8} = 0.5 \\times 10^{-7}$.\n\nNow subtract the first numbers and keep the power: $3.9 - 0.5 = 3.4$.\n\nThe answer is **$3.4 \\times 10^{-7}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3.4*10^-7"],
+        "form": "standard_form"
+      }
     }
   ],
   "quiz": {
     "title": "Standard form for small numbers: practice",
     "questions": [
       {
-        "ref": "bank-t108-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t108-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t108-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t108-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t109-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t109-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t109-3",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t109-4",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t110-1",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t110-2",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t110-3",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t110-4",
-        "marks": 1,
-        "slot": 6
-      },
-      {
         "ref": "own-101-1-2-0b-k1-1",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "own-101-1-2-0b-k1-2",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "own-101-1-2-0b-k1-3",
         "marks": 1,
-        "slot": 8
+        "slot": 1
       },
       {
         "ref": "own-101-1-2-0b-k1-4",
         "marks": 1,
-        "slot": 8
+        "slot": 1
       },
       {
         "ref": "own-101-1-2-0b-k2-1",
         "marks": 1,
-        "slot": 9
+        "slot": 2
       },
       {
         "ref": "own-101-1-2-0b-k2-2",
         "marks": 1,
-        "slot": 9
+        "slot": 2
       },
       {
         "ref": "own-101-1-2-0b-k2-3",
         "marks": 1,
-        "slot": 10
+        "slot": 2
       },
       {
         "ref": "own-101-1-2-0b-k2-4",
         "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t108-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t108-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t108-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t108-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t109-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t109-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t109-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t109-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t110-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t110-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t110-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t110-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-2-0b-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-101-1-2-0b-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-101-1-2-0b-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-101-1-2-0b-k3-4",
+        "marks": 2,
         "slot": 10
       }
     ]

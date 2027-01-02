@@ -28,7 +28,7 @@
           title: 'First the part, then the new amount',
           intro: 'Work out the percentage of the start. Up? Add it. Down? Subtract it.',
           words: [
-            ['100%', 'the amount at the start'],
+            ['Absolute change', 'how much it goes up or down, in its own unit'],
             ['10%', 'divide by 10'],
             ['5% and 1%', 'half of 10%, and a tenth of 10%'],
             ['Increase', 'start + part'],
@@ -113,15 +113,15 @@
           ],
           practice: [
             {
-              q: 'Find 10% of 370.',
-              parts: [37, ''],
+              q: 'The mass of a box goes from 65 kg to 52 kg. Find the absolute change and the percentage change.',
+              parts: ['Absolute change: ', 13, ' kg\nDecrease: ', 20, '%'],
               why: [
-                [[3.7], 'That is 1%.'],
-                [[360], 'Divide by 10, do not subtract.'],
-                [[3700], 'Divide, do not multiply.'],
+                [[13, 13], '13 kg is not 13%. Compare it with the 65 kg at the start.'],
+                [[13, 25], 'Divide by the mass at the start, not by the new one.'],
+                [[52, 20], 'That is the new mass. How many kg are gone?'],
               ],
-              hint: '370 ÷ 10.',
-              ok: '10% is a tenth.',
+              hint: '65 − 52. Then: 10% of 65 is 6.5.',
+              ok: '65 − 52 = 13 kg, and 13 is 20% of 65.',
             },
             {
               q: 'Increase 60 by 25%.',

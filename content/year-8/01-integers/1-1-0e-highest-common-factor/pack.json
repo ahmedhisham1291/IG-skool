@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Highest common factor",
     "summary": "Find the HCF of two numbers from their prime factors.",
-    "notes_md": "## Remember\n\nThe **HCF** is the biggest number that divides both numbers. From prime factors: multiply the primes that are in **both** numbers.\n\n## Key points\n\n- Write each number as a product of primes, one by one.\n- Count how many times each prime appears.\n- Take each prime the smaller number of times.\n- Multiply them together.\n- Equal groups or bags with none left over: find the HCF.\n\n## Example\n\n${48 = 2 \\times 2 \\times 2 \\times 2 \\times 3}$\n\n${180 = 2 \\times 2 \\times 3 \\times 3 \\times 5}$\n\nTake two $2$s and one $3$: HCF ${= 2 \\times 2 \\times 3 = 12}$\n\n## Watch out\n\nThe HCF can never be bigger than the smaller number. If it is, you took a prime too many times.\n",
+    "notes_md": "## Remember\n\nThe **HCF** is the biggest number that divides both numbers. From prime factors: multiply the primes that are in **both** numbers.\n\n## Key points\n\n- Write each number as a product of primes, one by one.\n- Count how many times each prime appears.\n- Take each prime the smaller number of times, then multiply.\n- No prime in both numbers: the HCF is $1$, as for $8$ and $15$.\n- Equal groups or bags with none left over: find the HCF.\n\n## Example\n\n${48 = 2 \\times 2 \\times 2 \\times 2 \\times 3}$\n\n${180 = 2 \\times 2 \\times 3 \\times 3 \\times 5}$\n\nTake two $2$s and one $3$: HCF ${= 2 \\times 2 \\times 3 = 12}$\n\n## Watch out\n\nThe HCF can never be bigger than the smaller number. If it is, you took a prime too many times.\n",
     "skill": [],
     "mistakes": [
       {
@@ -471,6 +471,126 @@
         "value": 16,
         "units": ["bags"]
       }
+    },
+    {
+      "ref": "own-1-1-1-0e-k4-1",
+      "stem_md": "What is the highest common factor of $16$ and $27$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write both as products of primes: $16 = 2^4$ and $27 = 3^3$. They share no prime.\n\nBut one number divides every integer.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$"
+        },
+        {
+          "id": "b",
+          "text_md": "They have none"
+        },
+        {
+          "id": "c",
+          "text_md": "$0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k4-2",
+      "stem_md": "Which two numbers have a highest common factor of $1$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for a pair with no prime in common: $14 = 2 \\times 7$, $33 = 3 \\times 11$, $35 = 5 \\times 7$, $15 = 3 \\times 5$, $22 = 2 \\times 11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$14$ and $33$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15$ and $33$"
+        },
+        {
+          "id": "c",
+          "text_md": "$14$ and $35$"
+        },
+        {
+          "id": "d",
+          "text_md": "$22$ and $33$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k4-3",
+      "stem_md": "Mariam says: \"$25$ and $36$ are not prime, so their highest common factor is more than $1$.\" Is she right?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Do not ask if the numbers are prime. Ask if they share a prime: $25 = 5^2$ and $36 = 2^2 \\times 3^2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, it is $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "No, they share no prime factor"
+        },
+        {
+          "id": "c",
+          "text_md": "No, two numbers never have a common factor"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, it is $6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0e-k4-4",
+      "stem_md": "The highest common factor of $20$ and $n$ is $1$. Which number can $n$ be?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$20 = 2^2 \\times 5$. So $n$ must not have $2$ or $5$ as a factor. Test each number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30$"
+        },
+        {
+          "id": "b",
+          "text_md": "$25$"
+        },
+        {
+          "id": "c",
+          "text_md": "$21$"
+        },
+        {
+          "id": "d",
+          "text_md": "$22$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
@@ -492,82 +612,102 @@
         "slot": 1
       },
       {
-        "ref": "own-1-1-1-0e-k1-1",
+        "ref": "own-1-1-1-0e-k4-1",
         "marks": 1,
         "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0e-k4-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0e-k4-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0e-k4-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-1-0e-k1-1",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "own-1-1-1-0e-k1-2",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "own-1-1-1-0e-k1-3",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-1-1-1-0e-k1-4",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "fmp-26-which-method",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "own-1-1-1-0e-k2-4",
         "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t245-1",
-        "marks": 2,
         "slot": 5
-      },
-      {
-        "ref": "bank-t245-2",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t245-3",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "own-1-1-1-0e-k3-1",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "own-1-1-1-0e-k3-2",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "own-1-1-1-0e-k3-3",
-        "marks": 2,
-        "slot": 6
       },
       {
         "ref": "bank-t001-1",
         "marks": 2,
-        "slot": 7
+        "slot": 6
       },
       {
         "ref": "bank-t001-2",
         "marks": 2,
-        "slot": 7
+        "slot": 6
       },
       {
         "ref": "bank-t001-3",
         "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t245-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t245-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t245-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-1-0e-k3-1",
+        "marks": 2,
         "slot": 8
       },
       {
-        "ref": "bank-t001-4",
+        "ref": "own-1-1-1-0e-k3-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-1-0e-k3-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-1-0e-k3-4",
         "marks": 2,
         "slot": 8
       },
@@ -577,7 +717,7 @@
         "slot": 9
       },
       {
-        "ref": "bank-t245-4",
+        "ref": "bank-t001-4",
         "marks": 2,
         "slot": 9
       },
@@ -587,7 +727,7 @@
         "slot": 10
       },
       {
-        "ref": "own-1-1-1-0e-k3-4",
+        "ref": "bank-t245-4",
         "marks": 2,
         "slot": 10
       }
