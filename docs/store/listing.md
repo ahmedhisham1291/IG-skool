@@ -4,7 +4,7 @@ Texts for the App Store and Google Play. Plain and honest: every line describes 
 
 Publisher: Ahmed Hisham, an individual, Giza, Egypt, support@ig-skool.com. The field-by-field App Store guide is [`app-store-checklist.md`](app-store-checklist.md).
 
-What is complete on 1 January 2027 (the last publishing run): 39 lessons with a video, notes, a quiz and a lab. All lessons are done in Level 8 Chapter 15 and Level 9 Chapters 7 and 15; Level 8 Chapter 16 has 12 of 13. There are 26 "Year 8 Final Exam Training" exams. Every other lesson is listed as "Coming Soon" with its title only (docs/adr/0182).
+What is complete on 2 January 2027 (read on production): 39 lessons with a video, notes, a quiz and a lab. All listed lessons are done in Level 8 Chapters 15 (9) and 16 (12) and Level 9 Chapters 7 (7) and 15 (5), so their chapter exams can open. There are 26 "Year 8 Final Exam Training" exams. Every other lesson is listed as "Coming Soon" with its title only (docs/adr/0182).
 
 Before that (read on production on 27 December 2026): in Level 8, 15 lessons, 8 recap videos and the exam of Chapter 16; in Level 9, 6 lessons, 18 recap videos and the exam of Chapter 15. Every lesson shown has a video, notes, a quiz and a lab; unfinished lessons are hidden (docs/adr/0137). Added the same day: a second stem-and-leaf lesson in Level 8, and the Level 7 book with one lesson, Perimeter. Most lessons are on statistics (charts, graphs, averages). The texts below give no exact number, because lessons are added every day; they must not claim whole books. Parents sign in with email and password only (docs/adr/0132).
 
@@ -101,6 +101,8 @@ Later releases: one or two plain sentences on what changed for the user, for exa
 ## Screenshots
 
 All sets are made from the app's real screens with `pnpm --filter @ig-skool/mobile screenshots --store` (web render of the development gallery with invented sample data) into `screenshots/`. The app blocks screenshots on real phones, so pictures of a real build come from the iOS Simulator or an Android emulator.
+
+The `ios/` sets are of 2 January 2027 (W571). The `android/` sets are older, of 1 January (W522), and no longer match the app: take them again before they are uploaded to Google Play. The command writes both.
 
 The app runs on phones and tablets (owner's decision, 16 December 2026; docs/adr/0106), so both stores need tablet pictures.
 

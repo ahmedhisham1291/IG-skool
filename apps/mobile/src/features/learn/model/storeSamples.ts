@@ -1,6 +1,7 @@
 // The Learn tab and a lesson for the store pictures (docs/store/app-store-checklist.md, section 9):
 // the chapters as production lists them on 2 January 2027, the open lessons by name and the ones
-// still coming soon by number, with an invented student's progress. Correct them here when the pictures are taken again.
+// still coming soon by number, with an invented student's progress. Correct them here when the
+// pictures are taken again.
 import type { LessonProgressRow, SectionProgressRow, SubjectProgressRow } from '@ig-skool/shared';
 import type { LessonDetail } from './lesson';
 import { buildOutline, type Outline } from './outline';

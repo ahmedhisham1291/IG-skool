@@ -60,6 +60,7 @@ export const storeLearnGallery: GalleryEntry[] = [
           <PointsCellView key="points" rewards={rewardSamples.onTheWay} onOpen={noop} />,
         ]}
         challenge={<ChallengeRowView state={{ total: 5, answered: 0, right: 0 }} onOpen={noop} />}
+        exam={{ plan: null, onOpen: noop }}
         goal={{ state: { goal: 3, done: 2, reached: false, streak: 0 }, onOpen: noop }}
         openParts={{
           [bookKey(sampleId(1), 0)]: true,
