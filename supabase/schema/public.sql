@@ -3496,6 +3496,31 @@ $$;
 ALTER FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."kid_mistake_chapters"("p_kid" "uuid") RETURNS TABLE("section_id" "uuid", "section_title" "text", "section_position" integer, "book" "text", "mistakes" integer)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_can_see_kid(p_kid);
+  return query
+    select s.id, s.title, s.position, s.book, count(*)::integer
+    from public.open_mistakes(p_kid) m
+    join public.lessons l on l.id = m.lesson_id
+    join public.sections s on s.id = l.section_id
+    join public.subjects b on b.id = s.subject_id
+    group by s.id, s.title, s.position, s.book, b.school_year, b.position
+    order by b.school_year, b.position, s.position, s.id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."kid_mistake_chapters"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kid_mistake_chapters"("p_kid" "uuid") IS 'Open mistakes of a kid by chapter, in the order of the books (docs/adr/0195). For the kid, their parent, their teachers and admins.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."kid_mistakes"("p_kid" "uuid") RETURNS TABLE("lesson_id" "uuid", "lesson_title" "text", "mistakes" integer)
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -11824,6 +11849,12 @@ GRANT ALL ON FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") TO "servi
 REVOKE ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."kid_mistake_chapters"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_mistake_chapters"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."kid_mistake_chapters"("p_kid" "uuid") TO "service_role";
 
 
 
