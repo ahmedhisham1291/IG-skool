@@ -62,6 +62,7 @@ const left: Record<string, string> = {
   ]),
   [keptKeys.examAnswers(ATTEMPT)]: '{"v":1}',
   [keptKeys.videoProgress(KID)]: '[]',
+  [keptKeys.tours]: '{}',
   // The open books and chapters, by the names phones already hold: the signed-in kid's own
   // (found by the session), and a parent's page of a kid (found by the index).
   [`learn-open-${KID}`]: '["c:a"]',

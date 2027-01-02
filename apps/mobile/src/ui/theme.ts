@@ -98,6 +98,8 @@ export const lightColors = {
   controlOnVideo: 'rgba(15,37,66,0.64)',
   /** Behind a sheet. */
   scrim: 'rgba(10,26,48,0.40)',
+  /** Around the place a tour lights up: darker, so that the place stands out (docs/adr/0196). */
+  tourScrim: 'rgba(10,26,48,0.64)',
   /** Question figures. Their lines and letters use `text`, `textMuted`, `line`, `link` and, for the
    * second colour, `figureAccent`: brass deep, because brass on white is below 3:1. */
   figureAccent: palette.brassDeep,
@@ -138,6 +140,7 @@ export const darkColors: Record<ColorToken, string> = {
   warningSurface: '#42202A',
   warningLine: '#FF9A9A',
   scrim: 'rgba(0,0,0,0.60)',
+  tourScrim: 'rgba(0,0,0,0.72)',
   figureAccent: '#DDBB78',
   figureRule: '#50637F',
   figureFill1: '#22344F',

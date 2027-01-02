@@ -24,6 +24,7 @@ import {
   StatStrip,
   radius,
   Disclosure,
+  TourTarget,
 } from '@/ui';
 import { ContinueCard } from '../components/ContinueCard';
 import { ChapterList } from '../components/ChapterList';
@@ -142,31 +143,41 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
   return (
     <>
       {outline.open || outline.next ? (
-        <ContinueCard target={outline.next} onOpen={onOpenLesson} />
+        <TourTarget id="learn.continue">
+          <ContinueCard target={outline.next} onOpen={onOpenLesson} />
+        </TourTarget>
       ) : null}
       {props.mistakes}
       {outline.open ? null : (
         <Notice message={outline.someOpen ? words.lockedSomeNotice : words.lockedNotice} />
       )}
       {props.goal ? (
-        <StatStrip>
-          {props.rewards}
-          <GoalCell {...props.goal} />
-        </StatStrip>
+        <TourTarget id="learn.figures">
+          <StatStrip>
+            {props.rewards}
+            <GoalCell {...props.goal} />
+          </StatStrip>
+        </TourTarget>
       ) : null}
       {props.placement || props.challenge || props.exam || props.onSearch || props.saved ? (
         <View>
           {props.placement}
           {props.challenge}
-          {props.exam ? <ExamRow {...props.exam} /> : null}
+          {props.exam ? (
+            <TourTarget id="learn.exam">
+              <ExamRow {...props.exam} />
+            </TourTarget>
+          ) : null}
           {props.onSearch ? (
-            <Row
-              icon={Search}
-              title={words.search.title}
-              onPress={props.onSearch}
-              last
-              testID="search-row"
-            />
+            <TourTarget id="learn.search">
+              <Row
+                icon={Search}
+                title={words.search.title}
+                onPress={props.onSearch}
+                last
+                testID="search-row"
+              />
+            </TourTarget>
           ) : null}
           {props.saved && props.saved.count > 0 ? (
             <Row
@@ -180,25 +191,26 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
           ) : null}
         </View>
       ) : null}
-      {outline.books.map((book) => {
+      {outline.books.map((book, i) => {
         const counts = sumCounts(book.sections.map(sectionCounts));
         return (
-          <Disclosure
-            key={book.key}
-            level="book"
-            title={book.title}
-            subtitle={countsText(counts)}
-            trailing={<CountsArc title={book.title} counts={counts} />}
-            open={isOpen(props.openParts ?? {}, book.key)}
-            onToggle={() => props.onToggle?.(book.key)}
-            testID={`book-${book.title}`}
-          >
-            <View>
-              {book.sections.map((section) => (
-                <Chapter key={section.id} section={section} props={props} />
-              ))}
-            </View>
-          </Disclosure>
+          <TourTarget key={book.key} id={i === 0 ? 'learn.books' : undefined}>
+            <Disclosure
+              level="book"
+              title={book.title}
+              subtitle={countsText(counts)}
+              trailing={<CountsArc title={book.title} counts={counts} />}
+              open={isOpen(props.openParts ?? {}, book.key)}
+              onToggle={() => props.onToggle?.(book.key)}
+              testID={`book-${book.title}`}
+            >
+              <View>
+                {book.sections.map((section) => (
+                  <Chapter key={section.id} section={section} props={props} />
+                ))}
+              </View>
+            </Disclosure>
+          </TourTarget>
         );
       })}
       {outline.training ? (

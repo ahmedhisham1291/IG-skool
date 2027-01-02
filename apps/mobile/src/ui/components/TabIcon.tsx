@@ -1,15 +1,32 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { colors, fonts, radius } from '../theme';
+import type { TourTargetId } from '../tourTargets';
 import { Icon } from './Icon';
+import { TourTarget } from './TourTarget';
 
 /** The icon of a bottom tab; the active tab carries a short brass mark above it. */
-export function TabIcon({ icon, focused }: { icon: LucideIcon; focused: boolean }) {
-  return (
+export function TabIcon({
+  icon,
+  focused,
+  tour,
+}: {
+  icon: LucideIcon;
+  focused: boolean;
+  /** Its name for the first-time tour. */
+  tour?: TourTargetId;
+}) {
+  const mark = (
     <View style={styles.wrap}>
       <View style={[styles.mark, focused && styles.markOn]} />
       <Icon icon={icon} tone={focused ? 'text' : 'textMuted'} />
     </View>
+  );
+  // The label stands under the icon and belongs to the light.
+  return (
+    <TourTarget id={tour} growX={16} growBottom={18}>
+      {mark}
+    </TourTarget>
   );
 }
 

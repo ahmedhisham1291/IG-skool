@@ -2,7 +2,7 @@
 import type { PlacementChapterRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { strings } from '@/strings';
-import { Row } from '@/ui';
+import { Row, TourTarget } from '@/ui';
 import { Compass } from '@/ui/icons';
 import { usePlacement } from '../hooks/usePlacement';
 import { placementState } from '../model/placement';
@@ -25,14 +25,16 @@ export function PlacementRowView({
         ? words.goOn(state.answered, state.total)
         : words.seeResult;
   return (
-    <Row
-      icon={Compass}
-      title={words.title}
-      subtitle={line}
-      onPress={onOpen}
-      last
-      testID="placement-row"
-    />
+    <TourTarget id="learn.placement">
+      <Row
+        icon={Compass}
+        title={words.title}
+        subtitle={line}
+        onPress={onOpen}
+        last
+        testID="placement-row"
+      />
+    </TourTarget>
   );
 }
 

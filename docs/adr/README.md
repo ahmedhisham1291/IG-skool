@@ -183,3 +183,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0193](0193-each-attempt-opens-its-solutions.md) | An exam attempt opens its solutions when it is handed in, where no attempt repeats a question |
 | [0194](0194-larger-exam-banks.md) | An exam or a quiz holds up to 240 questions, so new topics fit beside the old questions |
 | [0195](0195-mistakes-by-chapter.md) | Master My Mistakes opens with what it is and a list of chapters; the parent sees the same list |
+| [0196](0196-first-time-tour.md) | The first time, a tour in steps lights up the real buttons of the kid's and the parent's pages |

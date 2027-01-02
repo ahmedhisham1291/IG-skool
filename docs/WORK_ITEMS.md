@@ -701,6 +701,10 @@ Approved by the owner on 1 January 2027, after W551: every slot of the 26 traini
 
 Approved as W557. 37 questions of Chapters 1, 2, 4, 9 and 11: number pyramids, rectangles and angles with letters, number lines, a matchstick pattern, straight lines and real-life graphs. The other chapters have no question about a shape without a picture, or only ones where it would be the answer. Three questions that compare two graphs stay without one: the names of the lines would lie on each other. Done when: as in W556.
 
+## W566 A first-time tour for kids and parents
+
+Asked by the owner on 2 January 2027. Steps that light up the real buttons and say what they do, with Skip and "Don't show this again", and a way to see it again. Done when: both roles get it once, it never covers the place it explains, a screen reader can follow it, the steps are in the gallery with checked screenshots, and CI is green. ADR 0196.
+
 ## W555 Pictures for the bank's shape questions
 
 From the review of 1 January 2027: questions of the bank name a shape and have no picture (the owner's rule of 28 December 2026). Here: 14 templates get one, in every quiz and exam that asks them; `tooling/exam-bank/pictures.mjs` says which templates have none on purpose, and why. Done when: 190 questions have their picture and have changed in nothing else, no quiz or exam has changed its slots, every picture has been looked at, and CI is green.
