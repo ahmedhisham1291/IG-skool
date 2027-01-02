@@ -21,4 +21,4 @@ On 2 January 2027, 39 of 296 published one-topic lessons were open. 186 more had
 - Such a lesson is completed by its quiz alone. When its video arrives, who finished it stays finished.
 - More lessons count towards a chapter, so a kid who had finished a chapter may see new lessons in it, and its exam asks for them too, unless it was begun.
 - The panel no longer calls a missing video a reason why kids do not see a lesson; the lesson's row still shows the state of its video.
-- Opening a lesson this way announces nothing (as in 0137).
+- Opening a lesson this way announces nothing (as in 0137). A new lesson published without its video is announced, as "ready" and no longer "ready to watch".

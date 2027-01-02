@@ -94,7 +94,7 @@ export const mockSubjectTree: SubjectTree = {
           videoStatus: null,
           updatedAt: at,
           alsoIn: [],
-          hiddenFor: ['video', 'quiz', 'lab'],
+          hiddenFor: ['quiz', 'lab'],
         },
       ],
       unitTest: {
