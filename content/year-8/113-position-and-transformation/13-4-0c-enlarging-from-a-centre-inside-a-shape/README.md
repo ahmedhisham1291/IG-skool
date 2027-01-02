@@ -4,10 +4,9 @@ One-topic lesson L9-13.4c (docs/adr/0112): Enlarge a shape with a whole number s
 
 - Written from the learner's book pages 292 to 295: every question kind of the exercise that can be asked without a printed picture has a slot.
 - Notes: a revision card, and 3 common mistakes.
-- Quiz: 11 slots of 3 alternatives (docs/adr/0115), 33 questions.
+- Quiz: 10 slots of 3 or more alternatives (docs/adr/0115), 38 questions.
 - Chapter exam: 6 bank questions of this lesson in the chapter's `unit-test.json`.
-- Waiting for a figure (tag `needs figure`, in no quiz and no exam):
-  - `fg11-complete`: Grid 0 to 10; quadrilateral (2,3),(6,3),(5,6),(2,6); centre dot (3, 4); image vertices (1,2),(7,8),(1,8) drawn and joined, the vertex for (6,3) missing.
+- Questions read from a picture (docs/WORK_ITEMS.md, W564): `fg11-complete`.
 - No video yet: it comes in a later work item.
 
 All questions, solutions and texts are our own work.

@@ -1415,7 +1415,7 @@
     {
       "ref": "fg06-two-towers",
       "type": "numeric",
-      "stem_md": "The scale drawing shows two towers, $P$ and $Q$. $1$ cm represents $10$ km. A boat is on a bearing of $050^\\circ$ from $P$ and $320^\\circ$ from $Q$. Draw both lines. How far is the boat from $P$ in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
+      "stem_md": "You need a ruler and a protractor. Tower $Q$ is $80$ km due east of tower $P$. A boat is on a bearing of $050^\\circ$ from $P$ and $320^\\circ$ from $Q$. Make a scale drawing, using $1$ cm to represent $10$ km, to show its position. How far is the boat from $P$ in real life, in km? Measuring is never perfect, so an answer up to $4$ km out is still marked right.",
       "answer_key": {
         "value": 61,
         "units": ["km"],
@@ -1424,10 +1424,46 @@
         },
         "unit_asked": true
       },
-      "solution_md": "The two lines cross about $6.1$ cm from $P$. $6.1 \\times 10 = 61$, so about **$61$ km**.",
+      "solution_md": "On the drawing $Q$ is $80 \\div 10 = 8$ cm from $P$.\n\nDraw a north arrow at each tower, measure $050^\\circ$ clockwise at $P$ and $320^\\circ$ clockwise at $Q$, and draw both lines. They cross at the boat.\n\nFrom $P$ to the crossing point measures about $6.1$ cm, so the real distance is about $6.1 \\times 10 = 61$: **$61$ km**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "two bearings", "bearings", "needs figure"]
+      "tags": ["level-2", "reasoning", "two bearings", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 90,
+            "distance": 80,
+            "show_distance": true
+          },
+          {
+            "from": "P",
+            "to": "Boat",
+            "bearing": 50,
+            "distance": 61.2836
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Boat"
+          },
+          {
+            "at": "Q",
+            "to": "Boat"
+          }
+        ],
+        "join": [["Q", "Boat"]]
+      },
+      "figure_check": {
+        "by_eye": "the two lines cross 80 cos 40 = 61.3 km from P"
+      }
     }
   ],
   "quiz": {
@@ -1479,6 +1515,10 @@
       },
       {
         "ref": "tb09-east-c",
+        "slot": 4
+      },
+      {
+        "ref": "fg06-two-towers",
         "slot": 4
       },
       {
