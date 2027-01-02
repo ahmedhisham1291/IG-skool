@@ -18,7 +18,7 @@
         tIn = S.said('In two hundred'),
         f = [
           S.said('one comes', tIn),
-          S.said('Two,', tIn),
+          S.said('Two, forty-seven', tIn),
           S.said('Three,', tIn),
           S.said('Four,', tIn),
           S.said('Five,', tIn),

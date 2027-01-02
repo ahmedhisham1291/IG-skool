@@ -75,12 +75,12 @@
       const k = vis(t, tH, tTray - 0.1);
       s += group(
         k,
-        Lab.shade(880, 800, 300) +
-          Lab.bottle(880, 650, 300) +
-          Lab.shade(1420, 800, 300) +
-          Lab.bottle(1420, 742, 300, 90),
+        Lab.shade(760, 880, 300) +
+          Lab.bottle(760, 730, 300) +
+          Lab.shade(1090, 880, 300) +
+          Lab.bottle(1090, 822, 300, 90),
       );
-      s += HUD.timedPill(t, 1150, 900, '2 results', tTwo, { tone: 'sky', size: 54, out: tTray });
+      s += HUD.timedPill(t, 1090, 620, '2 results', tTwo, { tone: 'sky', size: 66, out: tTray });
       s += HUD.bubble(t, tHalf, 'So it is a half.', 760, 260, 400, 400, { size: 64, out: tTray });
       s += HUD.timedPill(t, 1420, 260, 'Is she right?', tIs, {
         tone: 'brass',
