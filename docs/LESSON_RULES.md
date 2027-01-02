@@ -420,6 +420,9 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 2 Jan 2027: the learner's books are used to check that a lesson or a video misses no topic, the workbooks to see every kind of question, and the past papers for the marks and the weight of each topic in exam practice; the words, numbers and stories stay our own (ADR 0185, 0190)
+- 2 Jan 2027: a background or an object of a video may be a generated picture, with at most 20 Higgsfield credits for a lesson: ask for the price first, and choose the option that gives the better quality. The cast is always drawn from `tooling/rich-video/cast/`, and a picture never holds words or numbers
+- 2 Jan 2027: agents are Opus and the reviewer is Fable; Fable reviews everything before it is merged, and the owner is told the result
 - 1 Jan 2027: a topic that a lab teaches is also in the notes, the quiz and the chapter exam (owner; the banks are `book-topics.mjs`, ADR 0190, 0194)
 - 1 Jan 2027: each exam attempt opens its own solutions when it is handed in (ADR 0193)
 - 1 Jan 2027: a chapter exam has 4 attempts, all different, and a question missed in an exam goes to Master My Mistakes (ADR 0192)
