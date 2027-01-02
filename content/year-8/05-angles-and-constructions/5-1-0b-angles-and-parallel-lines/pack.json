@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Angles and parallel lines",
     "summary": "Find corresponding and alternate angles on parallel lines.",
-    "notes_md": "## Remember\n\nA **transversal** is a line that crosses parallel lines. On parallel lines, **corresponding** angles are equal and **alternate** angles are equal.\n\n## Key points\n\n- Corresponding: the same place at each crossing (F shape).\n- Alternate: between the lines, on opposite sides (Z shape).\n- Arrows mark parallel lines.\n- The distance between them is the same everywhere, measured at $90^\\circ$.\n\n## Example\n\nOne angle is $70^\\circ$. Its corresponding angle is $70^\\circ$.\n\nThe angle beside that is ${180 - 70 = 110^\\circ}$.\n\n## Watch out\n\nThese angles are equal only when the lines are **parallel**.\n",
+    "notes_md": "## Remember\n\nA **transversal** is a line that crosses parallel lines. On parallel lines, **corresponding** angles are equal and **alternate** angles are equal.\n\n## Key points\n\n- Corresponding: the same place at each crossing (F shape).\n- Alternate: between the lines, on opposite sides (Z shape).\n- Arrows mark parallel lines. Write the reason: \"alternate angles are equal\".\n- Two angles between the lines on the **same** side add up to $180^\\circ$, as in a trapezium.\n- The distance between them is the same everywhere, measured at $90^\\circ$.\n\n## Example\n\nOne angle is $70^\\circ$. Its corresponding angle is $70^\\circ$.\n\nThe angle beside that is ${180 - 70 = 110^\\circ}$.\n\n## Watch out\n\nThese angles are equal only when the lines are **parallel**.\n",
     "skill": [],
     "mistakes": [
       {
@@ -1384,128 +1384,524 @@
       "answer_key": {
         "correct": "a"
       }
+    },
+    {
+      "ref": "own-5-5-1-0b-k6-1",
+      "stem_md": "The lines with arrows are parallel. Which reason tells you that $a = b$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the places of the two angles. Each one is above its parallel line and to the right of the line across.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 62,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "a"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "b"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "the same place at each crossing"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Corresponding angles are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "Vertically opposite angles are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Alternate angles are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k6-2",
+      "stem_md": "The lines with arrows are parallel. Which reason tells you that $c = d$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the places of the two angles. Both are between the parallel lines, on opposite sides of the line across.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 74,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "d"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "between the lines, on opposite sides"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Corresponding angles are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Alternate angles are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Vertically opposite angles are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k6-3",
+      "stem_md": "The lines with arrows are parallel. Which reason tells you that $e = f$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check which crossing each angle belongs to. Here both are at the same crossing, and they face each other.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 118,
+          "labels": [
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "f"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "both at the second crossing, face to face"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Corresponding angles are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Vertically opposite angles are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Alternate angles are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k6-4",
+      "stem_md": "The lines with arrows are parallel. Farah writes: \"$g = h$, and $h = 65^\\circ$, so $g = 65^\\circ$.\" Which reason must she give for $g = h$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the places of the two angles. Both are under their parallel line, on the same side of the line across.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 65,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "the same place at each crossing"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Corresponding angles are equal"
+        },
+        {
+          "id": "b",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "Vertically opposite angles are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Alternate angles are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k7-1",
+      "stem_md": "$ABCD$ is a trapezium. $AB$ and $DC$ are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the side $AD$ longer, past $D$. It crosses both parallel lines, so the angle above $DC$ is corresponding to the angle at $A$: it is $64^\\circ$.\n\nThat angle and $x$ make a straight line: $x = 180 - 64 = 116$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 116,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 5,
+            "height": 4,
+            "shift": 1.9509303543
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "CDA",
+            "text": "x"
+          }
+        ],
+        "parallel": [["AB", "DC"]]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "CDA"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k7-2",
+      "stem_md": "$ABCD$ is a trapezium. $AB$ and $DC$ are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the side $AD$ longer, past $D$. It crosses both parallel lines, so the angle above $DC$ is corresponding to the angle at $A$: it is $71^\\circ$.\n\nThat angle and $x$ make a straight line: $x = 180 - 71 = 109$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 109,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 5,
+            "height": 4,
+            "shift": 1.3773104532
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "CDA",
+            "text": "x"
+          }
+        ],
+        "parallel": [["AB", "DC"]]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "CDA"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k7-3",
+      "stem_md": "$ABCD$ is a trapezium. $AB$ and $DC$ are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the side $AD$ longer, past $D$. It crosses both parallel lines, so the angle above $DC$ is corresponding to the angle at $A$: it is $58^\\circ$.\n\nThat angle and $x$ make a straight line: $x = 180 - 58 = 122$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 122,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 5,
+            "height": 4,
+            "shift": 2.4994774076
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "CDA",
+            "text": "x"
+          }
+        ],
+        "parallel": [["AB", "DC"]]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "CDA"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k7-4",
+      "stem_md": "$ABCD$ is a trapezium. $AB$ and $DC$ are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the side $AD$ longer, past $D$. It crosses both parallel lines, so the angle above $DC$ is corresponding to the angle at $A$: it is $77^\\circ$.\n\nThat angle and $x$ make a straight line: $x = 180 - 77 = 103$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 103,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 11,
+            "top": 5,
+            "height": 4,
+            "shift": 0.9234727645
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "CDA",
+            "text": "x"
+          }
+        ],
+        "parallel": [["AB", "DC"]]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "CDA"
+      }
     }
   ],
   "quiz": {
     "title": "Angles and parallel lines: practice",
     "questions": [
       {
-        "ref": "own-5-5-1-0b-k1-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-5-5-1-0b-k1-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-5-5-1-0b-k1-3",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-5-5-1-0b-k1-4",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-5-5-1-0b-k2-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-5-5-1-0b-k2-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-5-5-1-0b-k2-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-5-5-1-0b-k2-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-5-5-1-0b-k4-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-5-5-1-0b-k4-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-5-5-1-0b-k4-3",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-5-5-1-0b-k4-4",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-5-5-1-0b-k5-1",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-5-5-1-0b-k5-2",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-5-5-1-0b-k5-3",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-5-5-1-0b-k5-4",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t040-1",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t040-2",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t040-3",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t040-4",
-        "marks": 1,
-        "slot": 6
-      },
-      {
         "ref": "bank-t308-1",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "bank-t308-2",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "bank-t308-3",
         "marks": 1,
-        "slot": 8
+        "slot": 1
       },
       {
         "ref": "bank-t308-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0b-k1-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k1-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-1-0b-k5-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-5-5-1-0b-k5-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-5-5-1-0b-k5-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-5-5-1-0b-k5-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-5-5-1-0b-k6-1",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-5-5-1-0b-k6-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-5-5-1-0b-k6-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-5-5-1-0b-k6-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t040-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t040-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t040-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t040-4",
         "marks": 1,
         "slot": 8
       },
@@ -1522,10 +1918,30 @@
       {
         "ref": "own-5-5-1-0b-k3-3",
         "marks": 2,
-        "slot": 10
+        "slot": 9
       },
       {
         "ref": "own-5-5-1-0b-k3-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-1-0b-k7-1",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-5-5-1-0b-k7-2",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-5-5-1-0b-k7-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-5-5-1-0b-k7-4",
         "marks": 2,
         "slot": 10
       }

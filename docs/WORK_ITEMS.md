@@ -697,6 +697,10 @@ Approved by the owner on 1 January 2027 ("we need to start on level 9 questions 
 
 Approved by the owner on 1 January 2027, after W551: every slot of the 26 training exams gets a third question that no lesson quiz holds. Done when: every slot has one, no old question has changed, each answer has been read, the pictures have been looked at, a test holds the exams to it, and CI is green (docs/adr/0191).
 
+## W573 The ideas that the lessons of Levels 8 and 9 left out
+
+Asked by the owner on 2 January 2027, after all old lessons were compared with the topic list and with what exams ask. 22 lessons get the missing idea in their notes, 91 quiz questions of our own (`tooling/quiz-bank/bank/lesson-gaps.mjs`) ask about them, eight labs get the missing words or a question, and each README says what the video of the lesson must also teach. Done when: every check passes, a Fable review is answered, and CI is green.
+
 ## W570 The tour shows until the checkbox is ticked
 
 Asked by the owner on 2 January 2027. Done when: a tour comes back at each opening of the app, also after its last step, until the checkbox is ticked, and CI is green. ADR 0201.
