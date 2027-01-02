@@ -4,7 +4,7 @@
   "lesson": {
     "title": "The exterior angle of a triangle",
     "summary": "Use the fact that an exterior angle equals the two opposite interior angles.",
-    "notes_md": "## Remember\n\nThe **exterior angle** of a triangle is equal to the sum of the **two interior angles opposite** it.\n\n## Key points\n\n- Make one side longer. The angle outside is the exterior angle.\n- It makes $180^\\circ$ with the interior angle beside it.\n- The three interior angles make $180^\\circ$.\n- To find an opposite angle, subtract.\n- The three exterior angles add up to $360^\\circ$.\n\n## Example\n\nThe opposite interior angles are $48^\\circ$ and $67^\\circ$.\n\nExterior angle ${= 48 + 67 = 115^\\circ}$.\n\n## Watch out\n\nAdd the two angles that do **not** touch the exterior angle.\n",
+    "notes_md": "## Remember\n\nThe **exterior angle** of a triangle is equal to the sum of the **two interior angles opposite** it.\n\n## Key points\n\n- Make one side longer. The angle outside is the exterior angle.\n- It makes $180^\\circ$ with the interior angle beside it.\n- The three interior angles make $180^\\circ$. A line through one corner, parallel to the opposite side, shows why.\n- To find an opposite angle, subtract.\n- The three exterior angles add up to $360^\\circ$.\n\n## Example\n\nThe opposite interior angles are $48^\\circ$ and $67^\\circ$.\n\nExterior angle ${= 48 + 67 = 115^\\circ}$.\n\n## Watch out\n\nAdd the two angles that do **not** touch the exterior angle.\n",
     "skill": [],
     "mistakes": [
       {
@@ -1125,108 +1125,436 @@
       "answer_key": {
         "correct": "a"
       }
+    },
+    {
+      "ref": "own-5-5-2-0a-k5-1",
+      "stem_md": "$ABED$ is a rectangle and $C$ is a point on $DE$. Which reason tells you that $p = a$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$AB$ and $DE$ are parallel, and $AC$ crosses them. Both angles are between the parallel lines, on opposite sides of $AC$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 10,
+            "height": 6,
+            "names": ["A", "B", "E", "D"]
+          }
+        ],
+        "points": [
+          {
+            "name": "C",
+            "on": "ED",
+            "ratio": 0.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "text": "a"
+          },
+          {
+            "at": "DCA",
+            "text": "p"
+          }
+        ],
+        "parallel": [["AB", "DE"]]
+      },
+      "figure_check": {
+        "by_eye": "p and a make a Z with AC"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angles of a triangle add up to $180^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "Corresponding angles are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Vertically opposite angles are equal"
+        },
+        {
+          "id": "d",
+          "text_md": "Alternate angles are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k5-2",
+      "stem_md": "$ABED$ is a rectangle and $C$ is a point on $DE$. You know that $p = a$ and $q = b$. What does this show about triangle $ABC$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the three angles at $C$. They lie on the straight line $DE$, so $p + c + q = 180^\\circ$.\n\nNow write $a$ for $p$ and $b$ for $q$. This works for every triangle.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "names_shown": true,
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 10,
+            "height": 6,
+            "names": ["A", "B", "E", "D"]
+          }
+        ],
+        "points": [
+          {
+            "name": "C",
+            "on": "ED",
+            "ratio": 0.6
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "text": "a"
+          },
+          {
+            "at": "ABC",
+            "text": "b"
+          },
+          {
+            "at": "BCA",
+            "text": "c"
+          },
+          {
+            "at": "DCA",
+            "text": "p"
+          },
+          {
+            "at": "BCE",
+            "text": "q"
+          }
+        ],
+        "parallel": [["AB", "DE"]]
+      },
+      "figure_check": {
+        "by_eye": "p + c + q = 180, p = a and q = b"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a + b + c = 360^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$a + b + c = 180^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$a + b = c$"
+        },
+        {
+          "id": "d",
+          "text_md": "$a = b = c$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k5-3",
+      "stem_md": "$ABD$ is a straight line. Which reason tells you that $x = a + c$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at where $x$ is: outside the triangle, between one side and the line that makes another side longer. The angles $a$ and $c$ do not touch it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 52,
+              "right_angle": 61
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "text": "a"
+          },
+          {
+            "at": "ACB",
+            "text": "c"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "x is the exterior angle at B"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "An exterior angle is the sum of the two opposite interior angles"
+        },
+        {
+          "id": "c",
+          "text_md": "The angles of a triangle add up to $180^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "Vertically opposite angles are equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k5-4",
+      "stem_md": "$ABD$ is a straight line. Which reason tells you that $x + y = 180^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the two angles first. They meet at $B$, one inside the triangle and one outside, and $ABD$ is straight.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 47,
+              "right_angle": 72
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "text": "y"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "x and y are side by side on ABD"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angles of a triangle add up to $180^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "Vertically opposite angles are equal"
+        },
+        {
+          "id": "c",
+          "text_md": "Angles on a straight line add up to $180^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "An exterior angle is the sum of the two opposite interior angles"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "The exterior angle of a triangle: practice",
     "questions": [
       {
-        "ref": "bank-t041-1",
+        "ref": "own-5-5-2-0a-k5-1",
         "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-5-5-2-0a-k5-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-2-0a-k5-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-2-0a-k5-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t041-1",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "bank-t041-2",
         "marks": 1,
-        "slot": 1
+        "slot": 2
       },
       {
         "ref": "bank-t041-3",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "bank-t041-4",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "own-5-5-2-0a-k1-1",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-5-5-2-0a-k1-2",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-5-5-2-0a-k1-3",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "own-5-5-2-0a-k1-4",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "own-5-5-2-0a-k4-1",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "own-5-5-2-0a-k4-2",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "own-5-5-2-0a-k4-3",
         "marks": 1,
-        "slot": 6
+        "slot": 7
       },
       {
         "ref": "own-5-5-2-0a-k4-4",
         "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "own-5-5-2-0a-k2-1",
-        "marks": 2,
         "slot": 7
-      },
-      {
-        "ref": "own-5-5-2-0a-k2-2",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "own-5-5-2-0a-k2-3",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "own-5-5-2-0a-k2-4",
-        "marks": 2,
-        "slot": 8
       },
       {
         "ref": "own-5-5-2-0a-k3-1",
         "marks": 2,
-        "slot": 9
+        "slot": 8
       },
       {
         "ref": "own-5-5-2-0a-k3-2",
         "marks": 2,
-        "slot": 9
+        "slot": 8
       },
       {
         "ref": "own-5-5-2-0a-k3-3",
         "marks": 2,
-        "slot": 10
+        "slot": 8
       },
       {
         "ref": "own-5-5-2-0a-k3-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-5-5-2-0a-k2-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-2-0a-k2-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-2-0a-k2-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-5-5-2-0a-k2-4",
         "marks": 2,
         "slot": 10
       }

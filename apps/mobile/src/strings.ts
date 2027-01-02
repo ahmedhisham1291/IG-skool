@@ -820,7 +820,7 @@ export const strings = {
       },
       steps: {
         title: 'What is left to do',
-        body: 'A lesson is complete when you have watched its video and handed in its quiz once. Your best quiz grade counts.',
+        body: 'A lesson is complete when you have watched its video, if it has one yet, and handed in its quiz once. Your best quiz grade counts.',
       },
       lab: {
         title: 'The lab',

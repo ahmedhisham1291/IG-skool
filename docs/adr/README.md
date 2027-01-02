@@ -190,3 +190,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0200](0200-the-keypad-comes-and-goes.md) | The maths keypad is away until the kid opens it, and one button puts it away again |
 | [0201](0201-the-tour-until-the-checkbox.md) | The tour shows each time the app is opened until "Don't show this again" is ticked |
 | [0203](0203-start-in-the-own-year.md) | The Start card and the placement test begin with the book of the kid's own year; the test says its real length |
+| [0202](0202-open-without-the-video.md) | A one-topic lesson opens with notes, a quiz and a lab; its video may come later |

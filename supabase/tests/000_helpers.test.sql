@@ -284,7 +284,9 @@ begin
       notes_md = case when 'notes' = any (v_missing) then 'Notes' else notes_md end,
       lab_slug = coalesce(lab_slug, 'y7-test-lab')
     where id = v_lesson and v_missing && array['notes', 'lab'];
-    if 'video' = any (v_missing) then
+    -- A lesson opens without a video (docs/adr/0202); these have one all the same.
+    if not exists (select 1 from public.lesson_videos v
+      where v.lesson_id = v_lesson and v.status = 'ready' and v.duration_s > 0) then
       insert into public.lesson_videos (lesson_id, mux_playback_id, duration_s, status)
       values (v_lesson, 'play-' || v_lesson, 300, 'ready')
       on conflict (lesson_id) do update set status = 'ready', duration_s = 300;

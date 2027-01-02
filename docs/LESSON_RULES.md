@@ -71,7 +71,7 @@ Model of the look and method: copy the `video-rich/` folder and `lab.src.html` o
 - One lesson, one topic. Never two or three. More, shorter, easier lessons. If a video would be long, split it in two lessons, each about 6 to 8 minutes at most.
 - Work one chapter at a time, complete, then the next one, from the **end** of the book backwards. A video that is already
   finished may still be merged out of turn.
-- **Complete lessons only**: kids see a lesson when it has a ready video, notes, a quiz and a lab ([ADR 0137](adr/0137-complete-lessons-only.md)).
+- **Complete lessons only**: kids see a lesson when it has notes, a quiz and a lab, and its video may come later ([ADR 0137](adr/0137-complete-lessons-only.md), [0202](adr/0202-open-without-the-video.md)).
   So a new lesson arrives with all four in one pull request. An unfinished one also hides the chapter's exam.
 - **A new lesson** needs, besides its folder: its line in `tooling/lesson-map/books.mjs`, then `node tooling/lesson-map/build.mjs` and
   `node tooling/lesson-map/fill.mjs`, and the lesson count in `tooling/lesson-map/build.test.mjs`. Folder name: `15-3-0c-compound-prisms-and-equal-volumes`. Never rename a live folder.

@@ -10,3 +10,4 @@ One-topic lesson L8-14.5a (docs/adr/0112): Rotate a shape about a centre of rota
 All questions, solutions and texts are our own work.
 
 - Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Turn about a point". Steps: Turn, Choose, Work out; then ten practice questions of every type of our topic list, with the special cases. Our own numbers and words.
+- The video must also teach: a turn of 270° and the same turn the other way. The notes have it since 2 January 2027.

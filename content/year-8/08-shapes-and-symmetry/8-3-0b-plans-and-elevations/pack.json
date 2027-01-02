@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Plans and elevations",
     "summary": "Draw the top, front and side views of a 3D shape.",
-    "notes_md": "## Remember\n\nThe **plan** is the view from above. The **front** and **side elevations** are the views from the front and the side.\n\n## Key points\n\n- Draw each view as a flat 2D shape.\n- Front elevation of a box: its length by its height.\n- Plan of a box: its length by its width.\n- The views from the left and from the right can be mirror images.\n- A pyramid seen from above shows its sloping edges too.\n\n## Example\n\nA box ${6\\text{ cm}}$ long, ${4\\text{ cm}}$ wide and ${3\\text{ cm}}$ high.\n\nFront elevation: a rectangle $6$ cm by $3$ cm. Plan: a rectangle $6$ cm by $4$ cm.\n\n## Watch out\n\nThe plan of a square-based pyramid is a square with its diagonals, not a plain square.\n",
+    "notes_md": "## Remember\n\nThe **plan** is the view from above. The **front** and **side elevations** are the views from the front and the side.\n\n## Key points\n\n- Draw each view as a flat 2D shape.\n- Front elevation of a box: its length by its height.\n- Plan of a box: its length by its width.\n- The views from the left and from the right can be mirror images.\n- On **isometric paper** (dots in triangles) a cube has upright edges and two slanting directions.\n\n## Example\n\nA box ${6\\text{ cm}}$ long, ${4\\text{ cm}}$ wide and ${3\\text{ cm}}$ high.\n\nFront elevation: a rectangle $6$ cm by $3$ cm. Plan: a rectangle $6$ cm by $4$ cm.\n\n## Watch out\n\nThe plan of a square-based pyramid is a square with its diagonals, not a plain square.\n",
     "skill": [],
     "mistakes": [
       {
@@ -867,93 +867,277 @@
       "answer_key": {
         "correct": "d"
       }
+    },
+    {
+      "ref": "own-8-8-3-0b-k5-1",
+      "stem_md": "A cube is drawn on isometric paper, which has dots in triangles. How many of its faces can you see?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count the faces in the drawing: look for the top, the front and the side. The other faces are behind or below.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [[1]],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "top, front and side"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-8-8-3-0b-k5-2",
+      "stem_md": "A cuboid made from two cubes is drawn on isometric paper. Which edges are drawn as upright lines?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow each direction with your finger. Two of the three directions slant on this paper, and only one does not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [[1, 1]],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "heights are upright, the two other directions slant"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No edges"
+        },
+        {
+          "id": "b",
+          "text_md": "The edges that go from front to back"
+        },
+        {
+          "id": "c",
+          "text_md": "The edges that go from left to right"
+        },
+        {
+          "id": "d",
+          "text_md": "The edges that go up"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-8-8-3-0b-k5-3",
+      "stem_md": "This shape is drawn on isometric paper. Some edges are upright and the others slant. In how many different ways do they slant?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find two edges that are parallel in the drawing: they count as one way. The heights are upright, so look at the lengths and the widths.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [[2, 1]],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "lengths slant one way, widths the other"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-8-8-3-0b-k5-4",
+      "stem_md": "This shape is drawn on isometric paper. Why are right angles of the cubes not drawn as right angles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A flat page must show three directions. Look at how the rows of dots run on the paper, and compare them with a real cube.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [[2], [1]],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "the paper has slanting rows of dots"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The lines of dots slant, to show depth"
+        },
+        {
+          "id": "b",
+          "text_md": "Only the top has right angles"
+        },
+        {
+          "id": "c",
+          "text_md": "The cubes have no right angles"
+        },
+        {
+          "id": "d",
+          "text_md": "The drawing is not accurate"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Plans and elevations: quiz",
     "questions": [
       {
-        "ref": "own-8-8-3-0b-k1-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-8-8-3-0b-k1-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-8-8-3-0b-k1-3",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-8-8-3-0b-k2-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-8-8-3-0b-k2-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-8-8-3-0b-k2-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-8-8-3-0b-k3-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-8-8-3-0b-k3-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-8-8-3-0b-k3-3",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-8-8-3-0b-k4-1",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-8-8-3-0b-k4-2",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-8-8-3-0b-k4-3",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-8-8-3-0b-k4-4",
-        "marks": 1,
-        "slot": 4
-      },
-      {
         "ref": "bank-t336-1",
         "marks": 1,
-        "slot": 5
+        "slot": 1
       },
       {
         "ref": "bank-t336-2",
         "marks": 1,
-        "slot": 5
+        "slot": 1
       },
       {
         "ref": "bank-t336-3",
         "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-8-8-3-0b-k1-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-8-8-3-0b-k1-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-8-8-3-0b-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-8-8-3-0b-k2-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-8-8-3-0b-k2-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-8-8-3-0b-k2-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-8-8-3-0b-k3-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-8-8-3-0b-k3-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-8-8-3-0b-k3-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-8-8-3-0b-k3-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-8-8-3-0b-k4-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-8-8-3-0b-k4-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-8-8-3-0b-k4-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-8-8-3-0b-k4-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-8-8-3-0b-k5-1",
+        "marks": 1,
         "slot": 6
       },
       {
-        "ref": "bank-t336-4",
+        "ref": "own-8-8-3-0b-k5-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-8-8-3-0b-k5-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-8-8-3-0b-k5-4",
         "marks": 1,
         "slot": 6
       },
@@ -963,7 +1147,7 @@
         "slot": 7
       },
       {
-        "ref": "own-8-8-3-0b-k1-4",
+        "ref": "bank-t336-4",
         "marks": 1,
         "slot": 7
       },
@@ -973,7 +1157,7 @@
         "slot": 8
       },
       {
-        "ref": "own-8-8-3-0b-k2-4",
+        "ref": "own-8-8-3-0b-k1-4",
         "marks": 1,
         "slot": 8
       },
@@ -983,7 +1167,7 @@
         "slot": 9
       },
       {
-        "ref": "own-8-8-3-0b-k3-4",
+        "ref": "own-8-8-3-0b-k2-4",
         "marks": 1,
         "slot": 9
       },

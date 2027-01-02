@@ -1,11 +1,11 @@
--- W353 (docs/adr/0137): kids and parents see a lesson only when it has a video, notes, a quiz and a
--- lab (a recap item needs no quiz), a chapter only when it holds such a lesson, and a chapter's exam
+-- W353 (docs/adr/0137, 0202): kids and parents see a lesson only when it has notes, a quiz and a
+-- lab (a recap item needs a video and no quiz), a chapter only when it holds such a lesson, and a chapter's exam
 -- only when every lesson of it is complete. Editors and admins see everything, nothing is deleted,
 -- an open attempt can be finished, and the switch brings the old behaviour back.
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(62);
+select plan(65);
 
 select tests.make_world();
 
@@ -73,13 +73,21 @@ select ok(not public.lesson_is_complete(tests.uid('lesson2')), 'nor is a draft')
 -- Each missing part hides it ----------------------------------------------------------------------
 savepoint parts;
 update public.lesson_videos set status = 'uploading' where lesson_id = tests.uid('lesson1');
-select is(public.lesson_missing_parts(tests.uid('lesson1')), array['video'], 'no ready video');
-select is(pg_temp.seen_by_all(tests.uid('lesson1')), array['kid 0/0/0/0', 'parent 0/0/0/0', 'editor 1', 'admin 1'],
-  'no ready video: hidden from the kid and the parent only');
-select is(pg_temp.open_to(tests.uid('lesson1')), array[false, false, true, true], 'and closed to them');
+select is(public.lesson_missing_parts(tests.uid('lesson1')), '{}'::text[], 'no ready video: nothing that keeps it closed (docs/adr/0202)');
+select is(pg_temp.seen_by_all(tests.uid('lesson1')), array['kid 1/1/1/1', 'parent 1/1/1/1', 'editor 1', 'admin 1'],
+  'no ready video: the kid and the parent see the lesson');
+select is(pg_temp.open_to(tests.uid('lesson1')), array[true, true, true, true], 'and may open it');
+delete from public.lesson_videos where lesson_id = tests.uid('lesson1');
+select is(pg_temp.open_to(tests.uid('lesson1')), array[true, true, true, true], 'nor does it need a video row');
+select tests.authenticate_kid(tests.uid('kid1'));
+select is((select count(*) from public.coming_soon_lessons(tests.uid('kid1')) where lesson_id = tests.uid('lesson1')), 0::bigint,
+  'and it is not listed as coming soon');
+select is((select completable from public.kid_lesson_progress(tests.uid('kid1')) where lesson_id = tests.uid('lesson1')), true,
+  'it counts: its quiz completes it');
+select tests.clear_authentication();
 rollback to savepoint parts;
 update public.lesson_videos set duration_s = null where lesson_id = tests.uid('lesson1');
-select is(public.lesson_missing_parts(tests.uid('lesson1')), array['video'], 'a video of no length is no video');
+select is(public.lesson_missing_parts(tests.uid('lesson1')), '{}'::text[], 'nor a video of no length');
 rollback to savepoint parts;
 update public.lessons set notes_md = E' \n ' where id = tests.uid('lesson1');
 select is(public.lesson_missing_parts(tests.uid('lesson1')), array['notes'], 'blank notes are no notes');
@@ -102,7 +110,7 @@ rollback to savepoint parts;
 delete from public.assessment_questions where assessment_id = tests.uid('quiz1');
 select is(public.lesson_missing_parts(tests.uid('lesson1')), array['quiz'], 'a quiz without a question is no quiz');
 rollback to savepoint parts;
-select is(public.lesson_missing_parts(pg_temp.id(21)), array['video', 'notes', 'quiz', 'lab'], 'a shell misses all four');
+select is(public.lesson_missing_parts(pg_temp.id(21)), array['notes', 'quiz', 'lab'], 'a shell misses all three');
 
 -- What hangs on a hidden lesson, and what is kept ----------------------------------------------------
 update public.lessons set lab_slug = null where id = tests.uid('lesson1');
@@ -211,7 +219,7 @@ select is((select count(*) from public.chapter_exam_bests(array[tests.uid('kid1'
 -- Who may ask ---------------------------------------------------------------------------------------
 select tests.authenticate_as(tests.uid('admin'));
 select is((select array_agg(public.missing_parts(l) order by l.position) from public.lessons l where l.id = pg_temp.id(21)),
-  array[array['video', 'notes', 'quiz', 'lab']], 'the panel reads why a lesson is hidden');
+  array[array['notes', 'quiz', 'lab']], 'the panel reads why a lesson is hidden');
 select tests.authenticate_as(tests.uid('parent2'));
 select is((select count(*) from public.lessons l where public.missing_parts(l) is not null), 0::bigint, 'a parent gets no reasons');
 select throws_ok(format($$ select * from public.kid_subject_progress(%L) $$, tests.uid('kid1')), '42501', null,

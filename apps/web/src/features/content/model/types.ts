@@ -60,7 +60,7 @@ export interface LessonSummary {
    */
   comingSoon?: boolean;
   /**
-   * The parts a published lesson misses (video, notes, quiz, lab), for which kids and parents do
+   * The parts a published lesson misses (notes, quiz, lab; a recap's video), for which kids and parents do
    * not see it: the server's lesson_missing_parts() (docs/adr/0137).
    */
   hiddenFor?: string[];

@@ -701,6 +701,14 @@ Approved by the owner on 1 January 2027, after W551: every slot of the 26 traini
 
 Chosen by the owner on 2 January 2027 after the app review: the Start card and the placement test led every new kid to Level 7. Done when: both begin with the kid's own year, the test says how many questions it has, a book with fewer than 5 chapters ready is not offered, and CI is green. ADR 0203.
 
+## W577 Lessons open without their video
+
+Chosen by the owner on 2 January 2027 after the app review: 186 lessons had notes, a quiz and a lab and were closed only for their video. Done when: such a lesson opens with "Lesson video coming soon", a lesson without notes, a quiz or a lab stays "Coming Soon", the panel gives no missing video as a reason, and CI is green. ADR 0202.
+
+## W573 The ideas that the lessons of Levels 8 and 9 left out
+
+Asked by the owner on 2 January 2027, after all old lessons were compared with the topic list and with what exams ask. 22 lessons get the missing idea in their notes, 91 quiz questions of our own (`tooling/quiz-bank/bank/lesson-gaps.mjs`) ask about them, eight labs get the missing words or a question, and each README says what the video of the lesson must also teach. Done when: every check passes, a Fable review is answered, and CI is green.
+
 ## W570 The tour shows until the checkbox is ticked
 
 Asked by the owner on 2 January 2027. Done when: a tour comes back at each opening of the app, also after its last step, until the checkbox is ticked, and CI is green. ADR 0201.
