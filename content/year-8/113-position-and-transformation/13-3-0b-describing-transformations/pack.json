@@ -1743,7 +1743,44 @@
       "solution_md": "The shape is turned a quarter turn clockwise, not flipped. Tracing paper pinned at $(1, 1)$ takes each vertex of $G$ to its place in $H$. So it is **a rotation of $90^\\circ$ clockwise, centre $(1, 1)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "transformations", "describe", "needs figure"]
+      "tags": ["level-2", "reasoning", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 2],
+              [1, 4],
+              [3, 4],
+              [2, 2]
+            ],
+            "name": "G"
+          },
+          {
+            "points": [
+              [2, 1],
+              [4, 1],
+              [4, -1],
+              [2, 0]
+            ],
+            "name": "H",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(1,4) goes to (4,1): a quarter turn clockwise about (1,1)"
+      }
     },
     {
       "ref": "bank-t198-1",
@@ -2162,6 +2199,11 @@
       },
       {
         "ref": "dt09-quarter-c",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "fg10-describe-grid",
         "marks": 1,
         "slot": 8
       },

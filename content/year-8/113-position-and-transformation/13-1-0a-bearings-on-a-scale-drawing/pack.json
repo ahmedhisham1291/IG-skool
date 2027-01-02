@@ -949,41 +949,124 @@
       "solution_md": "Due **west** of Omar means to the left of Omar. In the sketch Hana is on the right, so it is wrong. The $030^\\circ$ angle, clockwise from north, is drawn correctly.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "needs figure"]
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "unit": "km",
+        "start": "Omar",
+        "legs": [
+          {
+            "from": "Omar",
+            "to": "Hana",
+            "bearing": 90,
+            "distance": 5,
+            "show_distance": true
+          },
+          {
+            "from": "Hana",
+            "to": "Park",
+            "bearing": 30,
+            "distance": 4,
+            "show_distance": true
+          }
+        ],
+        "north": ["Hana"],
+        "angles": [
+          {
+            "at": "Hana",
+            "to": "Park"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Hana is drawn east of Omar, not west: the sketch is wrong"
+      }
     },
     {
       "ref": "fg02-map-a",
       "type": "numeric",
-      "stem_md": "The map shows a closed cycle route from the start to $A$, to $B$ and back. Measure the bearing of the part from the start to $A$. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "stem_md": "You need a protractor. The map shows a closed cycle route from the start to $A$, to $B$ and back, drawn to scale. Hold your protractor on the picture and measure the bearing of the part from the start to $A$. Give a three-figure bearing. Measuring is never perfect, so an answer up to $5^\\circ$ out is still marked right.",
       "answer_key": {
         "value": 70,
         "units": ["°"],
         "tolerance": {
-          "abs": 3
+          "abs": 5
         },
         "kind": "bearing"
       },
       "solution_md": "Draw a north arrow at the point where this part begins and measure clockwise to the route line: **$070^\\circ$**. Measuring at the other end gives the opposite direction.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "needs figure"]
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "start": "Start",
+        "legs": [
+          {
+            "from": "Start",
+            "to": "A",
+            "bearing": 70,
+            "distance": 8
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 200,
+            "distance": 6
+          }
+        ],
+        "north": ["Start", "A", "B"],
+        "join": [["B", "Start"]]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Start",
+        "to": "A"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "fg03-map-b",
       "type": "numeric",
-      "stem_md": "The map shows a closed cycle route from the start to $A$, to $B$ and back. Measure the bearing of the part from $A$ to $B$. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "stem_md": "You need a protractor. The map shows a closed cycle route from the start to $A$, to $B$ and back, drawn to scale. Hold your protractor on the picture and measure the bearing of the part from $A$ to $B$. Give a three-figure bearing. Measuring is never perfect, so an answer up to $5^\\circ$ out is still marked right.",
       "answer_key": {
         "value": 200,
         "units": ["°"],
         "tolerance": {
-          "abs": 3
+          "abs": 5
         },
         "kind": "bearing"
       },
       "solution_md": "Draw a north arrow at the point where this part begins and measure clockwise to the route line: **$200^\\circ$**. Measuring at the other end gives the opposite direction.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "scale drawings", "bearings", "needs figure"]
+      "tags": ["level-2", "reasoning", "scale drawings", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "start": "Start",
+        "legs": [
+          {
+            "from": "Start",
+            "to": "A",
+            "bearing": 70,
+            "distance": 8
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 200,
+            "distance": 6
+          }
+        ],
+        "north": ["Start", "A", "B"],
+        "join": [["B", "Start"]]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "A",
+        "to": "B"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "bank-t204-1",
@@ -1121,6 +1204,11 @@
         "slot": 4
       },
       {
+        "ref": "fg01-sketch",
+        "marks": 1,
+        "slot": 4
+      },
+      {
         "ref": "bank-t204-1",
         "marks": 2,
         "slot": 5
@@ -1197,6 +1285,16 @@
       },
       {
         "ref": "sd32-place-c",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fg02-map-a",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fg03-map-b",
         "marks": 2,
         "slot": 9
       },

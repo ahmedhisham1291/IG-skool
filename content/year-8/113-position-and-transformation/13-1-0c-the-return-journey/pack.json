@@ -1543,7 +1543,7 @@
     {
       "ref": "fg04-back-d",
       "type": "numeric",
-      "stem_md": "The scale drawing shows a two-part boat trip from the start to $E$. $1$ cm represents $5$ km. Measure the straight way back. How far is it in real life, in km? Measuring is never perfect, so an answer up to $2$ km out is still marked right.",
+      "stem_md": "You need a ruler and a protractor. A boat sails $30$ km on a bearing of $060^\\circ$, then $40$ km on a bearing of $140^\\circ$ to $E$. Make a scale drawing, using $1$ cm to represent $5$ km. What is the straight distance from $E$ back to the start in real life, in km? Measuring is never perfect, so an answer up to $2$ km out is still marked right.",
       "answer_key": {
         "value": 54,
         "units": ["km"],
@@ -1552,15 +1552,51 @@
         },
         "unit_asked": true
       },
-      "solution_md": "The line from $E$ to the start measures about $10.8$ cm. Each centimetre represents $5$ km: $10.8 \\times 5 = 54$, so about **$54$ km**.",
+      "solution_md": "Draw $30 \\div 5 = 6$ cm on $060^\\circ$. At its end draw a new north arrow, then $40 \\div 5 = 8$ cm on $140^\\circ$. Join $E$ to the start.\n\nThe line back measures about $10.8$ cm, so the real distance is about $10.8 \\times 5 = 54$: **$54$ km**. $30 + 40 = 70$ km would be the way back along the same path.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "return journey", "bearings", "needs figure"]
+      "tags": ["level-2", "reasoning", "return journey", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Start",
+        "legs": [
+          {
+            "from": "Start",
+            "to": "Turn",
+            "bearing": 60,
+            "distance": 30,
+            "show_distance": true
+          },
+          {
+            "from": "Turn",
+            "to": "E",
+            "bearing": 140,
+            "distance": 40,
+            "show_distance": true
+          }
+        ],
+        "north": ["Start", "Turn"],
+        "angles": [
+          {
+            "at": "Start",
+            "to": "Turn"
+          },
+          {
+            "at": "Turn",
+            "to": "E"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two parts of the journey; the way back is 54.0 km"
+      }
     },
     {
       "ref": "fg05-back-b",
       "type": "numeric",
-      "stem_md": "The scale drawing shows a two-part boat trip from the start to $E$. Measure the bearing of the straight way back to the start. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
+      "stem_md": "You need a ruler and a protractor. A boat sails $30$ km on a bearing of $060^\\circ$, then $40$ km on a bearing of $140^\\circ$ to $E$. Make a scale drawing, using $1$ cm to represent $5$ km. Measure the bearing of the straight way from $E$ back to the start. Give a three-figure bearing. Measuring is never perfect, so an answer up to $3^\\circ$ out is still marked right.",
       "answer_key": {
         "value": 287,
         "units": ["°"],
@@ -1569,10 +1605,46 @@
         },
         "kind": "bearing"
       },
-      "solution_md": "Join $E$ to the start and measure clockwise from the north arrow at $E$: **$287^\\circ$**. Measured at the start, the angle is the direction of $E$, not of the way back.",
+      "solution_md": "Draw $30 \\div 5 = 6$ cm on $060^\\circ$. At its end draw a new north arrow, then $40 \\div 5 = 8$ cm on $140^\\circ$. Join $E$ to the start.\n\nDraw a north arrow at $E$ and measure clockwise from it to the line back: about **$287^\\circ$**. Measuring at the start gives $107^\\circ$, which is the direction of $E$ from the start, not the way back.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "return journey", "bearings", "needs figure"]
+      "tags": ["level-2", "reasoning", "return journey", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "unit": "km",
+        "start": "Start",
+        "legs": [
+          {
+            "from": "Start",
+            "to": "Turn",
+            "bearing": 60,
+            "distance": 30,
+            "show_distance": true
+          },
+          {
+            "from": "Turn",
+            "to": "E",
+            "bearing": 140,
+            "distance": 40,
+            "show_distance": true
+          }
+        ],
+        "north": ["Start", "Turn"],
+        "angles": [
+          {
+            "at": "Start",
+            "to": "Turn"
+          },
+          {
+            "at": "Turn",
+            "to": "E"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two parts of the journey; the way back is on 286.8 degrees"
+      }
     },
     {
       "ref": "bank-t205-1",
@@ -1856,6 +1928,11 @@
         "slot": 7
       },
       {
+        "ref": "fg04-back-d",
+        "marks": 2,
+        "slot": 7
+      },
+      {
         "ref": "rj10-bearing-a",
         "marks": 2,
         "slot": 8
@@ -1867,6 +1944,11 @@
       },
       {
         "ref": "rj12-bearing-c",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fg05-back-b",
         "marks": 2,
         "slot": 8
       },

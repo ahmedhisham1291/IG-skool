@@ -717,6 +717,10 @@ Approved by the owner on 1 January 2027 ("do same for all level 8"). 36 question
 
 Approved as W557. 68 questions on quadrilaterals, circles, parts of circles and elevations, 60 in the lesson quizzes and 8 in the chapter exam. Questions on names, counting sides and faces, lines of symmetry, nets and views stay without a picture: it would be the answer. Done when: as in W556.
 
+## W564 The questions of Level 9 Chapter 13 that waited for a picture
+
+Approved by the owner on 2 January 2027. The 12 questions tagged `needs figure` get their picture and a place in the quiz of their lesson, next to alternatives of the same marks. A phone shows no true centimetres, so the three that needed a ruler give the real distances and ask for a scale drawing on paper, like their neighbours. The two bearings measured on the map stay a measuring task (the picture is to scale) and accept an answer up to 5 degrees out. Done when: no question carries the tag, the pictures have been looked at, and CI is green.
+
 ## W524 The question bank in the lesson quizzes
 
 Asked by the owner on 1 January 2027: the questions of the bank (docs/adr/0183) join the quiz of the lesson they teach, a lesson without a quiz gets one, no old quiz question is removed or replaced, and each try shows 10 questions that change (docs/adr/0187). The same day he asked for new questions for the 121 lessons that still had fewer than 20. Done when: every question of the bank is in its lesson's quiz, every Year 8 lesson that is not withdrawn has 20 questions or more and shows 10, the old questions are unchanged, and CI is green.
