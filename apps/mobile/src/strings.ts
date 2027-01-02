@@ -758,17 +758,27 @@ export const strings = {
     lesson: (title: string) => `Lesson: ${title}`,
     lessonHint: 'Opens the lesson. Your round waits here.',
     finish: 'Finish',
+    /** The first page: what it is, and which mistakes (docs/adr/0195). */
+    start: {
+      what: 'What is this?',
+      intro:
+        'Every question you miss in a quiz or an exam, or need a hint for, waits here. Try it again, read how it is solved, and get it right without a hint to take it off your list.',
+      calm: 'Your grades stay as they are.',
+      all: 'Master all of them',
+      choose: 'Or choose a chapter',
+    },
     done: {
       title: (right: number, total: number) => `${right} of ${total} put right`,
       allRight: 'Those questions are off your list. Your grades stay as they are.',
       someLeft: 'The ones you missed, or needed a hint for, stay on your list for another try.',
       arc: 'Put right',
       another: 'Another round',
-      back: 'Back to Learn',
+      back: 'Back to my chapters',
     },
     empty: {
       title: 'Nothing to put right',
       body: 'Questions you miss in a quiz or an exam, or need a hint for, wait here until you get them right without one.',
+      back: 'Back to Learn',
     },
     /** After a right answer that needed help (docs/adr/0178). */
     helped:
@@ -1206,6 +1216,18 @@ export const strings = {
           n === 1 ? '1 question to put right' : `${n} questions to put right`,
         hint: (name: string) =>
           `${name} can try these again with “Master My Mistakes” on their own phone.`,
+      },
+      /** The child's mistakes by chapter: the list the child chooses from (docs/adr/0195). */
+      mistakes: {
+        row: 'All mistakes by chapter',
+        intro: (name: string) =>
+          `Every question ${name} misses in a quiz or an exam, or needs a hint for, waits in “Master My Mistakes” until ${name} gets it right without a hint.`,
+        how: (name: string) =>
+          `On their own phone, ${name} can master all of them or choose one chapter. Grades stay as they are.`,
+        empty: {
+          title: 'Nothing to put right',
+          body: (name: string) => `${name} has no questions waiting.`,
+        },
       },
       manage: 'Manage',
       edit: 'Edit details',

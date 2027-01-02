@@ -146,6 +146,12 @@ export class SupabaseLearningStore implements LearningStore {
     return new Map(rows.map((l) => [l.id, l.title]));
   }
 
+  async lessonIdsOfSection(sectionId: string): Promise<Set<string>> {
+    const res = await this.db.from('lessons').select('id').eq('section_id', sectionId);
+    const rows = (check(res, 'lessons.section') ?? []) as { id: string }[];
+    return new Set(rows.map((l) => l.id));
+  }
+
   async recordHelp(attemptId: string, questionId: string, inPractice: boolean, at: Date) {
     const res = await this.db.from('question_help').upsert({
       attempt_id: attemptId,

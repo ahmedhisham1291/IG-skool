@@ -166,6 +166,8 @@ export interface LearningStore {
   /** Questions by id, outside any assessment. */
   getQuestions(questionIds: string[]): Promise<Map<string, QuestionContent>>;
   lessonTitles(lessonIds: string[]): Promise<Map<string, string>>;
+  /** The lessons whose own chapter this is. */
+  lessonIdsOfSection(sectionId: string): Promise<Set<string>>;
   /** Notes that help was read in this attempt: once in the quiz, or for the next practice answer. */
   recordHelp(attemptId: string, questionId: string, inPractice: boolean, at: Date): Promise<void>;
   /** Whether help was read for this try outside the quiz; asking takes the note away. */

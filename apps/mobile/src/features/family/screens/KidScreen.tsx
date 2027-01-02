@@ -231,6 +231,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
               kidId={kidId}
               name={kidName(kid)}
               onOpen={(sectionId) => router.push(familyRoutes.section(kidId, sectionId))}
+              onAll={() => router.push(familyRoutes.mistakes(kidId))}
             />
           }
           reminder={<ReminderRow kidId={kidId} name={kidName(kid)} />}

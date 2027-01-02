@@ -17,7 +17,7 @@ export function useChallenge() {
 export function useChallengeQuestions() {
   const kidId = useCurrentUserId() ?? '';
   return useQuery({
-    queryKey: [...practiceKeys.round(kidId), 'challenge'],
+    queryKey: practiceKeys.round(kidId, 'challenge'),
     queryFn: drawChallenge,
     enabled: kidId !== '',
     staleTime: Infinity,

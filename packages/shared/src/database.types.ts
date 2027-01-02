@@ -4719,6 +4719,16 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      kid_mistake_chapters: {
+        Args: { p_kid: string };
+        Returns: {
+          book: string;
+          mistakes: number;
+          section_id: string;
+          section_position: number;
+          section_title: string;
+        }[];
+      };
       kid_mistakes: {
         Args: { p_kid: string };
         Returns: {
