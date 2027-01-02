@@ -1,4 +1,5 @@
-// Holds the pages of one role and lays the tour of a page over them the first time it is opened
+// Holds the pages of one role and lays the tour of a page over them each time the app is opened,
+// until the checkbox is ticked
 // (docs/adr/0196). Mounted once in each role's layout.
 import { usePathname } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -41,10 +42,10 @@ export function TourHost({ role, children }: { role: TourRole; children: ReactNo
         <TourLayer
           key={shown.tour.id}
           steps={shown.steps}
-          onEnd={(how) => {
+          onEnd={(never) => {
             findTourTarget(shown.tour.anchor)?.scroll('top');
             setRunning(null);
-            end(userId, shown.tour.id, how);
+            end(userId, shown.tour.id, never);
           }}
         />
       ) : null}

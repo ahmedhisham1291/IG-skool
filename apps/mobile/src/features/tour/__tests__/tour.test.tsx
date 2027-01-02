@@ -9,7 +9,7 @@ import { ReplayTourRow } from '../components/ReplayTourRow';
 import { START_MS, TourHost } from '../components/TourHost';
 import { useSeenStore } from '../hooks/useSeen';
 import { cardTop, lit } from '../model/place';
-import { NOTHING_SEEN, SEEN_PEOPLE_MAX, afterTour, readSeen, withSeen } from '../model/seen';
+import { NOTHING_SEEN, SEEN_PEOPLE_MAX, readSeen, withSeen } from '../model/seen';
 import { TOURS, stepsHere, tourAt } from '../model/tours';
 
 let mockPath = '/kid';
@@ -63,7 +63,7 @@ async function open(node = home) {
 }
 
 describe('the tour over a page', () => {
-  it('goes through the places that are there, back and forth, and is done at its end', async () => {
+  it('goes through the places that are there, back and forth, to its end', async () => {
     await open();
     expect(screen.getByText(words.kidHome.welcome.title)).toBeTruthy();
     expect(screen.getByText(words.step(1, 3))).toBeTruthy();
@@ -79,7 +79,10 @@ describe('the tour over a page', () => {
     expect(screen.queryByTestId('tour-skip')).toBeNull();
     await press('tour-next');
     expect(screen.queryByTestId('tour')).toBeNull();
-    expect(stored()).toEqual({ never: false, done: ['kidHome'] });
+    // Followed to its end without the checkbox: away until the app is opened again.
+    await wait(START_MS + 500);
+    expect(screen.queryByTestId('tour')).toBeNull();
+    expect(secureStorage.setItem).not.toHaveBeenCalled();
   });
 
   it('comes back at the next start after Skip alone', async () => {
@@ -97,11 +100,11 @@ describe('the tour over a page', () => {
     const view = await open();
     await fireEvent.press(screen.getByRole('checkbox', { name: words.never }));
     await press('tour-skip');
-    expect(stored()).toEqual({ never: true, done: [] });
+    expect(stored()).toEqual({ never: true });
     await view.unmount();
     jest
       .mocked(secureStorage.getItem)
-      .mockResolvedValue(JSON.stringify({ [KID]: { never: true, done: [] } }));
+      .mockResolvedValue(JSON.stringify({ [KID]: { never: true } }));
     useSeenStore.setState({ file: null, aside: new Set() });
     mockPath = '/kid/lesson/abc';
     await open(page(['lesson.parts']));
@@ -124,7 +127,7 @@ describe('the tour over a page', () => {
   });
 
   it('can be asked for again', async () => {
-    useSeenStore.setState({ file: { [KID]: { never: true, done: ['kidHome'] } } });
+    useSeenStore.setState({ file: { [KID]: { never: true } } });
     await render(<ReplayTourRow role="kid" />);
     await fireEvent.press(screen.getByTestId('replay-tour'));
     expect(mockNavigate).toHaveBeenCalledWith('/kid');
@@ -140,8 +143,8 @@ it('keeps one entry for each person, in one place', () => {
   for (let i = 0; i <= SEEN_PEOPLE_MAX; i++) file = withSeen(file, `kid-${i}`, NOTHING_SEEN);
   expect(Object.keys(file)).toHaveLength(SEEN_PEOPLE_MAX);
   expect(Object.keys(file)[0]).toBe('kid-1');
-  const done = afterTour(NOTHING_SEEN, 'kidHome', { finished: true, never: false });
-  expect(afterTour(done, 'kidHome', { finished: true, never: false })).toEqual(done);
+  // Version 1 also kept which tours were followed to their end: they come back.
+  expect(readSeen('{"a":{"never":false,"done":["kidHome"]}}')).toEqual({ a: { never: false } });
 });
 
 it('knows its page and leaves out the places that are not there', () => {

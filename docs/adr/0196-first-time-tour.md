@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2027-01-02
 - Work item: W566
+- Changed by: 0201 (a tour comes back until the checkbox is ticked)
 
 ## Context
 
