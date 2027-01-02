@@ -717,6 +717,10 @@ Approved as W557. 212 questions on bearings, midpoints, translations, reflection
 
 Approved by the owner on 1 January 2027, chapter by chapter where a picture helps and does not show the answer. Here: 185 questions of area, volume and surface area. 27 stay without one: the picture would be the answer (how many faces, which net), the question is about a formula or a unit, or the picture was too crowded to read. Done when: each picture has the numbers of its question and has been looked at, nothing else in a question has changed, and CI is green.
 
+## W567 The Files tab only where there is a file
+
+Agreed with the owner on 2 January 2027. Done when: a lesson without a file or a link has no Files tab on the phone, one with a file has it, and CI is green. ADR 0197.
+
 ## W557 Pictures for the shape questions of Level 8 Chapter 5
 
 Approved by the owner on 1 January 2027 ("do same for all level 8"). 36 questions of the lesson quizzes get a picture, and 24 of the chapter exam. The pictures of questions made from a template come from `tooling/quiz-bank/pictures.mjs`, which reads the numbers from the question itself. Questions on the steps or the tools of a construction stay without one: the picture would be the answer or would only decorate. Done when: as in W556.

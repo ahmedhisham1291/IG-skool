@@ -32,6 +32,8 @@ export interface SlotFill<N extends SlotName> {
   action?: (props: SlotProps[N]) => Href;
   /** Whether the fill has something to show for these props; without it, always. */
   shows?: (props: SlotProps[N]) => boolean;
+  /** A hook that reads whether there is something to show, for a fill that must ask the server. */
+  useHasContent?: (props: SlotProps[N]) => boolean;
 }
 
 export type SlotFills = { [N in SlotName]?: SlotFill<N> };
@@ -56,6 +58,18 @@ export function hasSlot(name: SlotName): boolean {
 export function slotShows<N extends SlotName>(name: N, props: SlotProps[N]): boolean {
   const fill = registry[name] as SlotFill<N> | undefined;
   return fill !== undefined && (fill.shows?.(props) ?? true);
+}
+
+const useNothingAsked = () => true;
+
+/**
+ * Whether the filled slot has content, read from the server by the fill; false until that is known.
+ * The slots are filled once, before the first screen, so the hook of a slot never changes.
+ */
+export function useSlotHasContent<N extends SlotName>(name: N, props: SlotProps[N]): boolean {
+  const fill = registry[name] as SlotFill<N> | undefined;
+  const useContent = fill?.useHasContent ?? useNothingAsked;
+  return useContent(props) && fill !== undefined;
 }
 
 /** The route of the slot's action, or undefined when the slot is empty or has no action. */

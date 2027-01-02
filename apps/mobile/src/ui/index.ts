@@ -56,6 +56,7 @@ export {
   registerSlots,
   slotAction,
   slotShows,
+  useSlotHasContent,
   type SlotFill,
   type SlotFills,
   type SlotName,

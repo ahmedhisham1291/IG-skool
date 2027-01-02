@@ -21,8 +21,8 @@ import {
   Text,
   space,
   Slot,
-  hasSlot,
   slotShows,
+  useSlotHasContent,
   TourTarget,
 } from '@/ui';
 import { CompletionCard } from '../components/CompletionCard';
@@ -70,7 +70,7 @@ export interface LessonViewProps {
   notePictures?: ImageUrlResponse;
   /** Saves the lesson to come back to, or takes it off the list (docs/adr/0162). */
   save?: ReactNode;
-  /** The Files tab: the lesson's attachments. Without it (switched off) the tab is not shown. */
+  /** The Files tab: the lesson's attachments. Without it (none, or switched off) the tab is not shown. */
   files?: ReactNode;
   /** The Lab tab: the lesson's bundled lab. Without it (no lab in this app) the tab is not shown. */
   lab?: ReactNode;
@@ -239,6 +239,7 @@ export function LessonScreen() {
   const filesOn = useFeature('attachments');
   const miniOn = useFeature('mini_player');
   const mini = useMiniPlayer(miniOn);
+  const filesShown = useSlotHasContent('lessonFiles', { lessonId: filesOn ? lessonId : '' });
 
   const found = outline.data ? findLesson(outline.data, lessonId) : null;
   const open = found?.lesson;
@@ -284,7 +285,7 @@ export function LessonScreen() {
       stats={found?.lesson ?? null}
       context={found?.section.title}
       video={video}
-      tab={tab}
+      tab={tab === 'files' && !filesShown ? 'notes' : tab}
       onTab={setTab}
       floating={miniOn ? mini.layout : undefined}
       celebrate={celebrate}
@@ -294,11 +295,7 @@ export function LessonScreen() {
       freshQuiz={freshQuiz}
       onOpenLesson={(id) => router.push(learnRoutes.lesson(id))}
       save={detail ? <SaveButton lessonId={detail.id} /> : undefined}
-      files={
-        filesOn && lessonId && hasSlot('lessonFiles') ? (
-          <Slot name="lessonFiles" lessonId={lessonId} />
-        ) : undefined
-      }
+      files={filesShown ? <Slot name="lessonFiles" lessonId={lessonId} /> : undefined}
       lab={labSlug && labShown ? <Slot name="lessonLab" slug={labSlug} /> : undefined}
     />
   );
