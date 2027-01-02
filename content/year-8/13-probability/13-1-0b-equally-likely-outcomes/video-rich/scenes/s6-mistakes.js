@@ -61,7 +61,11 @@
       s += eq(t, tEach, X, 400, ['P(each)  =', ['1', '11']], { size: 84, fill: W.RED_D, out });
       if (t > tLook && t < out)
         s += `<path d="M ${X - 6} 402 H ${X + 520 * W.fadeIn(t, tLook, 0.5)}" stroke="${W.RED_D}" stroke-width="9" stroke-linecap="round"/>`;
-      s += ink(t, t7, X, 570, 'total 7:  6 boxes', { ...J(70, W.GREEN_D), out });
+      s += ink(t, t7, X, 570, 'total 7:  6 boxes', {
+        ...J(70, W.GREEN_D),
+        ans: S.said('six', t7),
+        out,
+      });
       s += ink(t, t12, X, 665, 'total 12:  1 box', { ...J(70, W.RED_D), out });
       s += HUD.timedPill(t, 1410, 810, 'Count the boxes, not the totals', tBox, {
         tone: 'green',

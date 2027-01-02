@@ -59,7 +59,11 @@
         );
         s += ink(t, a[i], X + 84, y, txt, { ...J(66), out });
       });
-      s += ink(t, tAdd, X, 690, '1 + 2 + 3 = 6 boxes', { ...J(70), out });
+      s += ink(t, tAdd, X, 690, '1 + 2 + 3 = 6 boxes', {
+        ...J(70),
+        ans: S.said('is six', tAdd),
+        out,
+      });
       s += eq(t, t36, X, 820, ['=', ['6', '36']], { size: 92, out });
       s += eq(t, t6th, X + 270, 820, ['=', ['1', '6']], { size: 92, fill: W.GREEN_D, out });
       s += ink(t, tQ2, X, 180, 'P(both the same)', J(72, W.SKY_D));

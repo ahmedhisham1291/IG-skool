@@ -92,10 +92,10 @@
         },
       });
       const X = 1080;
-      s += ink(t, t12, X, 410, '3 × 4 = 12 boxes', J(72));
+      s += ink(t, t12, X, 410, '3 × 4 = 12 boxes', { ...J(72), ans: S.said('is twelve', t12) });
       s += ink(t, tQ, X, 520, 'P(even product)', J(72, W.SKY_D));
       s += ink(t, t4, X, 620, '4 odd boxes', J(62, W.RED_D));
-      s += ink(t, t8, X, 710, '12 − 4 = 8 even boxes', J(62));
+      s += ink(t, t8, X, 710, '12 − 4 = 8 even boxes', { ...J(62), ans: S.said('is eight', t8) });
       s += eq(t, tF, X, 840, ['=', ['8', '12']], { size: 90 });
       s += eq(t, tS, X + 260, 840, ['=', ['2', '3']], { size: 90, fill: W.GREEN_D });
       s += HUD.timedPill(t, 590, 885, '3 rows and 4 columns: that is fine', tEnd, {

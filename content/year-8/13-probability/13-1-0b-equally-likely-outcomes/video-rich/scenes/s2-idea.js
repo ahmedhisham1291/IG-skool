@@ -115,7 +115,11 @@
         out: tMany,
       });
       s += ink(t, tH4, X, 720, 'H4: a head and a 4', { ...J(62, W.BRASS_D), out: tMany });
-      s += ink(t, tTwo, X, 230, '2 × 6 = 12 boxes', { ...J(76), out: tM });
+      s += ink(t, tTwo, X, 230, '2 × 6 = 12 boxes', {
+        ...J(76),
+        ans: S.said('Twelve', tTwo),
+        out: tM,
+      });
       s += ink(t, tAll, X, 310, 'all equally likely', { size: 48, out: tM });
       s += ink(t, tQ, X, 440, 'P(head and more', { ...J(62, W.SKY_D), out: tM });
       s += ink(t, tQ, X, 515, 'than 4)', { ...J(62, W.SKY_D), out: tM });

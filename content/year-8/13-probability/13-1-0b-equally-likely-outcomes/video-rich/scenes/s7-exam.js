@@ -91,7 +91,10 @@
       s += ink(t, boxAt[1], X + 80, 635, '1', { ...J(56, W.SKY_D), out: tC6 - 0.1 });
       s += ink(t, boxAt[2], X + 125, 635, '+ 2', { ...J(56, W.SKY_D), out: tC6 - 0.1 });
       s += ink(t, boxAt[3], X + 236, 635, '+ 3', { ...J(56, W.SKY_D), out: tC6 - 0.1 });
-      s += ink(t, tSum + 1, X + 334, 635, '= 6 boxes', { ...J(56, W.SKY_D), out: tC6 - 0.1 });
+      s += ink(t, S.said('is six', tSum), X + 334, 635, '= 6 boxes', {
+        ...J(56, W.SKY_D),
+        out: tC6 - 0.1,
+      });
       s += eq(t, tC6, X + 80, 650, ['=', ['6', '20']], { size: 76 });
       s += eq(t, tC3, X + 310, 650, ['=', ['3', '10']], { size: 76, fill: W.GREEN_D });
       s += part(775, qD, '(d)', 'Karim: “The same, or different.');
