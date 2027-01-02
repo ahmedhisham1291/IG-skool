@@ -5,6 +5,7 @@
 import { useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 import { saveExamDraft } from '../api/examDraft';
+import { isFinal } from '../model/submit';
 import type { SubmittedAnswerInput } from '../model/types';
 
 export const DRAFT_DELAY_MS = 4_000;
@@ -19,13 +20,14 @@ export function useExamDraft(
   const text = JSON.stringify(answers);
   const latest = useRef({ answers, text, running });
   // What the server has; an exam with nothing answered yet has nothing to save.
-  const kept = useRef('[]');
+  const kept = useRef(text === '[]' ? text : '');
   const saver = useRef<{ plan: (ms: number) => void; now: () => void } | null>(null);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let busy = false;
     let over = false;
+    let away = false;
     const stop = () => clearTimeout(timer);
     const plan = (ms: number) => {
       stop();
@@ -43,16 +45,23 @@ export function useExamDraft(
             else over = true;
             return DRAFT_DELAY_MS;
           },
-          () => DRAFT_RETRY_MS,
+          (error: unknown) => {
+            if (isFinal(error)) over = true;
+            return DRAFT_RETRY_MS;
+          },
         )
         .then((wait) => {
           busy = false;
-          if (latest.current.text !== kept.current) plan(wait);
+          if (latest.current.text === kept.current) return;
+          // Left while this save was on its way: a timer would wait for the kid to come back.
+          if (away && wait === DRAFT_DELAY_MS) now();
+          else plan(wait);
         });
     };
     saver.current = { plan, now };
     const sub = AppState.addEventListener('change', (state) => {
-      if (state !== 'active') now();
+      away = state !== 'active';
+      if (away) now();
     });
     return () => {
       // Leaving the exam screen: what was just answered is sent too.

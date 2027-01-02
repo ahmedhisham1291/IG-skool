@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(18);
+select plan(20);
 
 select tests.make_world();
 create function pg_temp.id(n integer) returns uuid language sql immutable as
@@ -68,6 +68,14 @@ select is(pg_temp.open_ones(), '{}'::uuid[], 'an exam that was never handed in a
 insert into public.attempt_answers (attempt_id, question_id, answer, is_correct, marks_awarded, answered_at)
 values (pg_temp.id(32), pg_temp.id(21), '{"text":"5"}', false, 0, now());
 select is(pg_temp.open_ones(), array[pg_temp.id(21)], 'late, but answered wrong: it waits');
+
+-- An exam closed from the saved answers (docs/adr/0204) is handed in as of its very deadline: what the
+-- kid never reached is no mistake, as in an exam that expired.
+update public.attempts set status = 'submitted', submitted_at = deadline_at, score = 0, max_score = 4
+where id = pg_temp.id(32);
+select is(pg_temp.open_ones(), array[pg_temp.id(21)], 'closed at the deadline: only what was answered waits');
+update public.attempts set submitted_at = deadline_at - interval '1 second' where id = pg_temp.id(32);
+select is(pg_temp.open_ones(), array[pg_temp.id(21), pg_temp.id(22)], 'handed in by the kid: the empty one waits too');
 update public.assessments set published = false where id = pg_temp.id(2);
 select is(pg_temp.open_ones(), '{}'::uuid[], 'nothing of an exam that is not shown any more');
 

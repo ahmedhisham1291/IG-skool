@@ -1,4 +1,5 @@
 // The answers of a running exam are kept on the server (docs/adr/0204).
+import { AppError } from '@ig-skool/shared';
 import { act, renderHook } from '@testing-library/react-native';
 import { AppState, type AppStateStatus } from 'react-native';
 import { saveExamDraft } from '../api/examDraft';
@@ -87,6 +88,25 @@ it('sends one save at a time', async () => {
   await act(async () => done(true));
   await wait(DRAFT_DELAY_MS);
   expect(sent()).toEqual([given('1'), given('2')]);
+});
+
+it('saves what was answered last when the app is left during a save', async () => {
+  let done: (saved: boolean) => void = () => undefined;
+  save.mockImplementationOnce(() => new Promise((resolve) => (done = resolve)));
+  const { rerender } = await exam(given('1'));
+  await wait(DRAFT_DELAY_MS);
+  await rerender({ answers: given('2'), running: true });
+  await act(async () => leave('background'));
+  expect(save).toHaveBeenCalledTimes(1);
+  await act(async () => done(true));
+  expect(sent()).toEqual([given('1'), given('2')]);
+});
+
+it('does not try again what the server refuses for good', async () => {
+  save.mockRejectedValue(new AppError('not_found', 'gone'));
+  await exam(given('1'));
+  await wait(60_000);
+  expect(save).toHaveBeenCalledTimes(1);
 });
 
 it('stops when the exam is handed in, or closed on the server', async () => {

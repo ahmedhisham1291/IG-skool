@@ -23,6 +23,6 @@ An exam hands itself in when its time is over, but only while the app runs. With
 
 ## Consequences
 
-- An exam left after a few answers and never finished now counts with a low mark, where it expired before. The chapter grade is the best attempt, so it lowers nothing; the attempt was used in both cases.
+- An exam left after a few answers and never finished now counts with a low mark, where it expired before. The chapter grade is the best attempt, so it lowers nothing; the attempt was used in both cases. The kid and the parent are told the result, as of any exam handed in. The questions it never reached do not go to Master My Mistakes (`open_mistakes()` knows such an exam by its hand-in at the very deadline).
 - A phone without a connection saves nothing: what was answered offline after the last save is lost when the kid comes back too late, as before.
 - An app from before this change works as it did.
