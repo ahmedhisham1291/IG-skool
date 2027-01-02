@@ -89,20 +89,23 @@ export const sampleSections: SectionProgressRow[] = [
   section(3, 'Geometry', 0, 6, null),
 ];
 
-/** The parent's page of the store pictures: the lessons complete on 27 December 2026. */
+/**
+ * The parent's page of the store pictures: the lessons open on 2 January 2027.
+ * Level 9 Chapter 15 is finished (five lessons), with its exam: the average grade comes from it.
+ */
 export const storeKid: KidSummaryRow = {
   ...sampleKids[0]!,
-  lessons_total: 23,
+  lessons_total: 39,
   lessons_completed: 5,
-  completed_pct: 21.74,
+  completed_pct: 12.82,
   avg_best_exam_pct: 88,
 };
 
 export const storeSections: SectionProgressRow[] = [
   { ...section(30, 'Shapes, area and volume', 0, 1, null), book: 'Level 7' },
-  section(31, 'Interpreting and discussing results', 5, 16, 88),
+  section(31, 'Interpreting and discussing results', 0, 26, null),
   {
-    ...section(32, 'Interpreting and discussing results', 0, 6, null),
+    ...section(32, 'Interpreting and discussing results', 5, 12, 88),
     section_position: 115,
     book: 'Level 9',
   },

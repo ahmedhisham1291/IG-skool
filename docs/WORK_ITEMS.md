@@ -701,6 +701,10 @@ Approved by the owner on 1 January 2027, after W551: every slot of the 26 traini
 
 Asked by the owner on 2 January 2027, after all old lessons were compared with the topic list and with what exams ask. 22 lessons get the missing idea in their notes, 91 quiz questions of our own (`tooling/quiz-bank/bank/lesson-gaps.mjs`) ask about them, eight labs get the missing words or a question, and each README says what the video of the lesson must also teach. Done when: every check passes, a Fable review is answered, and CI is green.
 
+## W571 The store pictures of 1.1.0 match the app again
+
+The readiness check of version 1.1.0 on 2 January 2027 found pictures older than the app: lesson counts of 27 December, no chapter coming soon, a Files tab, the quiz before the lab, and exams of 8 questions. Done when: every App Store picture (iPhone and iPad) shows what production lists on 2 January 2027, the review notes tell the reviewer about the tour, and CI is green.
+
 ## W570 The tour shows until the checkbox is ticked
 
 Asked by the owner on 2 January 2027. Done when: a tour comes back at each opening of the app, also after its last step, until the checkbox is ticked, and CI is green. ADR 0201.

@@ -332,7 +332,8 @@ export const familyGallery: GalleryEntry[] = [
       kidPage({
         kid: storeKid,
         body: { ...progressBody, state: { status: 'ready', data: storeSections } },
-        timeSpent: { status: 'ready', data: { video_s: 2_520, exam_s: 0, exams: 0 } },
+        timeSpent: { status: 'ready', data: { video_s: 2_520, exam_s: 2_280, exams: 1 } },
+        onReports: noop,
       }),
   },
   { id: 'kid-page', title: 'Child, progress', group: g, render: () => kidPage({}) },

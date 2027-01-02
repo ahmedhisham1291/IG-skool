@@ -3,9 +3,12 @@
 import { Image, StyleSheet } from 'react-native';
 import { formatClock } from '@/lib/format';
 import { bookKey, chapterKey } from '@/lib/openParts';
+import { ChallengeRowView } from '@/features/practice';
+import { PointsCellView, StreakCellView, rewardSamples, streakSamples } from '@/features/rewards';
 import { strings } from '@/strings';
 import { Slot, type GalleryEntry } from '@/ui';
 import { PlayerToolbar } from '../components/PlayerToolbar';
+import { SaveButtonView } from '../components/SaveButton';
 import { VideoFrame } from '../components/VideoFrame';
 import { Watermark } from '../components/Watermark';
 import { STORE_LESSON_CHAPTER, storeLesson, storeOutline } from '../model/storeSamples';
@@ -51,6 +54,14 @@ export const storeLearnGallery: GalleryEntry[] = [
         onOpenSection={noop}
         onOpenChapterLab={noop}
         onOpenUnitTest={noop}
+        onSearch={noop}
+        rewards={[
+          <StreakCellView key="streak" state={streakSamples.running} onOpen={noop} />,
+          <PointsCellView key="points" rewards={rewardSamples.onTheWay} onOpen={noop} />,
+        ]}
+        challenge={<ChallengeRowView state={{ total: 5, answered: 0, right: 0 }} onOpen={noop} />}
+        exam={{ plan: null, onOpen: noop }}
+        goal={{ state: { goal: 3, done: 2, reached: false, streak: 0 }, onOpen: noop }}
         openParts={{
           [bookKey(sampleId(1), 0)]: true,
           [chapterKey(STORE_LESSON_CHAPTER)]: true,
@@ -77,7 +88,8 @@ export const storeLearnGallery: GalleryEntry[] = [
         freshQuiz
         onOpenLesson={noop}
         lab={<Slot name="lessonLab" slug={storeLesson.labSlug ?? ''} sample="ready" />}
-        files={<Slot name="lessonFiles" lessonId={storeLesson.id} sample="ready" />}
+        labCard={<Slot name="labCard" slug={storeLesson.labSlug ?? ''} sample="empty" />}
+        save={<SaveButtonView saved={false} onPress={noop} />}
       />
     ),
   },

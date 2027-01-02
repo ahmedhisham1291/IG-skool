@@ -12,7 +12,7 @@ Version 1.0.0 is in the App Store since 29 December 2026, so sections 1 to 4 are
 
 1. App Store Connect, the app, "+" next to "iOS App", version `1.1.0`.
 2. "What's New in This Version", the description and the pictures again (the books are called "Level" now): `listing.md` and `screenshots/ios/`.
-3. Build: 13 or newer. Build 12 opens with the app as it was on the morning of 31 December until it has fetched its update.
+3. Build: the newest one of version 1.1.0 on TestFlight (16 on 2 January 2027), never older than 13. Build 12 opens with the app as it was on the morning of 31 December until it has fetched its update.
 4. App Review notes: `review-notes.md` again, with the password typed by the owner. Sign in once as the review parent first.
 5. Risk to know: many lessons are listed as "Coming Soon" (docs/adr/0182). Apple can ask about unfinished content (Guideline 2.1); the notes explain it openly.
 
@@ -212,8 +212,8 @@ Upload the files in this order (drag the whole folder into the matching size in 
 
 | # | File | Shows |
 | --- | --- | --- |
-| 1 | `01-learn-home.jpg` | A student's Learn tab: "Continue lesson", the books and the chapters with their progress arcs |
-| 2 | `02-lesson-notes.jpg` | A lesson: a frame of its video with the student's username over it, what completes the lesson, and the notes |
+| 1 | `01-learn-home.jpg` | A student's Learn tab: "Continue lesson", the streak, points and weekly goal, the daily challenge, the books and the chapters |
+| 2 | `02-lesson-notes.jpg` | A lesson: a frame of its video with the student's username over it, what completes the lesson, the way to its lab, and the notes |
 | 3 | `03-quiz-correct.jpg` | A quiz question with its picture, answered correctly, with the worked solution |
 | 4 | `04-exam-question.jpg` | A timed chapter exam question with its picture and the maths keypad |
 | 5 | `05-lab-ready.jpg` | The interactive lab of the same lesson |
@@ -221,7 +221,7 @@ Upload the files in this order (drag the whole folder into the matching size in 
 
 How they were made: `pnpm --filter @ig-skool/mobile screenshots --store` renders the app's real screens from the development gallery (the same tooling as `docs/screenshots/mobile/`) in Chromium at Apple's sizes, with invented sample data (names such as Omar and Laila, no real person). Limits: the screens are the web rendering of the phone screens, without the iPhone status bar; the video is a still frame drawn from the lesson's own video page (the gallery cannot play Mux video).
 
-**Taken again on 27 December 2026 and looked at: ready to upload.** The lessons, chapters, notes, video frame and lab are the published ones of that day (Level 8, Chapter 16, "Frequency diagrams: counted data"); the students and their progress are invented; the quiz and exam questions are samples of the same kinds as the app's own questions. The data is in the gallery entries `store-…` of the phone app (`storeSamples.ts` of the learn feature and the `Store pictures` group). Correct it there and run the script again when the books change much.
+**Taken again on 2 January 2027 for version 1.1.0 and looked at: ready to upload.** The chapters, the number of lessons open and coming soon, the notes, video frame and lab are those of production that day (Level 8, Chapter 16, "Frequency diagrams: counted data"); the students and their progress are invented; the quiz and exam questions are samples of the same kinds as the app's own questions. The data is in the gallery entries `store-…` of the phone app (`storeSamples.ts` of the learn feature and the `Store pictures` group). Correct it there and run the script again when the books change much.
 
 **iPad: on (owner's decision, 16 December 2026).** `apps/mobile/app.config.ts` keeps `supportsTablet: true`, so the app runs as an iPad app, App Review may test it on an iPad, and the `ipad-13/` set must be uploaded. Expo then declares all four iPad orientations (Apple requires them for iPad multitasking), so the app also runs turned and in split view: the reading column stays centred at 560 points and the lesson video is capped (docs/adr/0106). Not checked on a real iPad yet: see docs/SETUP.md, "Tablets".
 
