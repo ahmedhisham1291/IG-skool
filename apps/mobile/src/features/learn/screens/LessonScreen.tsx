@@ -1,5 +1,5 @@
 // One lesson: the video edge to edge at the top, the title, where the lesson stands, then one
-// segmented control for Notes, Common mistakes, Quiz, Lab and Files (each when it has something;
+// segmented control for Notes, Common mistakes, Lab, Quiz and Files (each when it has something;
 // docs/adr/0112), which stays pinned at the top of the content while the notes scroll. A recap item
 // shows its old notes and lab and the lessons it covers. With the
 // mini player on, the video keeps playing in a corner while the kid reads below it (docs/adr/0073).

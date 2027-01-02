@@ -817,7 +817,7 @@ export const strings = {
         body: 'A lesson is complete when you have watched its video and handed in its quiz once. Your best quiz grade counts.',
       },
       parts: {
-        title: 'Notes, quiz and lab',
+        title: 'Notes, lab and quiz',
         body: 'Tap a part to open it. Read the notes, try the lab, then take the quiz as many times as you like. In a quiz you can ask for a hint.',
       },
       save: {

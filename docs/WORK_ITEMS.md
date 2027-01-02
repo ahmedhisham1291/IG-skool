@@ -725,6 +725,10 @@ Agreed with the owner on 2 January 2027. Done when: a lesson without a file or a
 
 Approved by the owner on 1 January 2027 ("do same for all level 8"). 36 questions of the lesson quizzes get a picture, and 24 of the chapter exam. The pictures of questions made from a template come from `tooling/quiz-bank/pictures.mjs`, which reads the numbers from the question itself. Questions on the steps or the tools of a construction stay without one: the picture would be the answer or would only decorate. Done when: as in W556.
 
+## W568 The Lab tab before the Quiz tab
+
+Asked by the owner on 2 January 2027. Done when: every lesson on the phone and the panel's preview lists Notes, Common mistakes, Lab, Quiz, Files, and CI is green. ADR 0198.
+
 ## W558 Pictures for the shape questions of Level 8 Chapter 8
 
 Approved as W557. 68 questions on quadrilaterals, circles, parts of circles and elevations, 60 in the lesson quizzes and 8 in the chapter exam. Questions on names, counting sides and faces, lines of symmetry, nets and views stay without a picture: it would be the answer. Done when: as in W556.
