@@ -204,22 +204,16 @@
               ok: '0.25, 0.35 and 0.36.',
             },
             {
-              q: 'Which relative frequency gives the best estimate of the probability?',
-              options: [
-                'After 10 trials',
-                'After 100 trials',
-                'After 1000 trials',
-                'All are equally good',
-              ],
-              a: 2,
+              q: 'The probability of red is 0.3. You simulate 10 spins with random digits: 0, 1 and 2 mean red. Find the relative frequency of red.',
+              eq: '4 1 7 0 9\n2 5 2 8 6',
+              parts: [0.4, ''],
               why: [
-                'With few trials it wobbles a lot.',
-                'Better, but there is one with more trials.',
-                '',
-                'More trials give a better estimate.',
+                [[0.3], 'That is the probability. Count the digits 0, 1 and 2.'],
+                [[4], 'That is the frequency. Divide by the 10 spins.'],
+                [[0.6], 'That is for the other digits.'],
               ],
-              hint: 'When does the line stop to wobble?',
-              ok: 'The more trials, the better.',
+              hint: 'Find every 0, 1 and 2. How many are there?',
+              ok: '1, 0, 2 and 2: 4 of 10. With more digits it comes nearer to 0.3.',
             },
             {
               q: 'Two people flip two coins and count "two heads". Which probability do both lines come near to?',
@@ -310,6 +304,7 @@
             'The most trials give the best estimate.',
           ],
           words: [
+            ['Random digits', '0 to 9, equally likely: with them you simulate trials'],
             ['Trial', 'One flip, one roll or one spin'],
             ['Frequency', 'How often it happened'],
             ['Relative frequency', 'Frequency ÷ number of trials'],

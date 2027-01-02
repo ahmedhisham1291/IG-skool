@@ -510,7 +510,7 @@ export function sampleTrainingOutline(open = true): Outline {
     assessment_id: sampleId(650 + n),
     title: `${TRAINING_BOOK} ${n}`,
   });
-  const titles = ['Simultaneous equations', 'Multiplying by a negative'];
+  const titles = ['Simultaneous equations', 'Constructing and solving equations'];
   return buildOutline({
     subjects: sampleSubjectRows,
     sections: [

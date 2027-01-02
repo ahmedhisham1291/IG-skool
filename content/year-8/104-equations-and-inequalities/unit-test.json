@@ -370,6 +370,58 @@
       }
     },
     {
+      "ref": "exam-104-4-3-0a-k1-1",
+      "stem_md": "$x$ is a whole number and $3x < 20$.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try multiples of $3$: $3 \\times 6 = 18$ is less than $20$.\n\nThe next one, $3 \\times 7 = 21$, is too large.\n\nThe answer is **$6$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-2",
+      "stem_md": "$x$ is a whole number and $4x < 30$.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try multiples of $4$: $4 \\times 7 = 28$ is less than $30$.\n\nThe next one, $4 \\times 8 = 32$, is too large.\n\nThe answer is **$7$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-3",
+      "stem_md": "$x$ is a whole number and $6x < 25$.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try multiples of $6$: $6 \\times 4 = 24$ is less than $25$.\n\nThe next one, $6 \\times 5 = 30$, is too large.\n\nThe answer is **$4$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-104-4-3-0a-k1-4",
+      "stem_md": "$x$ is a whole number and $7x < 60$.\n\nWork out the largest possible value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try multiples of $7$: $7 \\times 8 = 56$ is less than $60$.\n\nThe next one, $7 \\times 9 = 63$, is too large.\n\nThe answer is **$8$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
       "ref": "own-104-4-3-0b-k1-1",
       "stem_md": "Solve $-3x > 21$.",
       "marks": 1,
@@ -677,6 +729,126 @@
       "answer_key": {
         "value": -5,
         "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-1",
+      "stem_md": "You subtract one equation from the other so that one letter goes away. What is this method called?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think of what happens to the letter: you remove it. Substitution is different, because there you put an expression in its place.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Expansion"
+        },
+        {
+          "id": "b",
+          "text_md": "Elimination"
+        },
+        {
+          "id": "c",
+          "text_md": "Factorising"
+        },
+        {
+          "id": "d",
+          "text_md": "Substitution"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-2",
+      "stem_md": "$5x + 3y = 29$ and $2x + 3y = 17$. What is the first step of elimination?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for a letter with the same number in both equations. Then look at the signs in front of it: here they are the same.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Subtract the equations, so $y$ goes away"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply both equations by $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Add the equations, so $y$ goes away"
+        },
+        {
+          "id": "d",
+          "text_md": "Subtract the equations, so $x$ goes away"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-3",
+      "stem_md": "$4x - y = 18$ and $3x + y = 17$. What is the first step of elimination?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for a letter with the same number in both equations. Then look at the signs in front of it: here they differ.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Add the equations, so $y$ goes away"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract the equations, so $y$ goes away"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply the first equation by $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "Add the equations, so $x$ goes away"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-4",
+      "stem_md": "$y = 2x - 5$ and $3x + y = 20$. You write $3x + (2x - 5) = 20$. Which method is this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask what happened to $y$. An expression that is equal to it was put in its place.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Factorising"
+        },
+        {
+          "id": "b",
+          "text_md": "Trial and improvement"
+        },
+        {
+          "id": "c",
+          "text_md": "Elimination"
+        },
+        {
+          "id": "d",
+          "text_md": "Substitution"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
       }
     },
     {
@@ -1052,58 +1224,6 @@
       "type": "numeric",
       "answer_key": {
         "value": 11,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-1",
-      "stem_md": "$x$ is a whole number and $3x < 20$.\n\nWork out the largest possible value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Try multiples of $3$: $3 \\times 6 = 18$ is less than $20$.\n\nThe next one, $3 \\times 7 = 21$, is too large.\n\nThe answer is **$6$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 6,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-2",
-      "stem_md": "$x$ is a whole number and $4x < 30$.\n\nWork out the largest possible value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Try multiples of $4$: $4 \\times 7 = 28$ is less than $30$.\n\nThe next one, $4 \\times 8 = 32$, is too large.\n\nThe answer is **$7$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 7,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-3",
-      "stem_md": "$x$ is a whole number and $6x < 25$.\n\nWork out the largest possible value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Try multiples of $6$: $6 \\times 4 = 24$ is less than $25$.\n\nThe next one, $6 \\times 5 = 30$, is too large.\n\nThe answer is **$4$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-104-4-3-0a-k1-4",
-      "stem_md": "$x$ is a whole number and $7x < 60$.\n\nWork out the largest possible value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Try multiples of $7$: $7 \\times 8 = 56$ is less than $60$.\n\nThe next one, $7 \\times 9 = 63$, is too large.\n\nThe answer is **$8$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 8,
         "form": "number"
       }
     },
@@ -2566,226 +2686,250 @@
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
-      "ref": "own-104-4-3-0b-k1-1",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k1-2",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k1-3",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k1-4",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k1-5",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k1-6",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k2-1",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k2-2",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k2-3",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k2-4",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k2-5",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0b-k2-6",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "exam-104-4-3-0b-k1-1",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "exam-104-4-3-0b-k1-2",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "exam-104-4-3-0b-k1-3",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "exam-104-4-3-0b-k1-4",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
-    },
-    {
-      "ref": "own-104-4-3-0c-k3-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "ref": "own-104-4-3-0c-k3-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "ref": "own-104-4-3-0c-k3-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "ref": "own-104-4-3-0c-k3-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "ref": "own-104-4-3-0c-k3-5",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "ref": "own-104-4-3-0c-k3-6",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "ref": "exam-104-4-3-0c-k1-1",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "ref": "exam-104-4-3-0c-k1-2",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "ref": "exam-104-4-3-0c-k1-3",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "ref": "exam-104-4-3-0c-k1-4",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq10-x-over-four",
-      "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq12-x-underneath",
-      "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq23-denominator-mistake",
-      "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq36-fix-the-first-step",
-      "marks": 1,
-      "slot": 12
-    },
-    {
       "ref": "exam-104-4-3-0a-k1-1",
-      "slot": 13,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
       "ref": "exam-104-4-3-0a-k1-2",
-      "slot": 13,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
       "ref": "exam-104-4-3-0a-k1-3",
-      "slot": 13,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
       "ref": "exam-104-4-3-0a-k1-4",
-      "slot": 13,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
     },
     {
-      "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie04-add-six",
+      "ref": "own-104-4-3-0b-k1-1",
+      "slot": 8,
       "marks": 1,
-      "slot": 13
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
-      "lesson": "4-3-0a-solving-inequalities",
-      "ref": "ie36-solution-set-line",
+      "ref": "own-104-4-3-0b-k1-2",
+      "slot": 8,
       "marks": 1,
-      "slot": 13
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k1-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k1-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k1-5",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k1-6",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-5",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "own-104-4-3-0b-k2-6",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "exam-104-4-3-0b-k1-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "exam-104-4-3-0b-k1-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "exam-104-4-3-0b-k1-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "exam-104-4-3-0b-k1-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq10-x-over-four",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq12-x-underneath",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq23-denominator-mistake",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq36-fix-the-first-step",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
+    },
+    {
+      "ref": "own-104-4-2-0a-k4-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
       "lesson": "4-3-0a-solving-inequalities",
       "ref": "ie13-lift-inequality",
       "marks": 1,
-      "slot": 13
+      "slot": 12
+    },
+    {
+      "lesson": "4-3-0a-solving-inequalities",
+      "ref": "ie04-add-six",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "4-3-0a-solving-inequalities",
+      "ref": "ie36-solution-set-line",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-5",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "own-104-4-3-0c-k3-6",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "exam-104-4-3-0c-k1-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
     },
     {
       "ref": "own-104-4-2-0a-k1-1",
@@ -2932,18 +3076,6 @@
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq13-numerator-two-step",
-      "marks": 2,
-      "slot": 17
-    },
-    {
-      "lesson": "4-1-0b-equations-with-fractions",
-      "ref": "eq16-bracket-underneath",
-      "marks": 2,
-      "slot": 17
-    },
-    {
       "lesson": "4-3-0a-solving-inequalities",
       "ref": "ie11-both-sides",
       "marks": 2,
@@ -2959,11 +3091,23 @@
       "lesson": "4-1-0a-the-unknown-on-both-sides",
       "ref": "eq24-negative-answer",
       "marks": 2,
-      "slot": 18
+      "slot": 17
     },
     {
       "lesson": "4-1-0a-the-unknown-on-both-sides",
       "ref": "eq17-fraction-both-sides",
+      "marks": 2,
+      "slot": 17
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq13-numerator-two-step",
+      "marks": 2,
+      "slot": 18
+    },
+    {
+      "lesson": "4-1-0b-equations-with-fractions",
+      "ref": "eq16-bracket-underneath",
       "marks": 2,
       "slot": 18
     },
@@ -3268,6 +3412,12 @@
       "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
     },
     {
+      "lesson": "4-3-0b-multiplying-by-a-negative",
+      "ref": "ie15-brackets-negative",
+      "marks": 3,
+      "slot": 21
+    },
+    {
       "lesson": "4-3-0a-solving-inequalities",
       "ref": "ie17-taxi",
       "marks": 3,
@@ -3276,12 +3426,6 @@
     {
       "lesson": "4-1-0a-the-unknown-on-both-sides",
       "ref": "eq14-bracket-both-sides",
-      "marks": 3,
-      "slot": 21
-    },
-    {
-      "lesson": "4-3-0b-multiplying-by-a-negative",
-      "ref": "ie15-brackets-negative",
       "marks": 3,
       "slot": 21
     },

@@ -2644,54 +2644,93 @@
       }
     },
     {
-      "ref": "own-102-2-5-0a-k3-1",
-      "stem_md": "Simplify $\\dfrac{12x + 8}{4}$.",
+      "ref": "own-102-2-5-0a-k1-1",
+      "stem_md": "Simplify $\\dfrac{x}{4} + \\dfrac{x}{2}$. Write one fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The line divides the whole top by $4$, so both terms are divided, not only the first one.\n\n$12x \\div 4 = 3x$ and $8 \\div 4 = 2$.\n\nThe answer is **$3x + 2$**.",
+      "solution_md": "Use a common denominator, just as with numbers. Here it is $4$.\n\n$\\dfrac{x}{2} = \\dfrac{2x}{4}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{3x}{4}$**.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["3x+2"],
+        "accepted": ["3x/4"],
         "form": "simplest"
       }
     },
     {
-      "ref": "own-102-2-5-0a-k3-2",
-      "stem_md": "Simplify $\\dfrac{15n - 10}{5}$.",
+      "ref": "own-102-2-5-0a-k1-2",
+      "stem_md": "Simplify $\\dfrac{y}{8} + \\dfrac{y}{2}$. Write one fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The line divides the whole top by $5$, so both terms are divided, not only the first one.\n\n$15n \\div 5 = 3n$ and $-10 \\div 5 = -2$.\n\nThe answer is **$3n - 2$**.",
+      "solution_md": "Use a common denominator, just as with numbers. Here it is $8$.\n\n$\\dfrac{y}{2} = \\dfrac{4y}{8}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{5y}{8}$**.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["3n-2"],
+        "accepted": ["5y/8"],
         "form": "simplest"
       }
     },
     {
-      "ref": "own-102-2-5-0a-k3-3",
-      "stem_md": "Simplify $\\dfrac{14y + 21}{7}$.",
+      "ref": "own-102-2-5-0a-k1-3",
+      "stem_md": "Simplify $\\dfrac{n}{10} + \\dfrac{n}{5}$. Write one fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The line divides the whole top by $7$, so both terms are divided, not only the first one.\n\n$14y \\div 7 = 2y$ and $21 \\div 7 = 3$.\n\nThe answer is **$2y + 3$**.",
+      "solution_md": "Use a common denominator, just as with numbers. Here it is $10$.\n\n$\\dfrac{n}{5} = \\dfrac{2n}{10}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{3n}{10}$**.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2y+3"],
+        "accepted": ["3n/10"],
         "form": "simplest"
       }
     },
     {
-      "ref": "own-102-2-5-0a-k3-4",
-      "stem_md": "Simplify $\\dfrac{18a - 12}{6}$.",
+      "ref": "own-102-2-5-0a-k1-4",
+      "stem_md": "Simplify $\\dfrac{a}{9} + \\dfrac{a}{3}$. Write one fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The line divides the whole top by $6$, so both terms are divided, not only the first one.\n\n$18a \\div 6 = 3a$ and $-12 \\div 6 = -2$.\n\nThe answer is **$3a - 2$**.",
+      "solution_md": "Use a common denominator, just as with numbers. Here it is $9$.\n\n$\\dfrac{a}{3} = \\dfrac{3a}{9}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{4a}{9}$**.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["3a-2"],
+        "accepted": ["4a/9"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k5-1",
+      "stem_md": "Simplify $\\dfrac{x}{5} + \\dfrac{x}{2}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "No denominator is a multiple of the other, so multiply them to find a common one: $5 \\times 2 = 10$.\n\n$\\frac{x}{5} = \\frac{2x}{10}$ and $\\frac{x}{2} = \\frac{5x}{10}$. Now add the tops: $2x + 5x$.\n\nThe answer is **$\\dfrac{7x}{10}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7x/10"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k5-2",
+      "stem_md": "Simplify $\\dfrac{m}{4} + \\dfrac{m}{7}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "No denominator is a multiple of the other, so multiply them to find a common one: $4 \\times 7 = 28$.\n\n$\\frac{m}{4} = \\frac{7m}{28}$ and $\\frac{m}{7} = \\frac{4m}{28}$. Now add the tops: $7m + 4m$.\n\nThe answer is **$\\dfrac{11m}{28}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["11m/28"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k5-3",
+      "stem_md": "Simplify $\\dfrac{n}{5} - \\dfrac{n}{6}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "No denominator is a multiple of the other, so multiply them to find a common one: $5 \\times 6 = 30$.\n\n$\\frac{n}{5} = \\frac{6n}{30}$ and $\\frac{n}{6} = \\frac{5n}{30}$. Now subtract the tops: $6n - 5n$.\n\nThe answer is **$\\dfrac{n}{30}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n/30"],
         "form": "simplest"
       }
     },
@@ -2800,58 +2839,6 @@
       }
     },
     {
-      "ref": "own-102-2-5-0a-k1-1",
-      "stem_md": "Simplify $\\dfrac{x}{4} + \\dfrac{x}{2}$. Write one fraction.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Use a common denominator, just as with numbers. Here it is $4$.\n\n$\\dfrac{x}{2} = \\dfrac{2x}{4}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{3x}{4}$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["3x/4"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-2",
-      "stem_md": "Simplify $\\dfrac{y}{8} + \\dfrac{y}{2}$. Write one fraction.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Use a common denominator, just as with numbers. Here it is $8$.\n\n$\\dfrac{y}{2} = \\dfrac{4y}{8}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{5y}{8}$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["5y/8"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-3",
-      "stem_md": "Simplify $\\dfrac{n}{10} + \\dfrac{n}{5}$. Write one fraction.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Use a common denominator, just as with numbers. Here it is $10$.\n\n$\\dfrac{n}{5} = \\dfrac{2n}{10}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{3n}{10}$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["3n/10"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-4",
-      "stem_md": "Simplify $\\dfrac{a}{9} + \\dfrac{a}{3}$. Write one fraction.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Use a common denominator, just as with numbers. Here it is $9$.\n\n$\\dfrac{a}{3} = \\dfrac{3a}{9}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{4a}{9}$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["4a/9"],
-        "form": "simplest"
-      }
-    },
-    {
       "ref": "own-102-2-5-0a-k2-1",
       "stem_md": "Simplify $\\dfrac{3x}{5} - \\dfrac{2x}{5}$. Write one fraction in its simplest form.",
       "marks": 2,
@@ -2900,6 +2887,58 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["w/2"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-1",
+      "stem_md": "Simplify $\\dfrac{12x + 8}{4}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The line divides the whole top by $4$, so both terms are divided, not only the first one.\n\n$12x \\div 4 = 3x$ and $8 \\div 4 = 2$.\n\nThe answer is **$3x + 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3x+2"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-2",
+      "stem_md": "Simplify $\\dfrac{15n - 10}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The line divides the whole top by $5$, so both terms are divided, not only the first one.\n\n$15n \\div 5 = 3n$ and $-10 \\div 5 = -2$.\n\nThe answer is **$3n - 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n-2"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-3",
+      "stem_md": "Simplify $\\dfrac{14y + 21}{7}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The line divides the whole top by $7$, so both terms are divided, not only the first one.\n\n$14y \\div 7 = 2y$ and $21 \\div 7 = 3$.\n\nThe answer is **$2y + 3$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2y+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-4",
+      "stem_md": "Simplify $\\dfrac{18a - 12}{6}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The line divides the whole top by $6$, so both terms are divided, not only the first one.\n\n$18a \\div 6 = 3a$ and $-12 \\div 6 = -2$.\n\nThe answer is **$3a - 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3a-2"],
         "form": "simplest"
       }
     },
@@ -4212,25 +4251,43 @@
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
-      "ref": "own-102-2-5-0a-k3-1",
+      "ref": "own-102-2-5-0a-k1-1",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
-      "ref": "own-102-2-5-0a-k3-2",
+      "ref": "own-102-2-5-0a-k1-2",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
-      "ref": "own-102-2-5-0a-k3-3",
+      "ref": "own-102-2-5-0a-k1-3",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
-      "ref": "own-102-2-5-0a-k3-4",
+      "ref": "own-102-2-5-0a-k1-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k5-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k5-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k5-3",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
@@ -4284,30 +4341,6 @@
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
-      "ref": "own-102-2-5-0a-k1-1",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-2",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-3",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k1-4",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
       "ref": "own-102-2-5-0a-k2-1",
       "slot": 20,
       "marks": 2,
@@ -4327,6 +4360,30 @@
     },
     {
       "ref": "own-102-2-5-0a-k2-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-4",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"

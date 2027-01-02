@@ -697,6 +697,10 @@ Approved by the owner on 1 January 2027 ("we need to start on level 9 questions 
 
 Approved by the owner on 1 January 2027, after W551: every slot of the 26 training exams gets a third question that no lesson quiz holds. Done when: every slot has one, no old question has changed, each answer has been read, the pictures have been looked at, a test holds the exams to it, and CI is green (docs/adr/0191).
 
+## W573 The ideas that the lessons of Levels 8 and 9 left out
+
+Asked by the owner on 2 January 2027, after all old lessons were compared with the topic list and with what exams ask. 22 lessons get the missing idea in their notes, 91 quiz questions of our own (`tooling/quiz-bank/bank/lesson-gaps.mjs`) ask about them, eight labs get the missing words or a question, and each README says what the video of the lesson must also teach. Done when: every check passes, a Fable review is answered, and CI is green.
+
 ## W571 The store pictures of 1.1.0 match the app again
 
 The readiness check of version 1.1.0 on 2 January 2027 found pictures older than the app: lesson counts of 27 December, no chapter coming soon, a Files tab, the quiz before the lab, and exams of 8 questions. Done when: every App Store picture (iPhone and iPad) shows what production lists on 2 January 2027, the review notes tell the reviewer about the tour, and CI is green.
@@ -763,3 +767,7 @@ Asked by the owner on 1 January 2027: "Share code" and then Copy put a whole sen
 ## W530 The countdown of a sign-in code
 
 Asked by the owner on 1 January 2027: after making a code the parent sees a 10-minute countdown; when the child signs in the parent is told and the countdown ends; when the time is over a warning says that the code no longer works and a new one is needed. The code screen and the child's page share one code (`useKidCode`, in memory only) and ask every 4 seconds, while it is live, whether the child has a newer sign-in (`kid_sessions`, readable by the parent). Done when: the three endings have tests, the screens are in the gallery, and CI is green.
+
+## W572 The Important labels follow the papers of both levels
+
+Chosen by the owner on 2 January 2027, after the labels were checked against the papers he gave: Level 8 chapter 15 and the lessons of Level 8 1.1 and 15.3 and of Level 9 4.3 and 15.4 are marked important (docs/adr/0183). Done when: the app shows the labels, no label is lost, the marks of the exams are unchanged, and CI is green.

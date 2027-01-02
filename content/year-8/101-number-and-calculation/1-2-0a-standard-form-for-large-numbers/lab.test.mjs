@@ -55,7 +55,7 @@ const hand = {
   'practice 5': standard,
   'practice 6': standard,
   'practice 8': [4.1e7 / 4.1e5],
-  'practice 9': (q) => standard(q, '2.7 × 10^{6} + 4.1 × 10^{6}'),
+  'practice 9': (q) => standard(q, '2.7 × 10^{6} + 4 × 10^{5}'),
   // All digits of the number, without its first three figures.
   'practice 10': [String(BigInt(735) * 10n ** 20n).match(/0+$/)[0].length],
   // The choices in words, read and decided one by one.
