@@ -274,10 +274,8 @@ export function LearnScreen() {
       mistakes={<PracticeCard />}
       rewards={[<StreakCell key="streak" />, <PointsCell key="points" />]}
       placement={
-        outline.data &&
-        finishedAt(outline.data).length < NEW_KID_LESSONS &&
-        placementBooks(outline.data).length > 0 ? (
-          <PlacementRow newOnly />
+        outline.data && finishedAt(outline.data).length < NEW_KID_LESSONS ? (
+          <PlacementRow newOnly available={placementBooks(outline.data).length > 0} />
         ) : null
       }
       challenge={<ChallengeRow />}

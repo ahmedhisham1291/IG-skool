@@ -315,7 +315,9 @@ export function buildOutline({
   // A lesson whose chapter is in no book is not shown, so the Continue card never leads to it.
   const shown = new Map(books.flatMap((b) => b.sections.map((s) => [s.id, placeOf(b, s)])));
   const rank = new Map(
-    inYearOrder(books, schoolYear).flatMap((b, i) => b.sections.map((s) => [s.id, i] as const)),
+    inKidOrder(books, schoolYear, lessons).flatMap((b, i) =>
+      b.sections.map((s) => [s.id, i] as const),
+    ),
   );
   return {
     subjects: outlineSubjects,
@@ -327,6 +329,29 @@ export function buildOutline({
     someOpen: lessons.some((l) => isOpen(l.lesson_id)),
     lessonCount: lessons.length,
   };
+}
+
+/**
+ * The book the kid has chosen to work in: the one of both of their last two finished lessons. One
+ * lesson says too little: the Start card used to lead every new kid to Level 7 (docs/adr/0203).
+ */
+function chosenBook(books: OutlineBook[], lessons: LessonProgressRow[]): OutlineBook | undefined {
+  const [last, before] = lessons
+    .filter((l) => l.completed_at !== null && isTrackedLesson(l))
+    .sort((a, b) => (b.completed_at ?? '').localeCompare(a.completed_at ?? ''))
+    .map((l) => books.find((b) => b.sections.some((s) => s.id === l.section_id)));
+  return last === before ? last : undefined;
+}
+
+/** The book the kid works in, then the others by year. */
+function inKidOrder(
+  books: OutlineBook[],
+  schoolYear: number | null | undefined,
+  lessons: LessonProgressRow[],
+): OutlineBook[] {
+  const byYear = inYearOrder(books, schoolYear);
+  const chosen = chosenBook(books, lessons);
+  return chosen ? [chosen, ...byYear.filter((b) => b !== chosen)] : byYear;
 }
 
 /** The books of the outline: the shared rule (`booksOf`), on the chapters of every subject. */
