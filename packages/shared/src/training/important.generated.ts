@@ -2,8 +2,14 @@
 export const IMPORTANT = [
   {
     book: 'Level 8',
-    chapters: [1, 2, 14, 16],
+    chapters: [1, 2, 14, 15, 16],
     lessons: [
+      { chapter: 1, title: 'Factors' },
+      { chapter: 1, title: 'Multiples' },
+      { chapter: 1, title: 'Prime numbers' },
+      { chapter: 1, title: 'Prime factors' },
+      { chapter: 1, title: 'Highest common factor' },
+      { chapter: 1, title: 'Lowest common multiple' },
       { chapter: 1, title: 'Squares and square roots' },
       { chapter: 1, title: 'Cubes and cube roots' },
       { chapter: 1, title: 'Types of number' },
@@ -19,6 +25,9 @@ export const IMPORTANT = [
       { chapter: 15, title: 'Area of a parallelogram' },
       { chapter: 15, title: 'Area of a trapezium' },
       { chapter: 15, title: 'Trapezium: easy order, estimates and units' },
+      { chapter: 15, title: 'Volume of a triangular prism' },
+      { chapter: 15, title: 'A missing length from a volume' },
+      { chapter: 15, title: 'Compound prisms and equal volumes' },
       { chapter: 16, title: 'Using statistics: the mean and the range' },
       { chapter: 16, title: 'Using statistics: choose the average' },
     ],
@@ -33,6 +42,9 @@ export const IMPORTANT = [
       { chapter: 4, title: 'The unknown on both sides' },
       { chapter: 4, title: 'Equations with fractions' },
       { chapter: 4, title: 'Simultaneous equations' },
+      { chapter: 4, title: 'Solving inequalities' },
+      { chapter: 4, title: 'Multiplying by a negative' },
+      { chapter: 4, title: 'Solving two-sided inequalities' },
       { chapter: 5, title: 'Calculating angles' },
       { chapter: 5, title: 'Finding the hypotenuse' },
       { chapter: 5, title: 'Finding a shorter side' },
@@ -49,6 +61,7 @@ export const IMPORTANT = [
       { chapter: 13, title: 'Perimeter and area after enlarging' },
       { chapter: 13, title: 'Enlarging from a centre inside a shape' },
       { chapter: 15, title: 'Back-to-back stem-and-leaf diagrams' },
+      { chapter: 15, title: 'Statistics for grouped data' },
     ],
   },
 ] as const;
