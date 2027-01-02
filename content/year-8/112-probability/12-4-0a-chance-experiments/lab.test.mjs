@@ -54,7 +54,11 @@ const hand = {
   'practice 8': [27 / 150, 150 / 6],
   'practice 10': [0.35 * 40, (0.35 * 40 + 22) / 100],
   // The choices in words, read and decided one by one.
-  'practice 6': 'After 1000 trials',
+  'practice 6': (q) => {
+    const digits = q.eq.match(/\d/g).map(Number);
+    assert.equal(digits.length, 10);
+    return [digits.filter((d) => d < 3).length / 10];
+  },
   'practice 7': '0.25',
   'practice 9': 'Probably not, 0.3 is far from 0.17 after so many rolls',
 };
