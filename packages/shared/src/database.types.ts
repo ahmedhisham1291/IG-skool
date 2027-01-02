@@ -1596,18 +1596,18 @@ export type Database = {
       };
       exam_drafts: {
         Row: {
-          answers: Json;
+          answers: NonNullable<Json>;
           attempt_id: string;
           saved_at: string;
         };
         ComputedFields: never;
         Insert: {
-          answers: Json;
+          answers: NonNullable<Json>;
           attempt_id: string;
           saved_at: string;
         };
         Update: {
-          answers?: Json;
+          answers?: NonNullable<Json>;
           attempt_id?: string;
           saved_at?: string;
         };

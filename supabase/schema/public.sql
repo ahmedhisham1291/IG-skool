@@ -2491,6 +2491,20 @@ COMMENT ON FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") I
 
 
 
+CREATE OR REPLACE FUNCTION "public"."drop_exam_draft"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  delete from public.exam_drafts d where d.attempt_id = new.id;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."drop_exam_draft"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."email_code_locked_for"("p_address" "text") RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -6089,6 +6103,33 @@ $$;
 ALTER FUNCTION "public"."save_email_code"("p_address" "text", "p_code_hash" "text", "p_expires_at" timestamp with time zone) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform 1 from public.attempts a
+  join public.assessments s on s.id = a.assessment_id and s.kind = 'exam'
+  where a.id = p_attempt and a.status = 'in_progress'
+  for update of a;
+  if not found then
+    return false;
+  end if;
+  insert into public.exam_drafts as d (attempt_id, answers, saved_at)
+  values (p_attempt, p_answers, p_at)
+  on conflict (attempt_id) do update set answers = excluded.answers, saved_at = excluded.saved_at;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) IS 'Keeps the answers of an open exam; false when the attempt is closed or no exam (docs/adr/0204). Service role only.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text" DEFAULT NULL::"text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -8486,6 +8527,21 @@ COMMENT ON COLUMN "public"."entitlements"."kind" IS 'Why a kid has access: trial
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."exam_drafts" (
+    "attempt_id" "uuid" NOT NULL,
+    "answers" "jsonb" NOT NULL,
+    "saved_at" timestamp with time zone NOT NULL,
+    CONSTRAINT "exam_drafts_answers_check" CHECK (("jsonb_typeof"("answers") = 'array'::"text"))
+);
+
+
+ALTER TABLE "public"."exam_drafts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."exam_drafts" IS 'The answers of an open exam as last saved by the phone (docs/adr/0204): handed in when the kid does not come back in time. Functions only.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."family_billing" (
     "parent_id" "uuid" NOT NULL,
     "trials_used" smallint DEFAULT 0 NOT NULL,
@@ -9218,6 +9274,11 @@ ALTER TABLE ONLY "public"."entitlements"
 
 
 
+ALTER TABLE ONLY "public"."exam_drafts"
+    ADD CONSTRAINT "exam_drafts_pkey" PRIMARY KEY ("attempt_id");
+
+
+
 ALTER TABLE ONLY "public"."family_billing"
     ADD CONSTRAINT "family_billing_pkey" PRIMARY KEY ("parent_id");
 
@@ -9875,6 +9936,10 @@ CREATE OR REPLACE TRIGGER "attachments_queue_file" AFTER DELETE ON "public"."att
 
 
 
+CREATE OR REPLACE TRIGGER "attempts_drop_exam_draft" AFTER UPDATE OF "status" ON "public"."attempts" FOR EACH ROW WHEN ((("old"."status" = 'in_progress'::"public"."attempt_status") AND ("new"."status" <> 'in_progress'::"public"."attempt_status"))) EXECUTE FUNCTION "public"."drop_exam_draft"();
+
+
+
 CREATE OR REPLACE TRIGGER "attempts_exam_limit" BEFORE INSERT ON "public"."attempts" FOR EACH ROW EXECUTE FUNCTION "public"."check_exam_attempt_limit"();
 
 
@@ -10285,6 +10350,11 @@ ALTER TABLE ONLY "public"."entitlements"
 
 ALTER TABLE ONLY "public"."entitlements"
     ADD CONSTRAINT "entitlements_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."exam_drafts"
+    ADD CONSTRAINT "exam_drafts_attempt_id_fkey" FOREIGN KEY ("attempt_id") REFERENCES "public"."attempts"("id") ON DELETE CASCADE;
 
 
 
@@ -10736,6 +10806,9 @@ CREATE POLICY "entitlements: owner, parent, admin read" ON "public"."entitlement
 
 
 
+ALTER TABLE "public"."exam_drafts" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."family_billing" ENABLE ROW LEVEL SECURITY;
 
 
@@ -11095,6 +11168,10 @@ CREATE POLICY "strong_session" ON "public"."email_codes" AS RESTRICTIVE TO "auth
 
 
 CREATE POLICY "strong_session" ON "public"."entitlements" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."exam_drafts" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -11756,6 +11833,11 @@ GRANT ALL ON FUNCTION "public"."draw_daily_questions"("p_kid" "uuid") TO "servic
 
 REVOKE ALL ON FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."drop_exam_draft"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."drop_exam_draft"() TO "service_role";
 
 
 
@@ -12462,6 +12544,11 @@ GRANT ALL ON FUNCTION "public"."save_email_code"("p_address" "text", "p_code_has
 
 
 
+REVOKE ALL ON FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") TO "service_role";
@@ -12984,6 +13071,10 @@ GRANT ALL ON TABLE "public"."email_codes" TO "service_role";
 
 GRANT ALL ON TABLE "public"."entitlements" TO "service_role";
 GRANT SELECT ON TABLE "public"."entitlements" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."exam_drafts" TO "service_role";
 
 
 
