@@ -749,6 +749,10 @@ Approved as W557. 68 questions on quadrilaterals, circles, parts of circles and 
 
 Approved by the owner on 2 January 2027. The 12 questions tagged `needs figure` get their picture and a place in the quiz of their lesson, next to alternatives of the same marks. A phone shows no true centimetres, so the three that needed a ruler give the real distances and ask for a scale drawing on paper, like their neighbours. The two bearings measured on the map stay a measuring task (the picture is to scale) and accept an answer up to 5 degrees out. Done when: no question carries the tag, the pictures have been looked at, and CI is green.
 
+## W575 Small mistakes in the labs, from the review
+
+Chosen by the owner on 2 January 2027 after the review of all 282 labs. Here: the top line of 22 recap labs names the level and chapter that the app shows, with a test (withdrawn recaps keep their old line); the recap lab of Constructions part 1 has no perpendiculars from or at a point any more (they belong to part 2), with another question in their place; the prime number tip is true for 3, 5, 7 and 11 too; the recap lab of multiplying and dividing integers fits the screen at twice the text size; the lab "Angles and parallel lines" shows why the angles of a triangle make 180°. The other missing ideas of the books are in W573. For this the owner allowed changes in recap labs, which otherwise stay as they are (`LAB_GUIDE.md`, section 10). Done when: the changed labs have been looked at, their tests pass, Fable has reviewed it, and CI is green.
+
 ## W524 The question bank in the lesson quizzes
 
 Asked by the owner on 1 January 2027: the questions of the bank (docs/adr/0183) join the quiz of the lesson they teach, a lesson without a quiz gets one, no old quiz question is removed or replaced, and each try shows 10 questions that change (docs/adr/0187). The same day he asked for new questions for the 121 lessons that still had fewer than 20. Done when: every question of the bank is in its lesson's quiz, every Year 8 lesson that is not withdrawn has 20 questions or more and shows 10, the old questions are unchanged, and CI is green.

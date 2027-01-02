@@ -473,14 +473,6 @@
             its ends. The two shorter sides must add to more than the longest.
           </li>
           <li>
-            <b>Perpendicular from a point</b>: the line from P that meets a line at 90°. Its length
-            PF is the shortest distance from P to the line.
-          </li>
-          <li>
-            <b>Perpendicular at a point</b>: the line at 90° through a point P on a line. P is the
-            midpoint of AB, so it lies on the perpendicular bisector of AB.
-          </li>
-          <li>
             <b>Rhombus and kite</b>: equal arcs give equal sides. A rhombus has four equal sides; a
             kite has two pairs of equal sides next to each other. Their diagonals cross at 90°.
           </li>
@@ -521,11 +513,6 @@
           const e = unit(sub(c2, c1));
           const m = add(c1, mul(e, a));
           return [P(m.x - h * e.y, m.y + h * e.x), P(m.x + h * e.y, m.y - h * e.x)];
-        }
-        function foot(p, a, b) {
-          const u = unit(sub(b, a));
-          const t = (p.x - a.x) * u.x + (p.y - a.y) * u.y;
-          return add(a, mul(u, t));
         }
         function angleAt(v, a, b) {
           const u = unit(sub(a, v));
@@ -598,7 +585,6 @@
           bis: { A: P(2, 5), B: P(10, 5), r: 5 },
           ang: { O: P(2, 2), A: P(10, 2.5), B: P(6.5, 8.5), r1: 3, r2: 3 },
           tri: { A: P(2, 2), B: P(9, 2), C: P(5, 6), b: 5, a: 6 },
-          perp: { mode: 'from', L1: P(1, 4.5), L2: P(11, 5), P: P(5.5, 8.5), r1: 5, r2: 4.5 },
         });
         const S = Object.assign(fresh0(), {
           tab: 'bis',
@@ -610,8 +596,7 @@
           ['bis', '1 Bisect a line'],
           ['ang', '2 Bisect an angle'],
           ['tri', '3 Triangles'],
-          ['perp', '4 Perpendiculars'],
-          ['prac', '5 Practice'],
+          ['prac', '4 Practice'],
         ];
 
         // ---------- constructions ----------
@@ -817,118 +802,6 @@
             C,
           };
         }
-        function buildPerp(st, n) {
-          const { L1, L2, r1, r2, mode } = st;
-          const u = unit(sub(L2, L1));
-          const F0 = foot(st.P, L1, L2);
-          const Pp = mode === 'at' ? F0 : st.P;
-          const h = dist(Pp, F0);
-          const nrm = mode === 'at' || h < 0.25 ? P(-u.y, u.x) : unit(sub(Pp, F0));
-          let A = null;
-          let B = null;
-          if (r1 > h + 1e-9) {
-            const s = Math.sqrt(r1 * r1 - h * h);
-            A = add(F0, mul(u, -s));
-            B = add(F0, mul(u, s));
-          }
-          let Q = null;
-          if (A) {
-            const both = circles(A, r2, B, r2);
-            if (both.length) {
-              const side = (q) => (q.x - F0.x) * nrm.x + (q.y - F0.y) * nrm.y;
-              Q =
-                mode === 'at'
-                  ? side(both[0]) > side(both[1])
-                    ? both[0]
-                    : both[1]
-                  : side(both[0]) < side(both[1])
-                    ? both[0]
-                    : both[1];
-            }
-          }
-          const out = [longLine(L1, L2, 'seg')];
-          let msg = null;
-          if (S.why && Q && n >= 3) out.unshift(poly(mode === 'at' ? [A, Q, B] : [Pp, A, Q, B]));
-          if (n >= 1) {
-            if (A) {
-              out.push(arcAt(Pp, r1, A, 1, 0.3), arcAt(Pp, r1, B, 1, 0.3), dot(A, 1), dot(B, 1));
-              out.push(label(A, 'A', add(A, mul(nrm, 1))), label(B, 'B', add(B, mul(nrm, 1))));
-            } else {
-              out.push(arc(Pp, r1, ang(Pp, F0) - 0.9, ang(Pp, F0) + 0.9, 'miss', 1));
-              msg = [
-                'bad',
-                `The arc does not reach the line. Make the first width more than ${fmt(h, 2)} cm.`,
-              ];
-            }
-          }
-          if (n >= 2 && A)
-            out.push(Q ? arcAt(A, r2, Q, 2) : arc(A, r2, ang(A, B) - 1, ang(A, B) + 1, 'miss', 2));
-          if (n >= 3 && A)
-            out.push(Q ? arcAt(B, r2, Q, 3) : arc(B, r2, ang(B, A) - 1, ang(B, A) + 1, 'miss', 3));
-          if (n >= 2 && A && !Q)
-            msg = [
-              'bad',
-              `The arcs from A and B do not meet. Make the second width more than half of AB, so more than ${fmt(dist(A, B) / 2, 2)} cm.`,
-            ];
-          if (n >= 3 && Q) out.push(dot(Q, 1), label(Q, 'Q', add(Q, mul(u, -1))));
-          if (n >= 4 && Q) {
-            out.push(longLine(Pp, Q, 'result', 4), square(F0, u, nrm));
-            if (mode === 'from') out.push(dot(F0, 1), label(F0, 'F', add(F0, add(nrm, u))));
-          }
-          if (S.why && Q && n >= 3) {
-            out.push(tick(Pp, A, 1), tick(Pp, B, 1), tick(A, Q, 2), tick(B, Q, 2));
-          }
-          out.push(dot(Pp), label(Pp, 'P', add(Pp, add(mul(nrm, mode === 'at' ? 1 : -1), u))));
-          const metrics = [];
-          if (mode === 'from')
-            metrics.push(['P to the line', fmt(h, 2) + ' cm', 'the shortest distance, PF']);
-          if (n >= 1 && A)
-            metrics.push(
-              ['PA = PB', fmt(r1) + ' cm', 'first compass width'],
-              [
-                'AB',
-                fmt(dist(A, B), 2) + ' cm',
-                mode === 'at' ? 'P is the midpoint: AP = PB' : 'F will be its midpoint',
-              ],
-            );
-          if (n >= 3 && Q) metrics.push(['QA = QB', fmt(r2) + ' cm', 'second compass width']);
-          if (n >= 4 && Q)
-            metrics.push([
-              'Angle at ' + (mode === 'at' ? 'P' : 'F'),
-              '90°',
-              'PQ is perpendicular to the line',
-            ]);
-          return {
-            steps:
-              mode === 'at'
-                ? [
-                    'P is a point on the line.',
-                    'With the point on P, draw arcs that cut the line at A and B. Now PA = PB.',
-                    'Open the compasses wider. With the point on A, draw an arc above the line.',
-                    'Keep the same width. With the point on B, draw an arc that crosses it, at Q.',
-                    'Join P and Q. PQ is perpendicular to the line at P.',
-                  ]
-                : [
-                    'P is a point off the line.',
-                    'With the point on P, draw an arc that cuts the line twice, at A and B. Now PA = PB.',
-                    'Set a width more than half of AB. With the point on A, draw an arc on the other side of the line.',
-                    'Keep the same width. With the point on B, draw an arc that crosses it, at Q.',
-                    'Join P and Q. PQ meets the line at F, at 90°. PF is the shortest distance from P to the line.',
-                  ],
-            why:
-              mode === 'at'
-                ? 'QA = QB and PA = PB, so both Q and P are the same distance from A and B. Both lie on the perpendicular bisector of AB, so PQ is at 90° to the line.'
-                : 'PA = PB and QA = QB, so PAQB is a kite (a rhombus if both widths are the same). The diagonals of a kite cross at 90°, so PQ is perpendicular to AB.',
-            out,
-            msg,
-            metrics,
-            A,
-            B,
-            Q,
-            F: F0,
-            h,
-          };
-        }
 
         // ---------- practice ----------
         const CH = [
@@ -952,6 +825,7 @@
             hideMetric: ['AM = MB'],
             ask: 'AB is 9 cm. The perpendicular bisector meets AB at M. How long is AM, in cm?',
             answer: 4.5,
+            whole: true,
             ok: () => 'Correct: M is the midpoint, so AM = 9 ÷ 2 = 4.5 cm.',
             hint: 'The perpendicular bisector cuts AB into two equal parts.',
           },
@@ -971,6 +845,7 @@
             step: 0,
             ask: 'Angle AOB is 76°. You construct its bisector OC. What is angle AOC, in degrees?',
             answer: 38,
+            whole: true,
             ok: () => 'Correct: the bisector cuts 76° into two equal angles of 38°.',
             hint: 'Bisect means cut into two equal parts. Halve 76.',
           },
@@ -1005,22 +880,24 @@
             hint: 'Add the two shorter sides and compare with the longest.',
           },
           {
-            tab: 'perp',
+            tab: 'ang',
             setup: () =>
-              Object.assign(S.perp, {
-                mode: 'from',
-                L1: P(1, 2),
-                L2: P(11, 2),
-                P: P(6, 5),
-                r1: 5,
-                r2: 5,
+              Object.assign(S.ang, {
+                O: P(2, 2),
+                A: P(11, 2),
+                B: add(
+                  P(2, 2),
+                  P(7 * Math.cos((68 * Math.PI) / 180), 7 * Math.sin((68 * Math.PI) / 180)),
+                ),
+                r1: 4,
+                r2: 4,
               }),
-            step: 1,
-            hideMetric: ['P to the line'],
-            ask: 'The arc centred at P cuts the line at A and B, 8 cm apart. The perpendicular from P meets the line at F. How far is F from A, in cm?',
-            answer: 4,
-            ok: () => 'Correct: PA = PB, so F is the midpoint of AB and AF = 8 ÷ 2 = 4 cm.',
-            hint: 'PAQB is a kite. Its diagonal PQ cuts AB in half.',
+            step: 4,
+            hideMetric: ['Angle AOB', 'Angle AOC', 'Angle COB'],
+            ask: 'OC is the bisector of angle AOB. Angle AOC is 34°. What is angle AOB, in degrees?',
+            answer: 68,
+            ok: () => 'Correct: angle COB is 34° too, and 34 + 34 = 68.',
+            hint: 'The bisector makes two equal angles. Angle AOB is both of them together.',
           },
         ];
 
@@ -1044,8 +921,7 @@
           const n = S.step;
           if (m === 'bis') return buildBis(S.bis, n);
           if (m === 'ang') return buildAng(S.ang, n);
-          if (m === 'tri') return buildTri(S.tri, n, S.tab === 'prac' && CH[S.prac.i].dragC);
-          return buildPerp(S.perp, n);
+          return buildTri(S.tri, n, S.tab === 'prac' && CH[S.prac.i].dragC);
         }
         function handles() {
           if (S.tab === 'prac') return CH[S.prac.i].dragC ? [['tri', 'C', 'Point C']] : [];
@@ -1061,15 +937,9 @@
               ['ang', 'A', 'Arm end A'],
               ['ang', 'B', 'Arm end B'],
             ];
-          if (m === 'tri')
-            return [
-              ['tri', 'A', 'Point A'],
-              ['tri', 'B', 'Point B'],
-            ];
           return [
-            ['perp', 'L1', 'Line point 1'],
-            ['perp', 'L2', 'Line point 2'],
-            ['perp', 'P', 'Point P'],
+            ['tri', 'A', 'Point A'],
+            ['tri', 'B', 'Point B'],
           ];
         }
         function placeHandles() {
@@ -1101,9 +971,7 @@
         function moveHandles() {
           const r = hitRadius().toFixed(1);
           for (const hit of $('handleLayer').querySelectorAll('.hit')) {
-            let p = S[hit.dataset.obj][hit.dataset.key];
-            if (hit.dataset.obj === 'perp' && hit.dataset.key === 'P' && S.perp.mode === 'at')
-              p = foot(S.perp.P, S.perp.L1, S.perp.L2);
+            const p = S[hit.dataset.obj][hit.dataset.key];
             for (const c of hit.parentNode.children) {
               c.setAttribute('cx', X(p));
               c.setAttribute('cy', Y(p));
@@ -1164,10 +1032,6 @@
             ['b', 'AC (arc from A)'],
             ['a', 'BC (arc from B)'],
           ],
-          perp: [
-            ['r1', 'First width (from P)'],
-            ['r2', 'Second width (from A and B)'],
-          ],
         };
         function controls() {
           const box = $('controls');
@@ -1178,8 +1042,6 @@
           box.hidden = !show;
           if (!show) return;
           let h = '<h2>Compasses</h2>';
-          if (m === 'perp' && !prac)
-            h += `<div class="row" style="margin-bottom:8px"><button class="btn" type="button" data-mode="from" aria-pressed="${S.perp.mode === 'from'}">From a point</button><button class="btn" type="button" data-mode="at" aria-pressed="${S.perp.mode === 'at'}">At a point</button></div>`;
           for (const [key, name] of SLIDERS[m]) {
             const id = `s-${m}-${key}`;
             h += `<div class="slider"><label for="${id}"><span>${name}</span><output id="${id}-out"></output></label><input id="${id}" type="range" min="1" max="10" step="0.5" data-key="${key}" aria-label="${name}"/></div>`;
@@ -1189,18 +1051,6 @@
             inp.addEventListener('input', () => {
               S[m][inp.dataset.key] = Number(inp.value);
               clearFeedback();
-              render();
-            });
-          }
-          for (const btn of box.querySelectorAll('[data-mode]')) {
-            btn.addEventListener('click', () => {
-              S.perp.mode = btn.dataset.mode;
-              Object.assign(
-                S.perp,
-                btn.dataset.mode === 'at' ? { r1: 3, r2: 5 } : { r1: 5, r2: 4.5 },
-              );
-              S.step = 0;
-              controls();
               render();
             });
           }
@@ -1286,7 +1136,7 @@
             good = Math.abs(v - ch.answer) < 1e-9;
             text = good
               ? ch.ok()
-              : v === ch.answer * 2
+              : ch.whole && v === ch.answer * 2
                 ? 'That is the whole. Halve it.'
                 : 'Not yet. ' + ch.hint;
           } else if (ch.options) {

@@ -337,12 +337,13 @@
         background: var(--danger-soft);
       }
       .stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
+        flex-wrap: wrap;
         border-top: 1px solid var(--line);
         margin-top: 12px;
       }
       .stat {
+        flex: 1 1 30%;
         padding: 10px 4px 0;
       }
       .stat-label {
@@ -407,10 +408,14 @@
         color: var(--ink);
       }
       .actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        display: flex;
+        flex-wrap: wrap;
         gap: 8px;
         margin-top: 12px;
+      }
+      .actions > * {
+        flex: 1 1 28%;
+        min-width: min-content;
       }
       .counter {
         font-size: 15px;
@@ -424,7 +429,7 @@
   </head>
   <body>
     <main>
-      <p class="muted small">Year 8 › Integers › Lab</p>
+      <p class="muted small">Level 8, Chapter 1</p>
       <h1>Multiplying and dividing integers</h1>
       <p>
         Why is a negative times a negative positive? Make jumps on a number line, extend a pattern,
@@ -778,14 +783,17 @@
             build();
           });
 
+          // A word that is too long for its column at large text breaks at the soft hyphen.
+          var POSITIVE = 'posi\u00ADtive';
+          var NEGATIVE = 'nega\u00ADtive';
           function updateGrid() {
             clear(grid);
             grid.appendChild(el('span', { className: 'muted', text: '' }));
-            grid.appendChild(el('span', { className: 'muted', text: 'positive' }));
-            grid.appendChild(el('span', { className: 'muted', text: 'negative' }));
+            grid.appendChild(el('span', { className: 'muted', text: POSITIVE }));
+            grid.appendChild(el('span', { className: 'muted', text: NEGATIVE }));
             [
-              ['positive', 'pp', 'pn', '+', '−'],
-              ['negative', 'np', 'nn', '−', '+'],
+              [POSITIVE, 'pp', 'pn', '+', '−'],
+              [NEGATIVE, 'np', 'nn', '−', '+'],
             ].forEach(function (r) {
               grid.appendChild(el('span', { className: 'muted', text: r[0] }));
               [
@@ -797,7 +805,7 @@
                 grid.appendChild(
                   el('div', {
                     className: 'sg-cell' + (found ? (pos ? ' found-pos' : ' found-neg') : ''),
-                    text: found ? (pos ? 'positive' : 'negative') : 'not found yet',
+                    text: found ? (pos ? POSITIVE : NEGATIVE) : 'not found yet',
                   }),
                 );
               });
@@ -810,7 +818,7 @@
             var table = el('table', { className: 'pattern' });
             table.appendChild(
               el('tr', {}, [
-                el('th', { text: 'Calculation' }),
+                el('th', { text: 'Calcu\u00ADlation' }),
                 el('th', { text: 'Answer' }),
                 el('th', { text: 'Change' }),
               ]),

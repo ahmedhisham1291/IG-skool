@@ -171,6 +171,65 @@
               ],
               ok: 'Only two sizes: 125° and 55°.',
             },
+            {
+              q: 'Why do the angles of a triangle make 180°? DE is parallel to AB. Find *x*, *y*, then *z*.',
+              fig: {
+                p: { A: [0, 0], B: [5, 0], C: [3.24, 4.15], D: [0.64, 4.15], E: [5.84, 4.15] },
+                shapes: ['ABC'],
+                lines: [['D', 'E']],
+                names: 'ABCDE',
+                par: [
+                  ['A', 'B'],
+                  ['C', 'E'],
+                ],
+                arcs: [
+                  ['B', 'A', 'C', '52°'],
+                  ['C', 'B', 'A', '67°'],
+                  ['D', 'C', 'A', 'x'],
+                  ['B', 'C', 'E', 'y'],
+                  ['A', 'C', 'B', 'z'],
+                ],
+              },
+              asks: [
+                {
+                  arc: 2,
+                  got: '52°',
+                  tiles: [
+                    ['67°: alternate angles', '*x* makes a Z with the angle at A, not at B.'],
+                    ['52°: alternate angles', ''],
+                    [
+                      '128°: same side, inside',
+                      '*x* and 52° are on different sides of the line AC.',
+                    ],
+                  ],
+                },
+                {
+                  arc: 3,
+                  got: '67°',
+                  tiles: [
+                    ['67°: alternate angles', ''],
+                    ['52°: alternate angles', '*y* makes a Z with the angle at B, not at A.'],
+                    [
+                      '67°: corresponding angles',
+                      '*y* is on the other side of the line BC. Look for a Z.',
+                    ],
+                  ],
+                },
+                {
+                  arc: 4,
+                  got: '61°',
+                  tiles: [
+                    ['67°: equal angles', '*z* is between *x* and *y*. It has no equal partner.'],
+                    [
+                      '119°: *x* and *y* together',
+                      'That is what the other two make. *z* is the rest of the straight line.',
+                    ],
+                    ['61°: straight line', ''],
+                  ],
+                },
+              ],
+              ok: '*x* is a copy of A and *y* a copy of B. With *z* they make a straight line, 180°. This works for every triangle.',
+            },
           ],
           work: [
             {
