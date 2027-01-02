@@ -1,5 +1,7 @@
 // The lab closes from its X only: the route has no back swipe, and Android back asks first.
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import type { ReactNode } from 'react';
 import { BackHandler } from 'react-native';
 import LabRoute from '../../../../app/(kid)/(study)/kid/lab/[slug]';
 import { strings } from '@/strings';
@@ -24,6 +26,9 @@ jest.mock('expo-router', () => {
 });
 
 const words = strings.labs;
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>
+);
 type Listener = Parameters<typeof BackHandler.addEventListener>[1];
 
 function captureBack() {
@@ -45,7 +50,7 @@ afterEach(() => jest.restoreAllMocks());
 describe('the lab route', () => {
   it('turns every back swipe off for this screen only', async () => {
     captureBack();
-    await render(<LabRoute />);
+    await render(<LabRoute />, { wrapper });
     expect(mockScreenOptions).toHaveBeenCalledWith(labScreenOptions);
     expect(labScreenOptions).toEqual({
       presentation: 'card',
@@ -56,7 +61,7 @@ describe('the lab route', () => {
 
   it('closes from the X at once', async () => {
     captureBack();
-    await render(<LabRoute />);
+    await render(<LabRoute />, { wrapper });
     await fireEvent.press(screen.getByRole('button', { name: words.close }));
     expect(mockRouter.back).toHaveBeenCalledTimes(1);
     expect(screen.queryByText(words.leave.title)).toBeNull();
@@ -64,7 +69,7 @@ describe('the lab route', () => {
 
   it('keeps the lab on Android back and asks first', async () => {
     const back = captureBack();
-    const view = await render(<LabRoute />);
+    const view = await render(<LabRoute />, { wrapper });
     let handled: boolean | null | undefined;
     await act(async () => {
       handled = back.press();

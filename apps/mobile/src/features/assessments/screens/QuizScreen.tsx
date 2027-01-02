@@ -2,11 +2,13 @@ import { isAppError } from '@ig-skool/shared';
 import type { ReactNode } from 'react';
 import { BookOpenCheck } from '@/ui/icons';
 import { showError } from '@/lib/errors';
+import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Arc, Button, EmptyState, Notice, Screen, type ErrorWords } from '@/ui';
+import { Arc, Button, EmptyState, Notice, Screen, space, type ErrorWords } from '@/ui';
 import { AnswerBox } from '../components/AnswerBox';
 import { ChoiceList } from '../components/ChoiceList';
 import { HelpPanel } from '../components/HelpPanel';
+import { KeypadButton } from '../components/KeypadButton';
 import { MathKeypad, type KeypadPage } from '../components/MathKeypad';
 import { PlayerHeader } from '../components/PlayerHeader';
 import { PlayerError, PlayerLoading } from '../components/PlayerStates';
@@ -16,6 +18,7 @@ import { leave } from '../hooks/useLeave';
 import { useStartAttempt } from '../hooks/useAttempts';
 import { QuestionImagesProvider } from '../hooks/useQuestionImages';
 import { useHelp, type HelpState } from '../hooks/useHelp';
+import { useKeypadOpen } from '../hooks/useKeypadOpen';
 import { useQuizPlayer } from '../hooks/useQuizPlayer';
 import {
   draftCaret,
@@ -49,6 +52,8 @@ export interface QuizViewProps {
   draft: Draft | undefined;
   result: MarkedAnswer | undefined;
   keyboard: boolean;
+  /** Fixes the maths keypad open or away (gallery); left out, the kid decides. */
+  keypadOpen?: boolean;
   /** The keypad page shown first (the gallery shows the signs page). */
   keypadPage?: KeypadPage;
   onSelect: (choice: string) => void;
@@ -65,8 +70,11 @@ export interface QuizViewProps {
 }
 
 export function QuizView(p: QuizViewProps) {
+  const pad = useKeypadOpen(p.keypadOpen);
   const { question, result } = p;
   const keypad = usesKeypad(question);
+  /** The maths keypad answers this question: up, or a press away. */
+  const padShown = keypad && !result && !p.keyboard;
   const removed = result ? [] : (p.help?.removed ?? []);
   const choice = draftChoice(p.draft);
   // An option crossed out after it was chosen is no choice any more.
@@ -91,7 +99,7 @@ export function QuizView(p: QuizViewProps) {
       typed={typedMark(p.draft)}
       footer={
         <>
-          {keypad && !result && !p.keyboard ? (
+          {padShown && pad.open ? (
             <MathKeypad
               onKey={p.onKey}
               onKeyboard={() => p.onKeyboard(true)}
@@ -99,7 +107,14 @@ export function QuizView(p: QuizViewProps) {
               initialPage={p.keypadPage}
             />
           ) : null}
-          {primary}
+          {padShown ? (
+            <View style={styles.nav}>
+              <KeypadButton open={pad.open} onToggle={pad.toggle} />
+              <View style={styles.flex}>{primary}</View>
+            </View>
+          ) : (
+            primary
+          )}
         </>
       }
     >
@@ -126,6 +141,7 @@ export function QuizView(p: QuizViewProps) {
             keyboard={p.keyboard}
             onChangeText={p.onChangeText}
             onUseKeypad={() => p.onKeyboard(false)}
+            onOpen={pad.open ? undefined : pad.show}
             verdict={result ? (result.is_correct ? 'right' : 'wrong') : undefined}
           />
         ) : (
@@ -234,3 +250,8 @@ export function QuizScreen({ assessmentId }: { assessmentId: string }) {
   if (!start.data) return <PlayerLoading title={words.title} onClose={leave} />;
   return <QuizSession key={start.data.attempt.id} data={start.data} />;
 }
+
+const styles = StyleSheet.create({
+  nav: { flexDirection: 'row', gap: space(2), alignItems: 'center' },
+  flex: { flex: 1 },
+});

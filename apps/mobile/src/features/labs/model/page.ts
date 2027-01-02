@@ -2,7 +2,7 @@
 // The page is the lab file as written, unpacked from pages.generated.ts when it is opened
 // (docs/adr/0154); nothing is fetched or read from files, so the WebView needs no file access and no network.
 
-import { isBundledLab, withLabFonts } from '@ig-skool/shared';
+import { isBundledLab, labTasksSchema, withLabFonts } from '@ig-skool/shared';
 
 import { unpack } from '@/lib/packed';
 import { LAB_FONT_CSS, LAB_PAGES } from './pages.generated';
@@ -115,10 +115,15 @@ function withLastStyle(html: string): string {
  * errors the HTML parser ignores (its `<html>` attributes, such as `lang`, still apply), so its
  * head content stays in this head. Then the app's viewport in place of the page's, and the
  * no-zoom style after the page's own styles.
+ *
+ * `tasks` are the questions finished before, for a lab that goes on where it stopped (docs/adr/0199):
+ * noughts and ones only, checked here again because they are written into the page.
  */
-export function withLabPolicy(html: string): string {
+export function withLabPolicy(html: string, tasks?: string | null): string {
   const page = withLabViewport(html).replace(/^\uFEFF?\s*<!doctype html\s*>/i, '');
-  return withLastStyle(`<!doctype html><head>${META}${page}`);
+  const resume = labTasksSchema.safeParse(tasks);
+  const script = resume.success ? `<script>window.LAB_TASKS="${resume.data}"</script>` : '';
+  return withLastStyle(`<!doctype html><head>${META}${script}${page}`);
 }
 
 /**

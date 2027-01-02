@@ -1,6 +1,6 @@
-// How far the kid got in each lab, for this app session only: kept in memory, never sent or
-// stored (progress writes are Edge-Function-only; see docs/adr/0034 for the follow-up). It belongs
-// to the signed-in kid and is emptied when the user changes.
+// The latest report of each lab since the app was opened, kept in memory: it is ahead of what the
+// server has while a save is on its way (docs/adr/0199). It belongs to the signed-in kid and is
+// emptied when the user changes.
 import type { LabProgress } from '@ig-skool/shared';
 import { create } from 'zustand';
 import { onUserChange } from '@/lib/session';

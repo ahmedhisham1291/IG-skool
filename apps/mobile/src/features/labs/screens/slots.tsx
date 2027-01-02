@@ -4,8 +4,11 @@
 import { useRouter } from 'expo-router';
 import { strings } from '@/strings';
 import type { SlotFills, SlotProps, SlotSample } from '@/ui';
+import { KidLabs, KidLabsView } from '../components/KidLabs';
+import { LabCardView, LabNudgeView } from '../components/LabCard';
 import { LabPanel, LabPanelView } from '../components/LabPanel';
 import { LabRow, LabRowView } from '../components/LabRow';
+import { useLabState, useQuizLab } from '../hooks/useLabs';
 import { hasLab, labName } from '../model/page';
 import { labRoutes } from '../model/routes';
 
@@ -20,7 +23,7 @@ function SampleLessonLab({ slug, state }: { slug: string; state: SlotSample }) {
   return (
     <LabPanelView
       title={labName(slug) ?? strings.labs.title}
-      progress={state === 'ready' ? { done: 2, total: 6 } : null}
+      progress={state === 'ready' ? { done: 2, total: 6, finished: false } : null}
       onOpen={noop}
     />
   );
@@ -38,13 +41,62 @@ function SampleLabRow({ title, number, last }: SlotProps['labRow'] & { state: Sl
       title={title}
       number={number}
       last={last}
-      progress={number === 1 ? { done: 3, total: 8 } : null}
+      progress={number === 1 ? { done: 3, total: 8, finished: false } : null}
       onOpen={noop}
     />
   );
 }
 
+function LiveLabCard({ slug }: { slug: string }) {
+  const router = useRouter();
+  return <LabCardView state={useLabState(slug)} onOpen={() => router.push(labRoutes.lab(slug))} />;
+}
+
+function LiveLabBeforeQuiz({ slug }: { slug: string }) {
+  const router = useRouter();
+  if (useLabState(slug)?.finished) return null;
+  return <LabNudgeView when="before" onOpen={() => router.push(labRoutes.lab(slug))} />;
+}
+
+function LiveLabAfterQuiz({ assessmentId }: { assessmentId: string }) {
+  const router = useRouter();
+  const { data: slug } = useQuizLab(assessmentId);
+  if (!hasLab(slug)) return null;
+  return <LabNudgeView when="after" onOpen={() => router.push(labRoutes.lab(slug))} />;
+}
+
+const sampleState = (state: SlotSample) =>
+  state === 'ready' ? { done: 4, total: 12, finished: false } : null;
+
 export const labSlots: SlotFills = {
+  labCard: {
+    live: LiveLabCard,
+    sample: ({ state }) => <LabCardView state={sampleState(state)} onOpen={noop} />,
+    shows: ({ slug }) => hasLab(slug),
+  },
+  labBeforeQuiz: {
+    live: LiveLabBeforeQuiz,
+    sample: () => <LabNudgeView when="before" onOpen={noop} />,
+    shows: ({ slug }) => hasLab(slug),
+  },
+  labAfterQuiz: {
+    live: LiveLabAfterQuiz,
+    sample: () => <LabNudgeView when="after" onOpen={noop} />,
+  },
+  kidLabs: {
+    live: KidLabs,
+    sample: ({ lessons }) => (
+      <KidLabsView
+        labs={lessons.map((lesson, i) => ({
+          lesson,
+          state:
+            i === 0
+              ? { done: 12, total: 12, finished: true }
+              : sampleState(i === 1 ? 'ready' : 'empty'),
+        }))}
+      />
+    ),
+  },
   labRow: {
     live: LiveLabRow,
     sample: SampleLabRow,

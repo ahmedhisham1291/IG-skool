@@ -21,6 +21,29 @@ export interface PlainLab {
   ends: (done: number) => Promise<void>;
 }
 
+/** The same lab opened again with every question but the first finished before (docs/adr/0199). */
+async function resumes(page: Page, lab: Lab, total: number) {
+  const tasks = `0${'1'.repeat(total - 1)}`;
+  await page.addInitScript((was) => Object.assign(window, { LAB_TASKS: was }), tasks);
+  await page.reload();
+  await expect(page.locator('.tab[data-tab="practice"]')).toHaveAttribute('aria-selected', 'true');
+  expect(JSON.parse((await lab.messages()).at(-1) ?? '{}')).toEqual({
+    type: 'lab-progress',
+    done: total - 1,
+    total,
+    tasks,
+  });
+  await expect(page.locator('#feedback')).toBeEmpty();
+  const picks = page.locator('#pick button');
+  await expect(picks).toHaveCount(total);
+  for (let i = 1; i < total; i += 1) {
+    await picks.nth(i).tap();
+    await expect(page.locator('#feedback')).toContainText('Correct.');
+    await expect(page.getByRole('button', { name: 'Check', exact: true })).toHaveCount(0);
+    for (const slot of await page.locator('.slot').allTextContents()) expect(slot).not.toBe('?');
+  }
+}
+
 export async function openPlainLab(page: Page, slug: string): Promise<PlainLab> {
   const lab: Lab = await openLab(page, slug);
   const feedback = page.locator('#feedback');
@@ -58,7 +81,13 @@ export async function openPlainLab(page: Page, slug: string): Promise<PlainLab> 
     },
     ends: async (done) => {
       const sent = await lab.messages();
-      expect(JSON.parse(sent.at(-1) ?? '{}')).toEqual({ type: 'lab-progress', done, total: done });
+      const last = JSON.parse(sent.at(-1) ?? '{}') as { tasks?: string };
+      expect(last).toMatchObject({ type: 'lab-progress', done, total: done });
+      // A lab of `Lab.run` also says which questions: it goes on where the child stopped.
+      if (last.tasks !== undefined) {
+        expect(last.tasks).toBe('1'.repeat(done));
+        await resumes(page, lab, done);
+      }
       expect(lab.problems).toEqual([]);
     },
   };

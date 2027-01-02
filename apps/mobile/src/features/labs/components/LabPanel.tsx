@@ -1,23 +1,27 @@
-// The Lab part of a lesson: what the lab is, how far the kid got in this session, and one button
+// The Lab part of a lesson: what the lab is, how far the kid got, and one button
 // that opens it full screen.
-import type { LabProgress } from '@ig-skool/shared';
 import { FlaskConical } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Arc, Button, Icon, Row, Text, space } from '@/ui';
-import { useLabProgress } from '../hooks/useLabProgress';
+import { useLabState } from '../hooks/useLabs';
 import { labName } from '../model/page';
+import type { LabState } from '../model/state';
 
 export interface LabPanelViewProps {
   title: string;
-  progress: LabProgress | null;
+  progress: LabState | null;
   onOpen: () => void;
 }
 
 const words = strings.labs;
 
 export function LabPanelView({ title, progress, onOpen }: LabPanelViewProps) {
-  const value = progress ? words.progress(progress.done, progress.total) : words.notStarted;
+  const value = !progress
+    ? words.notStarted
+    : progress.finished
+      ? words.finished
+      : words.progress(progress.done, progress.total);
   return (
     <View style={styles.panel} testID="lab-panel">
       <View style={styles.kind}>
@@ -36,7 +40,7 @@ export function LabPanelView({ title, progress, onOpen }: LabPanelViewProps) {
         trailing={
           progress ? (
             <Arc
-              progress={progress.done / progress.total}
+              progress={progress.finished ? 1 : progress.done / progress.total}
               size={32}
               accessibilityLabel={words.progressLabel}
               accessibilityValueText={value}
@@ -46,16 +50,20 @@ export function LabPanelView({ title, progress, onOpen }: LabPanelViewProps) {
         last
       />
       <Text variant="caption" tone="textMuted">
-        {words.sessionNote}
+        {words.keptNote}
       </Text>
-      <Button label={progress ? words.openAgain : words.open} onPress={onOpen} testID="open-lab" />
+      <Button
+        label={!progress ? words.open : progress.finished ? words.playAgain : words.openAgain}
+        onPress={onOpen}
+        testID="open-lab"
+      />
     </View>
   );
 }
 
-/** The panel for one bundled lab, with this session's progress. */
+/** The panel for one bundled lab. */
 export function LabPanel({ slug, onOpen }: { slug: string; onOpen: () => void }) {
-  const progress = useLabProgress(slug);
+  const progress = useLabState(slug);
   return <LabPanelView title={labName(slug) ?? words.title} progress={progress} onOpen={onOpen} />;
 }
 

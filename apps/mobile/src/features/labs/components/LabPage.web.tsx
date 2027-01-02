@@ -9,8 +9,8 @@ import type { LabPageProps } from './LabPage';
 
 export type { LabPageProps };
 
-export function LabPage({ html, title, onLoaded }: LabPageProps) {
-  const srcDoc = useMemo(() => withLabPolicy(html), [html]);
+export function LabPage({ html, title, tasks, onLoaded }: LabPageProps) {
+  const srcDoc = useMemo(() => withLabPolicy(html, tasks), [html, tasks]);
   return (
     <View style={styles.web}>
       {createElement('iframe', {

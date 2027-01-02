@@ -3442,6 +3442,28 @@ COMMENT ON FUNCTION "public"."kid_has_access"("kid" "uuid") IS 'True while the k
 
 
 
+CREATE OR REPLACE FUNCTION "public"."kid_labs"("p_kid" "uuid") RETURNS TABLE("lesson_id" "uuid", "lab_slug" "text", "done" integer, "total" integer, "tasks" "text", "finished_at" timestamp with time zone)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_can_see_kid(p_kid);
+  return query
+    select p.lesson_id, l.lab_slug, p.done::integer, p.total::integer, p.tasks, p.finished_at
+    from public.lab_progress p join public.lessons l on l.id = p.lesson_id
+    where p.kid_id = p_kid and l.lab_slug is not null
+    order by p.lesson_id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."kid_labs"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kid_labs"("p_kid" "uuid") IS 'The labs a kid has begun and how far they are (docs/adr/0199). For the kid, their parent, their teachers and admins.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") RETURNS TABLE("lesson_id" "uuid", "section_id" "uuid", "position" integer)
     LANGUAGE "plpgsql" STABLE
     SET "search_path" TO ''
@@ -6064,6 +6086,60 @@ $$;
 ALTER FUNCTION "public"."save_email_code"("p_address" "text", "p_code_hash" "text", "p_expires_at" timestamp with time zone) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text" DEFAULT NULL::"text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $_$
+declare
+  v_kid uuid := public.assert_strong_user();
+  v_lesson uuid;
+  v_was_finished boolean;
+begin
+  if public.current_app_role() is distinct from 'kid' then
+    raise exception 'only a kid has lab progress' using errcode = '42501';
+  end if;
+  if p_slug is null or char_length(p_slug) > 80 or p_done is null or p_total is null
+    or p_total not between 1 and 500 or p_done not between 0 and p_total
+    or (p_tasks is not null and (char_length(p_tasks) <> p_total or p_tasks !~ '^[01]+$'
+      or char_length(replace(p_tasks, '0', '')) <> p_done)) then
+    raise exception 'not the progress of a lab' using errcode = '22023';
+  end if;
+  if not public.check_rate_limit('lab-progress:' || v_kid::text, 120, 60) then
+    raise exception 'too many calls' using errcode = '54000';
+  end if;
+  -- The labs of the chapter lab and of recap items: the lesson is published, complete or not.
+  select l.id into v_lesson
+  from public.lessons l join public.v_lesson_state v on v.lesson_id = l.id
+  where l.lab_slug = p_slug and v.published and v.in_use
+  order by l.id limit 1;
+  if v_lesson is null then
+    raise exception 'no such lab' using errcode = 'P0002';
+  end if;
+  select p.finished_at is not null into v_was_finished
+  from public.lab_progress p where p.kid_id = v_kid and p.lesson_id = v_lesson for update;
+  insert into public.lab_progress as p (kid_id, lesson_id, done, total, tasks, finished_at)
+  values (v_kid, v_lesson, p_done, p_total, p_tasks, case when p_done = p_total then now() end)
+  on conflict (kid_id, lesson_id) do update set
+    -- A lab that was changed since has other questions: what was done before says nothing of them.
+    done = case when p.total = excluded.total then greatest(p.done, excluded.done) else excluded.done end,
+    total = excluded.total,
+    tasks = excluded.tasks,
+    finished_at = coalesce(p.finished_at, excluded.finished_at),
+    updated_at = now();
+  if p_done = p_total and not coalesce(v_was_finished, false) then
+    perform public.award_points(v_kid, 'lab', v_lesson::text, 10);
+  end if;
+end;
+$_$;
+
+
+ALTER FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") IS 'Keeps what the signed-in kid finished in a lab, and pays 10 points once when all of it is done (docs/adr/0199).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."save_pack_assessments"("p_lesson" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") RETURNS "void"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -8462,6 +8538,28 @@ COMMENT ON TABLE "public"."kid_sessions" IS 'The one registered device and auth 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."lab_progress" (
+    "kid_id" "uuid" NOT NULL,
+    "lesson_id" "uuid" NOT NULL,
+    "done" smallint NOT NULL,
+    "total" smallint NOT NULL,
+    "tasks" "text",
+    "finished_at" timestamp with time zone,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "lab_progress_check" CHECK ((("tasks" ~ '^[01]+$'::"text") AND ("char_length"("tasks") = "total"))),
+    CONSTRAINT "lab_progress_check1" CHECK (("done" <= "total")),
+    CONSTRAINT "lab_progress_done_check" CHECK (("done" >= 0)),
+    CONSTRAINT "lab_progress_total_check" CHECK ((("total" >= 1) AND ("total" <= 500)))
+);
+
+
+ALTER TABLE "public"."lab_progress" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."lab_progress" IS 'The questions a kid finished in the lab of a lesson: the most at once (done), and which ones now (tasks, 1 for a finished one; null for a lab that cannot go on where it stopped). Written by save_lab_progress() only (docs/adr/0199).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."lesson_recap_covers" (
     "recap_id" "uuid" NOT NULL,
     "lesson_id" "uuid" NOT NULL,
@@ -8617,7 +8715,7 @@ CREATE TABLE IF NOT EXISTS "public"."point_events" (
     "ref" "text" NOT NULL,
     "points" smallint NOT NULL,
     "earned_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "point_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'quiz'::"text", 'mistake'::"text", 'week'::"text", 'challenge'::"text", 'streak'::"text"]))),
+    CONSTRAINT "point_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'quiz'::"text", 'mistake'::"text", 'week'::"text", 'challenge'::"text", 'streak'::"text", 'lab'::"text"]))),
     CONSTRAINT "point_events_points_check" CHECK ((("points" >= 0) AND ("points" <= 1000))),
     CONSTRAINT "point_events_ref_check" CHECK (("char_length"("ref") <= 40))
 );
@@ -9132,6 +9230,11 @@ ALTER TABLE ONLY "public"."kid_sessions"
 
 
 
+ALTER TABLE ONLY "public"."lab_progress"
+    ADD CONSTRAINT "lab_progress_pkey" PRIMARY KEY ("kid_id", "lesson_id");
+
+
+
 ALTER TABLE ONLY "public"."lesson_placements"
     ADD CONSTRAINT "lesson_placements_once" UNIQUE ("lesson_id", "section_id");
 
@@ -9530,6 +9633,10 @@ CREATE UNIQUE INDEX "gifts_one_open_idx" ON "public"."gifts" USING "btree" ("kid
 
 
 CREATE UNIQUE INDEX "gifts_one_open_streak_idx" ON "public"."gifts" USING "btree" ("kid_id") WHERE (("given_at" IS NULL) AND ("streak_days" IS NOT NULL));
+
+
+
+CREATE INDEX "lab_progress_lesson_idx" ON "public"."lab_progress" USING "btree" ("lesson_id");
 
 
 
@@ -10193,6 +10300,16 @@ ALTER TABLE ONLY "public"."kid_sessions"
 
 
 
+ALTER TABLE ONLY "public"."lab_progress"
+    ADD CONSTRAINT "lab_progress_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."lab_progress"
+    ADD CONSTRAINT "lab_progress_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."lesson_placements"
     ADD CONSTRAINT "lesson_placements_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
 
@@ -10633,6 +10750,9 @@ CREATE POLICY "kid_sessions: kid, parent, admin read" ON "public"."kid_sessions"
 
 
 
+ALTER TABLE "public"."lab_progress" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."lesson_placements" ENABLE ROW LEVEL SECURITY;
 
 
@@ -10984,6 +11104,10 @@ CREATE POLICY "strong_session" ON "public"."gifts" AS RESTRICTIVE TO "authentica
 
 
 CREATE POLICY "strong_session" ON "public"."kid_sessions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."lab_progress" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -11840,6 +11964,12 @@ GRANT ALL ON FUNCTION "public"."kid_has_access"("kid" "uuid") TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."kid_labs"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_labs"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."kid_labs"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") TO "service_role";
@@ -12326,6 +12456,12 @@ GRANT ALL ON FUNCTION "public"."save_assessment"("p_assessment" "jsonb", "p_ques
 
 REVOKE ALL ON FUNCTION "public"."save_email_code"("p_address" "text", "p_code_hash" "text", "p_expires_at" timestamp with time zone) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_email_code"("p_address" "text", "p_code_hash" "text", "p_expires_at" timestamp with time zone) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") TO "service_role";
 
 
 
@@ -12859,6 +12995,10 @@ GRANT ALL ON TABLE "public"."gifts" TO "service_role";
 
 GRANT ALL ON TABLE "public"."kid_sessions" TO "service_role";
 GRANT SELECT ON TABLE "public"."kid_sessions" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."lab_progress" TO "service_role";
 
 
 

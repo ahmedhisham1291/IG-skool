@@ -9,6 +9,7 @@ import {
   type LessonMistake,
 } from '@ig-skool/shared';
 import { AlertTriangle, FileText, ListChecks } from '@/ui/icons';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
@@ -85,12 +86,15 @@ export function QuizPanel({
   stats,
   fresh,
   onStart,
+  before,
 }: {
   quiz: AssessmentInfo | null;
   stats: Stats;
   /** The quiz draws new questions on each try (the server's list, adr 0115); false until known. */
   fresh: boolean;
   onStart: (id: string) => void;
+  /** What to do first: the lab. */
+  before?: ReactNode;
 }) {
   const words = strings.learn.quiz;
   if (!quiz)
@@ -99,6 +103,7 @@ export function QuizPanel({
   return (
     <View style={styles.panel}>
       <Text variant="heading">{quiz.title}</Text>
+      {before}
       <View>
         <Row title={words.tries} value={words.unlimited} />
         <Row title={words.best} value={best === null ? words.notYet : formatPercent(best)} last />

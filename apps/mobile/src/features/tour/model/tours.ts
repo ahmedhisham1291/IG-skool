@@ -53,6 +53,7 @@ export const TOURS: readonly Tour[] = [
     steps: [
       words.kidLesson.video,
       { target: 'lesson.steps', ...words.kidLesson.steps },
+      { target: 'lesson.lab', ...words.kidLesson.lab },
       { target: 'lesson.parts', ...words.kidLesson.parts },
       { target: 'lesson.save', ...words.kidLesson.save },
     ],

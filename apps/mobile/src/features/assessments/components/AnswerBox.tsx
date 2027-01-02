@@ -1,6 +1,6 @@
 // The answer to a numeric or exact question, shown as typeset maths while it is typed. With the
 // keypad the box only displays; with the system keyboard it is a text field with a preview.
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import {
   Button,
@@ -23,6 +23,8 @@ export interface AnswerBoxProps {
   keyboard: boolean;
   onChangeText: (text: string) => void;
   onUseKeypad: () => void;
+  /** The keypad is away: a press on the box brings it up. */
+  onOpen?: () => void;
   /** After marking: the box turns success or danger and is locked. */
   verdict?: 'right' | 'wrong';
 }
@@ -43,6 +45,7 @@ export function AnswerBox({
   keyboard,
   onChangeText,
   onUseKeypad,
+  onOpen,
   verdict,
 }: AnswerBoxProps) {
   const border: ColorToken =
@@ -76,7 +79,12 @@ export function AnswerBox({
     );
   }
   return (
-    <View
+    <Pressable
+      onPress={onOpen}
+      disabled={!onOpen || verdict !== undefined}
+      accessibilityRole={onOpen && !verdict ? 'button' : undefined}
+      accessibilityHint={onOpen && !verdict ? words.openHint : undefined}
+      testID="answer-box"
       style={[styles.box, { borderColor: colors[preview || verdict ? border : 'line'] }]}
       accessible
       accessibilityLabel={`${words.answer}: ${text || words.placeholder}`}
@@ -94,12 +102,12 @@ export function AnswerBox({
           <>
             <View style={styles.caret} />
             <Text variant="bodyLarge" tone="textMuted">
-              {words.placeholder}
+              {onOpen ? words.tapToAnswer : words.placeholder}
             </Text>
           </>
         )}
       </View>
-    </View>
+    </Pressable>
   );
 }
 

@@ -15,12 +15,12 @@ import {
   ClipboardCheck,
   Hourglass,
 } from '@/ui/icons';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import { CertificateSheet, latest } from '@/features/rewards';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { EmptyState, ErrorState, Row, Screen, SkeletonGroup, SkeletonRow } from '@/ui';
+import { EmptyState, ErrorState, Row, Screen, SkeletonGroup, SkeletonRow, Slot } from '@/ui';
 import { useBack } from '../hooks/useBack';
 import {
   useKid,
@@ -57,6 +57,8 @@ export interface SectionViewProps {
   unitTest?: UnitTestProgressRow | null;
   /** Opens the certificate of a finished chapter; left out before that. */
   onCertificate?: () => void;
+  /** The labs of these lessons (docs/adr/0199). */
+  labs?: ReactNode;
 }
 
 /** A lesson with nothing in it yet: quiet, no status and no grade (docs/adr/0117). */
@@ -102,6 +104,7 @@ export function SectionView({
   onBack,
   unitTest,
   onCertificate,
+  labs,
 }: SectionViewProps) {
   return (
     <Screen testID="kid-section" title={title} subtitle={subtitle} onBack={onBack}>
@@ -167,6 +170,7 @@ export function SectionView({
           {unitTest ? <UnitTestResult row={unitTest} /> : null}
         </View>
       ) : null}
+      {labs}
     </Screen>
   );
 }
@@ -185,6 +189,10 @@ export function SectionScreen({ kidId, sectionId }: { kidId: string; sectionId: 
     lessons.data && placements.data
       ? lessonsOf(lessons.data, sectionId, placements.data)
       : undefined;
+  // A lesson kids can open has a lab (docs/adr/0137); a recap item or one coming soon may have none.
+  const withLab = (rows ?? [])
+    .filter((row) => row.kind === 'lesson' && !isComingSoonLesson(row))
+    .map((row) => ({ id: row.lesson_id, title: row.lesson_title }));
   const [open, setOpen] = useState(false);
   // Only a chapter whose every lesson is finished has one, dated by the last of them.
   const finishedAt =
@@ -203,6 +211,11 @@ export function SectionScreen({ kidId, sectionId }: { kidId: string; sectionId: 
           void placements.refetch();
         }}
         onBack={back}
+        labs={
+          rows && withLab.length > 0 ? (
+            <Slot name="kidLabs" kidId={kidId} lessons={withLab} />
+          ) : undefined
+        }
         unitTest={unitTests.data?.find((row) => row.section_id === sectionId) ?? null}
       />
       <CertificateSheet

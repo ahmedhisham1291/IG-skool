@@ -13,6 +13,7 @@ export type TourTargetId =
   | 'learn.search'
   | 'learn.books'
   | 'lesson.steps'
+  | 'lesson.lab'
   | 'lesson.parts'
   | 'lesson.save'
   | 'family.figures'
