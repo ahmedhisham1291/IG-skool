@@ -107,6 +107,11 @@ jobs:
         run: |
           node --test tooling/content-check/links.test.mjs
           node tooling/content-check/links.mjs
+      # Rich videos: no picture comes before its words (tooling/lessons/voice-cues.mjs).
+      - name: Video cues follow the voice
+        run: |
+          node --test tooling/lessons/voice-cues.test.mjs
+          node tooling/lessons/voice-cues.mjs
       # Revision cards: every lesson's notes are a card of 60 to 120 words or empty (card.mjs).
       - name: Lesson texts render on the web and the phone
         run: |

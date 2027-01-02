@@ -11,6 +11,7 @@ files=$( (git diff --name-only --diff-filter=d origin/main; git ls-files -o --ex
 [ -z "$files" ] || run format npx prettier --check --ignore-unknown $files
 run "brand names" node tooling/brand-guard/check.mjs
 run content node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tooling/content-check/check.mjs
+run "voice cues" node tooling/lessons/voice-cues.mjs
 run links node tooling/content-check/links.mjs
 run "lab kit" node tooling/labs/kit.mjs --check
 run labs node tooling/labs/labs.mjs --check

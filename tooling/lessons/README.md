@@ -16,6 +16,7 @@ outside the repository for the take and the mp4 (neither is ever committed).
 | Look at frames before the render | `bash tooling/lessons/stills.sh $L $V/stills 6,14,22,30` |
 | Render the whole video | `bash tooling/lessons/render.sh $L $V/take.mp3 $V/video.mp4` |
 | Render one scene again after a small fix | `bash tooling/lessons/render.sh $L $V/take.mp3 $V/video.mp4 8` (scene 8) |
+| No picture before its words | `node tooling/lessons/voice-cues.mjs $L` (every cue: `--list $L`) |
 | Length, joins, loudness, contact sheet | `python3 tooling/lessons/measure.py $V/video.mp4 $L/video-rich $V/sheet.jpg 10,60,120,180,240,300,360,420` |
 | Write `script.md` | `python3 tooling/lessons/script-md.py $V/take-text.txt $L/video-rich "<title>" L8-15.4b <generation id> <cast index> "<kids>" "<scene 1>\|<scene 2>\|..."` |
 | Draw every question picture on one sheet | `node tooling/lessons/figures.mjs $L/pack.json $V/figures.png` |

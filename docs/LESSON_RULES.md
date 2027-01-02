@@ -401,6 +401,7 @@ Before you send the contact sheet:
 
 - [ ] One take, saved with its address; transcription equals the script word for word; every cut is in silence
 - [ ] `check-numbers.mjs` passes; every number seen on the stills was worked again
+- [ ] `voice-cues.mjs` finds no early cue, and a frame was looked at every 5 seconds or closer, not only the sheet
 - [ ] Each line appears when it is said and stays; things move; nothing covers a label; picture matches words
 - [ ] Full screen used; readable at 360 px; no glasses, no teacher, no tears; captions are the exact words
 - [ ] Pause of 5 s before "Ready?"; all joins silent; loudness about -20 to -21 LUFS; length measured
@@ -420,6 +421,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 2 Jan 2027: a fault is made once: when one is found, its cause gets an automatic check, or a line in this file where no check can see it. First one: `voice-cues.mjs`, a highlight that lit up before its words
 - 2 Jan 2027: the learner's books are used to check that a lesson or a video misses no topic, the workbooks to see every kind of question, and the past papers for the marks and the weight of each topic in exam practice; the words, numbers and stories stay our own (ADR 0185, 0190)
 - 2 Jan 2027: a background or an object of a video may be a generated picture, with at most 20 Higgsfield credits for a lesson: ask for the price first, and choose the option that gives the better quality. The cast is always drawn from `tooling/rich-video/cast/`, and a picture never holds words or numbers
 - 2 Jan 2027: agents are Opus and the reviewer is Fable; Fable reviews everything before it is merged, and the owner is told the result
