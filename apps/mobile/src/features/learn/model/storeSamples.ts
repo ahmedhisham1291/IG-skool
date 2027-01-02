@@ -1,6 +1,6 @@
 // The Learn tab and a lesson for the store pictures (docs/store/app-store-checklist.md, section 9):
-// the chapters and lessons that are published and complete on 27 December 2026, with an invented
-// student's progress. Correct them here when the pictures are taken again.
+// the chapters as production lists them on 2 January 2027, the open lessons by name and the ones
+// still coming soon by number, with an invented student's progress. Correct them here when the pictures are taken again.
 import type { LessonProgressRow, SectionProgressRow, SubjectProgressRow } from '@ig-skool/shared';
 import type { LessonDetail } from './lesson';
 import { buildOutline, type Outline } from './outline';
@@ -22,117 +22,170 @@ interface Chapter {
   title: string;
   lessons?: string[];
   recaps?: string[];
+  /** How many of its lessons are listed as coming soon (docs/adr/0182). */
+  soon?: number;
+}
+
+type BookChapter = Omit<Chapter, 'book' | 'subject' | 'position'>;
+
+/** The chapters of a book in order; its first one stands at `first` + 1. */
+function book(title: string, subject: string, first: number, chapters: BookChapter[]): Chapter[] {
+  return chapters.map((chapter, i) => ({
+    ...chapter,
+    book: title,
+    subject,
+    position: first + i + 1,
+  }));
 }
 
 const CHAPTERS: Chapter[] = [
-  {
-    book: 'Level 7',
-    subject: YEAR_7,
-    position: 15,
-    title: 'Shapes, area and volume',
-    lessons: ['Perimeter'],
-  },
-  {
-    book: 'Level 8',
-    subject: YEAR_8,
-    position: 1,
-    title: 'Integers',
-    recaps: [
-      'Factors, multiples and primes',
-      'Multiplying and dividing integers',
-      'Square roots and cube roots',
-      'Indices',
-    ],
-  },
-  {
-    book: 'Level 8',
-    subject: YEAR_8,
-    position: 2,
-    title: 'Expressions, formulae and equations',
-    lessons: ['Solving equations'],
-    recaps: ['Inequalities'],
-  },
-  {
-    book: 'Level 8',
-    subject: YEAR_8,
-    position: 4,
-    title: 'Decimals',
-    lessons: ['Multiplying decimals'],
-  },
-  {
-    book: 'Level 8',
-    subject: YEAR_8,
-    position: 5,
-    title: 'Angles and constructions',
-    recaps: ['Constructions'],
-  },
-  {
-    book: 'Level 8',
-    subject: YEAR_8,
-    position: 8,
-    title: 'Shapes and symmetry',
-    recaps: ['Quadrilaterals and polygons', 'The circumference of a circle'],
-  },
-  {
-    book: 'Level 8',
-    subject: YEAR_8,
-    position: 12,
-    title: 'Ratio and proportion',
-    lessons: ['Simplifying ratios'],
-  },
-  {
-    book: 'Level 8',
-    subject: YEAR_8,
-    position: 13,
-    title: 'Probability',
-    lessons: ['Complementary events'],
-  },
-  {
-    book: 'Level 8',
-    subject: YEAR_8,
-    position: 15,
-    title: 'Distance, area and volume',
-    lessons: ['Area of a parallelogram'],
-  },
-  {
-    book: 'Level 8',
-    subject: YEAR_8,
-    position: 16,
-    title: 'Interpreting and discussing results',
-    lessons: [
-      'Frequency diagrams: counted data',
-      'Frequency diagrams: measured data',
-      'Time series graphs: draw and read',
-      'Time series graphs: compare and estimate',
-      'Stem-and-leaf diagrams: build and read',
-      'Stem-and-leaf diagrams: the best average',
-      'Comparing pie charts',
-      'Choosing a chart: comparing and sharing',
-      'Misleading graphs',
-      'Choosing a chart: change, links and groups',
-      'Comparing with averages and range',
-    ],
-  },
-  {
-    book: 'Level 9',
-    subject: YEAR_8,
-    position: 107,
-    title: 'Shapes and measurements',
-    lessons: ['The area of a circle'],
-  },
-  {
-    book: 'Level 9',
-    subject: YEAR_8,
-    position: 115,
-    title: 'Interpreting and discussing results',
-    lessons: [
-      'Frequency polygons',
-      'Scatter graphs',
-      'Back-to-back stem-and-leaf diagrams',
-      'Statistics for grouped data',
-      'Comparing two sets of data',
-    ],
-  },
+  ...book('Level 7', YEAR_7, 0, [
+    { title: 'Integers', soon: 7 },
+    { title: 'Expressions, formulae and equations', soon: 7 },
+    { title: 'Place value and rounding', soon: 2 },
+    { title: 'Decimals', soon: 5 },
+    { title: 'Angles and constructions', soon: 4 },
+    { title: 'Collecting data', soon: 2 },
+    { title: 'Fractions', soon: 5 },
+    { title: 'Shapes and symmetry', soon: 6 },
+    { title: 'Sequences and functions', soon: 4 },
+    { title: 'Percentages', soon: 2 },
+    { title: 'Graphs', soon: 4 },
+    { title: 'Ratio and proportion', soon: 3 },
+    { title: 'Probability', soon: 3 },
+    { title: 'Position and transformation', soon: 6 },
+    { title: 'Shapes, area and volume', soon: 5, lessons: ['Perimeter'] },
+    { title: 'Interpreting results', soon: 6 },
+  ]),
+  ...book('Level 8', YEAR_8, 0, [
+    {
+      title: 'Integers',
+      soon: 14,
+      lessons: ['Factors'],
+      recaps: [
+        'Factors, multiples and primes',
+        'Multiplying and dividing integers',
+        'Square roots and cube roots',
+        'Indices',
+      ],
+    },
+    {
+      title: 'Expressions, formulae and equations',
+      soon: 13,
+      lessons: ['Solving equations'],
+      recaps: ['Inequalities'],
+    },
+    { title: 'Place value and rounding', soon: 3 },
+    { title: 'Decimals', soon: 5, lessons: ['Multiplying decimals'] },
+    { title: 'Angles and constructions', soon: 8, recaps: ['Constructions'] },
+    { title: 'Collecting data', soon: 6 },
+    { title: 'Fractions', soon: 7 },
+    {
+      title: 'Shapes and symmetry',
+      soon: 10,
+      recaps: ['Quadrilaterals and polygons', 'The circumference of a circle'],
+    },
+    { title: 'Sequences and functions', soon: 9 },
+    { title: 'Percentages', soon: 3 },
+    { title: 'Graphs', soon: 11 },
+    { title: 'Ratio and proportion', soon: 6, lessons: ['Simplifying ratios'] },
+    { title: 'Probability', soon: 3, lessons: ['Complementary events'] },
+    { title: 'Position and transformation', soon: 9 },
+    {
+      title: 'Distance, area and volume',
+      lessons: [
+        'Miles and kilometres',
+        'Area of a parallelogram',
+        'Area of a trapezium',
+        'Trapezium: easy order, estimates and units',
+        'Volume of a triangular prism',
+        'A missing length from a volume',
+        'Compound prisms and equal volumes',
+        'Surface area of a triangular prism',
+        'Surface area of a pyramid',
+      ],
+    },
+    {
+      title: 'Interpreting and discussing results',
+      lessons: [
+        'Frequency diagrams: counted data',
+        'Frequency diagrams: measured data',
+        'Time series graphs: draw and read',
+        'Time series graphs: compare and estimate',
+        'Stem-and-leaf diagrams: build and read',
+        'Stem-and-leaf diagrams: the best average',
+        'Pie charts: proportion and number',
+        'Pie charts: find the total',
+        'Choosing a chart: comparing and sharing',
+        'Choosing a chart: change, links and groups',
+        'Using statistics: the mean and the range',
+        'Using statistics: choose the average',
+      ],
+    },
+  ]),
+  ...book('Level 9', YEAR_8, 100, [
+    { title: 'Number and calculation', soon: 6 },
+    { title: 'Expressions and formulae', soon: 7, recaps: ['Constructing expressions'] },
+    {
+      title: 'Decimals, percentages and rounding',
+      soon: 5,
+      recaps: ['Multiplying decimals', 'Dividing by decimals'],
+    },
+    {
+      title: 'Equations and inequalities',
+      soon: 6,
+      recaps: ['Constructing and solving equations', 'Solving inequalities'],
+    },
+    { title: 'Angles', soon: 8, recaps: ['More constructions'] },
+    { title: 'Statistical investigations', soon: 5, recaps: ['Bias'] },
+    {
+      title: 'Shapes and measurements',
+      lessons: [
+        'The area of a circle',
+        'Exact answers and working backwards',
+        'Area of part of a circle',
+        'Areas of compound shapes',
+        'Shaded areas in terms of π',
+        'Large and small units',
+        'Converting large and small units',
+      ],
+      recaps: ['The area of a circle'],
+    },
+    {
+      title: 'Fractions',
+      soon: 7,
+      recaps: ['Fractions and recurring decimals', 'Making calculations easier'],
+    },
+    {
+      title: 'Sequences and functions',
+      soon: 7,
+      recaps: [
+        'Generating sequences',
+        'Using the nth term',
+        'Sequences with squares and cubes',
+        'Representing functions',
+      ],
+    },
+    {
+      title: 'Graphs',
+      soon: 6,
+      recaps: ['Functions', 'Plotting graphs', 'Gradient and intercept', 'Interpreting graphs'],
+    },
+    { title: 'Ratio and proportion', soon: 3 },
+    { title: 'Probability', soon: 4 },
+    { title: 'Position and transformation', soon: 9 },
+    { title: 'Volume, surface area and symmetry', soon: 6, recaps: ['3D shapes'] },
+    {
+      title: 'Interpreting and discussing results',
+      lessons: [
+        'Frequency polygons',
+        'Scatter graphs',
+        'Back-to-back stem-and-leaf diagrams',
+        'Statistics for grouped data',
+        'Comparing two sets of data',
+      ],
+    },
+  ]),
 ];
 
 const NEXT = 'Frequency diagrams: counted data';
@@ -213,7 +266,12 @@ export function storeOutline(): Outline {
         kind: 'recap',
         completable: false,
       }));
-      return [...lessons, ...recaps];
+      const soon = Array.from({ length: chapter.soon ?? 0 }, (_, i): LessonProgressRow => ({
+        ...lessonRow(chapter, index, `Lesson ${i + 1}`, lessons.length + recaps.length + i + 1),
+        kind: 'lesson',
+        completable: false,
+      }));
+      return [...lessons, ...recaps, ...soon];
     }),
     unitTests: [
       {
@@ -222,7 +280,7 @@ export function storeOutline(): Outline {
           best_pct: null,
           status: 'not_started',
           lessons_done: 0,
-          lessons_total: 11,
+          lessons_total: 12,
           locked: true,
         }),
         section_id: STORE_LESSON_CHAPTER,

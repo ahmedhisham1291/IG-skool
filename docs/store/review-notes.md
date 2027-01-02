@@ -27,6 +27,7 @@ A new parent signs up with an email address, a 6-digit code sent to it, and a pa
 Signed in as the parent: Settings tab > "Delete family account" > type DELETE. This deletes the parent and every child with their data. One child alone: Family tab > the child > "Remove <name>". Please do not delete this review family, or tell us so that we can create it again.
 
 GOOD TO KNOW
+- A short tour opens over the first pages of the parent and of the child, and points at the buttons. Nothing under it can be pressed while it shows. Tap "Skip" to close it, or tick "Don't show this again" first to end it for good.
 - The app offers no Apple, Google or other third-party sign-in.
 - The app blocks screenshots and screen recording to protect the lessons, so they show a blank screen. This is intended.
 - A parent can write down a gift they promise for points or for a daily streak. It is a note between parent and child: points have no money value, and the app sends, sells or pays nothing.

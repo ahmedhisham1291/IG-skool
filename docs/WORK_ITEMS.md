@@ -697,6 +697,10 @@ Approved by the owner on 1 January 2027 ("we need to start on level 9 questions 
 
 Approved by the owner on 1 January 2027, after W551: every slot of the 26 training exams gets a third question that no lesson quiz holds. Done when: every slot has one, no old question has changed, each answer has been read, the pictures have been looked at, a test holds the exams to it, and CI is green (docs/adr/0191).
 
+## W571 The store pictures of 1.1.0 match the app again
+
+The readiness check of version 1.1.0 on 2 January 2027 found pictures older than the app: lesson counts of 27 December, no chapter coming soon, a Files tab, the quiz before the lab, and exams of 8 questions. Done when: every App Store picture (iPhone and iPad) shows what production lists on 2 January 2027, the review notes tell the reviewer about the tour, and CI is green.
+
 ## W570 The tour shows until the checkbox is ticked
 
 Asked by the owner on 2 January 2027. Done when: a tour comes back at each opening of the app, also after its last step, until the checkbox is ticked, and CI is green. ADR 0201.

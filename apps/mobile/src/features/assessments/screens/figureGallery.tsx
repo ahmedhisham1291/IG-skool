@@ -32,13 +32,14 @@ function quiz(
   { question }: Pick<Sample, 'question'>,
   result?: MarkedAnswer,
   title = 'Figures: quiz',
+  total = 8,
 ) {
   return (
     <QuizView
       title={title}
       question={question}
       number={3}
-      total={8}
+      total={total}
       answered={2}
       draft={undefined}
       result={result}
@@ -87,6 +88,11 @@ function fullScreen({ question: { figure } }: Sample) {
 
 /** The questions on statistics, as the exam of a statistics chapter would ask them. */
 const statistics = ['bars', 'frequency', 'line', 'stem', 'pie', 'scatter', 'table', 'panels'];
+/** As long as a chapter exam (docs/adr/0188): the samples in turn. */
+const examQuestions = Array.from({ length: 24 }, (_, position) => {
+  const { question } = of(statistics[position % statistics.length] ?? 'bars');
+  return { ...question, position, question_id: `${question.question_id}-${position}` };
+});
 
 const storeGallery: GalleryEntry[] = [
   {
@@ -104,6 +110,7 @@ const storeGallery: GalleryEntry[] = [
           feedback: 'correct',
         },
         'Frequency diagrams: counted data: quiz',
+        10,
       ),
   },
   {
@@ -113,7 +120,8 @@ const storeGallery: GalleryEntry[] = [
     render: () => (
       <ExamView
         title="Chapter 16: Interpreting and discussing results exam"
-        questions={statistics.map((kind, position) => ({ ...of(kind).question, position }))}
+        questions={examQuestions}
+        keypadOpen
         state={{ index: 3, answers: {}, flagged: [] }}
         draft={{ text: '27' }}
         leftMs={31 * 60_000}
