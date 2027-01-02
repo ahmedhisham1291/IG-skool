@@ -1198,7 +1198,7 @@ export const strings = {
       },
       after: {
         title: 'Go back to the lab',
-        body: 'Practise there, then take the quiz again.',
+        body: 'Do a few questions there, then take the quiz again.',
       },
     },
     /** The labs of a chapter on the parent's page. */

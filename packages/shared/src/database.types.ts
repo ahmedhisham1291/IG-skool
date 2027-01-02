@@ -5203,15 +5203,15 @@ export type Database = {
         Args: { p_address: string; p_code_hash: string; p_expires_at: string };
         Returns: boolean;
       };
+      save_lab_progress: {
+        Args: { p_done: number; p_slug: string; p_tasks?: string; p_total: number };
+        Returns: undefined;
+      };
       save_pack_assessments: {
         Args: { p_lesson: string; p_pack: Json; p_refs: Json };
         Returns: undefined;
       };
       save_pack_questions: { Args: { p_pack: Json; p_refs: Json }; Returns: Json };
-      save_lab_progress: {
-        Args: { p_done: number; p_slug: string; p_tasks?: string; p_total: number };
-        Returns: undefined;
-      };
       save_question: {
         Args: {
           p_answer_key: Json;
