@@ -23,6 +23,7 @@ import {
   Slot,
   hasSlot,
   slotShows,
+  TourTarget,
 } from '@/ui';
 import { CompletionCard } from '../components/CompletionCard';
 import { MistakesPanel, NotesPanel, QuizPanel, RecapPanel } from '../components/LessonPanels';
@@ -112,7 +113,7 @@ function LessonLead(props: LessonViewProps & { lesson: LessonDetail; soon: boole
           <Text variant="title" style={styles.title}>
             {lesson.title}
           </Text>
-          {props.save}
+          {props.save ? <TourTarget id="lesson.save">{props.save}</TourTarget> : null}
         </View>
         {lesson.summary ? (
           <Text variant="bodyLarge" tone="textMuted">
@@ -123,11 +124,13 @@ function LessonLead(props: LessonViewProps & { lesson: LessonDetail; soon: boole
       {soon ? null : lesson.kind === 'recap' ? (
         <RecapPanel covers={lesson.covers} onOpenLesson={props.onOpenLesson} />
       ) : (
-        <CompletionCard
-          steps={completionSteps(lesson, stats)}
-          gradePct={stats?.bestQuizPct ?? null}
-          celebrate={celebrate}
-        />
+        <TourTarget id="lesson.steps">
+          <CompletionCard
+            steps={completionSteps(lesson, stats)}
+            gradePct={stats?.bestQuizPct ?? null}
+            celebrate={celebrate}
+          />
+        </TourTarget>
       )}
     </>
   );
@@ -175,12 +178,14 @@ export function LessonView(props: LessonViewProps) {
       lead={lesson ? <LessonLead {...props} lesson={lesson} soon={soon} /> : undefined}
       pinned={
         lesson && !soon ? (
-          <Segmented
-            options={tabOptions(lesson, Boolean(files), Boolean(lab))}
-            value={tab}
-            onChange={onTab}
-            accessibilityLabel={words.tabsLabel}
-          />
+          <TourTarget id="lesson.parts">
+            <Segmented
+              options={tabOptions(lesson, Boolean(files), Boolean(lab))}
+              value={tab}
+              onChange={onTab}
+              accessibilityLabel={words.tabsLabel}
+            />
+          </TourTarget>
         ) : undefined
       }
       testID="lesson-screen"

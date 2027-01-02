@@ -17,6 +17,7 @@ import { reminderGallery } from '@/features/reminder';
 import { rewardsGallery } from '@/features/rewards';
 import { settingsGallery } from '@/features/settings';
 import { teachingGallery } from '@/features/teaching';
+import { tourGallery } from '@/features/tour';
 import { kitGallery, type GalleryEntry } from '@/ui';
 
 export const gallery: GalleryEntry[] = [
@@ -37,6 +38,7 @@ export const gallery: GalleryEntry[] = [
   ...teachingGallery,
   ...attachmentsGallery,
   ...securityGallery,
+  ...tourGallery,
 ];
 
 export function galleryEntry(id: string): GalleryEntry | undefined {

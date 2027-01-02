@@ -22,14 +22,16 @@ export default function ParentTabs() {
         options={{
           title: tabs.inbox,
           ...inbox,
-          tabBarIcon: ({ focused }) => <TabIcon icon={Inbox} focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon icon={Inbox} focused={focused} tour="tab.inbox" />,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
           title: tabs.settings,
-          tabBarIcon: ({ focused }) => <TabIcon icon={Settings} focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon icon={Settings} focused={focused} tour="tab.settings" />
+          ),
         }}
       />
     </Tabs>

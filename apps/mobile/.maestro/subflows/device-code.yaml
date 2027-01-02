@@ -6,3 +6,14 @@ appId: ${APP_ID}
 - inputText: ${DEVICE_CODE}
 - hideKeyboard
 - tapOn: Use this device
+# The first-time tour lies over the home (docs/adr/0196).
+- extendedWaitUntil:
+    visible: Don’t show this again
+    timeout: 15000
+    optional: true
+- tapOn:
+    text: Don’t show this again
+    optional: true
+- tapOn:
+    text: Skip
+    optional: true

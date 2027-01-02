@@ -15,6 +15,7 @@ import {
   Screen,
   Skeleton,
   SkeletonGroup,
+  TourTarget,
   space,
 } from '@/ui';
 import { FamilyStats } from '../components/FamilyStats';
@@ -56,37 +57,44 @@ function Kids({
 }: Omit<FamilyHomeViewProps, 'title' | 'state' | 'onRetry'> & { kids: KidSummaryRow[] }) {
   if (kids.length === 0) {
     return (
-      <EmptyState
-        icon={Users}
-        title={words.empty.title}
-        body={words.empty.body}
-        actionLabel={words.add}
-        onAction={onAdd}
-        primary
-      />
+      <TourTarget id="family.add">
+        <EmptyState
+          icon={Users}
+          title={words.empty.title}
+          body={words.empty.body}
+          actionLabel={words.add}
+          onAction={onAdd}
+          primary
+        />
+      </TourTarget>
     );
   }
   const totals = familyTotals(kids);
   const full = isFamilyFull(kids);
   return (
     <>
-      <FamilyStats totals={totals} />
+      <TourTarget id="family.figures">
+        <FamilyStats totals={totals} />
+      </TourTarget>
       <View style={styles.group}>
         <SectionHead title={words.children} action={words.manage} onAction={onManage} />
         <View>
           {kids.map((kid, i) => (
-            <KidRow
-              key={kid.kid_id}
-              kid={kid}
-              now={now}
-              onPress={() => onOpenKid(kid.kid_id)}
-              last={i === kids.length - 1}
-            />
+            <TourTarget key={kid.kid_id} id={i === 0 ? 'family.kid' : undefined}>
+              <KidRow
+                kid={kid}
+                now={now}
+                onPress={() => onOpenKid(kid.kid_id)}
+                last={i === kids.length - 1}
+              />
+            </TourTarget>
           ))}
         </View>
       </View>
       {full ? <Notice message={strings.family.list.full(MAX_KIDS_PER_FAMILY)} /> : null}
-      <Button label={words.add} variant="secondary" icon={Plus} onPress={onAdd} disabled={full} />
+      <TourTarget id="family.add">
+        <Button label={words.add} variant="secondary" icon={Plus} onPress={onAdd} disabled={full} />
+      </TourTarget>
     </>
   );
 }

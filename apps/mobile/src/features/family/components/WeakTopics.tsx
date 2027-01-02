@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { View } from 'react-native';
 import { countMistakes, useMistakes } from '@/features/practice';
 import { strings } from '@/strings';
-import { Row, Text } from '@/ui';
+import { Row, Text, TourTarget } from '@/ui';
 import { ListChecks, RotateCcw } from '@/ui/icons';
 import { useKidLessons } from '../hooks/useFamily';
 import { weakTopics, type WeakTopic } from '../model/weak';
@@ -28,28 +28,30 @@ export function WeakTopicsView({
 }) {
   if (waiting === 0) return null;
   return (
-    <View testID="weak-topics">
-      <SectionHead title={words.title} />
-      {topics.map((topic) => (
+    <TourTarget id="kid.weak">
+      <View testID="weak-topics">
+        <SectionHead title={words.title} />
+        {topics.map((topic) => (
+          <Row
+            key={topic.lessonId}
+            icon={RotateCcw}
+            title={topic.title}
+            subtitle={words.mistakes(topic.mistakes)}
+            onPress={() => onOpen(topic.sectionId)}
+          />
+        ))}
         <Row
-          key={topic.lessonId}
-          icon={RotateCcw}
-          title={topic.title}
-          subtitle={words.mistakes(topic.mistakes)}
-          onPress={() => onOpen(topic.sectionId)}
+          icon={ListChecks}
+          title={all.row}
+          subtitle={strings.practice.waiting(waiting)}
+          onPress={onAll}
+          last
         />
-      ))}
-      <Row
-        icon={ListChecks}
-        title={all.row}
-        subtitle={strings.practice.waiting(waiting)}
-        onPress={onAll}
-        last
-      />
-      <Text variant="caption" tone="textMuted">
-        {words.hint(name)}
-      </Text>
-    </View>
+        <Text variant="caption" tone="textMuted">
+          {words.hint(name)}
+        </Text>
+      </View>
+    </TourTarget>
   );
 }
 

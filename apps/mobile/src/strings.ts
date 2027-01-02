@@ -750,6 +750,134 @@ export const strings = {
       body: 'The challenge asks questions from lessons you have finished. Finish a lesson or two and it will start.',
     },
   },
+  /** The first-time tour (docs/adr/0196). */
+  tour: {
+    step: (n: number, total: number) => `Step ${n} of ${total}`,
+    skip: 'Skip',
+    back: 'Back',
+    next: 'Next',
+    done: 'Done',
+    never: 'Don’t show this again',
+    replay: 'Show the app tour',
+    replayHint: 'What each part of the app does, step by step',
+    kidHome: {
+      welcome: {
+        title: 'Welcome',
+        body: 'This short tour shows you what each part of the app does. Press Next to go on, or Skip to start right away.',
+      },
+      next: {
+        title: 'Your next lesson',
+        body: 'Start here every time. This button opens the lesson to do next, or goes on from where you stopped the video.',
+      },
+      mistakes: {
+        title: 'Master My Mistakes',
+        body: 'Questions you missed in a quiz or an exam wait here. Master all of them, or choose one chapter. Get one right without a hint and it leaves your list.',
+      },
+      figures: {
+        title: 'Your streak, points and week',
+        body: 'Study each day to keep your streak. Lessons, quizzes and mistakes put right earn points. The arc shows how close you are to your goal for the week. Tap a figure to see more.',
+      },
+      placement: {
+        title: 'Not sure where to begin?',
+        body: 'Answer one question from each chapter of a book, and the app tells you which chapters to start with.',
+      },
+      challenge: {
+        title: 'Your daily challenge',
+        body: 'A few questions each day from lessons you have finished, so that you do not forget them.',
+      },
+      exam: {
+        title: 'Your school exam',
+        body: 'Enter the date of your exam. The app counts the days and gives you a plan for each of them.',
+      },
+      search: {
+        title: 'Search',
+        body: 'Looking for one topic? Type a word and open its lesson at once.',
+      },
+      books: {
+        title: 'Your books and chapters',
+        body: 'Tap a book to see its chapters, and a chapter to see its lessons, its lab and its exam. The chapter exam opens when you have finished every lesson in the chapter.',
+      },
+      progress: {
+        title: 'Progress',
+        body: 'Your grades, how far you are in each book, and a report of every exam you finished.',
+      },
+      inbox: { title: 'Inbox', body: 'News for you arrives here, such as a new lesson.' },
+      me: {
+        title: 'Me',
+        body: 'Choose your notifications and light or dark colours. You can also see this tour again from here.',
+      },
+    },
+    kidLesson: {
+      video: {
+        title: 'Inside a lesson',
+        body: 'Begin with the video at the top. Stop when you like: the app remembers where you were.',
+      },
+      steps: {
+        title: 'What is left to do',
+        body: 'A lesson is complete when you have watched its video and handed in its quiz once. Your best quiz grade counts.',
+      },
+      parts: {
+        title: 'Notes, quiz and lab',
+        body: 'Tap a part to open it. Read the notes, try the lab, then take the quiz as many times as you like. In a quiz you can ask for a hint.',
+      },
+      save: {
+        title: 'Save a lesson',
+        body: 'Tap the bookmark to keep a lesson. Saved lessons are listed on your Learn page.',
+      },
+    },
+    parentHome: {
+      welcome: {
+        title: 'Welcome',
+        body: 'This short tour shows you how to follow your child’s maths. Press Next to go on, or Skip to start right away.',
+      },
+      figures: {
+        title: 'Your family at a glance',
+        body: 'What all your children have done so far, added up.',
+      },
+      kid: {
+        title: 'One page for each child',
+        body: 'Tap a child to see lessons, grades, exam reports and the questions that need practice, and to make a sign-in code.',
+      },
+      add: {
+        title: 'Add a child',
+        body: 'Each child has an account of their own, without an email or a password. You add the child here, then make a code that signs them in on their phone.',
+      },
+      inbox: {
+        title: 'Inbox',
+        body: 'News about your children arrives here, such as a finished exam.',
+      },
+      settings: {
+        title: 'Settings',
+        body: 'Your security, notifications, and light or dark colours. You can also see this tour again from here.',
+      },
+    },
+    parentKid: {
+      code: {
+        title: 'Sign your child in',
+        body: 'Make a code here and type it on your child’s phone. It works once, for 10 minutes. Make a new one when your child changes phone.',
+      },
+      reports: {
+        title: 'Exam reports',
+        body: 'Every exam your child has finished, with each question, the answer given and how it is solved.',
+      },
+      rewards: {
+        title: 'Streak and gifts',
+        body: 'See how many days in a row your child has studied, and promise a gift for points or for a streak.',
+      },
+      weak: {
+        title: 'What needs practice',
+        body: 'The lessons your child still gets wrong. “All mistakes by chapter” shows every question that waits, chapter by chapter.',
+      },
+      views: {
+        title: 'Progress and attempts',
+        body: 'Progress shows each chapter with its lessons and grades. Attempts lists every quiz and exam, newest first.',
+      },
+      reminder: {
+        title: 'A reminder to study',
+        body: 'Choose the days and the time, and your child’s phone reminds them.',
+      },
+    },
+  },
   /** Questions a kid got wrong in a quiz, asked again (docs/adr/0160). */
   practice: {
     title: 'Master My Mistakes',

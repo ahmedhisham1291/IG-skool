@@ -19,7 +19,17 @@ import { showError } from '@/lib/errors';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { Row, Screen, Segmented, Slot, hasSlot, space, toast, type ErrorWords } from '@/ui';
+import {
+  Row,
+  Screen,
+  Segmented,
+  Slot,
+  TourTarget,
+  hasSlot,
+  space,
+  toast,
+  type ErrorWords,
+} from '@/ui';
 import { KidConsent } from '../components/KidConsent';
 import { KidGate } from '../components/KidGate';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
@@ -92,32 +102,36 @@ export function KidView(props: KidViewProps) {
       <KidSummaryCard kid={props.kid} onDeviceCode={props.onDeviceCode} />
       {props.code}
       {props.onReports ? (
-        <Row
-          icon={FileText}
-          title={strings.progress.reports.title}
-          subtitle={strings.progress.reports.hintFor(name)}
-          onPress={props.onReports}
-          last
-          testID="kid-reports-row"
-        />
+        <TourTarget id="kid.reports">
+          <Row
+            icon={FileText}
+            title={strings.progress.reports.title}
+            subtitle={strings.progress.reports.hintFor(name)}
+            onPress={props.onReports}
+            last
+            testID="kid-reports-row"
+          />
+        </TourTarget>
       ) : null}
-      {props.rewards}
+      {props.rewards ? <TourTarget id="kid.rewards">{props.rewards}</TourTarget> : null}
       {props.weak}
       {props.timeSpent ? <TimeSpent state={props.timeSpent} /> : null}
       <View style={styles.group}>
-        <Segmented
-          accessibilityLabel={words.views}
-          options={[
-            { value: 'progress', label: words.progress },
-            { value: 'attempts', label: words.attempts },
-            ...(props.files ? [{ value: 'files' as const, label: words.files }] : []),
-          ]}
-          value={props.tab}
-          onChange={props.onTab}
-        />
+        <TourTarget id="kid.views">
+          <Segmented
+            accessibilityLabel={words.views}
+            options={[
+              { value: 'progress', label: words.progress },
+              { value: 'attempts', label: words.attempts },
+              ...(props.files ? [{ value: 'files' as const, label: words.files }] : []),
+            ]}
+            value={props.tab}
+            onChange={props.onTab}
+          />
+        </TourTarget>
         {props.tab === 'files' ? props.files : <KidTabBody state={props.body} />}
       </View>
-      {props.reminder}
+      {props.reminder ? <TourTarget id="kid.reminder">{props.reminder}</TourTarget> : null}
       {props.device}
       {props.consent ? <KidConsent consent={props.consent} /> : null}
       <KidManage

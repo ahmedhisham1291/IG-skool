@@ -4,8 +4,9 @@ import { View } from 'react-native';
 import type { ScrollViewInstance, ViewInstance } from 'react-native';
 import { space } from '../theme';
 
-type Bring = (node: ViewInstance | null) => void;
-const BringContext = createContext<Bring>(() => undefined);
+/** To a part, to the very top, or (null) no longer anywhere. */
+type Bring = (to: ViewInstance | 'top' | null) => void;
+export const BringContext = createContext<Bring>(() => undefined);
 export const ScrollTargetProvider = BringContext.Provider;
 
 /**
@@ -24,8 +25,9 @@ export function useScrollTarget(scrollRef: React.RefObject<ScrollViewInstance | 
       );
     };
     return {
-      bring: (node: ViewInstance | null) => {
-        target.current = node;
+      bring: (to: ViewInstance | 'top' | null) => {
+        target.current = to === 'top' ? null : to;
+        if (to === 'top') scrollRef.current?.scrollTo({ y: 0, animated: false });
         place();
       },
       onContentSizeChange: place,

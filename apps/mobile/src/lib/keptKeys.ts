@@ -34,6 +34,8 @@ export const keptKeys = {
    * Learn page, `parent-<kid id>` for the parent's page of that kid; and their index.
    */
   openPartsIndex: 'learn-open.index',
+  /** Which first-time tours each person on this phone has seen (docs/adr/0196), in one entry. */
+  tours: 'tours.seen',
   openParts: (owner: string) => `learn-open-${owner}`,
 };
 

@@ -9,6 +9,7 @@ import { useCurrentName, useHasSecondStep, useSignOut, useWhatsappNamed } from '
 import { familyRoutes } from '@/features/family';
 import { AppearanceSection } from '@/features/appearance';
 import { NotificationSettingsSection } from '@/features/inbox';
+import { ReplayTourRow } from '@/features/tour';
 import { strings } from '@/strings';
 import { Button, Row, Screen, Sheet, Text, space } from '@/ui';
 import { useLegalLinks } from '../hooks/useSettings';
@@ -29,6 +30,8 @@ export interface SettingsViewProps {
   secondStep?: boolean;
   notifications: ReactNode;
   appearance?: ReactNode;
+  /** The line that brings the tour back. */
+  tour?: ReactNode;
   legalPages: readonly LegalPage[];
   onLegal: (page: LegalPage) => void;
   onSecurity: () => void;
@@ -73,6 +76,7 @@ export function SettingsView(props: SettingsViewProps) {
       </Section>
       {props.notifications}
       {props.appearance}
+      {props.tour}
       {props.legalPages.length > 0 ? (
         <Section title={words.legal}>
           {props.legalPages.map((page, i) => (
@@ -123,6 +127,7 @@ export function SettingsScreen() {
       whatsapp={whatsapp}
       secondStep={secondStep}
       appearance={<AppearanceSection />}
+      tour={<ReplayTourRow role="parent" />}
       notifications={<NotificationSettingsSection role="parent" />}
       legalPages={legal.pages}
       onLegal={legal.open}

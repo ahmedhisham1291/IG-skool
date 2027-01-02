@@ -48,6 +48,7 @@ export async function forgetKeptData(store: KeyValueStore, authKeys: string[]): 
     keptKeys.examAnswersIndex,
     ...owners.map(keptKeys.openParts),
     keptKeys.openPartsIndex,
+    keptKeys.tours,
   ];
   for (const key of keys) await store.removeItem(key);
 }

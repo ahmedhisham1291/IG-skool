@@ -4,7 +4,7 @@ import { KeyRound } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
-import { Arc, Button, Card, Text, colors, layout, space } from '@/ui';
+import { Arc, Button, Card, Text, TourTarget, colors, layout, space } from '@/ui';
 
 const words = strings.family.kid;
 
@@ -56,13 +56,15 @@ export function KidSummaryCard({
           />
         </View>
       </View>
-      <Button
-        label={words.deviceCode}
-        icon={KeyRound}
-        onInk
-        onPress={onDeviceCode}
-        style={styles.button}
-      />
+      <TourTarget id="kid.code">
+        <Button
+          label={words.deviceCode}
+          icon={KeyRound}
+          onInk
+          onPress={onDeviceCode}
+          style={styles.button}
+        />
+      </TourTarget>
     </Card>
   );
 }

@@ -1,13 +1,14 @@
 // The guardian consent, read and accepted once before each child is added. The words come
 // from the server (`consent.guardian`); without them no child can be added.
 import type { GuardianConsent } from '@ig-skool/shared';
-import { Check, ShieldCheck } from '@/ui/icons';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ShieldCheck } from '@/ui/icons';
+import { StyleSheet, View } from 'react-native';
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import {
   Button,
   Card,
+  Checkbox,
   ErrorState,
   Icon,
   Notice,
@@ -100,20 +101,7 @@ function ConsentBody({
       <Text variant="caption" tone="textMuted">
         {words.version(consent.version)}
       </Text>
-      <Pressable
-        onPress={onToggle}
-        accessibilityRole="checkbox"
-        accessibilityState={{ checked: accepted }}
-        accessibilityLabel={words.accept}
-        style={({ pressed }) => [styles.accept, pressed && styles.pressed]}
-      >
-        <View style={[styles.box, accepted && styles.boxOn]}>
-          {accepted ? <Icon icon={Check} tone="onInk" size={16} /> : null}
-        </View>
-        <Text variant="body" style={styles.flex}>
-          {words.accept}
-        </Text>
-      </Pressable>
+      <Checkbox label={words.accept} checked={accepted} onToggle={onToggle} />
     </>
   );
 }
@@ -122,23 +110,4 @@ const styles = StyleSheet.create({
   point: { flexDirection: 'row', gap: space(3), paddingVertical: space(3) },
   divider: { borderTopWidth: layout.hairline, borderTopColor: colors.line },
   flex: { flex: 1 },
-  accept: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: space(3),
-    minHeight: layout.tapTarget,
-    paddingVertical: space(1),
-  },
-  pressed: { opacity: 0.6 },
-  box: {
-    width: 24,
-    height: 24,
-    marginTop: -1,
-    borderRadius: 6,
-    borderWidth: 1.5,
-    borderColor: colors.action,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  boxOn: { backgroundColor: colors.action },
 });

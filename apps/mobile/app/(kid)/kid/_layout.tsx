@@ -21,7 +21,9 @@ export default function KidTabs() {
         name="progress"
         options={{
           title: tabs.progress,
-          tabBarIcon: ({ focused }) => <TabIcon icon={ChartLine} focused={focused} />,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon icon={ChartLine} focused={focused} tour="tab.progress" />
+          ),
         }}
       />
       <Tabs.Screen
@@ -29,14 +31,14 @@ export default function KidTabs() {
         options={{
           title: tabs.inbox,
           ...inbox,
-          tabBarIcon: ({ focused }) => <TabIcon icon={Inbox} focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon icon={Inbox} focused={focused} tour="tab.inbox" />,
         }}
       />
       <Tabs.Screen
         name="me"
         options={{
           title: tabs.me,
-          tabBarIcon: ({ focused }) => <TabIcon icon={UserRound} focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon icon={UserRound} focused={focused} tour="tab.me" />,
         }}
       />
     </Tabs>

@@ -2,7 +2,7 @@
 import type { ChallengeState } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { strings } from '@/strings';
-import { Row } from '@/ui';
+import { Row, TourTarget } from '@/ui';
 import { CircleCheck, Hourglass } from '@/ui/icons';
 import { useChallenge } from '../hooks/useChallenge';
 import { practiceRoutes } from '../model/routes';
@@ -19,14 +19,16 @@ export function ChallengeRowView({ state, onOpen }: { state: ChallengeState; onO
       ? words.goOn(answered, total)
       : words.offer;
   return (
-    <Row
-      icon={done ? CircleCheck : Hourglass}
-      title={words.title}
-      subtitle={line}
-      onPress={onOpen}
-      last
-      testID="challenge-row"
-    />
+    <TourTarget id="learn.challenge">
+      <Row
+        icon={done ? CircleCheck : Hourglass}
+        title={words.title}
+        subtitle={line}
+        onPress={onOpen}
+        last
+        testID="challenge-row"
+      />
+    </TourTarget>
   );
 }
 

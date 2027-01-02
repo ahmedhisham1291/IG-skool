@@ -2,7 +2,7 @@
 // before the count is known, there is no card: it is an offer, never a reproach.
 import { useRouter } from 'expo-router';
 import { strings } from '@/strings';
-import { HighlightCard } from '@/ui';
+import { HighlightCard, TourTarget } from '@/ui';
 import { RotateCcw } from '@/ui/icons';
 import { useMistakes } from '../hooks/usePractice';
 import { practiceRoutes } from '../model/routes';
@@ -11,14 +11,16 @@ export function PracticeCardView({ count, onOpen }: { count: number; onOpen: () 
   if (count === 0) return null;
   const words = strings.practice;
   return (
-    <HighlightCard
-      icon={RotateCcw}
-      tone="brass"
-      title={words.title}
-      subtitle={words.waiting(count)}
-      onPress={onOpen}
-      testID="practice-card"
-    />
+    <TourTarget id="learn.mistakes">
+      <HighlightCard
+        icon={RotateCcw}
+        tone="brass"
+        title={words.title}
+        subtitle={words.waiting(count)}
+        onPress={onOpen}
+        testID="practice-card"
+      />
+    </TourTarget>
   );
 }
 
