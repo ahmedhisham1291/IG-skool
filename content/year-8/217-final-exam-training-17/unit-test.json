@@ -10,29 +10,29 @@
       "stem_md": "Which statement is true?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "For $x = 0$, $y = 8 \\times 0 + 7 = 7$, so $(0, 7)$ is on the line. $y = 5x - 2$ crosses the $y$-axis at $(0, -2)$, and $y = 2x + 6$ crosses the $x$-axis at $(-3, 0)$.",
+      "solution_md": "For $x = 0$, $y = 3 \\times 0 + 4 = 4$, so $(0, 4)$ is on the line. $y = 6x - 1$ crosses the $y$-axis at $(0, -1)$, and $y = 4x + 8$ crosses the $x$-axis at $(-2, 0)$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "The point $(0, 0)$ is on the line $y = 2x + 1$"
+          "text_md": "The point $(0, 0)$ is on the line $y = 5x + 2$"
         },
         {
           "id": "b",
-          "text_md": "The line $y = 2x + 6$ crosses the $x$-axis at $(3, 0)$"
+          "text_md": "The point $(0, 4)$ is on the line $y = 3x + 4$"
         },
         {
           "id": "c",
-          "text_md": "The point $(0, 7)$ is on the line $y = 8x + 7$"
+          "text_md": "The line $y = 6x - 1$ crosses the $y$-axis at $(0, 6)$"
         },
         {
           "id": "d",
-          "text_md": "The line $y = 5x - 2$ crosses the $y$-axis at $(0, 5)$"
+          "text_md": "The line $y = 4x + 8$ crosses the $x$-axis at $(2, 0)$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
@@ -97,14 +97,14 @@
     },
     {
       "ref": "t087-a1",
-      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $6$, the other $1$ to $4$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $7$, the other $1$ to $3$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "There are $4 \\times 6 = 24$ equally likely outcomes.\n\n$4$ of them have two equal numbers, so $20$ have different numbers.\n\nThe probability is $\\frac{20}{24} = \\frac{5}{6}$.",
+      "solution_md": "There are $3 \\times 7 = 21$ equally likely outcomes.\n\n$3$ of them have two equal numbers, so $18$ have different numbers.\n\nThe probability is $\\frac{18}{21} = \\frac{6}{7}$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.8333333333333334,
+        "value": 0.8571428571428571,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {
@@ -113,20 +113,20 @@
       },
       "figure": {
         "kind": "outcomes",
-        "across": ["1", "2", "3", "4", "5", "6"],
-        "up": ["1", "2", "3", "4"],
+        "across": ["1", "2", "3", "4", "5", "6", "7"],
+        "up": ["1", "2", "3"],
         "across_label": "First spinner",
         "up_label": "Second spinner",
         "loops": [
           {
             "from": [0, 0],
-            "to": [3, 3],
+            "to": [2, 2],
             "slant": true
           }
         ]
       },
       "figure_check": {
-        "by_eye": "(4*6 - 4) / (4*6) = 20/24"
+        "by_eye": "(3*7 - 3) / (3*7) = 18/21"
       }
     },
     {
@@ -271,58 +271,58 @@
     },
     {
       "ref": "t147-a1",
-      "stem_md": "A number $x$ is $1500$ when it is rounded to the nearest $100$.\n\nWhich inequality shows the possible values of $x$?",
+      "stem_md": "A number $x$ is $7400$ when it is rounded to the nearest $100$.\n\nWhich inequality shows the possible values of $x$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Go half of $100$ down and half of $100$ up from $1500$.\n\nThe lower bound rounds up to $1500$, so it is included. The upper bound would round to the next value, so it is not.",
+      "solution_md": "Go half of $100$ down and half of $100$ up from $7400$.\n\nThe lower bound rounds up to $7400$, so it is included. The upper bound would round to the next value, so it is not.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$1450 < x \\le 1550$"
+          "text_md": "$7350 \\le x < 7449$"
         },
         {
           "id": "b",
-          "text_md": "$1450 \\le x < 1550$"
+          "text_md": "$7300 \\le x < 7500$"
         },
         {
           "id": "c",
-          "text_md": "$1400 \\le x < 1600$"
+          "text_md": "$7350 < x \\le 7450$"
         },
         {
           "id": "d",
-          "text_md": "$1450 \\le x < 1549$"
+          "text_md": "$7350 \\le x < 7450$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "d"
       }
     },
     {
       "ref": "t147-b1",
-      "stem_md": "A number $x$ is $380$ when it is rounded to the nearest $10$.\n\nWhich inequality shows the possible values of $x$?",
+      "stem_md": "A number $x$ is $460$ when it is rounded to the nearest $10$.\n\nWhich inequality shows the possible values of $x$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Go half of $10$ down and half of $10$ up from $380$.\n\nThe lower bound rounds up to $380$, so it is included. The upper bound would round to the next value, so it is not.",
+      "solution_md": "Go half of $10$ down and half of $10$ up from $460$.\n\nThe lower bound rounds up to $460$, so it is included. The upper bound would round to the next value, so it is not.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$370 \\le x < 390$"
+          "text_md": "$455 \\le x < 464$"
         },
         {
           "id": "b",
-          "text_md": "$375 < x \\le 385$"
+          "text_md": "$455 < x \\le 465$"
         },
         {
           "id": "c",
-          "text_md": "$375 \\le x < 385$"
+          "text_md": "$455 \\le x < 465$"
         },
         {
           "id": "d",
-          "text_md": "$375 \\le x < 384$"
+          "text_md": "$450 \\le x < 470$"
         }
       ],
       "answer_key": {
@@ -610,87 +610,87 @@
     },
     {
       "ref": "t241-a1",
-      "stem_md": "The table shows information about $70$ boxes.\n\nWhich class contains the median?",
+      "stem_md": "The table shows information about $53$ boxes.\n\nWhich class contains the median?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The median is in the middle of the $70$ values, at about position $35$.\n\nAdd the frequencies from the top until you reach it: there are $30$ values before $20 \\le m < 22$ and $50$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "solution_md": "The median is in the middle of the $53$ values, at about position $26.5$.\n\nAdd the frequencies from the top until you reach it: there are $19$ values before $40 \\le m < 45$ and $30$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
       "tags": ["level-1"],
       "type": "mcq",
       "figure": {
         "kind": "table",
         "rows": [
           ["Mass, m (kg)", "Frequency"],
-          ["14 ≤ m < 16", "10"],
-          ["16 ≤ m < 18", "7"],
-          ["18 ≤ m < 20", "13"],
-          ["20 ≤ m < 22", "20"],
-          ["22 ≤ m < 24", "20"]
+          ["30 ≤ m < 35", "6"],
+          ["35 ≤ m < 40", "13"],
+          ["40 ≤ m < 45", "11"],
+          ["45 ≤ m < 50", "14"],
+          ["50 ≤ m < 55", "9"]
         ]
       },
       "figure_check": {
-        "by_eye": "half of 70 is 35; before the class 30, with it 50"
+        "by_eye": "half of 53 is 26.5; before the class 19, with it 30"
       },
       "figure_reads_answer": true,
       "options": [
         {
           "id": "a",
-          "text_md": "$16 \\le m < 18$"
+          "text_md": "$30 \\le m < 35$"
         },
         {
           "id": "b",
-          "text_md": "$14 \\le m < 16$"
+          "text_md": "$40 \\le m < 45$"
         },
         {
           "id": "c",
-          "text_md": "$20 \\le m < 22$"
+          "text_md": "$45 \\le m < 50$"
         },
         {
           "id": "d",
-          "text_md": "$18 \\le m < 20$"
+          "text_md": "$35 \\le m < 40$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
       "ref": "t241-b1",
-      "stem_md": "The table shows information about $100$ runners.\n\nWhich class contains the median?",
+      "stem_md": "The table shows information about $78$ runners.\n\nWhich class contains the median?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The median is in the middle of the $100$ values, at about position $50$.\n\nAdd the frequencies from the top until you reach it: there are $34$ values before $30 \\le a < 40$ and $52$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "solution_md": "The median is in the middle of the $78$ values, at about position $39$.\n\nAdd the frequencies from the top until you reach it: there are $27$ values before $25 \\le a < 35$ and $43$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
       "tags": ["level-1"],
       "type": "mcq",
       "figure": {
         "kind": "table",
         "rows": [
           ["Age, a (years)", "Frequency"],
-          ["20 ≤ a < 30", "34"],
-          ["30 ≤ a < 40", "18"],
-          ["40 ≤ a < 50", "28"],
-          ["50 ≤ a < 60", "20"]
+          ["15 ≤ a < 25", "27"],
+          ["25 ≤ a < 35", "16"],
+          ["35 ≤ a < 45", "22"],
+          ["45 ≤ a < 55", "13"]
         ]
       },
       "figure_check": {
-        "by_eye": "half of 100 is 50; before the class 34, with it 52"
+        "by_eye": "half of 78 is 39; before the class 27, with it 43"
       },
       "figure_reads_answer": true,
       "options": [
         {
           "id": "a",
-          "text_md": "$40 \\le a < 50$"
+          "text_md": "$35 \\le a < 45$"
         },
         {
           "id": "b",
-          "text_md": "$50 \\le a < 60$"
+          "text_md": "$15 \\le a < 25$"
         },
         {
           "id": "c",
-          "text_md": "$30 \\le a < 40$"
+          "text_md": "$25 \\le a < 35$"
         },
         {
           "id": "d",
-          "text_md": "$20 \\le a < 30$"
+          "text_md": "$45 \\le a < 55$"
         }
       ],
       "answer_key": {
@@ -1244,14 +1244,14 @@
     },
     {
       "ref": "t349-a1",
-      "stem_md": "The rectangle is enlarged. The image is $12$ cm high.\n\nWork out the length of the image.",
+      "stem_md": "The rectangle is enlarged. The image is $15$ cm high.\n\nWork out the length of the image.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The scale factor is $12 \\div 4 = 3$.\n\nMultiply the length by it too: $7 \\times 3 = 21$ cm. Adding $8$ cm to the length does not keep the shape.",
+      "solution_md": "The scale factor is $15 \\div 5 = 3$.\n\nMultiply the length by it too: $6 \\times 3 = 18$ cm. Adding $10$ cm to the length does not keep the shape.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 21,
+        "value": 18,
         "units": ["cm"]
       },
       "figure": {
@@ -1260,8 +1260,8 @@
         "parts": [
           {
             "shape": "rectangle",
-            "width": 7,
-            "height": 4,
+            "width": 6,
+            "height": 5,
             "fill": "shaded"
           }
         ],
@@ -1275,7 +1275,7 @@
         ]
       },
       "figure_check": {
-        "by_eye": "7*12/4 = 21"
+        "by_eye": "6*15/5 = 18"
       }
     },
     {
@@ -1391,14 +1391,14 @@
     },
     {
       "ref": "t158-a1",
-      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"square then subtract 5\".\n\nWork out the 3rd term.",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"square then subtract 2\".\n\nWork out the 3rd term.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $4$. Term 3: $11$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $7$. Term 3: $47$.\n\nUse the rule on the last term you found, not on the first term again.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 11
+        "value": 47
       }
     },
     {
@@ -1538,14 +1538,14 @@
     },
     {
       "ref": "t174-a1",
-      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(25, 3300)$, with dollars across and pounds up.\n\nHow many pounds do you get for $40$ dollars?",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(25, 1300)$, with dollars across and pounds up.\n\nHow many pounds do you get for $60$ dollars?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The gradient is the exchange rate: $3300 \\div 25 = 132$ pounds for each dollar.\n\n$40 \\times 132 = 5280$ pounds.",
+      "solution_md": "The gradient is the exchange rate: $1300 \\div 25 = 52$ pounds for each dollar.\n\n$60 \\times 52 = 3120$ pounds.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 5280,
+        "value": 3120,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
       }
     },
@@ -1577,14 +1577,14 @@
     },
     {
       "ref": "t235-a1",
-      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.3$ and draws with probability $0.1$. Hana wins with probability $0.5$ and draws with probability $0.2$.\n\nWork out the probability that both lose.",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.6$ and draws with probability $0.1$. Hana wins with probability $0.3$ and draws with probability $0.2$.\n\nWork out the probability that both lose.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.3 - 0.1 = 0.6$. Hana: $1 - 0.5 - 0.2 = 0.3$.\n\nThe games are independent, so multiply: $0.6 \\times 0.3 = 0.18$.",
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.6 - 0.1 = 0.3$. Hana: $1 - 0.3 - 0.2 = 0.5$.\n\nThe games are independent, so multiply: $0.3 \\times 0.5 = 0.15$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.18,
+        "value": 0.15,
         "allow_fraction": true
       }
     },
@@ -1655,14 +1655,14 @@
     },
     {
       "ref": "t179-a1",
-      "stem_md": "A polygon has $7$ sides. The mean of its $6$ smallest interior angles is $115^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "stem_md": "A polygon has $9$ sides. The mean of its $8$ smallest interior angles is $133^\\circ$.\n\nWork out the size of the largest interior angle.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "All the interior angles add up to $5 \\times 180 = 900^\\circ$.\n\nThe $6$ smallest add up to $6 \\times 115 = 690^\\circ$.\n\nThe largest is $900 - 690 = 210^\\circ$.",
+      "solution_md": "All the interior angles add up to $7 \\times 180 = 1260^\\circ$.\n\nThe $8$ smallest add up to $8 \\times 133 = 1064^\\circ$.\n\nThe largest is $1260 - 1064 = 196^\\circ$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 210,
+        "value": 196,
         "units": ["°", "degrees"]
       }
     },
@@ -1694,14 +1694,14 @@
     },
     {
       "ref": "t289-a1",
-      "stem_md": "$(x - 5)(x + 5) + ax = (x - 3)(x + 12) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "stem_md": "$(x - 7)(x + 7) + ax = (x - 5)(x + 12) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 25 + ax$. Right: $x^2 + 9x - 36 + b$.\n\nThe terms in $x$ give $a = 9$. The numbers give $-25 = -36 + b$, so $b = 11$.\n\n$a + b = 20$.",
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 49 + ax$. Right: $x^2 + 7x - 60 + b$.\n\nThe terms in $x$ give $a = 7$. The numbers give $-49 = -60 + b$, so $b = 11$.\n\n$a + b = 18$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 20,
+        "value": 18,
         "form": "number"
       }
     },

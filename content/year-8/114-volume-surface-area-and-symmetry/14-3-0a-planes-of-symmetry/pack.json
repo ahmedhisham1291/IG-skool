@@ -638,7 +638,7 @@
     {
       "ref": "ps51-cylinder-many",
       "type": "mcq",
-      "stem_md": "How many planes of symmetry does a cylinder have?",
+      "stem_md": "How many planes of symmetry does a cone have?",
       "options": [
         {
           "id": "a",
@@ -660,7 +660,7 @@
       "answer_key": {
         "correct": "d"
       },
-      "solution_md": "Every plane that contains the line through the centres of both circles is a plane of symmetry, and there is no end to them. One more cuts across the middle.",
+      "solution_md": "Every plane that contains the line from the tip to the centre of the circle is a plane of symmetry, and there is no end to them. No plane goes across, because the cone is narrower at the top.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "planes of symmetry", "3d shapes", "reasoning"]
@@ -773,12 +773,12 @@
     {
       "ref": "x14-ps-nine",
       "type": "numeric",
-      "stem_md": "A prism has ends that are regular polygons with $9$ sides. How many planes of symmetry does the prism have?",
+      "stem_md": "A prism has ends that are regular polygons with $12$ sides. How many planes of symmetry does the prism have?",
       "answer_key": {
-        "value": 10,
+        "value": 13,
         "units": ["planes", "planes of symmetry"]
       },
-      "solution_md": "A regular polygon with $9$ sides has $9$ lines of symmetry. Each one gives a plane that runs along the prism. One more plane cuts across the middle of the length.\n\n$9 + 1 = 10$.",
+      "solution_md": "A regular polygon with $12$ sides has $12$ lines of symmetry. Each one gives a plane that runs along the prism. One more plane cuts across the middle of the length.\n\n$12 + 1 = 13$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "planes of symmetry", "3d shapes", "prism"]
@@ -1269,14 +1269,14 @@
     },
     {
       "ref": "bank-t210-1",
-      "stem_md": "The end of a prism is a regular pentagon. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
+      "stem_md": "The end of a prism is a regular heptagon. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Each line of symmetry of the end gives one plane along the prism: $5$.\n\nOne more plane cuts the prism in half across its length.\n\n$5 + 1 = 6$. The last one is easy to miss.",
+      "solution_md": "Each line of symmetry of the end gives one plane along the prism: $7$.\n\nOne more plane cuts the prism in half across its length.\n\n$7 + 1 = 8$. The last one is easy to miss.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 6,
+        "value": 8,
         "units": ["planes"]
       },
       "figure": {
@@ -1284,17 +1284,19 @@
         "solid": {
           "form": "prism",
           "section": [
-            [-1.763, -2.427],
-            [1.763, -2.427],
-            [2.853, 0.927],
+            [-1.302, -2.703],
+            [1.302, -2.703],
+            [2.925, -0.668],
+            [2.345, 1.87],
             [0, 3],
-            [-2.853, 0.927]
+            [-2.345, 1.87],
+            [-2.925, -0.668]
           ],
           "length": 8
         }
       },
       "figure_check": {
-        "by_eye": "5 planes along the prism and one across it"
+        "by_eye": "7 planes along the prism and one across it"
       }
     },
     {

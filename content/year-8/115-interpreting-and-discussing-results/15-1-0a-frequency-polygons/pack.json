@@ -1687,22 +1687,22 @@
     },
     {
       "ref": "bank-t242-1",
-      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $100$ cm to $110$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $120$ cm?",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $60$ cm to $70$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $80$ cm?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $120$ cm are the first two: $5 + 8 = 13$ ribbons.",
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $80$ cm are the first two: $6 + 9 = 15$ ribbons.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 13,
+        "value": 15,
         "units": ["ribbons"]
       },
       "figure": {
         "kind": "frequency",
         "title": "Lengths of ribbons",
         "x": {
-          "min": 90,
-          "max": 160,
+          "min": 50,
+          "max": 120,
           "step": 10,
           "label": "Length (cm)"
         },
@@ -1712,15 +1712,15 @@
           "step": 1,
           "label": "Frequency"
         },
-        "edges": [100, 110, 120, 130, 140, 150],
+        "edges": [60, 70, 80, 90, 100, 110],
         "polygons": [
           {
-            "values": [5, 8, 4, 2, 3]
+            "values": [6, 9, 4, 3, 5]
           }
         ]
       },
       "figure_check": {
-        "by_eye": "5 + 8 = 13"
+        "by_eye": "6 + 9 = 15"
       }
     },
     {

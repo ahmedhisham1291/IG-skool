@@ -553,14 +553,14 @@
     },
     {
       "ref": "bank-t100-1",
-      "stem_md": "The pie chart shows the $324$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
+      "stem_md": "The pie chart shows the $216$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the difference between the two angles: $110 - 90 = 20^\\circ$.\n\nThen $\\frac{20}{360} \\times 324 = 18$ pizzas. You can also work out each number and subtract.",
+      "solution_md": "Find the difference between the two angles: $125 - 70 = 55^\\circ$.\n\nThen $\\frac{55}{360} \\times 216 = 33$ pizzas. You can also work out each number and subtract.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 18,
+        "value": 33,
         "comparatives": ["more"],
         "units": ["pizzas"]
       },
@@ -570,23 +570,23 @@
         "sectors": [
           {
             "name": "Cheese",
-            "value": 110,
+            "value": 125,
             "show": "angle"
           },
           {
             "name": "Meat",
-            "value": 90,
+            "value": 70,
             "show": "angle"
           },
           {
             "name": "Tomato",
-            "value": 160,
+            "value": 165,
             "show": "angle"
           }
         ]
       },
       "figure_check": {
-        "by_eye": "324*(110-90)/360 = 18"
+        "by_eye": "216*(125-70)/360 = 33"
       }
     },
     {

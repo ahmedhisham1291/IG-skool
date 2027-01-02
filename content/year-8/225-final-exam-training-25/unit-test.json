@@ -292,14 +292,14 @@
     },
     {
       "ref": "t111-a1",
-      "stem_md": "$\\dfrac{1}{5^3} = 5^p$\n\nWork out the value of $p$.",
+      "stem_md": "$\\dfrac{1}{6^5} = 6^p$\n\nWork out the value of $p$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A negative index means \"one over\": $5^{-n} = \\frac{1}{5^n}$.\n\nSo $\\frac{1}{5^3} = 5^{-3}$ and $p = -3$.",
+      "solution_md": "A negative index means \"one over\": $6^{-n} = \\frac{1}{6^n}$.\n\nSo $\\frac{1}{6^5} = 6^{-5}$ and $p = -5$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": -3
+        "value": -5
       }
     },
     {
@@ -328,7 +328,7 @@
     },
     {
       "ref": "t232-a1",
-      "stem_md": "Two fair spinners each have the numbers $1$ to $7$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $4$.\n\nWhich word describes the two events?",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $9$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $4$.\n\nWhich word describes the two events?",
       "marks": 1,
       "calculator": false,
       "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
@@ -337,23 +337,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "Impossible"
+          "text_md": "Independent"
         },
         {
           "id": "b",
-          "text_md": "Mutually exclusive"
-        },
-        {
-          "id": "c",
           "text_md": "Dependent"
         },
         {
+          "id": "c",
+          "text_md": "Impossible"
+        },
+        {
           "id": "d",
-          "text_md": "Independent"
+          "text_md": "Mutually exclusive"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "a"
       }
     },
     {
@@ -457,7 +457,7 @@
     },
     {
       "ref": "t375-a1",
-      "stem_md": "The marks of a student are $58, 62, 64, 67, 75, 77$. Which average does not exist for these marks?",
+      "stem_md": "The marks of a student are $41, 46, 53, 59, 68, 72$. Which average does not exist for these marks?",
       "marks": 1,
       "calculator": false,
       "solution_md": "The mode is the value that comes most often, and here every mark comes once. The mean and the median can always be worked out for a list of numbers.",
@@ -466,23 +466,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "The mean"
-        },
-        {
-          "id": "b",
-          "text_md": "The median"
-        },
-        {
-          "id": "c",
           "text_md": "All three exist"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text_md": "The mean"
+        },
+        {
+          "id": "c",
           "text_md": "The mode"
+        },
+        {
+          "id": "d",
+          "text_md": "The median"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       }
     },
     {
@@ -697,14 +697,14 @@
     },
     {
       "ref": "t208-a1",
-      "stem_md": "The end of a prism is a regular hexagon with an area of $50$ cm². The volume of the prism is $250$ cm³.\n\nWork out the length of the prism.",
+      "stem_md": "The end of a prism is a regular hexagon with an area of $32$ cm². The volume of the prism is $288$ cm³.\n\nWork out the length of the prism.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$250 \\div 50 = 5$ cm.",
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$288 \\div 32 = 9$ cm.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 5,
+        "value": 9,
         "units": ["cm"]
       },
       "figure": {
@@ -727,7 +727,7 @@
         "show": {}
       },
       "figure_check": {
-        "by_eye": "250/50 = 5"
+        "by_eye": "288/32 = 9"
       }
     },
     {
@@ -1384,14 +1384,14 @@
     },
     {
       "ref": "t341-a1",
-      "stem_md": "The point $A(1, 2)$ is translated by $\\begin{pmatrix} -3 \\\\ 1 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 0 \\\\ -5 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "stem_md": "The point $A(5, 1)$ is translated by $\\begin{pmatrix} -7 \\\\ 3 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-2, 3)$. Then $C$ is $(-2, -2)$.",
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-2, 4)$. Then $C$ is $(0, -4)$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(-2, -2)"]
+        "accepted": ["(0, -4)"]
       }
     },
     {
@@ -1459,14 +1459,14 @@
     },
     {
       "ref": "t195-a1",
-      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(60, 11)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(51, 8)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $60$, so $B$ is at $60 \\div 3 \\times 4 = 80$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $11 \\times 4 = 44$.",
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $51$, so $B$ is at $51 \\div 3 \\times 4 = 68$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $8 \\times 4 = 32$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(0, 44), (80, 0)", "(0, 44) and (80, 0)", "A(0, 44), B(80, 0)"]
+        "accepted": ["(0, 32), (68, 0)", "(0, 32) and (68, 0)", "A(0, 32), B(68, 0)"]
       }
     },
     {
@@ -1696,14 +1696,14 @@
     },
     {
       "ref": "t270-a1",
-      "stem_md": "The rule of a sequence from term to term is \"multiply by 2\". The sum of the first term and the third term is $35$.\n\nWork out the sum of the first two terms.",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 2\". The sum of the first term and the third term is $65$.\n\nWork out the sum of the first two terms.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Call the first term $a$. The next terms are $2a$ and $4a$.\n\n$a + 4a = 35$, so $5a = 35$ and $a = 7$.\n\nThe first two terms are $7$ and $14$, and their sum is $21$.",
+      "solution_md": "Call the first term $a$. The next terms are $2a$ and $4a$.\n\n$a + 4a = 65$, so $5a = 65$ and $a = 13$.\n\nThe first two terms are $13$ and $26$, and their sum is $39$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 21,
+        "value": 39,
         "form": "number"
       }
     },

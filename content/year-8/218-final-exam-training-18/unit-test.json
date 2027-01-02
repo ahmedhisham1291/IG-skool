@@ -49,7 +49,7 @@
       "stem_md": "Which number is a natural number?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Natural numbers are the counting numbers. $\\sqrt{81} = 9$, so it is one of them, although it is written as a root. $-9$ is an integer but not a natural number.",
+      "solution_md": "Natural numbers are the counting numbers and zero. $\\sqrt{81} = 9$, so it is one of them, although it is written as a root. $-9$ is an integer but not a natural number.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
@@ -459,14 +459,14 @@
     },
     {
       "ref": "t210-a1",
-      "stem_md": "The end of a prism is a regular pentagon. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
+      "stem_md": "The end of a prism is a regular heptagon. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Each line of symmetry of the end gives one plane along the prism: $5$.\n\nOne more plane cuts the prism in half across its length.\n\n$5 + 1 = 6$. The last one is easy to miss.",
+      "solution_md": "Each line of symmetry of the end gives one plane along the prism: $7$.\n\nOne more plane cuts the prism in half across its length.\n\n$7 + 1 = 8$. The last one is easy to miss.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 6,
+        "value": 8,
         "units": ["planes"]
       },
       "figure": {
@@ -474,17 +474,19 @@
         "solid": {
           "form": "prism",
           "section": [
-            [-1.763, -2.427],
-            [1.763, -2.427],
-            [2.853, 0.927],
+            [-1.302, -2.703],
+            [1.302, -2.703],
+            [2.925, -0.668],
+            [2.345, 1.87],
             [0, 3],
-            [-2.853, 0.927]
+            [-2.345, 1.87],
+            [-2.925, -0.668]
           ],
           "length": 8
         }
       },
       "figure_check": {
-        "by_eye": "5 planes along the prism and one across it"
+        "by_eye": "7 planes along the prism and one across it"
       }
     },
     {
@@ -555,32 +557,32 @@
     },
     {
       "ref": "t062-a1",
-      "stem_md": "Which calculation increases $88$ by $13\\%$?",
+      "stem_md": "Which calculation increases $54$ by $17\\%$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The new amount is $100\\% + 13\\% = 113\\%$ of the old one.\n\nAs a decimal this is $1.13$, so multiply by it. Multiplying by $0.13$ gives only the increase.",
+      "solution_md": "The new amount is $100\\% + 17\\% = 117\\%$ of the old one.\n\nAs a decimal this is $1.17$, so multiply by it. Multiplying by $0.17$ gives only the increase.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$88 \\times 1.13$"
+          "text_md": "$54 \\times 1.017$"
         },
         {
           "id": "b",
-          "text_md": "$88 \\times 0.13$"
+          "text_md": "$54 + 0.17$"
         },
         {
           "id": "c",
-          "text_md": "$88 + 0.13$"
+          "text_md": "$54 \\times 0.17$"
         },
         {
           "id": "d",
-          "text_md": "$88 \\times 1.013$"
+          "text_md": "$54 \\times 1.17$"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       }
     },
     {
@@ -645,14 +647,14 @@
     },
     {
       "ref": "t148-a1",
-      "stem_md": "A measurement is $3.62$ kg, correct to $2$ decimal places.\n\nWork out its upper bound.",
+      "stem_md": "A measurement is $5.74$ kg, correct to $2$ decimal places.\n\nWork out its upper bound.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The last decimal place is worth $0.01$, and half of it is $0.005$.\n\nAdd the half: $3.62 + 0.005 = 3.625$ kg.",
+      "solution_md": "The last decimal place is worth $0.01$, and half of it is $0.005$.\n\nAdd the half: $5.74 + 0.005 = 5.745$ kg.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 3.625,
+        "value": 5.745,
         "units": ["kg"]
       }
     },
@@ -759,10 +761,10 @@
     },
     {
       "ref": "t151-a1",
-      "stem_md": "Solve $\\dfrac{36}{t} = 4$.",
+      "stem_md": "Solve $\\dfrac{63}{t} = 7$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Multiply both sides by $t$: $36 = 4t$.\n\nThen divide by $4$: $t = 9$. Do not multiply $36$ by $4$.",
+      "solution_md": "Multiply both sides by $t$: $63 = 7t$.\n\nThen divide by $7$: $t = 9$. Do not multiply $63$ by $7$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
@@ -772,14 +774,14 @@
     },
     {
       "ref": "t151-b1",
-      "stem_md": "Solve $\\dfrac{135}{t} = 5$.",
+      "stem_md": "Solve $\\dfrac{144}{t} = 6$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Multiply both sides by $t$: $135 = 5t$.\n\nThen divide by $5$: $t = 27$. Do not multiply $135$ by $5$.",
+      "solution_md": "Multiply both sides by $t$: $144 = 6t$.\n\nThen divide by $6$: $t = 24$. Do not multiply $144$ by $6$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 27,
+        "value": 24,
         "form": "number"
       }
     },
@@ -876,14 +878,14 @@
     },
     {
       "ref": "t054-a1",
-      "stem_md": "The circumference of a circle is $136.4$ cm.\n\nWork out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "The circumference of a circle is $74.6$ cm.\n\nWork out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "marks": 2,
       "calculator": true,
-      "solution_md": "Use $C = 2\\pi r$ and divide by $2\\pi$.\n\n$r = 136.4 \\div (2 \\times \\pi) = 21.709\\ldots$, which is $21.7$ cm. Dividing by $\\pi$ only gives the diameter.",
+      "solution_md": "Use $C = 2\\pi r$ and divide by $2\\pi$.\n\n$r = 74.6 \\div (2 \\times \\pi) = 11.873\\ldots$, which is $11.9$ cm. Dividing by $\\pi$ only gives the diameter.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 21.708734237734525,
+        "value": 11.872958754655391,
         "decimal_places": 1,
         "units": ["cm"]
       },
@@ -1020,14 +1022,14 @@
     },
     {
       "ref": "t227-a1",
-      "stem_md": "It takes Hana $20$ seconds to walk the length of a garden at $4$ km/h.\n\nHow many seconds does it take her at $5$ km/h?",
+      "stem_md": "It takes Hana $30$ seconds to walk the length of a garden at $5$ km/h.\n\nHow many seconds does it take her at $6$ km/h?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The distance stays the same, so speed $\\times$ time stays the same.\n\n$20 \\times 4 = 80$, and $80 \\div 5 = 16$ seconds. A higher speed takes less time.",
+      "solution_md": "The distance stays the same, so speed $\\times$ time stays the same.\n\n$30 \\times 5 = 150$, and $150 \\div 6 = 25$ seconds. A higher speed takes less time.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 16,
+        "value": 25,
         "units": ["seconds", "s"],
         "unit_asked": true
       }
@@ -1062,14 +1064,14 @@
     },
     {
       "ref": "t362-a1",
-      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.3$. The probability that both sweets are red is $0.12$.\n\nWork out the probability that the second sweet is red.",
+      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.8$. The probability that both sweets are red is $0.56$.\n\nWork out the probability that the second sweet is red.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.3 \\times p = 0.12$.\n\n$p = 0.12 \\div 0.3 = 0.4$. Subtracting $0.3$ and $0.12$ does not undo a multiplication.",
+      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.8 \\times p = 0.56$.\n\n$p = 0.56 \\div 0.8 = 0.7$. Subtracting $0.8$ and $0.56$ does not undo a multiplication.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.4,
+        "value": 0.7,
         "allow_fraction": true
       }
     },
@@ -1248,26 +1250,26 @@
     },
     {
       "ref": "t162-a1",
-      "stem_md": "$3m + 5n = 86$\n\nWork out the value of $n$ when $m = 12$.",
+      "stem_md": "$4m + 5n = 76$\n\nWork out the value of $n$ when $m = 9$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Put $m = 12$ into the equation: $36 + 5n = 86$.\n\nSubtract $36$, then divide by $5$: $n = 10$.",
+      "solution_md": "Put $m = 9$ into the equation: $36 + 5n = 76$.\n\nSubtract $36$, then divide by $5$: $n = 8$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 10
+        "value": 8
       }
     },
     {
       "ref": "t162-b1",
-      "stem_md": "$9m + 11n = 129$\n\nWork out the value of $n$ when $m = 7$.",
+      "stem_md": "$8m + 3n = 67$\n\nWork out the value of $n$ when $m = 5$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Put $m = 7$ into the equation: $63 + 11n = 129$.\n\nSubtract $63$, then divide by $11$: $n = 6$.",
+      "solution_md": "Put $m = 5$ into the equation: $40 + 3n = 67$.\n\nSubtract $40$, then divide by $3$: $n = 9$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 6
+        "value": 9
       }
     },
     {
@@ -1284,14 +1286,14 @@
     },
     {
       "ref": "t128-a1",
-      "stem_md": "Expand and simplify $(x + 3)^2$.",
+      "stem_md": "Expand and simplify $(x + 5)^2$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write the square as two brackets: $(x + 3)(x + 3)$.\n\n$x^2 + 3x + 3x + 9 = x^2 + 6x + 9$. The middle term is easy to forget: it is not just $x^2 + 9$.",
+      "solution_md": "Write the square as two brackets: $(x + 5)(x + 5)$.\n\n$x^2 + 5x + 5x + 25 = x^2 + 10x + 25$. The middle term is easy to forget: it is not just $x^2 + 25$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+6x+9"],
+        "accepted": ["x^2+10x+25"],
         "form": "expanded"
       }
     },
@@ -1599,14 +1601,14 @@
     },
     {
       "ref": "t219-a1",
-      "stem_md": "Work out $\\frac{4}{7} \\div 2\\frac{2}{3}$. Give your answer as a fraction in its simplest form.",
+      "stem_md": "Work out $\\frac{3}{8} \\div 1\\frac{4}{5}$. Give your answer as a fraction in its simplest form.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Write the mixed number as an improper fraction: $2\\frac{2}{3} = \\frac{8}{3}$.\n\nMultiply by it turned upside down, and cancel first: $\\frac{4}{7} \\times \\frac{3}{8} = \\frac{3}{14}$.",
+      "solution_md": "Write the mixed number as an improper fraction: $1\\frac{4}{5} = \\frac{9}{5}$.\n\nMultiply by it turned upside down, and cancel first: $\\frac{3}{8} \\times \\frac{5}{9} = \\frac{5}{24}$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.21428571428571427,
+        "value": 0.20833333333333334,
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["simplest_fraction"],

@@ -7,32 +7,32 @@
   "questions": [
     {
       "ref": "t044-a1",
-      "stem_md": "A factory has $400$ workers. Rana asks $5$ of them how happy they are at work. All $5$ are unhappy. She says: \"All the workers are unhappy.\"\n\nWhy may she be wrong?",
+      "stem_md": "A factory has $560$ workers. Rana asks $7$ of them how happy they are at work. All $7$ are unhappy. She says: \"All the workers are unhappy.\"\n\nWhy may she be wrong?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Compare the size of the sample with the size of the group. Only $5$ of $400$ workers were asked.\n\nA very small sample may not show what the whole group thinks.",
+      "solution_md": "Compare the size of the sample with the size of the group. Only $7$ of $560$ workers were asked.\n\nA very small sample may not show what the whole group thinks.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "Happiness can never be asked about"
-        },
-        {
-          "id": "b",
           "text_md": "Her sample is much too small"
         },
         {
+          "id": "b",
+          "text_md": "She should have asked only happy workers"
+        },
+        {
           "id": "c",
-          "text_md": "She should have asked the same workers twice"
+          "text_md": "Happiness can never be asked about"
         },
         {
           "id": "d",
-          "text_md": "She should have asked only happy workers"
+          "text_md": "She should have asked the same workers twice"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "a"
       }
     },
     {
@@ -721,14 +721,14 @@
     },
     {
       "ref": "t089-a1",
-      "stem_md": "The probability that a train is on time is $0.85$. Omar looks at $80$ trains.\n\nHow many of them does he expect to be on time?",
+      "stem_md": "The probability that a train is on time is $0.65$. Omar looks at $140$ trains.\n\nHow many of them does he expect to be on time?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Expected number $=$ probability $\\times$ number of trials.\n\n$0.85 \\times 80 = 68$ trains. The real number may be a little different.",
+      "solution_md": "Expected number $=$ probability $\\times$ number of trials.\n\n$0.65 \\times 140 = 91$ trains. The real number may be a little different.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 68,
+        "value": 91,
         "units": ["trains"]
       }
     },
@@ -835,14 +835,14 @@
     },
     {
       "ref": "t221-a1",
-      "stem_md": "In a sports club the ratio of adults to children is $11 : 6$. There are $750$ more adults than children.\n\nHow many children are in the club?",
+      "stem_md": "In a sports club the ratio of adults to children is $12 : 7$. There are $650$ more adults than children.\n\nHow many children are in the club?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The difference is $11 - 6 = 5$ parts, and it is $750$ people.\n\nOne part is $750 \\div 5 = 150$, so there are $6 \\times 150 = 900$ children. $750$ is the difference, not the total.",
+      "solution_md": "The difference is $12 - 7 = 5$ parts, and it is $650$ people.\n\nOne part is $650 \\div 5 = 130$, so there are $7 \\times 130 = 910$ children. $650$ is the difference, not the total.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 900,
+        "value": 910,
         "units": ["children"]
       }
     },
@@ -910,39 +910,39 @@
     },
     {
       "ref": "t203-a1",
-      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(5, 4)$. One corner of the shape is the point $(7, 5)$.\n\nWork out the coordinates of the image of this corner.",
+      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(2, 5)$. One corner of the shape is the point $(4, 8)$.\n\nWork out the coordinates of the image of this corner.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the step from the centre to the corner: $2$ across and $1$ up.\n\nMultiply it by $3$: $6$ across and $3$ up.\n\nStart again from the centre: $(11, 7)$. Count from the centre, not from the corner.",
+      "solution_md": "Find the step from the centre to the corner: $2$ across and $3$ up.\n\nMultiply it by $3$: $6$ across and $9$ up.\n\nStart again from the centre: $(8, 14)$. Count from the centre, not from the corner.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(11, 7)"]
+        "accepted": ["(8, 14)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
           "min": -1,
-          "max": 12,
+          "max": 9,
           "step": 1
         },
         "y": {
           "min": -1,
-          "max": 8,
+          "max": 15,
           "step": 1
         },
         "points": [
           {
-            "at": [5, 4],
+            "at": [2, 5],
             "name": "centre"
           },
           {
-            "at": [7, 5]
+            "at": [4, 8]
           }
         ]
       },
       "figure_check": {
-        "by_eye": "the image is (11, 7)"
+        "by_eye": "the image is (8, 14)"
       }
     },
     {
@@ -1063,11 +1063,11 @@
       "stem_md": "Work out the volume of the cylinder. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "marks": 2,
       "calculator": true,
-      "solution_md": "Volume $= \\pi r^2 \\times$ height.\n\n$\\pi \\times 4.1^2 \\times 6.5 = 343.266\\ldots$, which is $343.3$ cm³. Only the radius is squared.",
+      "solution_md": "Volume $= \\pi r^2 \\times$ height.\n\n$\\pi \\times 3.7^2 \\times 8.5 = 365.571\\ldots$, which is $365.6$ cm³. Only the radius is squared.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 343.26612129448864,
+        "value": 365.57142913497626,
         "decimal_places": 1,
         "units": ["cm^3"]
       },
@@ -1076,8 +1076,8 @@
         "unit": "cm",
         "solid": {
           "form": "cylinder",
-          "radius": 4.1,
-          "height": 6.5
+          "radius": 3.7,
+          "height": 8.5
         },
         "show": {
           "radius": true,
@@ -1093,11 +1093,11 @@
       "stem_md": "Work out the volume of the cylinder. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "marks": 2,
       "calculator": true,
-      "solution_md": "Volume $= \\pi r^2 \\times$ height.\n\n$\\pi \\times 4.5^2 \\times 20 = 1272.345\\ldots$, which is $1272.3$ cm³. Only the radius is squared.",
+      "solution_md": "Volume $= \\pi r^2 \\times$ height.\n\n$\\pi \\times 5.2^2 \\times 14 = 1189.281\\ldots$, which is $1189.3$ cm³. Only the radius is squared.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 1272.345024703866,
+        "value": 1189.2813149429521,
         "decimal_places": 1,
         "units": ["cm^3"]
       },
@@ -1106,8 +1106,8 @@
         "unit": "cm",
         "solid": {
           "form": "cylinder",
-          "radius": 4.5,
-          "height": 20
+          "radius": 5.2,
+          "height": 14
         },
         "show": {
           "radius": true,
@@ -1150,14 +1150,14 @@
     },
     {
       "ref": "t125-a1",
-      "stem_md": "Simplify $18y^{15} \\div 3y^8$.",
+      "stem_md": "Simplify $18y^{13} \\div 3y^5$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$18 \\div 3 = 6$ and $15 - 8 = 7$, so the answer is $6y^{7}$.",
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$18 \\div 3 = 6$ and $13 - 5 = 8$, so the answer is $6y^{8}$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["6y^7"],
+        "accepted": ["6y^8"],
         "form": "simplest"
       }
     },
@@ -1228,11 +1228,11 @@
       "stem_md": "The table shows information about $50$ chicks.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "Use the middle of each class: $35, 45, 55, 65$.\n\nMultiply each by its frequency and add: $2200$.\n\nDivide by the total frequency: $2200 \\div 50 = 44.000\\ldots$, which is $44.0$ g. Divide by $50$, not by the number of classes.",
+      "solution_md": "Use the middle of each class: $35, 45, 55, 65$.\n\nMultiply each by its frequency and add: $2280$.\n\nDivide by the total frequency: $2280 \\div 50 = 45.600\\ldots$, which is $45.6$ g. Divide by $50$, not by the number of classes.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 44,
+        "value": 45.6,
         "decimal_places": 1,
         "units": ["g"]
       },
@@ -1240,10 +1240,10 @@
         "kind": "table",
         "rows": [
           ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "24"],
-          ["40 ≤ m < 50", "12"],
-          ["50 ≤ m < 60", "9"],
-          ["60 ≤ m < 70", "5"]
+          ["30 ≤ m < 40", "19"],
+          ["40 ≤ m < 50", "15"],
+          ["50 ≤ m < 60", "10"],
+          ["60 ≤ m < 70", "6"]
         ]
       },
       "figure_check": {
@@ -1412,14 +1412,14 @@
     },
     {
       "ref": "t218-a1",
-      "stem_md": "Work out $1\\frac{3}{5} \\times 4\\frac{1}{8}$. Give your answer as a mixed number in its simplest form.",
+      "stem_md": "Work out $2\\frac{1}{4} \\times 1\\frac{3}{5}$. Give your answer as a mixed number in its simplest form.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Write both numbers as improper fractions: $\\frac{8}{5} \\times \\frac{33}{8}$.\n\nCancel common factors, then multiply the tops and the bottoms. The answer is $6\\frac{3}{5}$.\n\nMultiplying the whole numbers and the fractions apart misses two of the products.",
+      "solution_md": "Write both numbers as improper fractions: $\\frac{9}{4} \\times \\frac{8}{5}$.\n\nCancel common factors, then multiply the tops and the bottoms. The answer is $3\\frac{3}{5}$.\n\nMultiplying the whole numbers and the fractions apart misses two of the products.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 6.6,
+        "value": 3.6,
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["mixed_number"]

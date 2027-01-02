@@ -2422,6 +2422,24 @@
       }
     },
     {
+      "ref": "own-108-8-1-0b-k1-4",
+      "stem_md": "Write $0.\\dot{3}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 3.\\dot{3}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 3$. Divide by $9$.\n\nThe answer is **$\\frac{1}{3}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.3333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
       "ref": "own-108-8-1-0b-k1-5",
       "stem_md": "Write $0.\\dot{6}$ as a fraction.",
       "marks": 1,
@@ -3006,14 +3024,14 @@
     },
     {
       "ref": "own-108-8-5-0b-k5-4",
-      "stem_md": "Work out $0.8 \\times 3\\frac{3}{4}$.",
+      "stem_md": "Work out $0.6 \\times 3\\frac{1}{3}$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write both as fractions, so that factors can cancel.\n\n$0.8 = \\frac{4}{5}$ and $3\\frac{3}{4} = \\frac{15}{4}$.\n\nCancel, and then multiply.\n\nThe answer is **$3$**.",
+      "solution_md": "Write both as fractions, so that factors can cancel.\n\n$0.6 = \\frac{3}{5}$ and $3\\frac{1}{3} = \\frac{10}{3}$.\n\nCancel, and then multiply.\n\nThe answer is **$2$**.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 3,
+        "value": 2,
         "allow_fraction": true
       }
     },
@@ -3420,14 +3438,14 @@
     },
     {
       "ref": "bank-t218-1",
-      "stem_md": "Work out $1\\frac{3}{5} \\times 4\\frac{1}{8}$. Give your answer as a mixed number in its simplest form.",
+      "stem_md": "Work out $2\\frac{1}{4} \\times 1\\frac{3}{5}$. Give your answer as a mixed number in its simplest form.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Write both numbers as improper fractions: $\\frac{8}{5} \\times \\frac{33}{8}$.\n\nCancel common factors, then multiply the tops and the bottoms. The answer is $6\\frac{3}{5}$.\n\nMultiplying the whole numbers and the fractions apart misses two of the products.",
+      "solution_md": "Write both numbers as improper fractions: $\\frac{9}{4} \\times \\frac{8}{5}$.\n\nCancel common factors, then multiply the tops and the bottoms. The answer is $3\\frac{3}{5}$.\n\nMultiplying the whole numbers and the fractions apart misses two of the products.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 6.6,
+        "value": 3.6,
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["mixed_number"]
@@ -3516,14 +3534,14 @@
     },
     {
       "ref": "bank-t219-1",
-      "stem_md": "Work out $\\frac{4}{7} \\div 2\\frac{2}{3}$. Give your answer as a fraction in its simplest form.",
+      "stem_md": "Work out $\\frac{3}{8} \\div 1\\frac{4}{5}$. Give your answer as a fraction in its simplest form.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Write the mixed number as an improper fraction: $2\\frac{2}{3} = \\frac{8}{3}$.\n\nMultiply by it turned upside down, and cancel first: $\\frac{4}{7} \\times \\frac{3}{8} = \\frac{3}{14}$.",
+      "solution_md": "Write the mixed number as an improper fraction: $1\\frac{4}{5} = \\frac{9}{5}$.\n\nMultiply by it turned upside down, and cancel first: $\\frac{3}{8} \\times \\frac{5}{9} = \\frac{5}{24}$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.21428571428571427,
+        "value": 0.20833333333333334,
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["simplest_fraction"],
@@ -3621,17 +3639,20 @@
     },
     {
       "ref": "bank-t217-1",
-      "stem_md": "Work out $\\left(1 + \\frac{1}{5}\\right) \\div \\left(2 - \\frac{1}{2}\\right)$. Give your answer as a fraction in its simplest form.",
+      "stem_md": "Work out $\\left(1 + \\frac{1}{7}\\right) \\div \\left(2 - \\frac{1}{3}\\right)$. Give your answer as a fraction in its simplest form.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{5} = \\frac{6}{5}$ and $2 - \\frac{1}{2} = \\frac{3}{2}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{6}{5} \\times \\frac{2}{3} = \\frac{4}{5}$.",
+      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{7} = \\frac{8}{7}$ and $2 - \\frac{1}{3} = \\frac{5}{3}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{8}{7} \\times \\frac{3}{5} = \\frac{24}{35}$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.8,
+        "value": 0.6857142857142857,
         "allow_fraction": true,
         "form": "fraction",
-        "written_as": ["simplest_fraction"]
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
       }
     },
     {
@@ -3723,14 +3744,14 @@
     },
     {
       "ref": "bank-t216-1",
-      "stem_md": "Work out $\\frac{8}{9} + 1\\frac{1}{3} \\div \\frac{4}{5}$. Give your answer as a mixed number in its simplest form.",
+      "stem_md": "Work out $\\frac{5}{9} + 1\\frac{1}{6} \\div \\frac{3}{4}$. Give your answer as a mixed number in its simplest form.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "Divide before you add.\n\n$1\\frac{1}{3} = \\frac{4}{3}$, and $\\frac{4}{3} \\div \\frac{4}{5} = \\frac{4}{3} \\times \\frac{5}{4} = \\frac{5}{3}$.\n\n$\\frac{8}{9} + \\frac{5}{3} = 2\\frac{5}{9}$. Working from left to right gives a different, wrong answer.",
+      "solution_md": "Divide before you add.\n\n$1\\frac{1}{6} = \\frac{7}{6}$, and $\\frac{7}{6} \\div \\frac{3}{4} = \\frac{7}{6} \\times \\frac{4}{3} = \\frac{14}{9}$.\n\n$\\frac{5}{9} + \\frac{14}{9} = 2\\frac{1}{9}$. Working from left to right gives a different, wrong answer.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 2.5555555555555554,
+        "value": 2.111111111111111,
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["mixed_number"],
@@ -4070,18 +4091,6 @@
     },
     {
       "lesson": "8-5-0a-decimals-as-fractions",
-      "ref": "fd-e01-quarter",
-      "marks": 1,
-      "slot": 7
-    },
-    {
-      "lesson": "8-5-0a-decimals-as-fractions",
-      "ref": "fd-e02-two-and-a-half",
-      "marks": 1,
-      "slot": 7
-    },
-    {
-      "lesson": "8-5-0a-decimals-as-fractions",
       "ref": "fd-e05-quarters-split",
       "marks": 1,
       "slot": 7
@@ -4096,13 +4105,13 @@
       "lesson": "8-5-0a-decimals-as-fractions",
       "ref": "fd-e08-fifth",
       "marks": 1,
-      "slot": 8
+      "slot": 7
     },
     {
       "lesson": "8-5-0a-decimals-as-fractions",
       "ref": "fd-e13-box-volume",
       "marks": 1,
-      "slot": 8
+      "slot": 7
     },
     {
       "lesson": "8-1-0a-terminating-or-recurring",
@@ -4113,6 +4122,18 @@
     {
       "lesson": "8-1-0a-terminating-or-recurring",
       "ref": "e04-which-recurs",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "8-1-0a-terminating-or-recurring",
+      "ref": "e12-claim-21-28",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "8-2-0a-fractions-and-the-order-of-operations",
+      "ref": "fd-e06-first-step",
       "marks": 1,
       "slot": 8
     },
@@ -4141,20 +4162,20 @@
       "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
     },
     {
-      "lesson": "8-1-0a-terminating-or-recurring",
-      "ref": "e12-claim-21-28",
-      "marks": 1,
-      "slot": 9
-    },
-    {
-      "lesson": "8-2-0a-fractions-and-the-order-of-operations",
-      "ref": "fd-e06-first-step",
-      "marks": 1,
-      "slot": 9
-    },
-    {
       "lesson": "8-1-0b-recurring-decimals-to-fractions",
       "ref": "e06-seven-recurring-fraction",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "lesson": "8-5-0a-decimals-as-fractions",
+      "ref": "fd-e01-quarter",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "lesson": "8-5-0a-decimals-as-fractions",
+      "ref": "fd-e02-two-and-a-half",
       "marks": 1,
       "slot": 9
     },
@@ -4484,6 +4505,12 @@
     },
     {
       "ref": "own-108-8-1-0b-k1-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-4",
       "slot": 13,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"

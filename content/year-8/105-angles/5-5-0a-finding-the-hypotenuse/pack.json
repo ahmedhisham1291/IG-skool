@@ -27,14 +27,14 @@
   "questions": [
     {
       "ref": "bank-t184-1",
-      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $16$ cm and $30$ cm, and the ramp is $51$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $10$ cm and $24$ cm, and the ramp is $45$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$16^2 + 30^2 = 1156$ and $\\sqrt{1156} = 34$ cm.\n\nThe face is a rectangle: $34 \\times 51 = 1734$ cm².",
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$10^2 + 24^2 = 676$ and $\\sqrt{676} = 26$ cm.\n\nThe face is a rectangle: $26 \\times 45 = 1170$ cm².",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 1734,
+        "value": 1170,
         "units": ["cm^2"]
       },
       "figure": {
@@ -43,10 +43,10 @@
         "scale": "sketch",
         "solid": {
           "form": "triangular_prism",
-          "base": 30,
-          "height": 16,
+          "base": 24,
+          "height": 10,
           "apex": 0,
-          "length": 51
+          "length": 45
         },
         "show": {
           "base": true,
@@ -55,7 +55,7 @@
         }
       },
       "figure_check": {
-        "by_eye": "sqrt(16^2+30^2)*51 = 1734"
+        "by_eye": "sqrt(10^2+24^2)*45 = 1170"
       }
     },
     {

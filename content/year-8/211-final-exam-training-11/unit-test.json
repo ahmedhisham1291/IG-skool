@@ -7,62 +7,62 @@
   "questions": [
     {
       "ref": "t078-a1",
-      "stem_md": "Which line is parallel to $y = 3x - 7$?",
+      "stem_md": "Which line is parallel to $y = 6x - 5$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 3x - 7$ is $3$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 6x - 5$ is $6$. Look for the same number and the same sign in front of $x$, wherever it stands.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$y = 7 - 3x$"
+          "text_md": "$y = 5x - 6$"
         },
         {
           "id": "b",
-          "text_md": "$y = 7 + 3x$"
+          "text_md": "$y = 6 + 5x$"
         },
         {
           "id": "c",
-          "text_md": "$y = 3 + 7x$"
+          "text_md": "$y = 5 + 6x$"
         },
         {
           "id": "d",
-          "text_md": "$y = 7x - 3$"
+          "text_md": "$y = 5 - 6x$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "c"
       }
     },
     {
       "ref": "t078-b1",
-      "stem_md": "Which line is parallel to $y = 7x - 3$?",
+      "stem_md": "Which line is parallel to $y = 8x - 3$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 7x - 3$ is $7$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 8x - 3$ is $8$. Look for the same number and the same sign in front of $x$, wherever it stands.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$y = 7 + 3x$"
+          "text_md": "$y = 8 + 3x$"
         },
         {
           "id": "b",
-          "text_md": "$y = 3 - 7x$"
+          "text_md": "$y = 3x - 8$"
         },
         {
           "id": "c",
-          "text_md": "$y = 3x - 7$"
+          "text_md": "$y = 3 + 8x$"
         },
         {
           "id": "d",
-          "text_md": "$y = 3 + 7x$"
+          "text_md": "$y = 3 - 8x$"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       }
     },
     {
@@ -97,14 +97,14 @@
     },
     {
       "ref": "t261-a1",
-      "stem_md": "$25 < y < 35$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
+      "stem_md": "$46 < y < 53$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$y$ is greater than $25$, so $25$ itself is not allowed.\n\nThe next integer is $26$.",
+      "solution_md": "$y$ is greater than $46$, so $46$ itself is not allowed.\n\nThe next integer is $47$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 26,
+        "value": 47,
         "form": "number"
       }
     },
@@ -139,11 +139,11 @@
       "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $7$. A time of exactly $80$ is not longer than $80$.",
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $6$. A time of exactly $80$ is not longer than $80$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 7,
+        "value": 6,
         "units": ["adults"]
       },
       "figure": {
@@ -151,19 +151,19 @@
         "title": "Race times",
         "stems": [6, 7, 8, 9],
         "right": [
-          [2, 4, 6],
-          [0, 2, 2, 7, 9],
-          [1, 1, 1, 7],
-          [3, 4, 8]
+          [3, 5, 8],
+          [1, 4, 6, 6],
+          [0, 2, 5, 7, 9],
+          [2, 6]
         ],
         "key": {
           "stem": 6,
-          "leaf": 2,
-          "means": "62 seconds"
+          "leaf": 3,
+          "means": "63 seconds"
         }
       },
       "figure_check": {
-        "by_eye": "leaves above 80: 7"
+        "by_eye": "leaves above 80: 6"
       },
       "figure_reads_answer": true
     },
@@ -367,7 +367,7 @@
       "stem_md": "Which number is an integer but not a natural number?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Integers are whole numbers: negative, zero or positive. Natural numbers are the counting numbers $1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.",
+      "solution_md": "Integers are whole numbers: negative, zero or positive. Natural numbers are $0, 1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
@@ -454,24 +454,24 @@
     },
     {
       "ref": "t360-a1",
-      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.22$, spinner B: $0.16$, spinner C: $0.3$, spinner D: $0.27$.\n\nWhich spinner is most likely to be unfair?",
+      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.28$, spinner B: $0.23$, spinner C: $0.19$, spinner D: $0.33$.\n\nWhich spinner is most likely to be unfair?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner B is furthest from this: $0.16$ is $0.09$ away. A small difference is normal in an experiment.",
+      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner D is furthest from this: $0.33$ is $0.08$ away. A small difference is normal in an experiment.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "Spinner D"
+          "text_md": "Spinner A"
         },
         {
           "id": "b",
-          "text_md": "Spinner C"
+          "text_md": "Spinner D"
         },
         {
           "id": "c",
-          "text_md": "Spinner A"
+          "text_md": "Spinner C"
         },
         {
           "id": "d",
@@ -479,7 +479,7 @@
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "b"
       }
     },
     {
@@ -800,46 +800,46 @@
     },
     {
       "ref": "t378-a1",
-      "stem_md": "The table shows the times of some runners. The slowest time was $24.1$ seconds.\n\nWhich of these could be the range of the times?",
+      "stem_md": "The table shows the times of some runners. The slowest time was $64.9$ seconds.\n\nWhich of these could be the range of the times?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The fastest time is in the first class: more than $20$ and at most $21$ seconds.\n\nSo the range is at least $24.1 - 21 = 3.1$ and less than $24.1 - 20 = 4.1$. Only $3.6$ is between them.",
+      "solution_md": "The fastest time is in the first class: more than $60$ and at most $61$ seconds.\n\nSo the range is at least $64.9 - 61 = 3.9$ and less than $64.9 - 60 = 4.9$. Only $4.4$ is between them.",
       "tags": ["level-2"],
       "type": "mcq",
       "figure": {
         "kind": "table",
         "rows": [
           ["Time, t (seconds)", "Frequency"],
-          ["20 < t ≤ 21", "5"],
-          ["21 < t ≤ 22", "12"],
-          ["22 < t ≤ 23", "17"],
-          ["23 < t ≤ 24", "22"],
-          ["24 < t ≤ 25", "3"]
+          ["60 < t ≤ 61", "4"],
+          ["61 < t ≤ 62", "9"],
+          ["62 < t ≤ 63", "15"],
+          ["63 < t ≤ 64", "11"],
+          ["64 < t ≤ 65", "6"]
         ]
       },
       "figure_check": {
-        "by_eye": "fastest between 20 and 21, range between 3.1 and 4.1"
+        "by_eye": "fastest between 60 and 61, range between 3.9 and 4.9"
       },
       "options": [
         {
           "id": "a",
-          "text_md": "$2.8$ seconds"
-        },
-        {
-          "id": "b",
-          "text_md": "$4.3$ seconds"
-        },
-        {
-          "id": "c",
           "text_md": "$3.6$ seconds"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text_md": "$5.9$ seconds"
+        },
+        {
+          "id": "c",
           "text_md": "$5.1$ seconds"
+        },
+        {
+          "id": "d",
+          "text_md": "$4.4$ seconds"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "d"
       }
     },
     {
@@ -854,11 +854,11 @@
         "kind": "table",
         "rows": [
           ["Time, t (seconds)", "Frequency"],
-          ["30 < t ≤ 31", "5"],
-          ["31 < t ≤ 32", "12"],
-          ["32 < t ≤ 33", "17"],
-          ["33 < t ≤ 34", "22"],
-          ["34 < t ≤ 35", "3"]
+          ["30 < t ≤ 31", "4"],
+          ["31 < t ≤ 32", "9"],
+          ["32 < t ≤ 33", "15"],
+          ["33 < t ≤ 34", "11"],
+          ["34 < t ≤ 35", "6"]
         ]
       },
       "figure_check": {
@@ -898,11 +898,11 @@
         "kind": "table",
         "rows": [
           ["Time, t (seconds)", "Frequency"],
-          ["25 < t ≤ 26", "5"],
-          ["26 < t ≤ 27", "12"],
-          ["27 < t ≤ 28", "17"],
-          ["28 < t ≤ 29", "22"],
-          ["29 < t ≤ 30", "3"]
+          ["25 < t ≤ 26", "4"],
+          ["26 < t ≤ 27", "9"],
+          ["27 < t ≤ 28", "15"],
+          ["28 < t ≤ 29", "11"],
+          ["29 < t ≤ 30", "6"]
         ]
       },
       "figure_check": {
@@ -1196,10 +1196,10 @@
     },
     {
       "ref": "t116-a1",
-      "stem_md": "$a$ and $b$ are positive integers and $a^b = 16$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 1296$.\n\nHow many different pairs of values are there for $a$ and $b$?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Try each base in turn and look for a power that gives $16$. Do not forget the index $1$.\n\n$2^4$, $4^2$, $16^1$: that is $3$ pairs.",
+      "solution_md": "Try each base in turn and look for a power that gives $1296$. Do not forget the index $1$.\n\n$6^4$, $36^2$, $1296^1$: that is $3$ pairs.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1274,14 +1274,14 @@
     },
     {
       "ref": "t140-a1",
-      "stem_md": "$102\\,292 \\div 428 = 239$\n\nUse this to work out $4.28 \\times 23.9$.",
+      "stem_md": "$86\\,268 \\div 273 = 316$\n\nUse this to work out $2.73 \\times 31.6$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Turn the fact round: $428 \\times 239 = 102\\,292$.\n\n$4.28$ is $100$ times smaller and $23.9$ is $10$ times smaller, so divide by $1000$: $102.292$.",
+      "solution_md": "Turn the fact round: $273 \\times 316 = 86\\,268$.\n\n$2.73$ is $100$ times smaller and $31.6$ is $10$ times smaller, so divide by $1000$: $86.268$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 102.292,
+        "value": 86.268,
         "form": "number"
       }
     },
@@ -1349,14 +1349,14 @@
     },
     {
       "ref": "t153-a1",
-      "stem_md": "Solve the simultaneous equations.\n\n$x - 3y = 21$\n\n$2x + y = 7$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
+      "stem_md": "Solve the simultaneous equations.\n\n$x - 4y = 18$\n\n$3x + y = 2$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $1$ and the second by $3$: the $y$ terms become equal in size.\n\nThis gives $x = 6$. Put it in the first equation to find $y = -5$. Check both values in the second equation.",
+      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $1$ and the second by $4$: the $y$ terms become equal in size.\n\nThis gives $x = 2$. Put it in the first equation to find $y = -4$. Check both values in the second equation.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x = 6, y = -5", "y = -5, x = 6", "x = 6 and y = -5", "x = 6 y = -5"]
+        "accepted": ["x = 2, y = -4", "y = -4, x = 2", "x = 2 and y = -4", "x = 2 y = -4"]
       }
     },
     {
@@ -1385,14 +1385,14 @@
     },
     {
       "ref": "t224-a1",
-      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $56$ cm. For $A$, length : width $= 5 : 2$. The length of $B$ is $2.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $66$ cm. For $A$, length : width $= 8 : 3$. The length of $B$ is $3$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "One length and one width are half of the perimeter: $28$ cm.\n\nThe length of $A$ is $28 \\div 7 \\times 5 = 20$ cm, so the length of $B$ is $17.5$ cm.\n\nThe width of $B$ is $28 - 17.5 = 10.5$ cm.\n\n$17.5 : 10.5$ is $5 : 3$ in its simplest form.",
+      "solution_md": "One length and one width are half of the perimeter: $33$ cm.\n\nThe length of $A$ is $33 \\div 11 \\times 8 = 24$ cm, so the length of $B$ is $21$ cm.\n\nThe width of $B$ is $33 - 21 = 12$ cm.\n\n$21 : 12$ is $7 : 4$ in its simplest form.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["5:3"],
+        "accepted": ["7:4"],
         "form": "ratio"
       }
     },

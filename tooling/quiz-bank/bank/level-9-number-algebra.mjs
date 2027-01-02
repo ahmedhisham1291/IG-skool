@@ -774,7 +774,7 @@ num(
     return [
       `$n$ is an integer and $${l} < ${a}n < ${u}$.¶Work out the greatest possible value of $n$.`,
       Math.max(...n),
-      r`Divide all three parts by $${a}$. The upper end is $${u} \div ${a} = ${Number((u / a).toFixed(2))}$.¶$n$ must be less than this and must be an integer. So take the last integer before it.`,
+      r`Divide all three parts by $${a}$. The upper end is $${u} \div ${a} ${Number.isInteger((100 * u) / a) ? '=' : '\\approx'} ${Number((u / a).toFixed(2))}$.¶$n$ must be less than this and must be an integer. So take the last integer before it.`,
     ];
   },
 );

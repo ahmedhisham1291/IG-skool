@@ -7,14 +7,14 @@
   "questions": [
     {
       "ref": "bank-t105-1",
-      "stem_md": "Work out $\\sqrt{54} \\div \\sqrt{6}$.",
+      "stem_md": "Work out $\\sqrt{96} \\div \\sqrt{6}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Divide under one root sign: $\\sqrt{54} \\div \\sqrt{6} = \\sqrt{9}$.\n\n$\\sqrt{9} = 3$. Remember to take the root at the end.",
+      "solution_md": "Divide under one root sign: $\\sqrt{96} \\div \\sqrt{6} = \\sqrt{16}$.\n\n$\\sqrt{16} = 4$. Remember to take the root at the end.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 3,
+        "value": 4,
         "form": "number"
       }
     },
@@ -1021,14 +1021,14 @@
     },
     {
       "ref": "bank-t102-1",
-      "stem_md": "$\\sqrt{68}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
+      "stem_md": "$\\sqrt{30}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Find the square numbers on each side of $68$.\n\n$64 < 68 < 81$, so the root lies between $8$ and $9$.",
+      "solution_md": "Find the square numbers on each side of $30$.\n\n$25 < 30 < 36$, so the root lies between $5$ and $6$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 8
+        "value": 5
       }
     },
     {
@@ -1093,10 +1093,10 @@
     },
     {
       "ref": "bank-t103-1",
-      "stem_md": "Which whole number is closest to $\\sqrt[3]{60}$?",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{70}$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Compare with cube numbers.\n\n$3^3 = 27$, $4^3 = 64$ and $5^3 = 125$. The nearest to $60$ is $64$. This is a cube root: do not divide $60$ by $3$ or take the square root.",
+      "solution_md": "Compare with cube numbers.\n\n$3^3 = 27$, $4^3 = 64$ and $5^3 = 125$. The nearest to $70$ is $64$. This is a cube root: do not divide $70$ by $3$ or take the square root.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
@@ -1106,19 +1106,19 @@
         },
         {
           "id": "b",
-          "text_md": "$24$"
-        },
-        {
-          "id": "c",
           "text_md": "$4$"
         },
         {
-          "id": "d",
+          "id": "c",
           "text_md": "$3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$28$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
@@ -1213,14 +1213,14 @@
     },
     {
       "ref": "bank-t111-1",
-      "stem_md": "$\\dfrac{1}{5^3} = 5^p$\n\nWork out the value of $p$.",
+      "stem_md": "$\\dfrac{1}{6^5} = 6^p$\n\nWork out the value of $p$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A negative index means \"one over\": $5^{-n} = \\frac{1}{5^n}$.\n\nSo $\\frac{1}{5^3} = 5^{-3}$ and $p = -3$.",
+      "solution_md": "A negative index means \"one over\": $6^{-n} = \\frac{1}{6^n}$.\n\nSo $\\frac{1}{6^5} = 6^{-5}$ and $p = -5$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": -3,
+        "value": -5,
         "form": "number"
       }
     },
@@ -1530,14 +1530,14 @@
     },
     {
       "ref": "bank-t107-1",
-      "stem_md": "Write $70\\,000$ in standard form.",
+      "stem_md": "Write $80\\,000$ in standard form.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $4$ places, so $70\\,000 = 7 \\times 10^{4}$.",
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $4$ places, so $80\\,000 = 8 \\times 10^{4}$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["7*10^4"],
+        "accepted": ["8*10^4"],
         "form": "standard_form"
       }
     },
@@ -2046,27 +2046,27 @@
     },
     {
       "ref": "bank-t109-1",
-      "stem_md": "Write $8.1 \\times 10^{-3}$ as an ordinary number.",
+      "stem_md": "Write $2.6 \\times 10^{-3}$ as an ordinary number.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A power of $-3$ means that you divide by $10$, $3$ times.\n\n$8.1 \\div 1000 = 0.0081$. A negative power gives a small number, not a negative one.",
+      "solution_md": "A power of $-3$ means that you divide by $10$, $3$ times.\n\n$2.6 \\div 1000 = 0.0026$. A negative power gives a small number, not a negative one.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.0081,
+        "value": 0.0026,
         "form": "decimal"
       }
     },
     {
       "ref": "bank-t109-2",
-      "stem_md": "Write $4.07 \\times 10^{-3}$ as an ordinary number.",
+      "stem_md": "Write $5.08 \\times 10^{-3}$ as an ordinary number.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A power of $-3$ means that you divide by $10$, $3$ times.\n\n$4.07 \\div 1000 = 0.00407$. A negative power gives a small number, not a negative one.",
+      "solution_md": "A power of $-3$ means that you divide by $10$, $3$ times.\n\n$5.08 \\div 1000 = 0.00508$. A negative power gives a small number, not a negative one.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.00407,
+        "value": 0.00508,
         "form": "decimal"
       }
     },
@@ -2107,23 +2107,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "$5.5 \\times 10^{4}$, $6.4 \\times 10^{-1}$, $5.5 \\times 10^{-1}$"
+          "text_md": "$8.2 \\times 10^{-2}$, $4.7 \\times 10^{-2}$, $4.7 \\times 10^{3}$"
         },
         {
           "id": "b",
-          "text_md": "$5.5 \\times 10^{-1}$, $5.5 \\times 10^{4}$, $6.4 \\times 10^{-1}$"
+          "text_md": "$4.7 \\times 10^{-2}$, $8.2 \\times 10^{-2}$, $4.7 \\times 10^{3}$"
         },
         {
           "id": "c",
-          "text_md": "$6.4 \\times 10^{-1}$, $5.5 \\times 10^{-1}$, $5.5 \\times 10^{4}$"
+          "text_md": "$4.7 \\times 10^{-2}$, $4.7 \\times 10^{3}$, $8.2 \\times 10^{-2}$"
         },
         {
           "id": "d",
-          "text_md": "$5.5 \\times 10^{-1}$, $6.4 \\times 10^{-1}$, $5.5 \\times 10^{4}$"
+          "text_md": "$4.7 \\times 10^{3}$, $8.2 \\times 10^{-2}$, $4.7 \\times 10^{-2}$"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "b"
       }
     },
     {
@@ -2476,14 +2476,14 @@
     },
     {
       "ref": "bank-t106-1",
-      "stem_md": "$n$ is a whole number and $4 < \\sqrt{n} < 4.5$.\n\nHow many possible values of $n$ are there?",
+      "stem_md": "$n$ is a whole number and $11 < \\sqrt{n} < 11.5$.\n\nHow many possible values of $n$ are there?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Square all three parts: $16 < n < 20.25$.\n\nThe whole numbers go from $17$ to $20$, so there are $4$. $16$ itself does not count, because its root is exactly $4$.",
+      "solution_md": "Square all three parts: $121 < n < 132.25$.\n\nThe whole numbers go from $122$ to $132$, so there are $11$. $121$ itself does not count, because its root is exactly $11$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 4,
+        "value": 11,
         "units": ["values"]
       }
     },
@@ -2614,14 +2614,14 @@
     },
     {
       "ref": "bank-t114-1",
-      "stem_md": "$(19^3)^5 \\times 19^{-4} = 19^x$\n\nWork out the value of $x$.",
+      "stem_md": "$(23^2)^7 \\times 23^{-5} = 23^x$\n\nWork out the value of $x$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "For a power of a power, multiply the indices: $(19^3)^5 = 19^{15}$.\n\nThen add the indices to multiply: $15 + (-4) = 11$.",
+      "solution_md": "For a power of a power, multiply the indices: $(23^2)^7 = 23^{14}$.\n\nThen add the indices to multiply: $14 + (-5) = 9$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 11,
+        "value": 9,
         "form": "number"
       }
     },
@@ -2692,10 +2692,10 @@
     },
     {
       "ref": "bank-t115-1",
-      "stem_md": "$\\frac{1}{81} = 9^k$\n\nWork out the value of $k$.",
+      "stem_md": "$\\frac{1}{49} = 7^k$\n\nWork out the value of $k$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write $81$ as a power of $9$: $81 = 9^2$.\n\nOne over a power is a negative power, so $\\frac{1}{81} = 9^{-2}$ and $k = -2$.",
+      "solution_md": "Write $49$ as a power of $7$: $49 = 7^2$.\n\nOne over a power is a negative power, so $\\frac{1}{49} = 7^{-2}$ and $k = -2$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -2952,10 +2952,10 @@
     },
     {
       "ref": "bank-t113-1",
-      "stem_md": "$7 \\times 7^y \\div 7^{-4} = 7^{13}$\n\nWork out the value of $y$.",
+      "stem_md": "$8 \\times 8^y \\div 8^{-3} = 8^{12}$\n\nWork out the value of $y$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the indices when you multiply and subtract when you divide.\n\n$1 + y - (-4) = 13$, so $y + 5 = 13$ and $y = 8$. Subtracting a negative index adds it.",
+      "solution_md": "Add the indices when you multiply and subtract when you divide.\n\n$1 + y - (-3) = 12$, so $y + 4 = 12$ and $y = 8$. Subtracting a negative index adds it.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {

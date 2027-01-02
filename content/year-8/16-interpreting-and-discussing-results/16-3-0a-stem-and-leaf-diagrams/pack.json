@@ -637,11 +637,11 @@
       "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $7$. A time of exactly $80$ is not longer than $80$.",
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $6$. A time of exactly $80$ is not longer than $80$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 7,
+        "value": 6,
         "units": ["adults"]
       },
       "figure": {
@@ -649,19 +649,19 @@
         "title": "Race times",
         "stems": [6, 7, 8, 9],
         "right": [
-          [2, 4, 6],
-          [0, 2, 2, 7, 9],
-          [1, 1, 1, 7],
-          [3, 4, 8]
+          [3, 5, 8],
+          [1, 4, 6, 6],
+          [0, 2, 5, 7, 9],
+          [2, 6]
         ],
         "key": {
           "stem": 6,
-          "leaf": 2,
-          "means": "62 seconds"
+          "leaf": 3,
+          "means": "63 seconds"
         }
       },
       "figure_check": {
-        "by_eye": "leaves above 80: 7"
+        "by_eye": "leaves above 80: 6"
       },
       "figure_reads_answer": true
     },
@@ -766,29 +766,29 @@
     },
     {
       "ref": "bank-t373-1",
-      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $9$.\n\nWork out the highest mark in class B.",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $13$.\n\nWork out the highest mark in class B.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The range of class A is $41 - 14 = 27$.\n\nIn class B the highest mark is $27$ more than the lowest: $9 + 27 = 36$.",
+      "solution_md": "The range of class A is $45 - 12 = 33$.\n\nIn class B the highest mark is $33$ more than the lowest: $13 + 33 = 46$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 36,
+        "value": 46,
         "units": ["marks"]
       },
       "figure": {
         "kind": "stem",
         "title": "Marks of class A",
         "stems": [1, 2, 3, 4],
-        "right": [[4, 8, 9], [0, 3, 6, 7], [2, 2, 5], [1]],
+        "right": [[2, 5, 7], [1, 4, 8, 9], [0, 3, 9], [5]],
         "key": {
           "stem": 1,
-          "leaf": 4,
-          "means": "14 marks"
+          "leaf": 2,
+          "means": "12 marks"
         }
       },
       "figure_check": {
-        "by_eye": "range 41 - 14 = 27, 9 + 27 = 36"
+        "by_eye": "range 45 - 12 = 33, 13 + 33 = 46"
       }
     },
     {

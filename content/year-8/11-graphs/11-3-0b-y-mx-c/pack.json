@@ -364,14 +364,14 @@
     },
     {
       "ref": "bank-t077-1",
-      "stem_md": "Write down the gradient of the line $y = 5 + 3x$.",
+      "stem_md": "Write down the gradient of the line $y = 4 + 5x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Write the equation in the order $y = mx + c$: $y = 3x + 5$.\n\nThe gradient is the number that multiplies $x$, so it is $3$. The number on its own is the intercept.",
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = 5x + 4$.\n\nThe gradient is the number that multiplies $x$, so it is $5$. The number on its own is the intercept.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 3
+        "value": 5
       }
     },
     {
@@ -412,28 +412,28 @@
     },
     {
       "ref": "bank-t078-1",
-      "stem_md": "Which line is parallel to $y = 3x - 7$?",
+      "stem_md": "Which line is parallel to $y = 6x - 5$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 3x - 7$ is $3$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 6x - 5$ is $6$. Look for the same number and the same sign in front of $x$, wherever it stands.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$y = 7 - 3x$"
+          "text_md": "$y = 5 - 6x$"
         },
         {
           "id": "b",
-          "text_md": "$y = 7x - 3$"
+          "text_md": "$y = 5x - 6$"
         },
         {
           "id": "c",
-          "text_md": "$y = 7 + 3x$"
+          "text_md": "$y = 5 + 6x$"
         },
         {
           "id": "d",
-          "text_md": "$y = 3 + 7x$"
+          "text_md": "$y = 6 + 5x$"
         }
       ],
       "answer_key": {
@@ -442,32 +442,32 @@
     },
     {
       "ref": "bank-t078-2",
-      "stem_md": "Which line is parallel to $y = 7x - 3$?",
+      "stem_md": "Which line is parallel to $y = 8x - 3$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 7x - 3$ is $7$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 8x - 3$ is $8$. Look for the same number and the same sign in front of $x$, wherever it stands.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$y = 3x - 7$"
+          "text_md": "$y = 3 - 8x$"
         },
         {
           "id": "b",
-          "text_md": "$y = 7 + 3x$"
+          "text_md": "$y = 3 + 8x$"
         },
         {
           "id": "c",
-          "text_md": "$y = 3 + 7x$"
+          "text_md": "$y = 8 + 3x$"
         },
         {
           "id": "d",
-          "text_md": "$y = 3 - 7x$"
+          "text_md": "$y = 3x - 8$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
@@ -583,25 +583,25 @@
       "stem_md": "Which statement is true?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "For $x = 0$, $y = 8 \\times 0 + 7 = 7$, so $(0, 7)$ is on the line. $y = 5x - 2$ crosses the $y$-axis at $(0, -2)$, and $y = 2x + 6$ crosses the $x$-axis at $(-3, 0)$.",
+      "solution_md": "For $x = 0$, $y = 3 \\times 0 + 4 = 4$, so $(0, 4)$ is on the line. $y = 6x - 1$ crosses the $y$-axis at $(0, -1)$, and $y = 4x + 8$ crosses the $x$-axis at $(-2, 0)$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "The line $y = 5x - 2$ crosses the $y$-axis at $(0, 5)$"
+          "text_md": "The line $y = 4x + 8$ crosses the $x$-axis at $(2, 0)$"
         },
         {
           "id": "b",
-          "text_md": "The point $(0, 7)$ is on the line $y = 8x + 7$"
+          "text_md": "The point $(0, 4)$ is on the line $y = 3x + 4$"
         },
         {
           "id": "c",
-          "text_md": "The point $(0, 0)$ is on the line $y = 2x + 1$"
+          "text_md": "The point $(0, 0)$ is on the line $y = 5x + 2$"
         },
         {
           "id": "d",
-          "text_md": "The line $y = 2x + 6$ crosses the $x$-axis at $(3, 0)$"
+          "text_md": "The line $y = 6x - 1$ crosses the $y$-axis at $(0, 6)$"
         }
       ],
       "answer_key": {

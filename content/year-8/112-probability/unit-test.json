@@ -7,14 +7,14 @@
   "questions": [
     {
       "ref": "bank-t231-1",
-      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $50\\%$ and that he draws is $20\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $40\\%$ and that he draws is $35\\%$.\n\nWork out the probability that he wins, as a percentage.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 50\\% - 20\\% = 30\\%$.",
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 40\\% - 35\\% = 25\\%$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 30,
+        "value": 25,
         "units": ["%"]
       }
     },
@@ -726,14 +726,14 @@
     },
     {
       "ref": "bank-t237-1",
-      "stem_md": "The probability that a spinner lands on red is $\\frac{2}{5}$. It is spun $1500$ times.\n\nHow many times do you expect it to land on red?",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{3}{7}$. It is spun $840$ times.\n\nHow many times do you expect it to land on red?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{2}{5} \\times 1500 = 1500 \\div 5 \\times 2 = 600$.",
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{3}{7} \\times 840 = 840 \\div 7 \\times 3 = 360$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 600,
+        "value": 360,
         "units": ["times"]
       }
     },
@@ -1354,7 +1354,7 @@
     },
     {
       "ref": "bank-t232-1",
-      "stem_md": "Two fair spinners each have the numbers $1$ to $7$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $4$.\n\nWhich word describes the two events?",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $9$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $4$.\n\nWhich word describes the two events?",
       "marks": 1,
       "calculator": false,
       "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
@@ -1363,23 +1363,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "Mutually exclusive"
-        },
-        {
-          "id": "b",
           "text_md": "Impossible"
         },
         {
-          "id": "c",
+          "id": "b",
           "text_md": "Dependent"
         },
         {
-          "id": "d",
+          "id": "c",
           "text_md": "Independent"
+        },
+        {
+          "id": "d",
+          "text_md": "Mutually exclusive"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       }
     },
     {
@@ -1654,14 +1654,14 @@
     },
     {
       "ref": "bank-t230-1",
-      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.15$, blue $0.05$ and green $0.35$.\n\nWork out the probability of picking red or yellow.",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.24$, blue $0.16$ and green $0.35$.\n\nWork out the probability of picking red or yellow.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find yellow first: $1 - 0.15 - 0.05 - 0.35 = 0.45$.\n\nThe events cannot happen together, so add: $0.15 + 0.45 = 0.6$.",
+      "solution_md": "Find yellow first: $1 - 0.24 - 0.16 - 0.35 = 0.25$.\n\nThe events cannot happen together, so add: $0.24 + 0.25 = 0.49$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.6,
+        "value": 0.49,
         "allow_fraction": true
       }
     },
@@ -1873,14 +1873,14 @@
     },
     {
       "ref": "bank-t363-1",
-      "stem_md": "Farida has white cards with the numbers $1$ to $5$ and grey cards with the numbers $2$ to $4$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $3$. Give your answer as a fraction.",
+      "stem_md": "Farida has white cards with the numbers $1$ to $7$ and grey cards with the numbers $3$ to $6$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $4$. Give your answer as a fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "White: $2$ of the $5$ cards, so $\\frac{2}{5}$. Grey: $1$ of the $3$ cards, so $\\frac{1}{3}$.\n\nMultiply: $\\frac{2}{5} \\times \\frac{1}{3} = \\frac{2}{15}$. The number $3$ itself is not greater than $3$.",
+      "solution_md": "White: $3$ of the $7$ cards, so $\\frac{3}{7}$. Grey: $2$ of the $4$ cards, so $\\frac{2}{4}$.\n\nMultiply: $\\frac{3}{7} \\times \\frac{2}{4} = \\frac{3}{14}$. The number $4$ itself is not greater than $4$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.13333333333333333,
+        "value": 0.21428571428571427,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {
@@ -2014,14 +2014,14 @@
     },
     {
       "ref": "bank-t236-1",
-      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.18$ and of grey cars $0.45$. The next day $600$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.26$ and of grey cars $0.38$. The next day $500$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the two relative frequencies: $0.18 + 0.45 = 0.63$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.63 \\times 600 = 378$.",
+      "solution_md": "Add the two relative frequencies: $0.26 + 0.38 = 0.64$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.64 \\times 500 = 320$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 378,
+        "value": 320,
         "units": ["cars"]
       }
     },
@@ -2118,14 +2118,14 @@
     },
     {
       "ref": "bank-t233-1",
-      "stem_md": "Two fair spinners each have the numbers $1$ to $7$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $15$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "There are $4$ odd numbers from $1$ to $7$, so the probability for one spinner is $\\frac{4}{7}$.\n\nThe spins are independent, so multiply: $\\frac{4}{7} \\times \\frac{4}{7} = \\frac{16}{49}$. Do not add them.",
+      "solution_md": "There are $8$ odd numbers from $1$ to $15$, so the probability for one spinner is $\\frac{8}{15}$.\n\nThe spins are independent, so multiply: $\\frac{8}{15} \\times \\frac{8}{15} = \\frac{64}{225}$. Do not add them.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.32653061224489793,
+        "value": 0.28444444444444444,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {
@@ -2265,14 +2265,14 @@
     },
     {
       "ref": "bank-t235-1",
-      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.3$ and draws with probability $0.1$. Hana wins with probability $0.5$ and draws with probability $0.2$.\n\nWork out the probability that both lose.",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.6$ and draws with probability $0.1$. Hana wins with probability $0.3$ and draws with probability $0.2$.\n\nWork out the probability that both lose.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.3 - 0.1 = 0.6$. Hana: $1 - 0.5 - 0.2 = 0.3$.\n\nThe games are independent, so multiply: $0.6 \\times 0.3 = 0.18$.",
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.6 - 0.1 = 0.3$. Hana: $1 - 0.3 - 0.2 = 0.5$.\n\nThe games are independent, so multiply: $0.3 \\times 0.5 = 0.15$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.18,
+        "value": 0.15,
         "allow_fraction": true
       }
     },
@@ -2343,14 +2343,14 @@
     },
     {
       "ref": "bank-t362-1",
-      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.3$. The probability that both sweets are red is $0.12$.\n\nWork out the probability that the second sweet is red.",
+      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.8$. The probability that both sweets are red is $0.56$.\n\nWork out the probability that the second sweet is red.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.3 \\times p = 0.12$.\n\n$p = 0.12 \\div 0.3 = 0.4$. Subtracting $0.3$ and $0.12$ does not undo a multiplication.",
+      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.8 \\times p = 0.56$.\n\n$p = 0.56 \\div 0.8 = 0.7$. Subtracting $0.8$ and $0.56$ does not undo a multiplication.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.4,
+        "value": 0.7,
         "allow_fraction": true
       }
     },
@@ -2598,25 +2598,25 @@
       "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "The probabilities add up to $1$.\n\n$0.3 + 0.1 + x + 1.5x = 1$, so $2.5x = 0.6$ and $x = 0.24$.\n\nBlue or green: $0.24 + 0.1 = 0.34$. Stop only after you add green.",
+      "solution_md": "The probabilities add up to $1$.\n\n$0.15 + 0.25 + x + 1.5x = 1$, so $2.5x = 0.6$ and $x = 0.24$.\n\nBlue or green: $0.24 + 0.25 = 0.49$. Stop only after you add green.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.34,
+        "value": 0.49,
         "allow_fraction": true
       },
       "figure": {
         "kind": "table",
         "rows": [
           ["Colour", "Probability"],
-          ["Red", "0.3"],
-          ["Green", "0.1"],
+          ["Red", "0.15"],
+          ["Green", "0.25"],
           ["Blue", "x"],
           ["Yellow", "1.5x"]
         ]
       },
       "figure_check": {
-        "by_eye": "x = (1-0.3-0.1)/2.5 = 0.24, x + 0.1 = 0.34"
+        "by_eye": "x = (1-0.15-0.25)/2.5 = 0.24, x + 0.25 = 0.49"
       }
     },
     {
@@ -2751,14 +2751,14 @@
     },
     {
       "ref": "bank-t234-1",
-      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.6$. The probability that both are red is $0.18$.\n\nWork out the probability that both are blue.",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.7$. The probability that both are red is $0.42$.\n\nWork out the probability that both are blue.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "Along the branches you multiply: $0.6 \\times p = 0.18$, so $p = 0.18 \\div 0.6 = 0.3$.\n\nThen Salma's blue is $1 - 0.3 = 0.7$ and Karim's blue is $1 - 0.6 = 0.4$.\n\nBoth blue: $0.4 \\times 0.7 = 0.28$. It is not $1 - 0.18$, because one red and one blue is possible too.",
+      "solution_md": "Along the branches you multiply: $0.7 \\times p = 0.42$, so $p = 0.42 \\div 0.7 = 0.6$.\n\nThen Salma's blue is $1 - 0.6 = 0.4$ and Karim's blue is $1 - 0.7 = 0.3$.\n\nBoth blue: $0.3 \\times 0.4 = 0.12$. It is not $1 - 0.42$, because one red and one blue is possible too.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.28,
+        "value": 0.12,
         "allow_fraction": true
       },
       "figure": {
@@ -2769,7 +2769,7 @@
           "branches": [
             {
               "text": "Red",
-              "chance": "0.6",
+              "chance": "0.7",
               "next": [
                 {
                   "text": "Red",
@@ -2799,19 +2799,19 @@
         }
       },
       "figure_check": {
-        "by_eye": "p = 0.18/0.6 = 0.3, (1-0.6)*(1-0.3) = 0.28"
+        "by_eye": "p = 0.42/0.7 = 0.6, (1-0.7)*(1-0.6) = 0.12"
       }
     },
     {
       "ref": "bank-t234-2",
-      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.3$. The probability that both are red is $0.12$.\n\nWork out the probability that both are blue.",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.2$. The probability that both are red is $0.1$.\n\nWork out the probability that both are blue.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "Along the branches you multiply: $0.3 \\times p = 0.12$, so $p = 0.12 \\div 0.3 = 0.4$.\n\nThen Salma's blue is $1 - 0.4 = 0.6$ and Karim's blue is $1 - 0.3 = 0.7$.\n\nBoth blue: $0.7 \\times 0.6 = 0.42$. It is not $1 - 0.12$, because one red and one blue is possible too.",
+      "solution_md": "Along the branches you multiply: $0.2 \\times p = 0.1$, so $p = 0.1 \\div 0.2 = 0.5$.\n\nThen Salma's blue is $1 - 0.5 = 0.5$ and Karim's blue is $1 - 0.2 = 0.8$.\n\nBoth blue: $0.8 \\times 0.5 = 0.4$. It is not $1 - 0.1$, because one red and one blue is possible too.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.42,
+        "value": 0.4,
         "allow_fraction": true
       },
       "figure": {
@@ -2822,7 +2822,7 @@
           "branches": [
             {
               "text": "Red",
-              "chance": "0.3",
+              "chance": "0.2",
               "next": [
                 {
                   "text": "Red",
@@ -2852,7 +2852,7 @@
         }
       },
       "figure_check": {
-        "by_eye": "p = 0.12/0.3 = 0.4, (1-0.3)*(1-0.4) = 0.42"
+        "by_eye": "p = 0.1/0.2 = 0.5, (1-0.2)*(1-0.5) = 0.4"
       }
     },
     {

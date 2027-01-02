@@ -219,19 +219,16 @@
     },
     {
       "ref": "bank-t284-1",
-      "stem_md": "Ali and Karim share some money in the ratio $2 : 5$.\n\nWhat fraction of the money does Ali get?",
+      "stem_md": "Ali and Karim share some money in the ratio $3 : 7$.\n\nWhat fraction of the money does Ali get?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "There are $2 + 5 = 7$ equal parts, and Ali gets $2$ of them: $\\frac{2}{7}$.\n\n$\\frac{2}{5}$ compares Ali with Karim, not with all of the money.",
+      "solution_md": "There are $3 + 7 = 10$ equal parts, and Ali gets $3$ of them: $\\frac{3}{10}$.\n\n$\\frac{3}{7}$ compares Ali with Karim, not with all of the money.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.2857142857142857,
+        "value": 0.3,
         "allow_fraction": true,
-        "form": "fraction",
-        "tolerance": {
-          "abs": 0.00001
-        }
+        "form": "fraction"
       }
     },
     {
@@ -560,14 +557,14 @@
     },
     {
       "ref": "bank-t081-1",
-      "stem_md": "A shop sells large, medium and small cups of tea in the ratio $3 : 9 : 2$. It sells $238$ cups in total.\n\nHow many small cups does it sell?",
+      "stem_md": "A shop sells large, medium and small cups of tea in the ratio $4 : 9 : 3$. It sells $256$ cups in total.\n\nHow many small cups does it sell?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the parts: $3 + 9 + 2 = 14$.\n\nOne part is $238 \\div 14 = 17$ cups. Small cups are $2$ parts: $34$.",
+      "solution_md": "Add the parts: $4 + 9 + 3 = 16$.\n\nOne part is $256 \\div 16 = 16$ cups. Small cups are $3$ parts: $48$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 34,
+        "value": 48,
         "units": ["cups", "small cups"],
         "form": "number"
       }
@@ -616,14 +613,14 @@
     },
     {
       "ref": "bank-t082-1",
-      "stem_md": "Write the ratio $550$ cm $: 2.25$ m in its simplest form.",
+      "stem_md": "Write the ratio $420$ cm $: 1.5$ m in its simplest form.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Use the same unit for both: $2.25$ m $= 225$ cm.\n\nDivide both parts of $550 : 225$ by $25$ to get $22 : 9$. The units must match before you simplify.",
+      "solution_md": "Use the same unit for both: $1.5$ m $= 150$ cm.\n\nDivide both parts of $420 : 150$ by $30$ to get $14 : 5$. The units must match before you simplify.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["22:9"],
+        "accepted": ["14:5"],
         "form": "ratio"
       }
     },
@@ -668,14 +665,14 @@
     },
     {
       "ref": "bank-t283-1",
-      "stem_md": "Write the ratio $115 : 46 : 161$ in its simplest form.",
+      "stem_md": "Write the ratio $87 : 203 : 145$ in its simplest form.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find a number that divides all three. The differences between them help: $23$ works.\n\n$115 \\div 23 = 5$, $46 \\div 23 = 2$, $161 \\div 23 = 7$, so the ratio is $5 : 2 : 7$.",
+      "solution_md": "Find a number that divides all three. The differences between them help: $29$ works.\n\n$87 \\div 29 = 3$, $203 \\div 29 = 7$, $145 \\div 29 = 5$, so the ratio is $3 : 7 : 5$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["5:2:7"],
+        "accepted": ["3:7:5"],
         "form": "ratio"
       }
     },
@@ -720,14 +717,14 @@
     },
     {
       "ref": "bank-t084-1",
-      "stem_md": "The angles of a quadrilateral are in the ratio $3 : 6 : 7 : 2$.\n\nWork out the size of the largest angle.",
+      "stem_md": "The angles of a quadrilateral are in the ratio $5 : 3 : 8 : 4$.\n\nWork out the size of the largest angle.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The angles of a quadrilateral add up to $360^\\circ$.\n\nThere are $18$ parts, so one part is $20^\\circ$. The largest angle is $7 \\times 20 = 140^\\circ$. Do not use $180^\\circ$, which is for triangles.",
+      "solution_md": "The angles of a quadrilateral add up to $360^\\circ$.\n\nThere are $20$ parts, so one part is $18^\\circ$. The largest angle is $8 \\times 18 = 144^\\circ$. Do not use $180^\\circ$, which is for triangles.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 140,
+        "value": 144,
         "units": ["°", "degrees"],
         "form": "number"
       }
@@ -776,14 +773,14 @@
     },
     {
       "ref": "bank-t083-1",
-      "stem_md": "A box holds milk, white and dark chocolates. $\\frac{1}{5}$ are milk and $\\frac{3}{10}$ are white. The rest are dark.\n\nWork out the ratio milk : white : dark in its simplest form.",
+      "stem_md": "A box holds milk, white and dark chocolates. $\\frac{1}{3}$ are milk and $\\frac{2}{9}$ are white. The rest are dark.\n\nWork out the ratio milk : white : dark in its simplest form.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Write the fractions with the same denominator: $\\frac{2}{10}$ and $\\frac{3}{10}$.\n\nThe rest is $1 - \\frac{2}{10} - \\frac{3}{10} = \\frac{5}{10}$.\n\nCompare the numerators: $2 : 3 : 5$.",
+      "solution_md": "Write the fractions with the same denominator: $\\frac{3}{9}$ and $\\frac{2}{9}$.\n\nThe rest is $1 - \\frac{3}{9} - \\frac{2}{9} = \\frac{4}{9}$.\n\nCompare the numerators: $3 : 2 : 4$.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2:3:5"],
+        "accepted": ["3:2:4"],
         "form": "ratio"
       }
     },

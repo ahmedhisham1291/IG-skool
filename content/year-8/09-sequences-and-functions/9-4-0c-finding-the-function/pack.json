@@ -154,25 +154,25 @@
       "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "When the input goes up by $1$ the output goes up by $2$, so the function multiplies by $2$. From $1$ you get $5$, so it then adds $3$.\n\nGo back from $203$: $203 - 3 = 200$ and $200 \\div 2 = 100$.",
+      "solution_md": "When the input goes up by $1$ the output goes up by $6$, so the function multiplies by $6$. From $1$ you get $7$, so it then adds $1$.\n\nGo back from $421$: $421 - 1 = 420$ and $420 \\div 6 = 70$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 100,
+        "value": 70,
         "form": "number"
       },
       "figure": {
         "kind": "table",
         "rows": [
           ["Input", "Output"],
-          ["1", "5"],
-          ["2", "7"],
-          ["7", "17"],
-          [null, "203"]
+          ["1", "7"],
+          ["2", "13"],
+          ["7", "43"],
+          [null, "421"]
         ]
       },
       "figure_check": {
-        "by_eye": "(203 - (3)) / 2 = 100"
+        "by_eye": "(421 - (1)) / 6 = 70"
       }
     },
     {

@@ -27,32 +27,32 @@
   "questions": [
     {
       "ref": "bank-t062-1",
-      "stem_md": "Which calculation increases $88$ by $13\\%$?",
+      "stem_md": "Which calculation increases $54$ by $17\\%$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The new amount is $100\\% + 13\\% = 113\\%$ of the old one.\n\nAs a decimal this is $1.13$, so multiply by it. Multiplying by $0.13$ gives only the increase.",
+      "solution_md": "The new amount is $100\\% + 17\\% = 117\\%$ of the old one.\n\nAs a decimal this is $1.17$, so multiply by it. Multiplying by $0.17$ gives only the increase.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$88 \\times 1.13$"
+          "text_md": "$54 \\times 0.17$"
         },
         {
           "id": "b",
-          "text_md": "$88 + 0.13$"
+          "text_md": "$54 + 0.17$"
         },
         {
           "id": "c",
-          "text_md": "$88 \\times 1.013$"
+          "text_md": "$54 \\times 1.017$"
         },
         {
           "id": "d",
-          "text_md": "$88 \\times 0.13$"
+          "text_md": "$54 \\times 1.17$"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       }
     },
     {
@@ -147,14 +147,14 @@
     },
     {
       "ref": "bank-t063-1",
-      "stem_md": "To increase an amount by $0.5\\%$ you multiply it by a decimal. Which decimal?",
+      "stem_md": "To increase an amount by $1.5\\%$ you multiply it by a decimal. Which decimal?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Add the increase to the whole: $100\\% + 0.5\\% = 100.5\\%$.\n\nDivide by $100$ to write it as a decimal: $1.005$.",
+      "solution_md": "Add the increase to the whole: $100\\% + 1.5\\% = 101.5\\%$.\n\nDivide by $100$ to write it as a decimal: $1.015$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 1.005,
+        "value": 1.015,
         "kind": "multiplier",
         "form": "number"
       }

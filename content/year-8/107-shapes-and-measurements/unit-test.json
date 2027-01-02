@@ -1497,14 +1497,14 @@
     },
     {
       "ref": "bank-t191-1",
-      "stem_md": "Two circles have the same centre. Their radii are $7$ cm and $11$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "stem_md": "Two circles have the same centre. Their radii are $6$ cm and $14$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 11 = 22\\pi$ and $2 \\times \\pi \\times 7 = 14\\pi$.\n\nThe difference is $22\\pi - 14\\pi = 8\\pi$ cm.",
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 14 = 28\\pi$ and $2 \\times \\pi \\times 6 = 12\\pi$.\n\nThe difference is $28\\pi - 12\\pi = 16\\pi$ cm.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["8pi"],
+        "accepted": ["16pi"],
         "form": "in_terms_of_pi",
         "units": ["cm"]
       },
@@ -1514,16 +1514,16 @@
         "parts": [
           {
             "shape": "circle",
-            "radius": 11
+            "radius": 14
           },
           {
             "shape": "circle",
-            "radius": 7
+            "radius": 6
           }
         ]
       },
       "figure_check": {
-        "by_eye": "2*pi*11 - 2*pi*7 = 8*pi"
+        "by_eye": "2*pi*14 - 2*pi*6 = 16*pi"
       }
     },
     {

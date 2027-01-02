@@ -7,14 +7,14 @@
   "questions": [
     {
       "ref": "t091-a1",
-      "stem_md": "The point $P(-3, 9)$ is translated by the vector $\\begin{pmatrix} 8 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "stem_md": "The point $P(2, -6)$ is translated by the vector $\\begin{pmatrix} -5 \\\\ 9 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$-3 + 8 = 5$ and $9 + 2 = 11$, so the image is $(5, 11)$.",
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$2 - 5 = -3$ and $-6 + 9 = 3$, so the image is $(-3, 3)$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(5, 11)"]
+        "accepted": ["(-3, 3)"]
       }
     },
     {
@@ -43,14 +43,14 @@
     },
     {
       "ref": "t143-a1",
-      "stem_md": "A painting costs $17400$ dollars. Its value goes up by $4\\%$ every year.\n\nIts value after $5$ years is $17400 \\times x^5$. Write down the value of $x$.",
+      "stem_md": "A painting costs $21500$ dollars. Its value goes up by $3\\%$ every year.\n\nIts value after $4$ years is $21500 \\times x^4$. Write down the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Each year the value becomes $104\\%$ of the value before.\n\nAs a decimal multiplier this is $1.04$. It is used $5$ times, once for each year.",
+      "solution_md": "Each year the value becomes $103\\%$ of the value before.\n\nAs a decimal multiplier this is $1.03$. It is used $4$ times, once for each year.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 1.04
+        "value": 1.03
       }
     },
     {
@@ -371,31 +371,31 @@
       "stem_md": "Which is the modal class in the table?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The modal class is the class with the highest frequency: $24$. That is $30 \\le m < 40$. The answer is the class, not the frequency.",
+      "solution_md": "The modal class is the class with the highest frequency: $15$. That is $50 \\le m < 60$. The answer is the class, not the frequency.",
       "tags": ["level-1"],
       "type": "mcq",
       "figure": {
         "kind": "table",
         "rows": [
           ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "24"],
-          ["40 ≤ m < 50", "12"],
-          ["50 ≤ m < 60", "9"],
-          ["60 ≤ m < 70", "5"]
+          ["40 ≤ m < 50", "8"],
+          ["50 ≤ m < 60", "15"],
+          ["60 ≤ m < 70", "11"],
+          ["70 ≤ m < 80", "6"]
         ]
       },
       "figure_check": {
-        "by_eye": "highest frequency 24: 30 to 40"
+        "by_eye": "highest frequency 15: 50 to 60"
       },
       "figure_reads_answer": true,
       "options": [
         {
           "id": "a",
-          "text_md": "$30 \\le m < 40$"
+          "text_md": "$70 \\le m < 80$"
         },
         {
           "id": "b",
-          "text_md": "$50 \\le m < 60$"
+          "text_md": "$60 \\le m < 70$"
         },
         {
           "id": "c",
@@ -403,11 +403,11 @@
         },
         {
           "id": "d",
-          "text_md": "$60 \\le m < 70$"
+          "text_md": "$50 \\le m < 60$"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       }
     },
     {
@@ -500,14 +500,14 @@
     },
     {
       "ref": "t107-a1",
-      "stem_md": "Write $70\\,000$ in standard form.",
+      "stem_md": "Write $80\\,000$ in standard form.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $4$ places, so $70\\,000 = 7 \\times 10^{4}$.",
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $4$ places, so $80\\,000 = 8 \\times 10^{4}$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["7*10^4"],
+        "accepted": ["8*10^4"],
         "form": "standard_form"
       }
     },
@@ -539,14 +539,14 @@
     },
     {
       "ref": "t080-a1",
-      "stem_md": "Hiring a tent costs a fixed charge of $80$ pounds, and $50$ pounds for each day. The total cost for $n$ days is $380$ pounds.\n\nWork out the value of $n$.",
+      "stem_md": "Hiring a tent costs a fixed charge of $70$ pounds, and $55$ pounds for each day. The total cost for $n$ days is $455$ pounds.\n\nWork out the value of $n$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write the cost as a formula: $50n + 80 = 380$.\n\nTake off the fixed charge, then divide: $300 \\div 50 = 6$. The fixed charge is paid only once.",
+      "solution_md": "Write the cost as a formula: $55n + 70 = 455$.\n\nTake off the fixed charge, then divide: $385 \\div 55 = 7$. The fixed charge is paid only once.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 6
+        "value": 7
       }
     },
     {
@@ -767,14 +767,14 @@
     },
     {
       "ref": "t118-a1",
-      "stem_md": "Work out the value of $\\dfrac{n^4 + 29}{n + 7}$ when $n = 3$.",
+      "stem_md": "Work out the value of $\\dfrac{n^3 + 16}{n + 6}$ when $n = 4$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^4 + 29 = 110$. Bottom: $3 + 7 = 10$.\n\n$110 \\div 10 = 11$. $3^4$ is not $3 \\times 4$.",
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $4^3 + 16 = 80$. Bottom: $4 + 6 = 10$.\n\n$80 \\div 10 = 8$. $4^3$ is not $4 \\times 3$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 11
+        "value": 8
       }
     },
     {
@@ -1268,20 +1268,17 @@
     },
     {
       "ref": "t047-a1",
-      "stem_md": "Work out $5\\frac{7}{12} - 3\\frac{3}{4}$. Give your answer as a mixed number in its simplest form.",
+      "stem_md": "Work out $6\\frac{3}{10} - 2\\frac{3}{4}$. Give your answer as a mixed number in its simplest form.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Use the common denominator $12$ and improper fractions.\n\n$\\frac{67}{12} - \\frac{45}{12} = \\frac{22}{12}$\n\nIn its simplest form this is $1\\frac{5}{6}$. Subtracting the whole numbers and the fractions apart goes wrong when the second fraction is larger.",
+      "solution_md": "Use the common denominator $20$ and improper fractions.\n\n$\\frac{126}{20} - \\frac{55}{20} = \\frac{71}{20}$\n\nIn its simplest form this is $3\\frac{11}{20}$. Subtracting the whole numbers and the fractions apart goes wrong when the second fraction is larger.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 1.8333333333333333,
+        "value": 3.55,
         "allow_fraction": true,
         "form": "fraction",
-        "written_as": ["mixed_number"],
-        "tolerance": {
-          "abs": 0.00001
-        }
+        "written_as": ["mixed_number"]
       }
     },
     {

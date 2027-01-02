@@ -7,14 +7,14 @@
   "questions": [
     {
       "ref": "t052-a1",
-      "stem_md": "A regular polygon has exactly $13$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "stem_md": "A regular polygon has exactly $17$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $13$. It is not double or half of it.",
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $17$. It is not double or half of it.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 13
+        "value": 17
       }
     },
     {
@@ -493,7 +493,7 @@
       "stem_md": "Mona and Dina share some apples. Mona gets less than half of them.\n\nWhich could be the ratio of Mona's share to Dina's share?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Mona gets less than half when her part of the ratio is the smaller one. Her part comes first: $1 : 5$.\n\n$1 : 1$ gives her exactly half.",
+      "solution_md": "Mona gets less than half when her part of the ratio is the smaller one. Her part comes first: $2 : 7$.\n\n$1 : 1$ gives her exactly half.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
@@ -503,15 +503,15 @@
         },
         {
           "id": "b",
-          "text_md": "$3 : 2$"
+          "text_md": "$5 : 3$"
         },
         {
           "id": "c",
-          "text_md": "$7 : 5$"
+          "text_md": "$9 : 4$"
         },
         {
           "id": "d",
-          "text_md": "$1 : 5$"
+          "text_md": "$2 : 7$"
         }
       ],
       "answer_key": {
@@ -1054,27 +1054,27 @@
     },
     {
       "ref": "t057-a1",
-      "stem_md": "The first four terms of a linear sequence are\n\n$3.4, \\; 2.8, \\; 2.2, \\; 1.6$\n\nWork out an expression for the $n$th term.",
+      "stem_md": "The first four terms of a linear sequence are\n\n$8.3, \\; 7.6, \\; 6.9, \\; 6.2$\n\nWork out an expression for the $n$th term.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The terms change by $-0.6$ each time, so the $n$th term begins with $-0.6n$.\n\nThe term before the first would be $3.4 + 0.6 = 4$.\n\nSo the $n$th term is $4 - 0.6n$. Check with $n = 1$.",
+      "solution_md": "The terms change by $-0.7$ each time, so the $n$th term begins with $-0.7n$.\n\nThe term before the first would be $8.3 + 0.7 = 9$.\n\nSo the $n$th term is $9 - 0.7n$. Check with $n = 1$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["4-0.6n"],
+        "accepted": ["9-0.7n"],
         "form": "formula"
       }
     },
     {
       "ref": "t057-b1",
-      "stem_md": "The first four terms of a linear sequence are\n\n$3.1, \\; 2.3, \\; 1.5, \\; 0.7$\n\nWork out an expression for the $n$th term.",
+      "stem_md": "The first four terms of a linear sequence are\n\n$6.2, \\; 5.3, \\; 4.4, \\; 3.5$\n\nWork out an expression for the $n$th term.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The terms change by $-0.8$ each time, so the $n$th term begins with $-0.8n$.\n\nThe term before the first would be $3.1 + 0.8 = 3.9$.\n\nSo the $n$th term is $3.9 - 0.8n$. Check with $n = 1$.",
+      "solution_md": "The terms change by $-0.9$ each time, so the $n$th term begins with $-0.9n$.\n\nThe term before the first would be $6.2 + 0.9 = 7.1$.\n\nSo the $n$th term is $7.1 - 0.9n$. Check with $n = 1$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["3.9-0.8n"],
+        "accepted": ["7.1-0.9n"],
         "form": "formula"
       }
     },
@@ -1258,44 +1258,44 @@
     },
     {
       "ref": "t346-a1",
-      "stem_md": "The point $P(1, 5)$ is reflected in the line $y = 2$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "stem_md": "The point $P(2, 7)$ is reflected in the line $y = 5$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -4 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(1, -1)$.\n\nThen translate: $(1 + 0, -1 - 3) = (1, -4)$.",
+      "solution_md": "$P$ is $2$ above the line, so the image is $2$ below it: $(2, 3)$.\n\nThen translate: $(2 + 0, 3 - 4) = (2, -1)$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(1, -4)"]
+        "accepted": ["(2, -1)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
           "min": -1,
-          "max": 2,
+          "max": 3,
           "step": 1
         },
         "y": {
-          "min": -5,
-          "max": 6,
+          "min": -2,
+          "max": 8,
           "step": 1
         },
         "points": [
           {
-            "at": [1, 5],
+            "at": [2, 7],
             "name": "P"
           }
         ],
         "lines": [
           {
             "m": 0,
-            "c": 2,
-            "name": "y = 2",
+            "c": 5,
+            "name": "y = 5",
             "style": "mirror"
           }
         ]
       },
       "figure_check": {
-        "by_eye": "the final point is (1, -4)"
+        "by_eye": "the final point is (2, -1)"
       }
     },
     {
@@ -1423,14 +1423,14 @@
     },
     {
       "ref": "t191-a1",
-      "stem_md": "Two circles have the same centre. Their radii are $7$ cm and $11$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "stem_md": "Two circles have the same centre. Their radii are $6$ cm and $14$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 11 = 22\\pi$ and $2 \\times \\pi \\times 7 = 14\\pi$.\n\nThe difference is $22\\pi - 14\\pi = 8\\pi$ cm.",
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 14 = 28\\pi$ and $2 \\times \\pi \\times 6 = 12\\pi$.\n\nThe difference is $28\\pi - 12\\pi = 16\\pi$ cm.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["8pi"],
+        "accepted": ["16pi"],
         "form": "in_terms_of_pi",
         "units": ["cm"]
       },
@@ -1440,16 +1440,16 @@
         "parts": [
           {
             "shape": "circle",
-            "radius": 11
+            "radius": 14
           },
           {
             "shape": "circle",
-            "radius": 7
+            "radius": 6
           }
         ]
       },
       "figure_check": {
-        "by_eye": "2*pi*11 - 2*pi*7 = 8*pi"
+        "by_eye": "2*pi*14 - 2*pi*6 = 16*pi"
       }
     },
     {

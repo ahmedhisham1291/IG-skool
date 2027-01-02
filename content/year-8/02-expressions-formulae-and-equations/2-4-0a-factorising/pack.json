@@ -27,14 +27,14 @@
   "questions": [
     {
       "ref": "bank-t014-1",
-      "stem_md": "Factorise $12x^2 + 18x - 30xy$ fully.",
+      "stem_md": "Factorise $20x^2 + 12x - 28xy$ fully.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the highest common factor of all three terms: the numbers share $6$ and every term has an $x$, so it is $6x$.\n\nDivide each term by $6x$: $6x(2x + 3 - 5y)$. Check it by expanding.",
+      "solution_md": "Find the highest common factor of all three terms: the numbers share $4$ and every term has an $x$, so it is $4x$.\n\nDivide each term by $4x$: $4x(5x + 3 - 7y)$. Check it by expanding.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["6x(2x+3-5y)"],
+        "accepted": ["4x(5x+3-7y)"],
         "form": "factorised"
       }
     },
@@ -79,14 +79,14 @@
     },
     {
       "ref": "bank-t258-1",
-      "stem_md": "The area of a rectangle is $(12h^2 + 15h)$ cm². Its width is $3h$ cm.\n\nWrite an expression for its length in cm. Give your answer in its simplest form.",
+      "stem_md": "The area of a rectangle is $(30h^2 + 12h)$ cm². Its width is $6h$ cm.\n\nWrite an expression for its length in cm. Give your answer in its simplest form.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Length $=$ area $\\div$ width, so take $3h$ out as a common factor.\n\n$12h^2 + 15h = 3h(4h + 5)$, so the length is $4h + 5$. Divide both terms, not only the first.",
+      "solution_md": "Length $=$ area $\\div$ width, so take $6h$ out as a common factor.\n\n$30h^2 + 12h = 6h(5h + 2)$, so the length is $5h + 2$. Divide both terms, not only the first.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["4h+5"],
+        "accepted": ["5h+2"],
         "form": "simplest",
         "units": ["cm"],
         "unit_asked": true
@@ -104,12 +104,12 @@
         "lengths": [
           {
             "of": "BC",
-            "text": "3h"
+            "text": "6h"
           }
         ]
       },
       "figure_check": {
-        "by_eye": "area divided by 3h"
+        "by_eye": "area divided by 6h"
       }
     },
     {
@@ -222,29 +222,29 @@
       "stem_md": "Which expression is factorised correctly and fully?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Expand each bracket to check. $7b(2b - 3) = 14b^2 - 21b$ is right. $4a(2a + 8)$ gives $32a$, and $6y(y + 3)$ gives $18y$. In the last one $c$ is still a common factor.",
+      "solution_md": "Expand each bracket to check. $6d(3d - 2) = 18d^2 - 12d$ is right. $4y(y + 14)$ gives $56y$. In $5a(2a + 4)$ there is still a common factor $2$, and in the last one $c$ is still a common factor.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$14b^2 - 21b = 7b(2b - 3)$"
+          "text_md": "$4y^2 + 14y = 4y(y + 14)$"
         },
         {
           "id": "b",
-          "text_md": "$10c^2 + 15c = 5(2c^2 + 3c)$"
+          "text_md": "$9c^2 + 15c = 3(3c^2 + 5c)$"
         },
         {
           "id": "c",
-          "text_md": "$8a^2 + 24a = 4a(2a + 8)$"
+          "text_md": "$10a^2 + 20a = 5a(2a + 4)$"
         },
         {
           "id": "d",
-          "text_md": "$6y^2 + 9y = 6y(y + 3)$"
+          "text_md": "$18d^2 - 12d = 6d(3d - 2)$"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       }
     },
     {

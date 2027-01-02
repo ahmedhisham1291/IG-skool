@@ -7,14 +7,14 @@
   "questions": [
     {
       "ref": "t149-a1",
-      "stem_md": "The time to solve a puzzle is $12.7$ minutes, correct to $1$ decimal place.\n\nWork out the lower bound of the time.",
+      "stem_md": "The time to solve a puzzle is $18.4$ minutes, correct to $1$ decimal place.\n\nWork out the lower bound of the time.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Half of the last decimal place is $0.05$.\n\nSubtract it: $12.7 - 0.05 = 12.65$ minutes.",
+      "solution_md": "Half of the last decimal place is $0.05$.\n\nSubtract it: $18.4 - 0.05 = 18.35$ minutes.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 12.65,
+        "value": 18.35,
         "units": ["minutes", "min", "mins"]
       }
     },
@@ -136,14 +136,14 @@
     },
     {
       "ref": "t356-a1",
-      "stem_md": "One bag holds $5$ counters, each with a different number. Another bag holds $10$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "stem_md": "One bag holds $6$ counters, each with a different number. Another bag holds $8$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Each of the $5$ numbers can go with each of the $10$ letters: $5 \\times 10 = 50$. Adding $5 + 10$ counts the counters, not the pairs.",
+      "solution_md": "Each of the $6$ numbers can go with each of the $8$ letters: $6 \\times 8 = 48$. Adding $6 + 8$ counts the counters, not the pairs.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 50,
+        "value": 48,
         "units": ["outcomes"]
       }
     },
@@ -364,23 +364,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "500 nm"
+          "text_md": "0.7 m"
         },
         {
           "id": "b",
-          "text_md": "70 cm"
+          "text_md": "8 mm"
         },
         {
           "id": "c",
-          "text_md": "3 mm"
+          "text_md": "300 nm"
         },
         {
           "id": "d",
-          "text_md": "0.4 m"
+          "text_md": "65 cm"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "c"
       }
     },
     {
@@ -774,14 +774,14 @@
     },
     {
       "ref": "t035-a1",
-      "stem_md": "Work out $0.84 \\div 0.12$.",
+      "stem_md": "Work out $0.96 \\div 0.12$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Multiply both numbers by $100$, so that you divide by a whole number.\n\n$0.84 \\div 0.12 = 84 \\div 12 = 7$. Both numbers are multiplied by the same amount, so the answer does not change.",
+      "solution_md": "Multiply both numbers by $100$, so that you divide by a whole number.\n\n$0.96 \\div 0.12 = 96 \\div 12 = 8$. Both numbers are multiplied by the same amount, so the answer does not change.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 7,
+        "value": 8,
         "form": "number"
       }
     },
@@ -852,14 +852,14 @@
     },
     {
       "ref": "t228-a1",
-      "stem_md": "$5$ kg of grass seed covers $115$ m².\n\nHow many kilograms are needed to cover $1150$ m²?",
+      "stem_md": "$7$ kg of grass seed covers $140$ m².\n\nHow many kilograms are needed to cover $980$ m²?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Mass and area are in direct proportion.\n\n$1150 \\div 115 = 10$, so you need $10$ times as much seed: $10 \\times 5 = 50$ kg.",
+      "solution_md": "Mass and area are in direct proportion.\n\n$980 \\div 140 = 7$, so you need $7$ times as much seed: $7 \\times 7 = 49$ kg.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 50,
+        "value": 49,
         "units": ["kg"],
         "unit_asked": true
       }
@@ -1059,14 +1059,14 @@
     },
     {
       "ref": "t178-a1",
-      "stem_md": "A polygon has $7$ sides. The sizes of $6$ of its interior angles add up to $855^\\circ$.\n\nWork out the size of the other interior angle.",
+      "stem_md": "A polygon has $9$ sides. The sizes of $8$ of its interior angles add up to $1145^\\circ$.\n\nWork out the size of the other interior angle.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $5 \\times 180 = 900^\\circ$.\n\nSubtract the angles you know: $900 - 855 = 45^\\circ$.",
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $7 \\times 180 = 1260^\\circ$.\n\nSubtract the angles you know: $1260 - 1145 = 115^\\circ$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 45,
+        "value": 115,
         "units": ["°", "degrees"]
       },
       "figure": {
@@ -1076,26 +1076,28 @@
           {
             "shape": "polygon",
             "points": [
-              [-2.169, -4.505],
-              [2.169, -4.505],
-              [4.445, -2.29],
-              [3.011, 3.992],
-              [1.243, 4.843],
-              [-4.562, 2.047],
-              [-4.998, 0.135]
+              [-1.71, -4.698],
+              [1.71, -4.698],
+              [3.762, -3.293],
+              [4.662, 1.808],
+              [3.897, 3.133],
+              [-0.971, 4.905],
+              [-2.409, 4.382],
+              [-4.999, -0.105],
+              [-4.733, -1.611]
             ],
-            "names": ["A", "B", "C", "D", "E", "F", "G"]
+            "names": ["A", "B", "C", "D", "E", "F", "G", "H", "I"]
           }
         ],
         "angles": [
           {
-            "at": "GAB",
+            "at": "IAB",
             "text": "x"
           }
         ]
       },
       "figure_check": {
-        "by_eye": "7 sides, one interior angle x"
+        "by_eye": "9 sides, one interior angle x"
       }
     },
     {
@@ -1344,26 +1346,26 @@
     },
     {
       "ref": "t160-a1",
-      "stem_md": "A function is $y = 4x^2$.\n\nWork out the two inputs that give the output $100$. Give the smaller one first.",
+      "stem_md": "A function is $y = 7x^2$.\n\nWork out the two inputs that give the output $63$. Give the smaller one first.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide by $4$ first: $x^2 = 25$.\n\nThen take the square root. A positive and a negative number both work: $-5$ and $5$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["-5, 5", "-5 and 5"]
-      }
-    },
-    {
-      "ref": "t160-b1",
-      "stem_md": "A function is $y = 4x^2$.\n\nWork out the two inputs that give the output $36$. Give the smaller one first.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide by $4$ first: $x^2 = 9$.\n\nThen take the square root. A positive and a negative number both work: $-3$ and $3$.",
+      "solution_md": "Divide by $7$ first: $x^2 = 9$.\n\nThen take the square root. A positive and a negative number both work: $-3$ and $3$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
         "accepted": ["-3, 3", "-3 and 3"]
+      }
+    },
+    {
+      "ref": "t160-b1",
+      "stem_md": "A function is $y = 2x^2$.\n\nWork out the two inputs that give the output $50$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $2$ first: $x^2 = 25$.\n\nThen take the square root. A positive and a negative number both work: $-5$ and $5$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-5, 5", "-5 and 5"]
       }
     },
     {
@@ -1419,14 +1421,14 @@
     },
     {
       "ref": "t012-a1",
-      "stem_md": "$y = \\dfrac{x + 7}{2p + 3}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "stem_md": "$y = \\dfrac{x + 8}{4p + 9}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(2p + 3) = x + 7$\n\nThen subtract $7$: $x = y(2p + 3) - 7$. The bracket is needed, because all of the denominator is multiplied.",
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(4p + 9) = x + 8$\n\nThen subtract $8$: $x = y(4p + 9) - 8$. The bracket is needed, because all of the denominator is multiplied.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["y(2p+3)-7", "2py+3y-7"],
+        "accepted": ["y(4p+9)-8", "4py+9y-8"],
         "form": "formula"
       }
     },
@@ -1494,14 +1496,14 @@
     },
     {
       "ref": "t240-a1",
-      "stem_md": "The table shows information about $70$ boxes.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "stem_md": "The table shows information about $53$ boxes.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "Use the middle of each class: $15, 17, 19, 21, 23$.\n\nMultiply each by its frequency and add: $1396$.\n\nDivide by the total frequency: $1396 \\div 70 = 19.943\\ldots$, which is $19.9$ kg. Divide by $70$, not by the number of classes.",
+      "solution_md": "Use the middle of each class: $32.5, 37.5, 42.5, 47.5, 52.5$.\n\nMultiply each by its frequency and add: $2287.5$.\n\nDivide by the total frequency: $2287.5 \\div 53 = 43.160\\ldots$, which is $43.2$ kg. Divide by $53$, not by the number of classes.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 19.942857142857143,
+        "value": 43.160377358490564,
         "decimal_places": 1,
         "units": ["kg"]
       },
@@ -1509,11 +1511,11 @@
         "kind": "table",
         "rows": [
           ["Mass, m (kg)", "Frequency"],
-          ["14 ≤ m < 16", "10"],
-          ["16 ≤ m < 18", "7"],
-          ["18 ≤ m < 20", "13"],
-          ["20 ≤ m < 22", "20"],
-          ["22 ≤ m < 24", "20"]
+          ["30 ≤ m < 35", "6"],
+          ["35 ≤ m < 40", "13"],
+          ["40 ≤ m < 45", "11"],
+          ["45 ≤ m < 50", "14"],
+          ["50 ≤ m < 55", "9"]
         ]
       },
       "figure_check": {
@@ -1522,14 +1524,14 @@
     },
     {
       "ref": "t240-b1",
-      "stem_md": "The table shows information about $100$ runners.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "stem_md": "The table shows information about $78$ runners.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "Use the middle of each class: $25, 35, 45, 55$.\n\nMultiply each by its frequency and add: $3840$.\n\nDivide by the total frequency: $3840 \\div 100 = 38.400\\ldots$, which is $38.4$ years. Divide by $100$, not by the number of classes.",
+      "solution_md": "Use the middle of each class: $20, 30, 40, 50$.\n\nMultiply each by its frequency and add: $2550$.\n\nDivide by the total frequency: $2550 \\div 78 = 32.692\\ldots$, which is $32.7$ years. Divide by $78$, not by the number of classes.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 38.4,
+        "value": 32.69230769230769,
         "decimal_places": 1,
         "units": ["years"]
       },
@@ -1537,10 +1539,10 @@
         "kind": "table",
         "rows": [
           ["Age, a (years)", "Frequency"],
-          ["20 ≤ a < 30", "34"],
-          ["30 ≤ a < 40", "18"],
-          ["40 ≤ a < 50", "28"],
-          ["50 ≤ a < 60", "20"]
+          ["15 ≤ a < 25", "27"],
+          ["25 ≤ a < 35", "16"],
+          ["35 ≤ a < 45", "22"],
+          ["45 ≤ a < 55", "13"]
         ]
       },
       "figure_check": {

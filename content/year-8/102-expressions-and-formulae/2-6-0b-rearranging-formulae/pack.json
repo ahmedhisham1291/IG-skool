@@ -57,7 +57,7 @@
     },
     {
       "ref": "bank-t133-2",
-      "stem_md": "$h = m^3$\n\nWhich rearrangement makes $m$ the subject?",
+      "stem_md": "$g = r^3$\n\nWhich rearrangement makes $r$ the subject?",
       "marks": 1,
       "calculator": false,
       "solution_md": "Undo the steps in the opposite order, and do the same to the whole of the other side.\n\nThe opposite of adding is subtracting. The opposite of a power is the root, and the opposite of a root is the power. All of the other side goes under the root or the power.",
@@ -66,23 +66,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "$m = \\sqrt{h}$"
+          "text_md": "$r = \\frac{g}{3}$"
         },
         {
           "id": "b",
-          "text_md": "$m = \\frac{h}{3}$"
+          "text_md": "$r = g^3$"
         },
         {
           "id": "c",
-          "text_md": "$m = h^3$"
+          "text_md": "$r = \\sqrt[3]{g}$"
         },
         {
           "id": "d",
-          "text_md": "$m = \\sqrt[3]{h}$"
+          "text_md": "$r = \\sqrt{g}$"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       }
     },
     {
@@ -195,32 +195,32 @@
     },
     {
       "ref": "bank-t290-1",
-      "stem_md": "$m^2 - y = a^2$ and $m$ is positive.\n\nWhich rearrangement makes $m$ the subject?",
+      "stem_md": "$g^2 + t = k^2$ and $g$ is positive.\n\nWhich rearrangement makes $g$ the subject?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Add $y$ to both sides: $m^2 = a^2 + y$. Then take the square root of the whole right side. $\\sqrt{a^2 + y}$ is not $a + \\sqrt{y}$.",
+      "solution_md": "Subtract $t$ from both sides: $g^2 = k^2 - t$. Then take the square root of the whole right side. $\\sqrt{k^2 - t}$ is not $k - \\sqrt{t}$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$m = \\sqrt{a^2 + y}$"
+          "text_md": "$g = k - t$"
         },
         {
           "id": "b",
-          "text_md": "$m = a + \\sqrt{y}$"
+          "text_md": "$g = k - \\sqrt{t}$"
         },
         {
           "id": "c",
-          "text_md": "$m = a + y$"
+          "text_md": "$g = \\sqrt{k^2 + t}$"
         },
         {
           "id": "d",
-          "text_md": "$m = \\sqrt{a^2 - y}$"
+          "text_md": "$g = \\sqrt{k^2 - t}$"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       }
     },
     {

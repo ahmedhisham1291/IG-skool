@@ -1469,14 +1469,14 @@
     },
     {
       "ref": "bank-t091-1",
-      "stem_md": "The point $P(-3, 9)$ is translated by the vector $\\begin{pmatrix} 8 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "stem_md": "The point $P(2, -6)$ is translated by the vector $\\begin{pmatrix} -5 \\\\ 9 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$-3 + 8 = 5$ and $9 + 2 = 11$, so the image is $(5, 11)$.",
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$2 - 5 = -3$ and $-6 + 9 = 3$, so the image is $(-3, 3)$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(5, 11)"]
+        "accepted": ["(-3, 3)"]
       }
     },
     {
@@ -1517,14 +1517,14 @@
     },
     {
       "ref": "bank-t341-1",
-      "stem_md": "The point $A(1, 2)$ is translated by $\\begin{pmatrix} -3 \\\\ 1 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 0 \\\\ -5 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "stem_md": "The point $A(5, 1)$ is translated by $\\begin{pmatrix} -7 \\\\ 3 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-2, 3)$. Then $C$ is $(-2, -2)$.",
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-2, 4)$. Then $C$ is $(0, -4)$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(-2, -2)"]
+        "accepted": ["(0, -4)"]
       }
     },
     {
@@ -1565,32 +1565,32 @@
     },
     {
       "ref": "bank-t342-1",
-      "stem_md": "The vector $\\begin{pmatrix} -25 \\\\ 40 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "stem_md": "The vector $\\begin{pmatrix} 16 \\\\ -29 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$.",
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} -16 \\\\ 29 \\end{pmatrix}$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$\\begin{pmatrix} 25 \\\\ 40 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} 16 \\\\ 29 \\end{pmatrix}$"
         },
         {
           "id": "b",
-          "text_md": "$\\begin{pmatrix} -25 \\\\ -40 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} -16 \\\\ 29 \\end{pmatrix}$"
         },
         {
           "id": "c",
-          "text_md": "$\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} -16 \\\\ -29 \\end{pmatrix}$"
         },
         {
           "id": "d",
-          "text_md": "$\\begin{pmatrix} 40 \\\\ -25 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} -29 \\\\ 16 \\end{pmatrix}$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {

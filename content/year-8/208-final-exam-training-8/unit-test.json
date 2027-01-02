@@ -7,32 +7,32 @@
   "questions": [
     {
       "ref": "t256-a1",
-      "stem_md": "$\\pi d h + 2 \\pi r^2 = A$\n\nWhich letter is the subject of the formula?",
+      "stem_md": "$5k + 3mn = R$\n\nWhich letter is the subject of the formula?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $A$.",
+      "solution_md": "The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $R$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$d$"
+          "text_md": "$m$"
         },
         {
           "id": "b",
-          "text_md": "$A$"
+          "text_md": "$n$"
         },
         {
           "id": "c",
-          "text_md": "$h$"
+          "text_md": "$R$"
         },
         {
           "id": "d",
-          "text_md": "$r$"
+          "text_md": "$k$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "c"
       }
     },
     {
@@ -217,21 +217,21 @@
       "stem_md": "The table shows information about $50$ chicks.\n\nWhich class contains the median?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $24$ values before $40 \\le m < 50$ and $36$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $19$ values before $40 \\le m < 50$ and $34$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
       "tags": ["level-1"],
       "type": "mcq",
       "figure": {
         "kind": "table",
         "rows": [
           ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "24"],
-          ["40 ≤ m < 50", "12"],
-          ["50 ≤ m < 60", "9"],
-          ["60 ≤ m < 70", "5"]
+          ["30 ≤ m < 40", "19"],
+          ["40 ≤ m < 50", "15"],
+          ["50 ≤ m < 60", "10"],
+          ["60 ≤ m < 70", "6"]
         ]
       },
       "figure_check": {
-        "by_eye": "half of 50 is 25; before the class 24, with it 36"
+        "by_eye": "half of 50 is 25; before the class 19, with it 34"
       },
       "figure_reads_answer": true,
       "options": [
@@ -671,10 +671,10 @@
     },
     {
       "ref": "t113-a1",
-      "stem_md": "$7 \\times 7^y \\div 7^{-4} = 7^{13}$\n\nWork out the value of $y$.",
+      "stem_md": "$8 \\times 8^y \\div 8^{-3} = 8^{12}$\n\nWork out the value of $y$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the indices when you multiply and subtract when you divide.\n\n$1 + y - (-4) = 13$, so $y + 5 = 13$ and $y = 8$. Subtracting a negative index adds it.",
+      "solution_md": "Add the indices when you multiply and subtract when you divide.\n\n$1 + y - (-3) = 12$, so $y + 4 = 12$ and $y = 8$. Subtracting a negative index adds it.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1079,14 +1079,14 @@
     },
     {
       "ref": "t081-a1",
-      "stem_md": "A shop sells large, medium and small cups of tea in the ratio $3 : 9 : 2$. It sells $238$ cups in total.\n\nHow many small cups does it sell?",
+      "stem_md": "A shop sells large, medium and small cups of tea in the ratio $4 : 9 : 3$. It sells $256$ cups in total.\n\nHow many small cups does it sell?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the parts: $3 + 9 + 2 = 14$.\n\nOne part is $238 \\div 14 = 17$ cups. Small cups are $2$ parts: $34$.",
+      "solution_md": "Add the parts: $4 + 9 + 3 = 16$.\n\nOne part is $256 \\div 16 = 16$ cups. Small cups are $3$ parts: $48$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 34,
+        "value": 48,
         "units": ["cups", "small cups"]
       }
     },

@@ -27,14 +27,14 @@
   "questions": [
     {
       "ref": "bank-t298-1",
-      "stem_md": "$n$ is an integer and $-8 < 4n \\le 20$.\n\nHow many possible values of $n$ are there?",
+      "stem_md": "$n$ is an integer and $-6 < 3n \\le 21$.\n\nHow many possible values of $n$ are there?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide all three parts by $4$: $-2 < n \\le 5$.\n\n$-2$ is not included and $5$ is, so $n$ goes from $-1$ to $5$. That is $7$ values. Do not forget $0$.",
+      "solution_md": "Divide all three parts by $3$: $-2 < n \\le 7$.\n\n$-2$ is not included and $7$ is, so $n$ goes from $-1$ to $7$. That is $9$ values. Do not forget $0$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 7,
+        "value": 9,
         "units": ["values"],
         "form": "number"
       }
@@ -406,7 +406,7 @@
       "stem_md": "$n$ is an integer and $7 < 3n < 25$.\n\nWork out the greatest possible value of $n$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide all three parts by $3$. The upper end is $25 \\div 3 = 8.33$.\n\n$n$ must be less than this and must be an integer. So take the last integer before it.\n\nThe answer is **$8$**.",
+      "solution_md": "Divide all three parts by $3$. The upper end is $25 \\div 3 \\approx 8.33$.\n\n$n$ must be less than this and must be an integer. So take the last integer before it.\n\nThe answer is **$8$**.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {

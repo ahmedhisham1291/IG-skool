@@ -136,14 +136,14 @@
     },
     {
       "ref": "t121-a1",
-      "stem_md": "Start with the number $n$. Cube it. Then multiply by $7$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
+      "stem_md": "Start with the number $n$. Cube it. Then multiply by $6$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Follow the steps in order.\n\nFirst $n^3$, then $7$ times this: $7n^3$. Only the $n$ is cubed, not the $7$.",
+      "solution_md": "Follow the steps in order.\n\nFirst $n^3$, then $6$ times this: $6n^3$. Only the $n$ is cubed, not the $6$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["7n^3"],
+        "accepted": ["6n^3"],
         "form": "simplest"
       }
     },
@@ -175,14 +175,14 @@
     },
     {
       "ref": "t005-a1",
-      "stem_md": "Work out $\\sqrt[3]{-125}$.",
+      "stem_md": "Work out $\\sqrt[3]{-27}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Find the number that gives $-125$ when it is multiplied by itself three times.\n\n$(-5) \\times (-5) \\times (-5) = -125$, so the cube root is $-5$. A negative number has a negative cube root.",
+      "solution_md": "Find the number that gives $-27$ when it is multiplied by itself three times.\n\n$(-3) \\times (-3) \\times (-3) = -27$, so the cube root is $-3$. A negative number has a negative cube root.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": -5,
+        "value": -3,
         "form": "number"
       }
     },
@@ -822,14 +822,14 @@
     },
     {
       "ref": "t302-a1",
-      "stem_md": "The first term of a sequence is $22$. The rule from term to term is \"subtract $2.5$\".\n\nWork out the $10$th term.",
+      "stem_md": "The first term of a sequence is $26$. The rule from term to term is \"subtract $4.5$\".\n\nWork out the $9$th term.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "From the first term to the $10$th term there are $9$ steps, not $10$.\n\n$22 - 9 \\times 2.5 = 22 - 22.5 = -0.5$.",
+      "solution_md": "From the first term to the $9$th term there are $8$ steps, not $9$.\n\n$26 - 8 \\times 4.5 = 26 - 36 = -10$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": -0.5,
+        "value": -10,
         "form": "number"
       }
     },
@@ -1174,14 +1174,14 @@
     },
     {
       "ref": "t094-a1",
-      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$56$ km $+ 4.3$ miles $= x$ miles. Work out the value of $x$.",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$64$ km $+ 5.7$ miles $= x$ miles. Work out the value of $x$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Change the kilometres to miles first: $56 \\div 8 \\times 5 = 35$ miles.\n\nThen add: $35 + 4.3 = 39.3$. A distance in miles is a smaller number than in kilometres.",
+      "solution_md": "Change the kilometres to miles first: $64 \\div 8 \\times 5 = 40$ miles.\n\nThen add: $40 + 5.7 = 45.7$. A distance in miles is a smaller number than in kilometres.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 39.3,
+        "value": 45.7,
         "units": ["miles"]
       }
     },
@@ -1486,14 +1486,14 @@
     },
     {
       "ref": "t296-a1",
-      "stem_md": "$4x = 12 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
+      "stem_md": "$5x = 21 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Collect the terms in $x$: $(4 + p)x = 12$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $4 + p = 12$ and $p = 8$.",
+      "solution_md": "Collect the terms in $x$: $(5 + p)x = 21$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $5 + p = 21$ and $p = 16$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 8,
+        "value": 16,
         "form": "number"
       }
     },
@@ -1567,25 +1567,25 @@
       "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "The probabilities add up to $1$.\n\n$0.3 + 0.1 + x + 1.5x = 1$, so $2.5x = 0.6$ and $x = 0.24$.\n\nBlue or green: $0.24 + 0.1 = 0.34$. Stop only after you add green.",
+      "solution_md": "The probabilities add up to $1$.\n\n$0.15 + 0.25 + x + 1.5x = 1$, so $2.5x = 0.6$ and $x = 0.24$.\n\nBlue or green: $0.24 + 0.25 = 0.49$. Stop only after you add green.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.34,
+        "value": 0.49,
         "allow_fraction": true
       },
       "figure": {
         "kind": "table",
         "rows": [
           ["Colour", "Probability"],
-          ["Red", "0.3"],
-          ["Green", "0.1"],
+          ["Red", "0.15"],
+          ["Green", "0.25"],
           ["Blue", "x"],
           ["Yellow", "1.5x"]
         ]
       },
       "figure_check": {
-        "by_eye": "x = (1-0.3-0.1)/2.5 = 0.24, x + 0.1 = 0.34"
+        "by_eye": "x = (1-0.15-0.25)/2.5 = 0.24, x + 0.25 = 0.49"
       }
     },
     {

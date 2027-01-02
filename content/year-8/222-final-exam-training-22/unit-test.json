@@ -136,14 +136,14 @@
     },
     {
       "ref": "t093-a1",
-      "stem_md": "The bearing of $B$ from $A$ is $070^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "stem_md": "The bearing of $B$ from $A$ is $063^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$70 + 180 = 250$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$63 + 180 = 243$. The north lines are parallel, so you can also use the angles between parallel lines.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 250,
+        "value": 243,
         "kind": "bearing"
       },
       "figure": {
@@ -154,7 +154,7 @@
           {
             "from": "A",
             "to": "B",
-            "bearing": 70,
+            "bearing": 63,
             "distance": 5
           }
         ],
@@ -488,28 +488,28 @@
     },
     {
       "ref": "t147-a2",
-      "stem_md": "A number $x$ is $17000$ when it is rounded to the nearest $1000$.\n\nWhich inequality shows the possible values of $x$?",
+      "stem_md": "A number $x$ is $52000$ when it is rounded to the nearest $1000$.\n\nWhich inequality shows the possible values of $x$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Go half of $1000$ down and half of $1000$ up from $17000$.\n\nThe lower bound rounds up to $17000$, so it is included. The upper bound would round to the next value, so it is not.",
+      "solution_md": "Go half of $1000$ down and half of $1000$ up from $52000$.\n\nThe lower bound rounds up to $52000$, so it is included. The upper bound would round to the next value, so it is not.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$16500 \\le x < 17499$"
+          "text_md": "$51500 \\le x < 52499$"
         },
         {
           "id": "b",
-          "text_md": "$16000 \\le x < 18000$"
+          "text_md": "$51000 \\le x < 53000$"
         },
         {
           "id": "c",
-          "text_md": "$16500 < x \\le 17500$"
+          "text_md": "$51500 < x \\le 52500$"
         },
         {
           "id": "d",
-          "text_md": "$16500 \\le x < 17500$"
+          "text_md": "$51500 \\le x < 52500$"
         }
       ],
       "answer_key": {
@@ -758,14 +758,14 @@
     },
     {
       "ref": "t231-a1",
-      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $50\\%$ and that he draws is $20\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $40\\%$ and that he draws is $35\\%$.\n\nWork out the probability that he wins, as a percentage.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 50\\% - 20\\% = 30\\%$.",
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 40\\% - 35\\% = 25\\%$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 30,
+        "value": 25,
         "units": ["%"]
       }
     },
@@ -923,27 +923,27 @@
     },
     {
       "ref": "t157-a2",
-      "stem_md": "Here are the first five terms of a sequence.\n\n$4, \\; 7, \\; 12, \\; 19, \\; 28$\n\nWrite an expression for the $n$th term.",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$8, \\; 11, \\; 16, \\; 23, \\; 32$\n\nWrite an expression for the $n$th term.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $3$ more, so the $n$th term is $n^2 + 3$.",
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $7$ more, so the $n$th term is $n^2 + 7$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["n^2+3"],
+        "accepted": ["n^2+7"],
         "form": "formula"
       }
     },
     {
       "ref": "t157-b2",
-      "stem_md": "Here are the first five terms of a sequence.\n\n$5, \\; 8, \\; 13, \\; 20, \\; 29$\n\nWrite an expression for the $n$th term.",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$-5, \\; -2, \\; 3, \\; 10, \\; 19$\n\nWrite an expression for the $n$th term.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $4$ more, so the $n$th term is $n^2 + 4$.",
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $6$ less, so the $n$th term is $n^2 - 6$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["n^2+4"],
+        "accepted": ["n^2-6"],
         "form": "formula"
       }
     },
@@ -1181,14 +1181,14 @@
     },
     {
       "ref": "t097-a1",
-      "stem_md": "A pyramid has a square base with sides of $12$ cm. Each of its four triangular faces has a height of $7$ cm.\n\nWork out the total surface area.",
+      "stem_md": "A pyramid has a square base with sides of $14$ cm. Each of its four triangular faces has a height of $9$ cm.\n\nWork out the total surface area.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the square and the four triangles.\n\nSquare: $12 \\times 12 = 144$ cm². One triangle: $\\frac{1}{2} \\times 12 \\times 7 = 42$ cm².\n\nTotal: $144 + 4 \\times 42 = 312$ cm².",
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $14 \\times 14 = 196$ cm². One triangle: $\\frac{1}{2} \\times 14 \\times 9 = 63$ cm².\n\nTotal: $196 + 4 \\times 63 = 448$ cm².",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 312,
+        "value": 448,
         "units": ["cm^2"]
       },
       "figure": {
@@ -1196,8 +1196,8 @@
         "unit": "cm",
         "net": {
           "form": "square_pyramid",
-          "base": 12,
-          "slant": 7
+          "base": 14,
+          "slant": 9
         }
       },
       "figure_check": {
@@ -1206,14 +1206,14 @@
     },
     {
       "ref": "t097-b1",
-      "stem_md": "A pyramid has a square base with sides of $10$ cm. Each of its four triangular faces has a height of $12$ cm.\n\nWork out the total surface area.",
+      "stem_md": "A pyramid has a square base with sides of $9$ cm. Each of its four triangular faces has a height of $13$ cm.\n\nWork out the total surface area.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the square and the four triangles.\n\nSquare: $10 \\times 10 = 100$ cm². One triangle: $\\frac{1}{2} \\times 10 \\times 12 = 60$ cm².\n\nTotal: $100 + 4 \\times 60 = 340$ cm².",
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $9 \\times 9 = 81$ cm². One triangle: $\\frac{1}{2} \\times 9 \\times 13 = 58.5$ cm².\n\nTotal: $81 + 4 \\times 58.5 = 315$ cm².",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 340,
+        "value": 315,
         "units": ["cm^2"]
       },
       "figure": {
@@ -1221,8 +1221,8 @@
         "unit": "cm",
         "net": {
           "form": "square_pyramid",
-          "base": 10,
-          "slant": 12
+          "base": 9,
+          "slant": 13
         }
       },
       "figure_check": {
@@ -1256,14 +1256,14 @@
     },
     {
       "ref": "t119-a1",
-      "stem_md": "Work out the value of $5(x + 2)^2 - 7$ when $x = -3$.",
+      "stem_md": "Work out the value of $2(x + 4)^2 - 5$ when $x = -7$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-3 + 2 = -1$ and $(-1)^2 = 1$.\n\n$5 \\times 1 - 7 = -2$.",
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-7 + 4 = -3$ and $(-3)^2 = 9$.\n\n$2 \\times 9 - 5 = 13$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": -2
+        "value": 13
       }
     },
     {
@@ -1331,10 +1331,10 @@
     },
     {
       "ref": "t177-a1",
-      "stem_md": "The angles of a triangle are in the ratio $5 : 8 : 3$.\n\nWork out the size of the largest angle.",
+      "stem_md": "The angles of a triangle are in the ratio $7 : 9 : 2$.\n\nWork out the size of the largest angle.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The angles of a triangle add up to $180^\\circ$ and there are $16$ parts, so one part is $11.25^\\circ$.\n\nThe largest angle is $8 \\times 11.25 = 90^\\circ$.",
+      "solution_md": "The angles of a triangle add up to $180^\\circ$ and there are $18$ parts, so one part is $10^\\circ$.\n\nThe largest angle is $9 \\times 10 = 90^\\circ$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1574,14 +1574,14 @@
     },
     {
       "ref": "t207-a1",
-      "stem_md": "A metal cylinder has a radius of $4.1$ cm and a height of $7$ cm. It is melted and made into cubes with sides of $2$ cm.\n\nHow many whole cubes can be made?",
+      "stem_md": "A metal cylinder has a radius of $4.6$ cm and a height of $8$ cm. It is melted and made into cubes with sides of $2$ cm.\n\nHow many whole cubes can be made?",
       "marks": 3,
       "calculator": true,
-      "solution_md": "The metal keeps its volume.\n\nCylinder: $\\pi \\times 4.1^2 \\times 7 = 369.67\\ldots$ cm³. One cube: $2^3 = 8$ cm³.\n\n$369.67 \\div 8 = 46.21\\ldots$, so $46$ whole cubes. Round down, because a part of a cube is not a cube.",
+      "solution_md": "The metal keeps its volume.\n\nCylinder: $\\pi \\times 4.6^2 \\times 8 = 531.81\\ldots$ cm³. One cube: $2^3 = 8$ cm³.\n\n$531.81 \\div 8 = 66.48\\ldots$, so $66$ whole cubes. Round down, because a part of a cube is not a cube.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 46,
+        "value": 66,
         "units": ["cubes", "whole cubes"]
       },
       "figure": {
@@ -1589,8 +1589,8 @@
         "unit": "cm",
         "solid": {
           "form": "cylinder",
-          "radius": 4.1,
-          "height": 7
+          "radius": 4.6,
+          "height": 8
         },
         "show": {
           "radius": true,
@@ -1598,7 +1598,7 @@
         }
       },
       "figure_check": {
-        "by_eye": "floor(pi*4.1^2*7/8) = 46"
+        "by_eye": "floor(pi*4.6^2*8/8) = 66"
       }
     },
     {

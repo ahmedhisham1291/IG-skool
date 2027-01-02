@@ -7,14 +7,14 @@
   "questions": [
     {
       "ref": "bank-t085-1",
-      "stem_md": "A flower is picked at random from a vase of white, red and pink flowers. The probabilities are white $0.15$, red $0.05$ and pink $0.8$.\n\nWork out the probability that the flower is not red.",
+      "stem_md": "A flower is picked at random from a vase of white, red and pink flowers. The probabilities are white $0.25$, red $0.15$ and pink $0.6$.\n\nWork out the probability that the flower is not red.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The probability that something does not happen is $1$ minus the probability that it does.\n\n$1 - 0.05 = 0.95$. Adding white and pink gives the same.",
+      "solution_md": "The probability that something does not happen is $1$ minus the probability that it does.\n\n$1 - 0.15 = 0.85$. Adding white and pink gives the same.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.95,
+        "value": 0.85,
         "allow_fraction": true
       }
     },
@@ -175,14 +175,14 @@
     },
     {
       "ref": "bank-t353-1",
-      "stem_md": "The probability that it rains tomorrow is $0.7$.\n\nWork out the probability that it does not rain tomorrow. Give your answer as a percentage.",
+      "stem_md": "The probability that it rains tomorrow is $0.45$.\n\nWork out the probability that it does not rain tomorrow. Give your answer as a percentage.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The two probabilities add up to $1$: $1 - 0.7 = 0.3$.\n\n$0.3 \\times 100 = 30$, so it is $30\\%$.",
+      "solution_md": "The two probabilities add up to $1$: $1 - 0.45 = 0.55$.\n\n$0.55 \\times 100 = 55$, so it is $55\\%$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 30,
+        "value": 55,
         "units": ["%"],
         "unit_asked": true
       }
@@ -259,14 +259,14 @@
     },
     {
       "ref": "bank-t087-1",
-      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $6$, the other $1$ to $4$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $7$, the other $1$ to $3$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "There are $4 \\times 6 = 24$ equally likely outcomes.\n\n$4$ of them have two equal numbers, so $20$ have different numbers.\n\nThe probability is $\\frac{20}{24} = \\frac{5}{6}$.",
+      "solution_md": "There are $3 \\times 7 = 21$ equally likely outcomes.\n\n$3$ of them have two equal numbers, so $18$ have different numbers.\n\nThe probability is $\\frac{18}{21} = \\frac{6}{7}$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.8333333333333334,
+        "value": 0.8571428571428571,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {
@@ -275,20 +275,20 @@
       },
       "figure": {
         "kind": "outcomes",
-        "across": ["1", "2", "3", "4", "5", "6"],
-        "up": ["1", "2", "3", "4"],
+        "across": ["1", "2", "3", "4", "5", "6", "7"],
+        "up": ["1", "2", "3"],
         "across_label": "First spinner",
         "up_label": "Second spinner",
         "loops": [
           {
             "from": [0, 0],
-            "to": [3, 3],
+            "to": [2, 2],
             "slant": true
           }
         ]
       },
       "figure_check": {
-        "by_eye": "(4*6 - 4) / (4*6) = 20/24"
+        "by_eye": "(3*7 - 3) / (3*7) = 18/21"
       }
     },
     {
@@ -454,14 +454,14 @@
     },
     {
       "ref": "bank-t356-1",
-      "stem_md": "One bag holds $5$ counters, each with a different number. Another bag holds $10$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "stem_md": "One bag holds $6$ counters, each with a different number. Another bag holds $8$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Each of the $5$ numbers can go with each of the $10$ letters: $5 \\times 10 = 50$. Adding $5 + 10$ counts the counters, not the pairs.",
+      "solution_md": "Each of the $6$ numbers can go with each of the $8$ letters: $6 \\times 8 = 48$. Adding $6 + 8$ counts the counters, not the pairs.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 50,
+        "value": 48,
         "units": ["outcomes"]
       }
     },
@@ -610,62 +610,62 @@
     },
     {
       "ref": "bank-t088-1",
-      "stem_md": "A fair spinner has equal sections, and one of them is red. It is spun $600$ times and lands on red $118$ times.\n\nHow many sections does the spinner most probably have?",
+      "stem_md": "A fair spinner has equal sections, and one of them is red. It is spun $700$ times and lands on red $102$ times.\n\nHow many sections does the spinner most probably have?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Work out the experimental probability of red: $118 \\div 600 \\approx 0.20$.\n\nWith $5$ equal sections the probability would be $\\frac{1}{5} \\approx 0.20$, which is the closest.",
+      "solution_md": "Work out the experimental probability of red: $102 \\div 700 \\approx 0.15$.\n\nWith $7$ equal sections the probability would be $\\frac{1}{7} \\approx 0.14$, which is the closest.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
+          "text_md": "$7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10$"
+        },
+        {
+          "id": "d",
           "text_md": "$8$"
-        },
-        {
-          "id": "b",
-          "text_md": "$6$"
-        },
-        {
-          "id": "c",
-          "text_md": "$4$"
-        },
-        {
-          "id": "d",
-          "text_md": "$5$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "bank-t088-2",
-      "stem_md": "A fair spinner has equal sections, and one of them is red. It is spun $600$ times and lands on red $205$ times.\n\nHow many sections does the spinner most probably have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Work out the experimental probability of red: $205 \\div 600 \\approx 0.34$.\n\nWith $3$ equal sections the probability would be $\\frac{1}{3} \\approx 0.33$, which is the closest.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$3$"
-        },
-        {
-          "id": "b",
-          "text_md": "$2$"
-        },
-        {
-          "id": "c",
-          "text_md": "$6$"
-        },
-        {
-          "id": "d",
-          "text_md": "$4$"
         }
       ],
       "answer_key": {
         "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t088-2",
+      "stem_md": "A fair spinner has equal sections, and one of them is red. It is spun $750$ times and lands on red $247$ times.\n\nHow many sections does the spinner most probably have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the experimental probability of red: $247 \\div 750 \\approx 0.33$.\n\nWith $3$ equal sections the probability would be $\\frac{1}{3} \\approx 0.33$, which is the closest.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
       }
     },
     {
@@ -790,14 +790,14 @@
     },
     {
       "ref": "bank-t089-1",
-      "stem_md": "The probability that a train is on time is $0.85$. Omar looks at $80$ trains.\n\nHow many of them does he expect to be on time?",
+      "stem_md": "The probability that a train is on time is $0.65$. Omar looks at $140$ trains.\n\nHow many of them does he expect to be on time?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Expected number $=$ probability $\\times$ number of trials.\n\n$0.85 \\times 80 = 68$ trains. The real number may be a little different.",
+      "solution_md": "Expected number $=$ probability $\\times$ number of trials.\n\n$0.65 \\times 140 = 91$ trains. The real number may be a little different.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 68,
+        "value": 91,
         "units": ["trains"]
       }
     },
@@ -868,28 +868,28 @@
     },
     {
       "ref": "bank-t360-1",
-      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.22$, spinner B: $0.16$, spinner C: $0.3$, spinner D: $0.27$.\n\nWhich spinner is most likely to be unfair?",
+      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.28$, spinner B: $0.23$, spinner C: $0.19$, spinner D: $0.33$.\n\nWhich spinner is most likely to be unfair?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner B is furthest from this: $0.16$ is $0.09$ away. A small difference is normal in an experiment.",
+      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner D is furthest from this: $0.33$ is $0.08$ away. A small difference is normal in an experiment.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "Spinner A"
+          "text_md": "Spinner B"
         },
         {
           "id": "b",
-          "text_md": "Spinner D"
-        },
-        {
-          "id": "c",
           "text_md": "Spinner C"
         },
         {
+          "id": "c",
+          "text_md": "Spinner A"
+        },
+        {
           "id": "d",
-          "text_md": "Spinner B"
+          "text_md": "Spinner D"
         }
       ],
       "answer_key": {
@@ -1048,14 +1048,14 @@
     },
     {
       "ref": "bank-t354-1",
-      "stem_md": "A box holds red tickets with the numbers $1$ to $27$ and yellow tickets with the numbers $1$ to $20$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $21$ and yellow tickets with the numbers $1$ to $13$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Even numbers on red tickets: $13$. On yellow tickets: $10$. Together $23$.\n\nThere are $27 + 20 = 47$ tickets, so the probability is $\\frac{23}{47}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "solution_md": "Even numbers on red tickets: $10$. On yellow tickets: $6$. Together $16$.\n\nThere are $21 + 13 = 34$ tickets, so the probability is $\\frac{8}{17}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.48936170212765956,
+        "value": 0.47058823529411764,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {

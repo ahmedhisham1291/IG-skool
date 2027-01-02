@@ -4,7 +4,7 @@ const pick = (lesson, marks, items) =>
   q(lesson, marks, items, ([s, right, wrong, sol]) => ({ s, m: [right, ...wrong], sol }));
 
 // Chance
-q('13:13-1-0a', 1, [[0.7], [0.35], [0.08], [0.62]], ([p]) => ({
+q('13:13-1-0a', 1, [[0.45], [0.35], [0.08], [0.62]], ([p]) => ({
   s: `The probability that it rains tomorrow is $${p}$.\n\nWork out the probability that it does not rain tomorrow. Give your answer as a percentage.`,
   a: R(100 - 100 * p),
   k: { units: ['%'], unit_asked: true },
@@ -14,7 +14,7 @@ q(
   '13:13-1-0b',
   2,
   [
-    [27, 20],
+    [21, 13],
     [25, 15],
     [30, 15],
     [17, 12],
@@ -55,7 +55,7 @@ q(
   '13:13-1-0c',
   1,
   [
-    [5, 10],
+    [6, 8],
     [4, 7],
     [6, 9],
     [3, 12],
@@ -135,7 +135,7 @@ q(
   '13:13-2-0a',
   1,
   [
-    [0.22, 0.16, 0.3, 0.27],
+    [0.28, 0.23, 0.19, 0.33],
     [0.24, 0.28, 0.36, 0.21],
     [0.31, 0.26, 0.22, 0.12],
     [0.41, 0.2, 0.27, 0.23],
@@ -173,7 +173,7 @@ q(
   '112:12-3-0a',
   2,
   [
-    [0.3, 0.12],
+    [0.8, 0.56],
     [0.5, 0.35],
     [0.8, 0.48],
     [0.4, 0.2],
@@ -189,7 +189,7 @@ q(
   '112:12-3-0a',
   2,
   [
-    [5, 2, 4, 3],
+    [7, 3, 6, 4],
     [6, 3, 6, 4],
     [8, 2, 6, 5],
     [4, 1, 5, 2],
@@ -323,14 +323,14 @@ pick('106:6-1-0a', 1, [
 ]);
 pick('6:6-1-0d', 1, [
   [
-    'A table groups the lengths of leaves, $l$ cm, in the classes $l < 10$, $10 < l < 20$, $20 < l < 30$ and $l > 30$.\n\nWhat is wrong with the classes?',
-    'A leaf of exactly $20$ cm has no class',
+    'A table groups the heights of plants, $h$ cm, in the classes $h < 5$, $5 < h < 15$, $15 < h < 25$ and $h > 25$.\n\nWhat is wrong with the classes?',
+    'A plant of exactly $15$ cm has no class',
     [
-      'A leaf of $15$ cm is in two classes',
+      'A plant of $10$ cm is in two classes',
       'There are too many classes',
-      'A leaf of $35$ cm has no class',
+      'A plant of $30$ cm has no class',
     ],
-    'The classes leave out $10$, $20$ and $30$ exactly. With $10 \\le l < 20$ and $20 \\le l < 30$ every length has one class.',
+    'The classes leave out $5$, $15$ and $25$ exactly. With $5 \\le h < 15$ and $15 \\le h < 25$ every height has one class.',
   ],
   [
     'A table groups masses, $m$ kg, in the classes $0 \\le m \\le 5$, $5 \\le m \\le 10$ and $10 \\le m \\le 15$.\n\nWhat is wrong with the classes?',
@@ -343,14 +343,14 @@ pick('6:6-1-0d', 1, [
     '$5$ belongs to the first and to the second class. With $0 \\le m < 5$ and $5 \\le m < 10$ every mass has one class.',
   ],
   [
-    'Test marks go from $45$ to $74$. A table groups them in the classes $20$ to $39$, $40$ to $59$, $60$ to $79$ and $80$ to $99$.\n\nWhy are the classes not a good choice?',
+    'The points in a game go from $33$ to $68$. A table groups them in the classes $0$ to $24$, $25$ to $49$, $50$ to $74$ and $75$ to $99$.\n\nWhy are the classes not a good choice?',
     'Two classes are empty, so the table shows little',
     [
-      'A mark of $59$ is in two classes',
+      'A player with $49$ points is in two classes',
       'The classes are not equally wide',
-      'A mark of $50$ has no class',
+      'A player with $60$ points has no class',
     ],
-    'All the marks are in only two classes. Smaller classes, such as $45$ to $49$ and $50$ to $54$, show how the marks are spread.',
+    'All the players are in only two classes. Smaller classes, such as $30$ to $39$ and $40$ to $49$, show how the points are spread.',
   ],
   [
     'A table groups times, $t$ minutes, in the classes $0 \\le t < 10$, $10 \\le t < 20$ and $25 \\le t < 35$.\n\nWhat is wrong with the classes?',
@@ -399,8 +399,8 @@ q(
   2,
   [
     [
-      [4, 12, 8],
-      [6, 15, 14],
+      [5, 11, 9],
+      [8, 13, 7],
     ],
     [
       [9, 6, 12],
@@ -506,7 +506,7 @@ q(
   },
 );
 const LEAVES = [
-  [[[4, 8, 9], [0, 3, 6, 7], [2, 2, 5], [1]], 9],
+  [[[2, 5, 7], [1, 4, 8, 9], [0, 3, 9], [5]], 13],
   [
     [
       [2, 5],
@@ -582,7 +582,7 @@ q(
 );
 pick('16:16-6-0b', 1, [
   [
-    'The marks of a student are $58, 62, 64, 67, 75, 77$. Which average does not exist for these marks?',
+    'The marks of a student are $41, 46, 53, 59, 68, 72$. Which average does not exist for these marks?',
     'The mode',
     ['The mean', 'The median', 'All three exist'],
     'The mode is the value that comes most often, and here every mark comes once. The mean and the median can always be worked out for a list of numbers.',
@@ -608,24 +608,24 @@ pick('16:16-6-0b', 1, [
 ]);
 pick('16:16-6-0a', 1, [
   [
-    'Two groups do a long jump. Group A has a median of $3.6$ m and a range of $2.7$ m. Group B has a median of $4.1$ m and a range of $1.9$ m.\n\nWhich statement is correct?',
-    'Group B jumps further on average and is more consistent',
+    'Two groups throw a ball. Group A has a median of $18$ m and a range of $9$ m. Group B has a median of $22$ m and a range of $6$ m.\n\nWhich statement is correct?',
+    'Group B throws further on average and is more consistent',
     [
-      'Group B jumps further on average and is less consistent',
-      'Group A jumps further on average and is more consistent',
-      'Group A jumps further on average and is less consistent',
+      'Group B throws further on average and is less consistent',
+      'Group A throws further on average and is more consistent',
+      'Group A throws further on average and is less consistent',
     ],
-    'The larger median is the better average jump: $4.1 > 3.6$, so group B. The smaller range means more consistent results: $1.9 < 2.7$, so group B again.',
+    'The larger median is the better average throw: $22 > 18$, so group B. The smaller range means more consistent results: $6 < 9$, so group B again.',
   ],
   [
-    'Two groups run a race. Group A has a median of $77$ seconds and a range of $32$ seconds. Group B has a median of $82$ seconds and a range of $38$ seconds.\n\nWhich statement is correct?',
+    'Two groups run a race. Group A has a median of $64$ seconds and a range of $21$ seconds. Group B has a median of $71$ seconds and a range of $27$ seconds.\n\nWhich statement is correct?',
     'Group A is faster on average and more consistent',
     [
       'Group A is faster on average and less consistent',
       'Group B is faster on average and more consistent',
       'Group B is faster on average and less consistent',
     ],
-    'In a race a smaller time is faster: $77 < 82$, so group A. The smaller range, $32$, means more consistent times, so group A again.',
+    'In a race a smaller time is faster: $64 < 71$, so group A. The smaller range, $21$, means more consistent times, so group A again.',
   ],
   [
     'Fish from a river have a median length of $7$ cm and a range of $2.7$ cm. Fish from the sea have a median length of $8.4$ cm and a range of $5.8$ cm.\n\nWhich statement is correct?',
@@ -652,7 +652,7 @@ q(
   '115:15-4-0a',
   1,
   [
-    ['Mass, m (g)', 'm', 30, 10, [24, 12, 9, 5]],
+    ['Mass, m (g)', 'm', 40, 10, [8, 15, 11, 6]],
     ['Height, h (cm)', 'h', 100, 20, [7, 13, 10, 4]],
     ['Time, t (s)', 't', 20, 5, [6, 9, 17, 11]],
     ['Length, l (m)', 'l', 0, 4, [3, 8, 5, 12]],
@@ -682,7 +682,7 @@ q(
   '115:15-4-0a',
   2,
   [
-    [20, 24.1],
+    [60, 64.9],
     [30, 34.6],
     [12, 16.3],
     [50, 54.8],
@@ -696,7 +696,7 @@ q(
       kind: 'table',
       rows: [
         ['Time, t (seconds)', 'Frequency'],
-        ...[5, 12, 17, 22, 3].map((v, i) => [`${a + i} < t ≤ ${a + i + 1}`, `${v}`]),
+        ...[4, 9, 15, 11, 6].map((v, i) => [`${a + i} < t ≤ ${a + i + 1}`, `${v}`]),
       ],
     },
     c: {
@@ -829,13 +829,13 @@ q(
 pick('11:11-3-0b', 1, [
   [
     'Which statement is true?',
-    'The point $(0, 7)$ is on the line $y = 8x + 7$',
+    'The point $(0, 4)$ is on the line $y = 3x + 4$',
     [
-      'The point $(0, 0)$ is on the line $y = 2x + 1$',
-      'The line $y = 5x - 2$ crosses the $y$-axis at $(0, 5)$',
-      'The line $y = 2x + 6$ crosses the $x$-axis at $(3, 0)$',
+      'The point $(0, 0)$ is on the line $y = 5x + 2$',
+      'The line $y = 6x - 1$ crosses the $y$-axis at $(0, 6)$',
+      'The line $y = 4x + 8$ crosses the $x$-axis at $(2, 0)$',
     ],
-    'For $x = 0$, $y = 8 \\times 0 + 7 = 7$, so $(0, 7)$ is on the line. $y = 5x - 2$ crosses the $y$-axis at $(0, -2)$, and $y = 2x + 6$ crosses the $x$-axis at $(-3, 0)$.',
+    'For $x = 0$, $y = 3 \\times 0 + 4 = 4$, so $(0, 4)$ is on the line. $y = 6x - 1$ crosses the $y$-axis at $(0, -1)$, and $y = 4x + 8$ crosses the $x$-axis at $(-2, 0)$.',
   ],
   [
     'Which line goes through $(0, 0)$ and has a negative gradient?',

@@ -482,14 +482,14 @@
     },
     {
       "ref": "bank-t121-1",
-      "stem_md": "Start with the number $n$. Cube it. Then multiply by $7$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
+      "stem_md": "Start with the number $n$. Cube it. Then multiply by $6$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Follow the steps in order.\n\nFirst $n^3$, then $7$ times this: $7n^3$. Only the $n$ is cubed, not the $7$.",
+      "solution_md": "Follow the steps in order.\n\nFirst $n^3$, then $6$ times this: $6n^3$. Only the $n$ is cubed, not the $6$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["7n^3"],
+        "accepted": ["6n^3"],
         "form": "simplest"
       }
     },
@@ -534,62 +534,62 @@
     },
     {
       "ref": "bank-t122-1",
-      "stem_md": "Salma thinks of a number $n$. She adds $3$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "stem_md": "Salma thinks of a number $n$. She adds $8$. Then she squares the result.\n\nWhich expression shows her answer?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "She squares all of $n + 3$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "solution_md": "She squares all of $n + 8$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$n^2 + 3$"
+          "text_md": "$n^2 + 8$"
         },
         {
           "id": "b",
-          "text_md": "$2(n + 3)$"
+          "text_md": "$(n + 8)^2$"
         },
         {
           "id": "c",
-          "text_md": "$(n + 3)^2$"
+          "text_md": "$2(n + 8)$"
         },
         {
           "id": "d",
-          "text_md": "$n + 3^2$"
+          "text_md": "$n + 8^2$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
       "ref": "bank-t122-2",
-      "stem_md": "Salma thinks of a number $n$. She adds $7$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "stem_md": "Salma thinks of a number $n$. She adds $11$. Then she squares the result.\n\nWhich expression shows her answer?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "She squares all of $n + 7$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "solution_md": "She squares all of $n + 11$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$n^2 + 7$"
+          "text_md": "$(n + 11)^2$"
         },
         {
           "id": "b",
-          "text_md": "$2(n + 7)$"
+          "text_md": "$n^2 + 11$"
         },
         {
           "id": "c",
-          "text_md": "$(n + 7)^2$"
+          "text_md": "$2(n + 11)$"
         },
         {
           "id": "d",
-          "text_md": "$n + 7^2$"
+          "text_md": "$n + 11^2$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "a"
       }
     },
     {

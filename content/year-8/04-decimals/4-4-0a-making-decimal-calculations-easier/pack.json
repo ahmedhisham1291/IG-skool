@@ -27,32 +27,32 @@
   "questions": [
     {
       "ref": "bank-t036-1",
-      "stem_md": "One pair of brackets makes this true:\n\n$0.6 - 0.2 \\times 2 + 0.1 = 0.18$\n\nWhich calculation has the brackets in the right place?",
+      "stem_md": "One pair of brackets makes this true:\n\n$0.9 - 0.3 \\times 2 + 0.5 = 0.15$\n\nWhich calculation has the brackets in the right place?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Work out each calculation, brackets first.\n\n$2 + 0.1 = 2.1$, then $0.2 \\times 2.1 = 0.42$, and $0.6 - 0.42 = 0.18$. Brackets round a multiplication change nothing.",
+      "solution_md": "Work out each calculation, brackets first.\n\n$2 + 0.5 = 2.5$, then $0.3 \\times 2.5 = 0.75$, and $0.9 - 0.75 = 0.15$. Brackets round a multiplication change nothing.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$0.6 - (0.2 \\times 2) + 0.1$"
+          "text_md": "$0.9 - (0.3 \\times 2) + 0.5$"
         },
         {
           "id": "b",
-          "text_md": "$0.6 - 0.2 \\times (2 + 0.1)$"
+          "text_md": "$(0.9 - 0.3 \\times 2) + 0.5$"
         },
         {
           "id": "c",
-          "text_md": "$(0.6 - 0.2 \\times 2) + 0.1$"
+          "text_md": "$(0.9 - 0.3) \\times 2 + 0.5$"
         },
         {
           "id": "d",
-          "text_md": "$(0.6 - 0.2) \\times 2 + 0.1$"
+          "text_md": "$0.9 - 0.3 \\times (2 + 0.5)$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "d"
       }
     },
     {
@@ -147,14 +147,14 @@
     },
     {
       "ref": "bank-t267-1",
-      "stem_md": "Work out $1.5 \\times 1.5 \\times 28$.",
+      "stem_md": "Work out $4.5 \\times 4.5 \\times 6$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "$28 = 2 \\times 2 \\times 7$, so double each decimal to make whole numbers.\n\n$1.5 \\times 1.5 \\times 28 = 3 \\times 3 \\times 7 = 63$.",
+      "solution_md": "$6 = 2 \\times 2 \\times 1.5$, so double each decimal to make whole numbers.\n\n$4.5 \\times 4.5 \\times 6 = 9 \\times 9 \\times 1.5 = 121.5$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 63,
+        "value": 121.5,
         "form": "number"
       }
     },

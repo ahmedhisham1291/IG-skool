@@ -992,14 +992,14 @@
     },
     {
       "ref": "bank-t087-1",
-      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $6$, the other $1$ to $4$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $7$, the other $1$ to $3$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "There are $4 \\times 6 = 24$ equally likely outcomes.\n\n$4$ of them have two equal numbers, so $20$ have different numbers.\n\nThe probability is $\\frac{20}{24} = \\frac{5}{6}$.",
+      "solution_md": "There are $3 \\times 7 = 21$ equally likely outcomes.\n\n$3$ of them have two equal numbers, so $18$ have different numbers.\n\nThe probability is $\\frac{18}{21} = \\frac{6}{7}$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.8333333333333334,
+        "value": 0.8571428571428571,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {
@@ -1008,20 +1008,20 @@
       },
       "figure": {
         "kind": "outcomes",
-        "across": ["1", "2", "3", "4", "5", "6"],
-        "up": ["1", "2", "3", "4"],
+        "across": ["1", "2", "3", "4", "5", "6", "7"],
+        "up": ["1", "2", "3"],
         "across_label": "First spinner",
         "up_label": "Second spinner",
         "loops": [
           {
             "from": [0, 0],
-            "to": [3, 3],
+            "to": [2, 2],
             "slant": true
           }
         ]
       },
       "figure_check": {
-        "by_eye": "(4*6 - 4) / (4*6) = 20/24"
+        "by_eye": "(3*7 - 3) / (3*7) = 18/21"
       }
     },
     {
@@ -1122,14 +1122,14 @@
     },
     {
       "ref": "bank-t356-1",
-      "stem_md": "One bag holds $5$ counters, each with a different number. Another bag holds $10$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "stem_md": "One bag holds $6$ counters, each with a different number. Another bag holds $8$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Each of the $5$ numbers can go with each of the $10$ letters: $5 \\times 10 = 50$. Adding $5 + 10$ counts the counters, not the pairs.",
+      "solution_md": "Each of the $6$ numbers can go with each of the $8$ letters: $6 \\times 8 = 48$. Adding $6 + 8$ counts the counters, not the pairs.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 50,
+        "value": 48,
         "units": ["outcomes"]
       }
     },

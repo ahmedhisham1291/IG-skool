@@ -148,14 +148,14 @@
     },
     {
       "ref": "t011-a1",
-      "stem_md": "Work out the value of $10x^2$ when $x = -8$.",
+      "stem_md": "Work out the value of $2x^2$ when $x = -9$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $10$.\n\n$(-8)^2 = 64$ and $10 \\times 64 = 640$. The square of a negative number is positive.",
+      "solution_md": "Square $x$ first, then multiply by $2$.\n\n$(-9)^2 = 81$ and $2 \\times 81 = 162$. The square of a negative number is positive.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 640
+        "value": 162
       }
     },
     {
@@ -184,7 +184,7 @@
     },
     {
       "ref": "t211-a1",
-      "stem_md": "Farida wants to find out about the height of the students in a school with ages from 4 to 18. There are $1000$ students. She asks only one class of 18-year-olds.\n\nWhy is her sample biased?",
+      "stem_md": "Farida wants to find out about how long students sleep at night in a school with ages from 5 to 16. There are $1200$ students. She asks only the students of the youngest class.\n\nWhy is her sample biased?",
       "marks": 1,
       "calculator": false,
       "solution_md": "A sample is biased when some people have no chance of being chosen, and the group chosen is special in a way that matters for the question.\n\nThink about how the answers of this group may differ from the others.",
@@ -193,23 +193,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "She should ask only her friends"
+          "text_md": "The data are numbers"
         },
         {
           "id": "b",
-          "text_md": "A sample must always hold every student"
+          "text_md": "She should ask only her friends"
         },
         {
           "id": "c",
-          "text_md": "The group she asks is not like all the students"
+          "text_md": "A sample must always hold every student"
         },
         {
           "id": "d",
-          "text_md": "The data are numbers"
+          "text_md": "The group she asks is not like all the students"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "d"
       }
     },
     {
@@ -313,14 +313,14 @@
     },
     {
       "ref": "t226-a1",
-      "stem_md": "A journey takes $16$ minutes. The next day Karim makes the same journey at half of the speed.\n\nHow many minutes does it take?",
+      "stem_md": "A journey takes $26$ minutes. The next day Karim makes the same journey at half of the speed.\n\nHow many minutes does it take?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The distance is the same. When the speed is divided by $2$, the time is multiplied by $2$.\n\n$16 \\times 2 = 32$ minutes.",
+      "solution_md": "The distance is the same. When the speed is divided by $2$, the time is multiplied by $2$.\n\n$26 \\times 2 = 52$ minutes.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 32,
+        "value": 52,
         "units": ["minutes", "min", "mins"],
         "unit_asked": true
       }
@@ -454,27 +454,27 @@
     },
     {
       "ref": "t109-a1",
-      "stem_md": "Write $8.1 \\times 10^{-3}$ as an ordinary number.",
+      "stem_md": "Write $2.6 \\times 10^{-3}$ as an ordinary number.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A power of $-3$ means that you divide by $10$, $3$ times.\n\n$8.1 \\div 1000 = 0.0081$. A negative power gives a small number, not a negative one.",
+      "solution_md": "A power of $-3$ means that you divide by $10$, $3$ times.\n\n$2.6 \\div 1000 = 0.0026$. A negative power gives a small number, not a negative one.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.0081,
+        "value": 0.0026,
         "form": "decimal"
       }
     },
     {
       "ref": "t109-b1",
-      "stem_md": "Write $4.07 \\times 10^{-3}$ as an ordinary number.",
+      "stem_md": "Write $5.08 \\times 10^{-3}$ as an ordinary number.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A power of $-3$ means that you divide by $10$, $3$ times.\n\n$4.07 \\div 1000 = 0.00407$. A negative power gives a small number, not a negative one.",
+      "solution_md": "A power of $-3$ means that you divide by $10$, $3$ times.\n\n$5.08 \\div 1000 = 0.00508$. A negative power gives a small number, not a negative one.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.00407,
+        "value": 0.00508,
         "form": "decimal"
       }
     },
@@ -658,14 +658,14 @@
     },
     {
       "ref": "t031-a1",
-      "stem_md": "Round $307021$ to $2$ significant figures and $0.0389647$ to $1$ significant figure. Then multiply your two answers.",
+      "stem_md": "Round $418053$ to $2$ significant figures and $0.0276813$ to $1$ significant figure. Then multiply your two answers.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "$307021 \\approx 310000$ and $0.0389647 \\approx 0.04$.\n\nMultiply the rounded numbers: $12400$. Zeros at the front of a decimal are not significant.",
+      "solution_md": "$418053 \\approx 420000$ and $0.0276813 \\approx 0.03$.\n\nMultiply the rounded numbers: $12600$. Zeros at the front of a decimal are not significant.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 12400,
+        "value": 12600,
         "form": "number"
       }
     },
@@ -889,15 +889,18 @@
     },
     {
       "ref": "t120-a1",
-      "stem_md": "Work out the value of $\\left(\\dfrac{55 - 8x}{x}\\right)^2$ when $x = 5$. Give your answer as a fraction or a decimal.",
+      "stem_md": "Work out the value of $\\left(\\dfrac{46 - 7x}{x}\\right)^2$ when $x = 5$. Give your answer as a fraction or a decimal.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work inside the bracket first: $55 - 8 \\times 5 = 15$, then divide by $5$ to get $\\frac{15}{5}$.\n\nSquare the result: $\\frac{225}{25}$. Multiply $8$ by $5$ before you subtract.",
+      "solution_md": "Work inside the bracket first: $46 - 7 \\times 5 = 11$, then divide by $5$ to get $\\frac{11}{5}$.\n\nSquare the result: $\\frac{121}{25}$. Multiply $7$ by $5$ before you subtract.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 9,
-        "allow_fraction": true
+        "value": 4.84,
+        "allow_fraction": true,
+        "tolerance": {
+          "abs": 0.01
+        }
       }
     },
     {
@@ -1132,14 +1135,14 @@
     },
     {
       "ref": "t266-a1",
-      "stem_md": "A piece of wire has a mass of $0.084$ kg. Each metre of the wire has a mass of $0.12$ kg. Samir cuts off $0.15$ m.\n\nHow many metres of wire are left?",
+      "stem_md": "A piece of wire has a mass of $0.078$ kg. Each metre of the wire has a mass of $0.13$ kg. Samir cuts off $0.25$ m.\n\nHow many metres of wire are left?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Length $= 0.084 \\div 0.12$. Multiply both by $100$: $8.4 \\div 12 = 0.7$ m.\n\nThen subtract: $0.7 - 0.15 = 0.55$ m.",
+      "solution_md": "Length $= 0.078 \\div 0.13$. Multiply both by $100$: $7.8 \\div 13 = 0.6$ m.\n\nThen subtract: $0.6 - 0.25 = 0.35$ m.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.55,
+        "value": 0.35,
         "units": ["m", "metres"],
         "unit_asked": true
       }
@@ -1219,14 +1222,14 @@
     },
     {
       "ref": "t184-a1",
-      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $16$ cm and $30$ cm, and the ramp is $51$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $10$ cm and $24$ cm, and the ramp is $45$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$16^2 + 30^2 = 1156$ and $\\sqrt{1156} = 34$ cm.\n\nThe face is a rectangle: $34 \\times 51 = 1734$ cm².",
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$10^2 + 24^2 = 676$ and $\\sqrt{676} = 26$ cm.\n\nThe face is a rectangle: $26 \\times 45 = 1170$ cm².",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 1734,
+        "value": 1170,
         "units": ["cm^2"]
       },
       "figure": {
@@ -1235,10 +1238,10 @@
         "scale": "sketch",
         "solid": {
           "form": "triangular_prism",
-          "base": 30,
-          "height": 16,
+          "base": 24,
+          "height": 10,
           "apex": 0,
-          "length": 51
+          "length": 45
         },
         "show": {
           "base": true,
@@ -1247,7 +1250,7 @@
         }
       },
       "figure_check": {
-        "by_eye": "sqrt(16^2+30^2)*51 = 1734"
+        "by_eye": "sqrt(10^2+24^2)*45 = 1170"
       }
     },
     {
