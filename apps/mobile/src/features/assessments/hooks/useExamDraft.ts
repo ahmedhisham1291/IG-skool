@@ -28,10 +28,13 @@ export function useExamDraft(
     let busy = false;
     let over = false;
     let away = false;
-    const stop = () => clearTimeout(timer);
+    const stop = () => {
+      clearTimeout(timer);
+      timer = undefined;
+    };
+    // A save already planned stays: a kid who never stops answering is saved all the same.
     const plan = (ms: number) => {
-      stop();
-      if (!over) timer = setTimeout(now, ms);
+      if (!over) timer ??= setTimeout(now, ms);
     };
     const now = () => {
       stop();

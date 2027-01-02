@@ -53,6 +53,15 @@ it('saves the last answers a few seconds after a change, and only when they chan
   expect(save).toHaveBeenCalledTimes(1);
 });
 
+it('saves while the kid keeps answering', async () => {
+  const { rerender } = await exam();
+  for (const n of ['1', '12', '123']) {
+    await rerender({ answers: given(n), running: true });
+    await wait(DRAFT_DELAY_MS - 1_000);
+  }
+  expect(sent()).toEqual([given('12')]);
+});
+
 it('saves at once when the app is left', async () => {
   const { rerender } = await exam();
   await rerender({ answers: given('7'), running: true });
