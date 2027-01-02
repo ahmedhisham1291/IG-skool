@@ -1960,43 +1960,43 @@
     },
     {
       "ref": "bank-t092-1",
-      "stem_md": "The point $P(-3, 9)$ is reflected in the line $x = 2$.\n\nWork out the coordinates of its image.",
+      "stem_md": "The point $P(6, -4)$ is reflected in the line $x = 1$.\n\nWork out the coordinates of its image.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The line $x = 2$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(7, 9)$.",
+      "solution_md": "The line $x = 1$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(-4, -4)$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(7, 9)"]
+        "accepted": ["(-4, -4)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
-          "min": -4,
-          "max": 8,
+          "min": -5,
+          "max": 7,
           "step": 1
         },
         "y": {
-          "min": -1,
-          "max": 10,
+          "min": -5,
+          "max": 1,
           "step": 1
         },
         "points": [
           {
-            "at": [-3, 9],
+            "at": [6, -4],
             "name": "P"
           }
         ],
         "lines": [
           {
-            "x": 2,
+            "x": 1,
             "style": "mirror",
-            "name": "x = 2"
+            "name": "x = 1"
           }
         ]
       },
       "figure_check": {
-        "by_eye": "the image is (7, 9)"
+        "by_eye": "the image is (-4, -4)"
       }
     },
     {
@@ -2122,14 +2122,14 @@
     },
     {
       "ref": "bank-t343-1",
-      "stem_md": "The point $P(-3, 9)$ is reflected in the line $y = k$. The image is the point $(-3, 5)$.\n\nWork out the value of $k$.",
+      "stem_md": "The point $P(-4, 13)$ is reflected in the line $y = k$. The image is the point $(-4, 3)$.\n\nWork out the value of $k$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(9 + 5) \\div 2 = 7$, so the line is $y = 7$.",
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(13 + 3) \\div 2 = 8$, so the line is $y = 8$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 7,
+        "value": 8,
         "form": "number"
       }
     },

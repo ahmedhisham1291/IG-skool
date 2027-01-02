@@ -490,13 +490,13 @@
     {
       "ref": "py03-total-two",
       "type": "numeric",
-      "stem_md": "A square-based pyramid has base side $10$ cm, and each triangular face has a perpendicular height of $12$ cm. Work out its surface area, in cm$^2$.",
+      "stem_md": "A square-based pyramid has base side $11$ cm, and each triangular face has a perpendicular height of $8$ cm. Work out its surface area, in cm$^2$.",
       "answer_key": {
-        "value": 340,
+        "value": 297,
         "units": ["cm^2"],
         "unit_asked": true
       },
-      "solution_md": "Base: $10 \\times 10 = 100$ cm$^2$. Each triangle: $\\frac{1}{2} \\times 10 \\times 12 = 60$ cm$^2$; four of them: $240$ cm$^2$.\n\nTotal: $100 + 240 = 340$, so **$340$** cm$^2$. Leaving out the base gives $240$.",
+      "solution_md": "Base: $11 \\times 11 = 121$ cm$^2$. Each triangle: $\\frac{1}{2} \\times 11 \\times 8 = 44$ cm$^2$; four of them: $176$ cm$^2$.\n\nTotal: $121 + 176 = 297$, so **$297$** cm$^2$. Leaving out the base gives $176$.",
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "surface area", "pyramids"],
@@ -505,8 +505,8 @@
         "unit": "cm",
         "net": {
           "form": "square_pyramid",
-          "base": 10,
-          "slant": 12
+          "base": 11,
+          "slant": 8
         },
         "show": {
           "base": true,
@@ -1523,14 +1523,14 @@
     },
     {
       "ref": "bank-t097-1",
-      "stem_md": "A pyramid has a square base with sides of $12$ cm. Each of its four triangular faces has a height of $7$ cm.\n\nWork out the total surface area.",
+      "stem_md": "A pyramid has a square base with sides of $14$ cm. Each of its four triangular faces has a height of $9$ cm.\n\nWork out the total surface area.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the square and the four triangles.\n\nSquare: $12 \\times 12 = 144$ cm². One triangle: $\\frac{1}{2} \\times 12 \\times 7 = 42$ cm².\n\nTotal: $144 + 4 \\times 42 = 312$ cm².",
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $14 \\times 14 = 196$ cm². One triangle: $\\frac{1}{2} \\times 14 \\times 9 = 63$ cm².\n\nTotal: $196 + 4 \\times 63 = 448$ cm².",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 312,
+        "value": 448,
         "units": ["cm^2"]
       },
       "figure": {
@@ -1538,8 +1538,8 @@
         "unit": "cm",
         "net": {
           "form": "square_pyramid",
-          "base": 12,
-          "slant": 7
+          "base": 14,
+          "slant": 9
         }
       },
       "figure_check": {
@@ -1548,14 +1548,14 @@
     },
     {
       "ref": "bank-t097-2",
-      "stem_md": "A pyramid has a square base with sides of $10$ cm. Each of its four triangular faces has a height of $12$ cm.\n\nWork out the total surface area.",
+      "stem_md": "A pyramid has a square base with sides of $9$ cm. Each of its four triangular faces has a height of $13$ cm.\n\nWork out the total surface area.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the square and the four triangles.\n\nSquare: $10 \\times 10 = 100$ cm². One triangle: $\\frac{1}{2} \\times 10 \\times 12 = 60$ cm².\n\nTotal: $100 + 4 \\times 60 = 340$ cm².",
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $9 \\times 9 = 81$ cm². One triangle: $\\frac{1}{2} \\times 9 \\times 13 = 58.5$ cm².\n\nTotal: $81 + 4 \\times 58.5 = 315$ cm².",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 340,
+        "value": 315,
         "units": ["cm^2"]
       },
       "figure": {
@@ -1563,8 +1563,8 @@
         "unit": "cm",
         "net": {
           "form": "square_pyramid",
-          "base": 10,
-          "slant": 12
+          "base": 9,
+          "slant": 13
         }
       },
       "figure_check": {

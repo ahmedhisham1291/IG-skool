@@ -184,28 +184,28 @@
     },
     {
       "ref": "t036-a1",
-      "stem_md": "One pair of brackets makes this true:\n\n$0.6 - 0.2 \\times 2 + 0.1 = 0.18$\n\nWhich calculation has the brackets in the right place?",
+      "stem_md": "One pair of brackets makes this true:\n\n$0.9 - 0.3 \\times 2 + 0.5 = 0.15$\n\nWhich calculation has the brackets in the right place?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Work out each calculation, brackets first.\n\n$2 + 0.1 = 2.1$, then $0.2 \\times 2.1 = 0.42$, and $0.6 - 0.42 = 0.18$. Brackets round a multiplication change nothing.",
+      "solution_md": "Work out each calculation, brackets first.\n\n$2 + 0.5 = 2.5$, then $0.3 \\times 2.5 = 0.75$, and $0.9 - 0.75 = 0.15$. Brackets round a multiplication change nothing.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$0.6 - (0.2 \\times 2) + 0.1$"
+          "text_md": "$(0.9 - 0.3 \\times 2) + 0.5$"
         },
         {
           "id": "b",
-          "text_md": "$0.6 - 0.2 \\times (2 + 0.1)$"
+          "text_md": "$0.9 - 0.3 \\times (2 + 0.5)$"
         },
         {
           "id": "c",
-          "text_md": "$(0.6 - 0.2 \\times 2) + 0.1$"
+          "text_md": "$0.9 - (0.3 \\times 2) + 0.5$"
         },
         {
           "id": "d",
-          "text_md": "$(0.6 - 0.2) \\times 2 + 0.1$"
+          "text_md": "$(0.9 - 0.3) \\times 2 + 0.5$"
         }
       ],
       "answer_key": {
@@ -274,32 +274,32 @@
     },
     {
       "ref": "t342-a1",
-      "stem_md": "The vector $\\begin{pmatrix} -25 \\\\ 40 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "stem_md": "The vector $\\begin{pmatrix} 16 \\\\ -29 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$.",
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} -16 \\\\ 29 \\end{pmatrix}$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$\\begin{pmatrix} -25 \\\\ -40 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} 16 \\\\ 29 \\end{pmatrix}$"
         },
         {
           "id": "b",
-          "text_md": "$\\begin{pmatrix} 40 \\\\ -25 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} -16 \\\\ 29 \\end{pmatrix}$"
         },
         {
           "id": "c",
-          "text_md": "$\\begin{pmatrix} 25 \\\\ 40 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} -29 \\\\ 16 \\end{pmatrix}$"
         },
         {
           "id": "d",
-          "text_md": "$\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} -16 \\\\ -29 \\end{pmatrix}$"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "b"
       }
     },
     {
@@ -490,23 +490,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "$5.5 \\times 10^{-1}$, $6.4 \\times 10^{-1}$, $5.5 \\times 10^{4}$"
+          "text_md": "$4.7 \\times 10^{3}$, $8.2 \\times 10^{-2}$, $4.7 \\times 10^{-2}$"
         },
         {
           "id": "b",
-          "text_md": "$6.4 \\times 10^{-1}$, $5.5 \\times 10^{-1}$, $5.5 \\times 10^{4}$"
+          "text_md": "$4.7 \\times 10^{-2}$, $8.2 \\times 10^{-2}$, $4.7 \\times 10^{3}$"
         },
         {
           "id": "c",
-          "text_md": "$5.5 \\times 10^{4}$, $6.4 \\times 10^{-1}$, $5.5 \\times 10^{-1}$"
+          "text_md": "$8.2 \\times 10^{-2}$, $4.7 \\times 10^{-2}$, $4.7 \\times 10^{3}$"
         },
         {
           "id": "d",
-          "text_md": "$5.5 \\times 10^{-1}$, $5.5 \\times 10^{4}$, $6.4 \\times 10^{-1}$"
+          "text_md": "$4.7 \\times 10^{-2}$, $4.7 \\times 10^{3}$, $8.2 \\times 10^{-2}$"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "b"
       }
     },
     {
@@ -571,53 +571,53 @@
     },
     {
       "ref": "t157-a1",
-      "stem_md": "Here are the first five terms of a sequence.\n\n$2, \\; 5, \\; 10, \\; 17, \\; 26$\n\nWrite an expression for the $n$th term.",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$9, \\; 12, \\; 17, \\; 24, \\; 33$\n\nWrite an expression for the $n$th term.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $1$ more, so the $n$th term is $n^2 + 1$.",
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $8$ more, so the $n$th term is $n^2 + 8$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["n^2+1"],
+        "accepted": ["n^2+8"],
         "form": "formula"
       }
     },
     {
       "ref": "t157-b1",
-      "stem_md": "Here are the first five terms of a sequence.\n\n$0, \\; 3, \\; 8, \\; 15, \\; 24$\n\nWrite an expression for the $n$th term.",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$-2, \\; 1, \\; 6, \\; 13, \\; 22$\n\nWrite an expression for the $n$th term.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $1$ less, so the $n$th term is $n^2 - 1$.",
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $3$ less, so the $n$th term is $n^2 - 3$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["n^2-1"],
+        "accepted": ["n^2-3"],
         "form": "formula"
       }
     },
     {
       "ref": "t157-c1",
-      "stem_md": "Here are the first five terms of a sequence.\n\n$7, \\; 10, \\; 15, \\; 22, \\; 31$\n\nWrite an expression for the $n$th term.",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$10, \\; 13, \\; 18, \\; 25, \\; 34$\n\nWrite an expression for the $n$th term.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $6$ more, so the $n$th term is $n^2 + 6$.",
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $9$ more, so the $n$th term is $n^2 + 9$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["n^2+6"],
+        "accepted": ["n^2+9"],
         "form": "formula"
       }
     },
     {
       "ref": "t148-a2",
-      "stem_md": "A measurement is $9.87$ seconds, correct to $2$ decimal places.\n\nWork out its upper bound.",
+      "stem_md": "A measurement is $8.46$ seconds, correct to $2$ decimal places.\n\nWork out its upper bound.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The last decimal place is worth $0.01$, and half of it is $0.005$.\n\nAdd the half: $9.87 + 0.005 = 9.875$ seconds.",
+      "solution_md": "The last decimal place is worth $0.01$, and half of it is $0.005$.\n\nAdd the half: $8.46 + 0.005 = 8.465$ seconds.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 9.875,
+        "value": 8.465,
         "units": ["seconds"]
       }
     },
@@ -892,14 +892,14 @@
     },
     {
       "ref": "t307-a1",
-      "stem_md": "$3$ electricians need $40$ hours for a job. All electricians work at the same speed.\n\nHow many hours do $5$ electricians need for the same job?",
+      "stem_md": "$4$ electricians need $27$ hours for a job. All electricians work at the same speed.\n\nHow many hours do $9$ electricians need for the same job?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The job is $3 \\times 40 = 120$ hours of work for one electrician.\n\nShare it among $5$: $120 \\div 5 = 24$ hours. More workers need less time.",
+      "solution_md": "The job is $4 \\times 27 = 108$ hours of work for one electrician.\n\nShare it among $9$: $108 \\div 9 = 12$ hours. More workers need less time.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 24,
+        "value": 12,
         "units": ["hours", "h"],
         "unit_asked": true
       }
@@ -934,14 +934,14 @@
     },
     {
       "ref": "t283-a1",
-      "stem_md": "Write the ratio $115 : 46 : 161$ in its simplest form.",
+      "stem_md": "Write the ratio $87 : 203 : 145$ in its simplest form.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find a number that divides all three. The differences between them help: $23$ works.\n\n$115 \\div 23 = 5$, $46 \\div 23 = 2$, $161 \\div 23 = 7$, so the ratio is $5 : 2 : 7$.",
+      "solution_md": "Find a number that divides all three. The differences between them help: $29$ works.\n\n$87 \\div 29 = 3$, $203 \\div 29 = 7$, $145 \\div 29 = 5$, so the ratio is $3 : 7 : 5$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["5:2:7"],
+        "accepted": ["3:7:5"],
         "form": "ratio"
       }
     },
@@ -976,7 +976,7 @@
       "stem_md": "Work out an estimate of $5.96 \\div 0.31$. Round each number to $1$ significant figure first.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Round each number to one significant figure: $5.96 \\approx 6$ and $0.31 \\approx 0.3$.\n\n$6 \\div 0.3$ is the same as $60 \\div 3$. The answer is larger than $6$, because you divide by a number less than $1$.",
+      "solution_md": "Round each number to one significant figure: $5.96 \\approx 6$ and $0.31 \\approx 0.3$.\n\n$6 \\div 0.3$ is the same as $60 \\div 3$, which is $20$. The answer is larger than $6$, because you divide by a number less than $1$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -991,7 +991,7 @@
       "stem_md": "Work out an estimate of $8.13 \\div 0.42$. Round each number to $1$ significant figure first.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Round each number to one significant figure: $8.13 \\approx 8$ and $0.42 \\approx 0.4$.\n\n$8 \\div 0.4$ is the same as $80 \\div 4$. The answer is larger than $8$, because you divide by a number less than $1$.",
+      "solution_md": "Round each number to one significant figure: $8.13 \\approx 8$ and $0.42 \\approx 0.4$.\n\n$8 \\div 0.4$ is the same as $80 \\div 4$, which is $20$. The answer is larger than $8$, because you divide by a number less than $1$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1006,7 +1006,7 @@
       "stem_md": "Work out an estimate of $7.92 \\div 0.41$. Round each number to $1$ significant figure first.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Round each number to one significant figure: $7.92 \\approx 8$ and $0.41 \\approx 0.4$.\n\n$8 \\div 0.4$ is the same as $80 \\div 4$. The answer is larger than $8$, because you divide by a number less than $1$.",
+      "solution_md": "Round each number to one significant figure: $7.92 \\approx 8$ and $0.41 \\approx 0.4$.\n\n$8 \\div 0.4$ is the same as $80 \\div 4$, which is $20$. The answer is larger than $8$, because you divide by a number less than $1$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1115,14 +1115,14 @@
     },
     {
       "ref": "t166-a1",
-      "stem_md": "The equation of a line is $7 = 3x + y$.\n\nWork out its gradient and its $y$-intercept, in this order.",
+      "stem_md": "The equation of a line is $4 = 9x + y$.\n\nWork out its gradient and its $y$-intercept, in this order.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Make $y$ the subject: subtract $3x$ from both sides.\n\n$y = 7 - 3x = -3x + 7$\n\nThe gradient is $-3$ and the $y$-intercept is $7$. Read them only when $y$ is alone.",
+      "solution_md": "Make $y$ the subject: subtract $9x$ from both sides.\n\n$y = 4 - 9x = -9x + 4$\n\nThe gradient is $-9$ and the $y$-intercept is $4$. Read them only when $y$ is alone.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["-3, 7", "-3 and 7", "gradient = -3, y-intercept = 7"]
+        "accepted": ["-9, 4", "-9 and 4", "gradient = -9, y-intercept = 4"]
       }
     },
     {
@@ -1265,14 +1265,14 @@
     },
     {
       "ref": "t194-a1",
-      "stem_md": "$A$ is the point $(-9, -4)$ and $C$ is the point $(21, 11)$. $B$ is on the line segment $AC$, and $AB : BC = 2 : 3$.\n\nWork out the coordinates of $B$.",
+      "stem_md": "$A$ is the point $(-8, -3)$ and $C$ is the point $(27, 12)$. $B$ is on the line segment $AC$, and $AB : BC = 3 : 2$.\n\nWork out the coordinates of $B$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "There are $5$ parts, so $B$ is $\\frac{2}{5}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{2}{5} \\times 30 = 12$. Up: $\\frac{2}{5} \\times 15 = 6$.\n\nAdd these to $A$: $B = (3, 2)$. The fraction is not $\\frac{2}{3}$.",
+      "solution_md": "There are $5$ parts, so $B$ is $\\frac{3}{5}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{3}{5} \\times 35 = 21$. Up: $\\frac{3}{5} \\times 15 = 9$.\n\nAdd these to $A$: $B = (13, 6)$. The fraction is not $\\frac{3}{2}$.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(3, 2)"]
+        "accepted": ["(13, 6)"]
       }
     },
     {
@@ -1301,14 +1301,14 @@
     },
     {
       "ref": "t335-a1",
-      "stem_md": "A jug is a cylinder and is full of water. One glass holds $315$ cm³.\n\nHow many glasses can be filled completely from the jug? Use the $\\pi$ key on your calculator.",
+      "stem_md": "A jug is a cylinder and is full of water. One glass holds $400$ cm³.\n\nHow many glasses can be filled completely from the jug? Use the $\\pi$ key on your calculator.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "Volume of the jug: $\\pi \\times 7^2 \\times 31 = 4772.08\\ldots$ cm³.\n\n$4772.08 \\div 315 = 15.15\\ldots$\n\nOnly $15$ glasses are full, so round down.",
+      "solution_md": "Volume of the jug: $\\pi \\times 9^2 \\times 23 = 5852.79\\ldots$ cm³.\n\n$5852.79 \\div 400 = 14.63\\ldots$\n\nOnly $14$ glasses are full, so round down.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 15,
+        "value": 14,
         "units": ["glasses"]
       },
       "figure": {
@@ -1316,8 +1316,8 @@
         "unit": "cm",
         "solid": {
           "form": "cylinder",
-          "radius": 7,
-          "height": 31
+          "radius": 9,
+          "height": 23
         },
         "show": {
           "radius": true,
@@ -1325,7 +1325,7 @@
         }
       },
       "figure_check": {
-        "by_eye": "floor(pi*7^2*31/315) = 15"
+        "by_eye": "floor(pi*9^2*23/400) = 14"
       }
     },
     {

@@ -727,14 +727,14 @@
     },
     {
       "ref": "bank-t059-1",
-      "stem_md": "The rule from term to term is \"subtract $1.5$\". The 3rd term is $7$.\n\nWork out the 1st term.",
+      "stem_md": "The rule from term to term is \"subtract $3.5$\". The 3rd term is $8$.\n\nWork out the 1st term.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Go backwards, so do the opposite: add $1.5$ for each step.\n\nFrom term 3 to term 1 there are $2$ steps: $7 + 2 \\times 1.5 = 10$. Counting $3$ steps is one too many.",
+      "solution_md": "Go backwards, so do the opposite: add $3.5$ for each step.\n\nFrom term 3 to term 1 there are $2$ steps: $8 + 2 \\times 3.5 = 15$. Counting $3$ steps is one too many.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 10,
+        "value": 15,
         "form": "number"
       }
     },
@@ -971,14 +971,14 @@
     },
     {
       "ref": "bank-t276-1",
-      "stem_md": "A function machine subtracts $3$ and then adds $7$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "stem_md": "A function machine subtracts $8$ and then adds $17$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Subtracting $3$ and adding $7$ together is $-3 + 7 = 4$.",
+      "solution_md": "Subtracting $8$ and adding $17$ together is $-8 + 17 = 9$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 4,
+        "value": 9,
         "form": "number"
       }
     },
@@ -1629,14 +1629,14 @@
     },
     {
       "ref": "bank-t058-1",
-      "stem_md": "The $n$th term of a sequence is $\\frac{n}{2} + 5$.\n\nWork out the $6$th term.",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{2} + 9$.\n\nWork out the $8$th term.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Put $n = 6$ into the rule.\n\n$6 \\div 2 + 5 = 3 + 5 = 8$. Divide before you add.",
+      "solution_md": "Put $n = 8$ into the rule.\n\n$8 \\div 2 + 9 = 4 + 9 = 13$. Divide before you add.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 8
+        "value": 13
       }
     },
     {
@@ -2023,27 +2023,27 @@
     },
     {
       "ref": "bank-t057-1",
-      "stem_md": "The first four terms of a linear sequence are\n\n$3.4, \\; 2.8, \\; 2.2, \\; 1.6$\n\nWork out an expression for the $n$th term.",
+      "stem_md": "The first four terms of a linear sequence are\n\n$8.3, \\; 7.6, \\; 6.9, \\; 6.2$\n\nWork out an expression for the $n$th term.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The terms change by $-0.6$ each time, so the $n$th term begins with $-0.6n$.\n\nThe term before the first would be $3.4 + 0.6 = 4$.\n\nSo the $n$th term is $4 - 0.6n$. Check with $n = 1$.",
+      "solution_md": "The terms change by $-0.7$ each time, so the $n$th term begins with $-0.7n$.\n\nThe term before the first would be $8.3 + 0.7 = 9$.\n\nSo the $n$th term is $9 - 0.7n$. Check with $n = 1$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["4-0.6n"],
+        "accepted": ["9-0.7n"],
         "form": "formula"
       }
     },
     {
       "ref": "bank-t057-2",
-      "stem_md": "The first four terms of a linear sequence are\n\n$3.1, \\; 2.3, \\; 1.5, \\; 0.7$\n\nWork out an expression for the $n$th term.",
+      "stem_md": "The first four terms of a linear sequence are\n\n$6.2, \\; 5.3, \\; 4.4, \\; 3.5$\n\nWork out an expression for the $n$th term.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The terms change by $-0.8$ each time, so the $n$th term begins with $-0.8n$.\n\nThe term before the first would be $3.1 + 0.8 = 3.9$.\n\nSo the $n$th term is $3.9 - 0.8n$. Check with $n = 1$.",
+      "solution_md": "The terms change by $-0.9$ each time, so the $n$th term begins with $-0.9n$.\n\nThe term before the first would be $6.2 + 0.9 = 7.1$.\n\nSo the $n$th term is $7.1 - 0.9n$. Check with $n = 1$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["3.9-0.8n"],
+        "accepted": ["7.1-0.9n"],
         "form": "formula"
       }
     },
@@ -3084,25 +3084,25 @@
       "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "When the input goes up by $1$ the output goes up by $2$, so the function multiplies by $2$. From $1$ you get $5$, so it then adds $3$.\n\nGo back from $203$: $203 - 3 = 200$ and $200 \\div 2 = 100$.",
+      "solution_md": "When the input goes up by $1$ the output goes up by $6$, so the function multiplies by $6$. From $1$ you get $7$, so it then adds $1$.\n\nGo back from $421$: $421 - 1 = 420$ and $420 \\div 6 = 70$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 100,
+        "value": 70,
         "form": "number"
       },
       "figure": {
         "kind": "table",
         "rows": [
           ["Input", "Output"],
-          ["1", "5"],
-          ["2", "7"],
-          ["7", "17"],
-          [null, "203"]
+          ["1", "7"],
+          ["2", "13"],
+          ["7", "43"],
+          [null, "421"]
         ]
       },
       "figure_check": {
-        "by_eye": "(203 - (3)) / 2 = 100"
+        "by_eye": "(421 - (1)) / 6 = 70"
       }
     },
     {
@@ -3237,14 +3237,14 @@
     },
     {
       "ref": "bank-t270-1",
-      "stem_md": "The rule of a sequence from term to term is \"multiply by 2\". The sum of the first term and the third term is $35$.\n\nWork out the sum of the first two terms.",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 2\". The sum of the first term and the third term is $65$.\n\nWork out the sum of the first two terms.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Call the first term $a$. The next terms are $2a$ and $4a$.\n\n$a + 4a = 35$, so $5a = 35$ and $a = 7$.\n\nThe first two terms are $7$ and $14$, and their sum is $21$.",
+      "solution_md": "Call the first term $a$. The next terms are $2a$ and $4a$.\n\n$a + 4a = 65$, so $5a = 65$ and $a = 13$.\n\nThe first two terms are $13$ and $26$, and their sum is $39$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 21,
+        "value": 39,
         "form": "number"
       }
     },

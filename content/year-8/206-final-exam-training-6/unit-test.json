@@ -7,19 +7,16 @@
   "questions": [
     {
       "ref": "t284-a1",
-      "stem_md": "Ali and Karim share some money in the ratio $2 : 5$.\n\nWhat fraction of the money does Ali get?",
+      "stem_md": "Ali and Karim share some money in the ratio $3 : 7$.\n\nWhat fraction of the money does Ali get?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "There are $2 + 5 = 7$ equal parts, and Ali gets $2$ of them: $\\frac{2}{7}$.\n\n$\\frac{2}{5}$ compares Ali with Karim, not with all of the money.",
+      "solution_md": "There are $3 + 7 = 10$ equal parts, and Ali gets $3$ of them: $\\frac{3}{10}$.\n\n$\\frac{3}{7}$ compares Ali with Karim, not with all of the money.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.2857142857142857,
+        "value": 0.3,
         "allow_fraction": true,
-        "form": "fraction",
-        "tolerance": {
-          "abs": 0.00001
-        }
+        "form": "fraction"
       }
     },
     {
@@ -55,14 +52,14 @@
     },
     {
       "ref": "t303-a1",
-      "stem_md": "The $n$th term of a sequence is $n^2 + 5$.\n\nWork out the $7$th term.",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 12$.\n\nWork out the $8$th term.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Put $n = 7$ into the rule: $7^2 + 5 = 49 + 5 = 54$. $7^2$ is $7 \\times 7$, not $7 \\times 2$.",
+      "solution_md": "Put $n = 8$ into the rule: $8^2 + 12 = 64 + 12 = 76$. $8^2$ is $8 \\times 8$, not $8 \\times 2$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 54,
+        "value": 76,
         "form": "number"
       }
     },
@@ -94,62 +91,62 @@
     },
     {
       "ref": "t122-a1",
-      "stem_md": "Salma thinks of a number $n$. She adds $3$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "stem_md": "Salma thinks of a number $n$. She adds $8$. Then she squares the result.\n\nWhich expression shows her answer?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "She squares all of $n + 3$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "solution_md": "She squares all of $n + 8$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$n^2 + 3$"
+          "text_md": "$n^2 + 8$"
         },
         {
           "id": "b",
-          "text_md": "$n + 3^2$"
+          "text_md": "$(n + 8)^2$"
         },
         {
           "id": "c",
-          "text_md": "$(n + 3)^2$"
+          "text_md": "$2(n + 8)$"
         },
         {
           "id": "d",
-          "text_md": "$2(n + 3)$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "t122-b1",
-      "stem_md": "Salma thinks of a number $n$. She adds $7$. Then she squares the result.\n\nWhich expression shows her answer?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "She squares all of $n + 7$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$2(n + 7)$"
-        },
-        {
-          "id": "b",
-          "text_md": "$(n + 7)^2$"
-        },
-        {
-          "id": "c",
-          "text_md": "$n + 7^2$"
-        },
-        {
-          "id": "d",
-          "text_md": "$n^2 + 7$"
+          "text_md": "$n + 8^2$"
         }
       ],
       "answer_key": {
         "correct": "b"
+      }
+    },
+    {
+      "ref": "t122-b1",
+      "stem_md": "Salma thinks of a number $n$. She adds $11$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 11$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(n + 11)^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n + 11^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2(n + 11)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n^2 + 11$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
       }
     },
     {
@@ -349,14 +346,14 @@
     },
     {
       "ref": "t136-a1",
-      "stem_md": "Work out $40.5 \\times 10^{-3}$. Give your answer as a decimal.",
+      "stem_md": "Work out $63.8 \\times 10^{-3}$. Give your answer as a decimal.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$40.5 \\div 1000 = 0.0405$.",
+      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$63.8 \\div 1000 = 0.0638$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.0405,
+        "value": 0.0638,
         "form": "decimal"
       }
     },
@@ -388,14 +385,14 @@
     },
     {
       "ref": "t024-a1",
-      "stem_md": "Write $0.03478$ correct to $3$ significant figures.",
+      "stem_md": "Write $0.04263$ correct to $3$ significant figures.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.03478 \\approx 0.0348$.",
+      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.04263 \\approx 0.0426$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.0348,
+        "value": 0.0426,
         "form": "number"
       }
     },
@@ -676,14 +673,14 @@
     },
     {
       "ref": "t070-a1",
-      "stem_md": "A coat costs $62.5$ dollars. The price goes up by $4\\%$.\n\nWork out the new price.",
+      "stem_md": "A coat costs $45$ dollars. The price goes up by $12\\%$.\n\nWork out the new price.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The new price is $104\\%$ of the old one.\n\n$62.5 \\times 1.04 = 65$ dollars.",
+      "solution_md": "The new price is $112\\%$ of the old one.\n\n$45 \\times 1.12 = 50.4$ dollars.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 65,
+        "value": 50.4,
         "units": ["$", "dollars"]
       }
     },
@@ -715,30 +712,30 @@
     },
     {
       "ref": "t345-a1",
-      "stem_md": "The point $P(2, 5)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -3)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "stem_md": "The point $P(6, 3)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -5)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-2, -5)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-2) = 2$ and $-6 - (-5) = -1$. $Q$ is $(2, -1)$.\n\nThe two rotations together are one translation down.",
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-6, -3)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-6) = 6$ and $-10 - (-3) = -7$. $Q$ is $(6, -7)$.\n\nThe two rotations together are one translation down.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(2, -1)"]
+        "accepted": ["(6, -7)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
-          "min": -3,
-          "max": 3,
+          "min": -7,
+          "max": 7,
           "step": 1
         },
         "y": {
-          "min": -6,
-          "max": 6,
+          "min": -8,
+          "max": 4,
           "step": 1
         },
         "points": [
           {
-            "at": [2, 5],
+            "at": [6, 3],
             "name": "P"
           },
           {
@@ -746,12 +743,12 @@
             "name": "O"
           },
           {
-            "at": [0, -3]
+            "at": [0, -5]
           }
         ]
       },
       "figure_check": {
-        "by_eye": "Q is (2, -1)"
+        "by_eye": "Q is (6, -7)"
       }
     },
     {
@@ -838,14 +835,14 @@
     },
     {
       "ref": "t257-a1",
-      "stem_md": "Expand and simplify $3x(3 - 6x) + 2x(1 + 9x)$.",
+      "stem_md": "Expand and simplify $4x(2 - 3x) + 6x(5 + 2x)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Multiply out both brackets.\n\n$9x - 18x^2 + 2x + 18x^2$\n\nThe terms in $x^2$ cancel, and $9x + 2x = 11x$.",
+      "solution_md": "Multiply out both brackets.\n\n$8x - 12x^2 + 30x + 12x^2$\n\nThe terms in $x^2$ cancel, and $8x + 30x = 38x$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["11x"],
+        "accepted": ["38x"],
         "form": "simplest"
       }
     },
@@ -952,14 +949,14 @@
     },
     {
       "ref": "t354-a1",
-      "stem_md": "A box holds red tickets with the numbers $1$ to $27$ and yellow tickets with the numbers $1$ to $20$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $21$ and yellow tickets with the numbers $1$ to $13$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Even numbers on red tickets: $13$. On yellow tickets: $10$. Together $23$.\n\nThere are $27 + 20 = 47$ tickets, so the probability is $\\frac{23}{47}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "solution_md": "Even numbers on red tickets: $10$. On yellow tickets: $6$. Together $16$.\n\nThere are $21 + 13 = 34$ tickets, so the probability is $\\frac{8}{17}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.48936170212765956,
+        "value": 0.47058823529411764,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {
@@ -1000,14 +997,14 @@
     },
     {
       "ref": "t046-a1",
-      "stem_md": "Work out $8\\frac{4}{7} - 3\\frac{3}{7}$. Give your answer as a mixed number in its simplest form.",
+      "stem_md": "Work out $9\\frac{6}{11} - 4\\frac{3}{11}$. Give your answer as a mixed number in its simplest form.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write both numbers as improper fractions, then subtract.\n\n$\\frac{60}{7} - \\frac{24}{7} = \\frac{36}{7}$\n\nAs a mixed number this is $5\\frac{1}{7}$.",
+      "solution_md": "Write both numbers as improper fractions, then subtract.\n\n$\\frac{105}{11} - \\frac{47}{11} = \\frac{58}{11}$\n\nAs a mixed number this is $5\\frac{3}{11}$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 5.142857142857143,
+        "value": 5.2727272727272725,
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["mixed_number"],
@@ -1360,14 +1357,14 @@
     },
     {
       "ref": "t234-a1",
-      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.6$. The probability that both are red is $0.18$.\n\nWork out the probability that both are blue.",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.7$. The probability that both are red is $0.42$.\n\nWork out the probability that both are blue.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "Along the branches you multiply: $0.6 \\times p = 0.18$, so $p = 0.18 \\div 0.6 = 0.3$.\n\nThen Salma's blue is $1 - 0.3 = 0.7$ and Karim's blue is $1 - 0.6 = 0.4$.\n\nBoth blue: $0.4 \\times 0.7 = 0.28$. It is not $1 - 0.18$, because one red and one blue is possible too.",
+      "solution_md": "Along the branches you multiply: $0.7 \\times p = 0.42$, so $p = 0.42 \\div 0.7 = 0.6$.\n\nThen Salma's blue is $1 - 0.6 = 0.4$ and Karim's blue is $1 - 0.7 = 0.3$.\n\nBoth blue: $0.3 \\times 0.4 = 0.12$. It is not $1 - 0.42$, because one red and one blue is possible too.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.28,
+        "value": 0.12,
         "allow_fraction": true
       },
       "figure": {
@@ -1378,7 +1375,7 @@
           "branches": [
             {
               "text": "Red",
-              "chance": "0.6",
+              "chance": "0.7",
               "next": [
                 {
                   "text": "Red",
@@ -1408,19 +1405,19 @@
         }
       },
       "figure_check": {
-        "by_eye": "p = 0.18/0.6 = 0.3, (1-0.6)*(1-0.3) = 0.28"
+        "by_eye": "p = 0.42/0.7 = 0.6, (1-0.7)*(1-0.6) = 0.12"
       }
     },
     {
       "ref": "t234-b1",
-      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.3$. The probability that both are red is $0.12$.\n\nWork out the probability that both are blue.",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.2$. The probability that both are red is $0.1$.\n\nWork out the probability that both are blue.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "Along the branches you multiply: $0.3 \\times p = 0.12$, so $p = 0.12 \\div 0.3 = 0.4$.\n\nThen Salma's blue is $1 - 0.4 = 0.6$ and Karim's blue is $1 - 0.3 = 0.7$.\n\nBoth blue: $0.7 \\times 0.6 = 0.42$. It is not $1 - 0.12$, because one red and one blue is possible too.",
+      "solution_md": "Along the branches you multiply: $0.2 \\times p = 0.1$, so $p = 0.1 \\div 0.2 = 0.5$.\n\nThen Salma's blue is $1 - 0.5 = 0.5$ and Karim's blue is $1 - 0.2 = 0.8$.\n\nBoth blue: $0.8 \\times 0.5 = 0.4$. It is not $1 - 0.1$, because one red and one blue is possible too.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.42,
+        "value": 0.4,
         "allow_fraction": true
       },
       "figure": {
@@ -1431,7 +1428,7 @@
           "branches": [
             {
               "text": "Red",
-              "chance": "0.3",
+              "chance": "0.2",
               "next": [
                 {
                   "text": "Red",
@@ -1461,7 +1458,7 @@
         }
       },
       "figure_check": {
-        "by_eye": "p = 0.12/0.3 = 0.4, (1-0.3)*(1-0.4) = 0.42"
+        "by_eye": "p = 0.1/0.2 = 0.5, (1-0.2)*(1-0.5) = 0.4"
       }
     },
     {

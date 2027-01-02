@@ -1009,14 +1009,14 @@
     },
     {
       "ref": "bank-t199-1",
-      "stem_md": "A rectangle has an area of $2$ m². It is enlarged, and the image has an area of $72$ m².\n\nWork out the scale factor.",
+      "stem_md": "A rectangle has an area of $3$ m². It is enlarged, and the image has an area of $75$ m².\n\nWork out the scale factor.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$72 \\div 2 = 36$, so the scale factor is $\\sqrt{36} = 6$. $36$ is the factor for the area, not for the lengths.",
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$75 \\div 3 = 25$, so the scale factor is $\\sqrt{25} = 5$. $25$ is the factor for the area, not for the lengths.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 6,
+        "value": 5,
         "kind": "multiplier"
       }
     },
@@ -1061,14 +1061,14 @@
     },
     {
       "ref": "bank-t202-1",
-      "stem_md": "A square has a perimeter of $8$ cm. It is enlarged so that the image has a perimeter of $88$ cm.\n\nWork out the scale factor.",
+      "stem_md": "A square has a perimeter of $18$ cm. It is enlarged so that the image has a perimeter of $162$ cm.\n\nWork out the scale factor.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$88 \\div 8 = 11$. You square the scale factor only for areas.",
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$162 \\div 18 = 9$. You square the scale factor only for areas.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 11,
+        "value": 9,
         "kind": "multiplier"
       }
     },
@@ -1113,14 +1113,14 @@
     },
     {
       "ref": "bank-t350-1",
-      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(12, 4)$. The point $B(x, 1)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(24, 8)$. The point $B(x, 3)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$B$ is $\\frac{1}{4}$ of the way up from $A$ to $C$, so it is also $\\frac{1}{4}$ of the way across.\n\n$\\frac{1}{4} \\times 12 = 3$.",
+      "solution_md": "$B$ is $\\frac{3}{8}$ of the way up from $A$ to $C$, so it is also $\\frac{3}{8}$ of the way across.\n\n$\\frac{3}{8} \\times 24 = 9$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 3,
+        "value": 9,
         "form": "number"
       }
     },
@@ -1213,39 +1213,39 @@
     },
     {
       "ref": "bank-t203-1",
-      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(5, 4)$. One corner of the shape is the point $(7, 5)$.\n\nWork out the coordinates of the image of this corner.",
+      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(2, 5)$. One corner of the shape is the point $(4, 8)$.\n\nWork out the coordinates of the image of this corner.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the step from the centre to the corner: $2$ across and $1$ up.\n\nMultiply it by $3$: $6$ across and $3$ up.\n\nStart again from the centre: $(11, 7)$. Count from the centre, not from the corner.",
+      "solution_md": "Find the step from the centre to the corner: $2$ across and $3$ up.\n\nMultiply it by $3$: $6$ across and $9$ up.\n\nStart again from the centre: $(8, 14)$. Count from the centre, not from the corner.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(11, 7)"]
+        "accepted": ["(8, 14)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
           "min": -1,
-          "max": 12,
+          "max": 9,
           "step": 1
         },
         "y": {
           "min": -1,
-          "max": 8,
+          "max": 15,
           "step": 1
         },
         "points": [
           {
-            "at": [5, 4],
+            "at": [2, 5],
             "name": "centre"
           },
           {
-            "at": [7, 5]
+            "at": [4, 8]
           }
         ]
       },
       "figure_check": {
-        "by_eye": "the image is (11, 7)"
+        "by_eye": "the image is (8, 14)"
       }
     },
     {
@@ -1435,14 +1435,14 @@
     },
     {
       "ref": "bank-t195-1",
-      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(60, 11)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(51, 8)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $60$, so $B$ is at $60 \\div 3 \\times 4 = 80$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $11 \\times 4 = 44$.",
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $51$, so $B$ is at $51 \\div 3 \\times 4 = 68$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $8 \\times 4 = 32$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(0, 44), (80, 0)", "(0, 44) and (80, 0)", "A(0, 44), B(80, 0)"]
+        "accepted": ["(0, 32), (68, 0)", "(0, 32) and (68, 0)", "A(0, 32), B(68, 0)"]
       }
     },
     {
@@ -1535,14 +1535,14 @@
     },
     {
       "ref": "bank-t201-1",
-      "stem_md": "Each side of a square is increased by $200\\%$.\n\nWork out the percentage increase in its area.",
+      "stem_md": "Each side of a square is increased by $250\\%$.\n\nWork out the percentage increase in its area.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The sides are multiplied by $3$, so the area is multiplied by $3^2 = 9$.\n\nThat is $900\\%$ of the old area, an increase of $800\\%$.",
+      "solution_md": "The sides are multiplied by $3.5$, so the area is multiplied by $3.5^2 = 12.25$.\n\nThat is $1225\\%$ of the old area, an increase of $1125\\%$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 800,
+        "value": 1125,
         "units": ["%"]
       }
     },
@@ -1587,30 +1587,30 @@
     },
     {
       "ref": "bank-t345-1",
-      "stem_md": "The point $P(2, 5)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -3)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "stem_md": "The point $P(6, 3)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -5)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-2, -5)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-2) = 2$ and $-6 - (-5) = -1$. $Q$ is $(2, -1)$.\n\nThe two rotations together are one translation down.",
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-6, -3)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-6) = 6$ and $-10 - (-3) = -7$. $Q$ is $(6, -7)$.\n\nThe two rotations together are one translation down.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(2, -1)"]
+        "accepted": ["(6, -7)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
-          "min": -3,
-          "max": 3,
+          "min": -7,
+          "max": 7,
           "step": 1
         },
         "y": {
-          "min": -6,
-          "max": 6,
+          "min": -8,
+          "max": 4,
           "step": 1
         },
         "points": [
           {
-            "at": [2, 5],
+            "at": [6, 3],
             "name": "P"
           },
           {
@@ -1618,12 +1618,12 @@
             "name": "O"
           },
           {
-            "at": [0, -3]
+            "at": [0, -5]
           }
         ]
       },
       "figure_check": {
-        "by_eye": "Q is (2, -1)"
+        "by_eye": "Q is (6, -7)"
       }
     },
     {
@@ -1751,44 +1751,44 @@
     },
     {
       "ref": "bank-t346-1",
-      "stem_md": "The point $P(1, 5)$ is reflected in the line $y = 2$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "stem_md": "The point $P(2, 7)$ is reflected in the line $y = 5$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -4 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(1, -1)$.\n\nThen translate: $(1 + 0, -1 - 3) = (1, -4)$.",
+      "solution_md": "$P$ is $2$ above the line, so the image is $2$ below it: $(2, 3)$.\n\nThen translate: $(2 + 0, 3 - 4) = (2, -1)$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(1, -4)"]
+        "accepted": ["(2, -1)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
           "min": -1,
-          "max": 2,
+          "max": 3,
           "step": 1
         },
         "y": {
-          "min": -5,
-          "max": 6,
+          "min": -2,
+          "max": 8,
           "step": 1
         },
         "points": [
           {
-            "at": [1, 5],
+            "at": [2, 7],
             "name": "P"
           }
         ],
         "lines": [
           {
             "m": 0,
-            "c": 2,
-            "name": "y = 2",
+            "c": 5,
+            "name": "y = 5",
             "style": "mirror"
           }
         ]
       },
       "figure_check": {
-        "by_eye": "the final point is (1, -4)"
+        "by_eye": "the final point is (2, -1)"
       }
     },
     {
@@ -1919,14 +1919,14 @@
     },
     {
       "ref": "bank-t204-1",
-      "stem_md": "On a map, $1$ cm represents $50$ m. A restaurant is $220$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "stem_md": "On a map, $1$ cm represents $30$ m. A restaurant is $225$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Every $50$ m is $1$ cm on the map, so divide.\n\n$220 \\div 50 = 4.4$ cm.",
+      "solution_md": "Every $30$ m is $1$ cm on the map, so divide.\n\n$225 \\div 30 = 7.5$ cm.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 4.4,
+        "value": 7.5,
         "units": ["cm"],
         "unit_asked": true
       }
@@ -1961,14 +1961,14 @@
     },
     {
       "ref": "bank-t204-4",
-      "stem_md": "On a map, $1$ cm represents $40$ m. A restaurant is $260$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "stem_md": "On a map, $1$ cm represents $40$ m. A restaurant is $420$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Every $40$ m is $1$ cm on the map, so divide.\n\n$260 \\div 40 = 6.5$ cm.",
+      "solution_md": "Every $40$ m is $1$ cm on the map, so divide.\n\n$420 \\div 40 = 10.5$ cm.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 6.5,
+        "value": 10.5,
         "units": ["cm"],
         "unit_asked": true
       }
@@ -2167,14 +2167,14 @@
     },
     {
       "ref": "bank-t194-1",
-      "stem_md": "$A$ is the point $(-9, -4)$ and $C$ is the point $(21, 11)$. $B$ is on the line segment $AC$, and $AB : BC = 2 : 3$.\n\nWork out the coordinates of $B$.",
+      "stem_md": "$A$ is the point $(-8, -3)$ and $C$ is the point $(27, 12)$. $B$ is on the line segment $AC$, and $AB : BC = 3 : 2$.\n\nWork out the coordinates of $B$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "There are $5$ parts, so $B$ is $\\frac{2}{5}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{2}{5} \\times 30 = 12$. Up: $\\frac{2}{5} \\times 15 = 6$.\n\nAdd these to $A$: $B = (3, 2)$. The fraction is not $\\frac{2}{3}$.",
+      "solution_md": "There are $5$ parts, so $B$ is $\\frac{3}{5}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{3}{5} \\times 35 = 21$. Up: $\\frac{3}{5} \\times 15 = 9$.\n\nAdd these to $A$: $B = (13, 6)$. The fraction is not $\\frac{3}{2}$.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(3, 2)"]
+        "accepted": ["(13, 6)"]
       }
     },
     {

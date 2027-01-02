@@ -27,7 +27,7 @@
   "questions": [
     {
       "ref": "bank-t232-1",
-      "stem_md": "Two fair spinners each have the numbers $1$ to $7$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $4$.\n\nWhich word describes the two events?",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $9$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $4$.\n\nWhich word describes the two events?",
       "marks": 1,
       "calculator": false,
       "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
@@ -36,23 +36,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "Mutually exclusive"
-        },
-        {
-          "id": "b",
           "text_md": "Impossible"
         },
         {
-          "id": "c",
+          "id": "b",
           "text_md": "Dependent"
         },
         {
-          "id": "d",
+          "id": "c",
           "text_md": "Independent"
+        },
+        {
+          "id": "d",
+          "text_md": "Mutually exclusive"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       }
     },
     {

@@ -1766,39 +1766,39 @@
     },
     {
       "ref": "bank-t203-1",
-      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(5, 4)$. One corner of the shape is the point $(7, 5)$.\n\nWork out the coordinates of the image of this corner.",
+      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(2, 5)$. One corner of the shape is the point $(4, 8)$.\n\nWork out the coordinates of the image of this corner.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the step from the centre to the corner: $2$ across and $1$ up.\n\nMultiply it by $3$: $6$ across and $3$ up.\n\nStart again from the centre: $(11, 7)$. Count from the centre, not from the corner.",
+      "solution_md": "Find the step from the centre to the corner: $2$ across and $3$ up.\n\nMultiply it by $3$: $6$ across and $9$ up.\n\nStart again from the centre: $(8, 14)$. Count from the centre, not from the corner.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(11, 7)"]
+        "accepted": ["(8, 14)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
           "min": -1,
-          "max": 12,
+          "max": 9,
           "step": 1
         },
         "y": {
           "min": -1,
-          "max": 8,
+          "max": 15,
           "step": 1
         },
         "points": [
           {
-            "at": [5, 4],
+            "at": [2, 5],
             "name": "centre"
           },
           {
-            "at": [7, 5]
+            "at": [4, 8]
           }
         ]
       },
       "figure_check": {
-        "by_eye": "the image is (11, 7)"
+        "by_eye": "the image is (8, 14)"
       }
     },
     {

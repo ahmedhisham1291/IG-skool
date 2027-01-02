@@ -93,7 +93,7 @@ q(
   '1:1-2-0c',
   2,
   [
-    [8, 3, 3, 2, 36],
+    [6, 4, 3, 2, 49],
     [5, 12, 4, 3, 49],
     [6, 20, 5, 4, 81],
     [2, 3, 2, 5, 64],
@@ -145,7 +145,7 @@ pick('1:1-3-0c', 1, [
     'Which number is an integer but not a natural number?',
     '$-6$',
     ['$6$', '$0.6$', '$-0.6$'],
-    'Integers are whole numbers: negative, zero or positive. Natural numbers are the counting numbers $1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.',
+    'Integers are whole numbers: negative, zero or positive. Natural numbers are $0, 1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.',
   ],
   [
     'Which number is rational but not an integer?',
@@ -157,7 +157,7 @@ pick('1:1-3-0c', 1, [
     'Which number is a natural number?',
     '$\\sqrt{81}$',
     ['$-9$', '$\\frac{1}{9}$', '$8.1$'],
-    'Natural numbers are the counting numbers. $\\sqrt{81} = 9$, so it is one of them, although it is written as a root. $-9$ is an integer but not a natural number.',
+    'Natural numbers are the counting numbers and zero. $\\sqrt{81} = 9$, so it is one of them, although it is written as a root. $-9$ is an integer but not a natural number.',
   ],
   [
     'Which calculation has an answer that is a natural number?',
@@ -186,7 +186,7 @@ q(
   '1:1-4-0a',
   2,
   [
-    [7, 22],
+    [7, 35],
     [3, 27],
     [2, 39],
     [8, 22],
@@ -206,7 +206,7 @@ q(
   '1:1-4-0b',
   1,
   [
-    [7, 6, 2, 3],
+    [3, 14, 2, 7],
     [5, 8, 2, 4],
     [9, 10, 2, 5],
     [4, 12, 3, 4],
@@ -228,7 +228,7 @@ q(
   '2:2-2-0b',
   1,
   [
-    ['3 more than', '+3'],
+    ['4 more than', '+4'],
     ['5 less than', '-5'],
     ['7 more than', '+7'],
     ['2 less than', '-2'],
@@ -294,10 +294,10 @@ pick('2:2-2-0b', 1, [
 ]);
 pick('2:2-2-0c', 1, [
   [
-    '$\\pi d h + 2 \\pi r^2 = A$\n\nWhich letter is the subject of the formula?',
-    '$A$',
-    ['$d$', '$h$', '$r$'],
-    'The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $A$.',
+    '$5k + 3mn = R$\n\nWhich letter is the subject of the formula?',
+    '$R$',
+    ['$k$', '$m$', '$n$'],
+    'The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $R$.',
   ],
   [
     '$p + 3q = 2T$\n\nWhat must you do to make $T$ the subject?',
@@ -322,7 +322,7 @@ q(
   '2:2-3-0b',
   2,
   [
-    [3, 3, 6, 2, 1, 9],
+    [4, 2, 3, 6, 5, 2],
     [2, 5, 6, 3, 1, 4],
     [4, 3, 3, 2, 5, 6],
     [5, 2, 2, 2, 7, 5],
@@ -339,7 +339,7 @@ q(
   '2:2-4-0a',
   2,
   [
-    [3, 4, 5],
+    [6, 5, 2],
     [2, 7, 3],
     [5, 2, 7],
     [4, 3, 8],
@@ -354,9 +354,9 @@ q(
 pick('2:2-4-0a', 1, [
   [
     'Which expression is factorised correctly and fully?',
-    '$14b^2 - 21b = 7b(2b - 3)$',
-    ['$8a^2 + 24a = 4a(2a + 8)$', '$6y^2 + 9y = 6y(y + 3)$', '$10c^2 + 15c = 5(2c^2 + 3c)$'],
-    'Expand each bracket to check. $7b(2b - 3) = 14b^2 - 21b$ is right. $4a(2a + 8)$ gives $32a$, and $6y(y + 3)$ gives $18y$. In the last one $c$ is still a common factor.',
+    '$18d^2 - 12d = 6d(3d - 2)$',
+    ['$10a^2 + 20a = 5a(2a + 4)$', '$4y^2 + 14y = 4y(y + 14)$', '$9c^2 + 15c = 3(3c^2 + 5c)$'],
+    'Expand each bracket to check. $6d(3d - 2) = 18d^2 - 12d$ is right. $4y(y + 14)$ gives $56y$. In $5a(2a + 4)$ there is still a common factor $2$, and in $3(3c^2 + 5c)$ the letter $c$ is still a common factor.',
   ],
   [
     'Which expression is factorised correctly and fully?',
@@ -368,7 +368,7 @@ pick('2:2-4-0a', 1, [
     'Which expression is factorised correctly and fully?',
     '$20k^2 - 8k = 4k(5k - 2)$',
     ['$6a^2 + 15a = 3a(2a + 15)$', '$9x^2 - 12x = 3(3x^2 - 4x)$', '$4d^2 + 6d = 4d(d + 2)$'],
-    'Expand each bracket to check. $4k(5k - 2) = 20k^2 - 8k$ is right. $3a(2a + 15)$ gives $45a$, and $4d(d + 2)$ gives $8d$. In the second one $x$ is still a common factor.',
+    'Expand each bracket to check. $4k(5k - 2) = 20k^2 - 8k$ is right. $3a(2a + 15)$ gives $45a$, and $4d(d + 2)$ gives $8d$. In $3(3x^2 - 4x)$ the letter $x$ is still a common factor.',
   ],
   [
     'Which expression is factorised correctly and fully?',
@@ -397,7 +397,7 @@ q(
   '2:2-6-0b',
   1,
   [
-    [25, 35],
+    [46, 53],
     [-7, 3],
     [-12, -4],
     [18, 40],
@@ -506,7 +506,7 @@ q(
   '4:4-3-0a',
   2,
   [
-    [0.084, 0.12, 0.15],
+    [0.078, 0.13, 0.25],
     [0.096, 0.16, 0.25],
     [0.063, 0.09, 0.12],
     [0.108, 0.12, 0.24],
@@ -522,7 +522,7 @@ q(
   '4:4-4-0a',
   2,
   [
-    [1.5, 28],
+    [4.5, 6],
     [2.5, 12],
     [3.5, 8],
     [4.5, 12],
@@ -596,7 +596,7 @@ q(
   '9:9-1-0a',
   3,
   [
-    [2, 35],
+    [2, 65],
     [3, 60],
     [2, 45],
     [4, 51],
@@ -711,7 +711,7 @@ q(
   '9:9-4-0a',
   1,
   [
-    [3, 7],
+    [8, 17],
     [5, 14],
     [8, 2],
     [9, 4],
@@ -728,7 +728,7 @@ q(
   '9:9-4-0c',
   3,
   [
-    [2, 3, 100],
+    [6, 1, 70],
     [3, 4, 50],
     [4, -1, 60],
     [5, 2, 40],
@@ -753,7 +753,7 @@ q(
   '10:10-1-0a',
   2,
   [
-    [80, 108, 112, 4],
+    [80, 108, 111, 4],
     [50, 61, 63, 5],
     [200, 262, 270, 4],
     [60, 81, 84, 6],
@@ -791,7 +791,7 @@ q(
   '11:11-1-0b',
   2,
   [
-    [5, 2],
+    [8, 3],
     [4, -3],
     [3, 8],
     [6, -5],
@@ -854,7 +854,7 @@ q(
   '12:12-1-0a',
   2,
   [
-    [23, 5, 2, 7],
+    [29, 3, 7, 5],
     [17, 3, 4, 6],
     [19, 4, 3, 5],
     [13, 6, 5, 8],
@@ -870,7 +870,7 @@ q(
   '12:12-3-0a',
   1,
   [
-    [2, 5],
+    [3, 7],
     [3, 8],
     [4, 7],
     [1, 8],
@@ -889,7 +889,7 @@ q(
   '12:12-3-0b',
   1,
   [
-    [1, 5, 3, 2, 7, 5],
+    [2, 7, 5, 3, 9, 4],
     [3, 7, 5, 4, 2, 1],
     [4, 9, 8, 3, 6, 5],
     [2, 3, 9, 7, 4, 1],
@@ -906,7 +906,7 @@ q(
   '101:1-1-0b',
   2,
   [
-    [1, 2],
+    [7, 8],
     [2, 3],
     [3, 4],
     [4, 5],
@@ -922,7 +922,7 @@ q(
   '102:2-1-0a',
   2,
   [
-    [10, 1, 4, 1],
+    [7, 1, 3, 1],
     [5, 1, 3, 2],
     [2, -1, 4, 4],
     [3, 2, 3, 1],
@@ -954,7 +954,7 @@ q(
   '102:2-4-0a',
   3,
   [
-    [5, 3, 12],
+    [7, 5, 12],
     [4, 2, 9],
     [6, 5, 9],
     [3, 1, 8],
@@ -972,16 +972,16 @@ q(
 );
 pick('102:2-6-0b', 1, [
   [
-    '$m^2 - y = a^2$ and $m$ is positive.\n\nWhich rearrangement makes $m$ the subject?',
-    '$m = \\sqrt{a^2 + y}$',
-    ['$m = a + \\sqrt{y}$', '$m = a + y$', '$m = \\sqrt{a^2 - y}$'],
-    'Add $y$ to both sides: $m^2 = a^2 + y$. Then take the square root of the whole right side. $\\sqrt{a^2 + y}$ is not $a + \\sqrt{y}$.',
+    '$g^2 + t = k^2$ and $g$ is positive.\n\nWhich rearrangement makes $g$ the subject?',
+    '$g = \\sqrt{k^2 - t}$',
+    ['$g = k - \\sqrt{t}$', '$g = k - t$', '$g = \\sqrt{k^2 + t}$'],
+    'Subtract $t$ from both sides: $g^2 = k^2 - t$. Then take the square root of the whole right side. $\\sqrt{k^2 - t}$ is not $k - \\sqrt{t}$.',
   ],
   [
-    '$h = m^3$\n\nWhich rearrangement makes $m$ the subject?',
-    '$m = \\sqrt[3]{h}$',
-    ['$m = \\frac{h}{3}$', '$m = h^3$', '$m = \\sqrt{h}$'],
-    'The opposite of cubing is the cube root: $m = \\sqrt[3]{h}$. $m^3$ means $m \\times m \\times m$, not $3 \\times m$.',
+    '$s = \\frac{a^2}{3}$ and $a$ is positive.\n\nWhich rearrangement makes $a$ the subject?',
+    '$a = \\sqrt{3s}$',
+    ['$a = 3\\sqrt{s}$', '$a = \\sqrt{\\frac{s}{3}}$', '$a = \\frac{3s}{2}$'],
+    'Multiply both sides by $3$: $3s = a^2$. Then take the square root of the whole left side. $\\sqrt{3s}$ is not $3\\sqrt{s}$.',
   ],
   [
     '$c = 4d^2$ and $d$ is positive.\n\nWhich rearrangement makes $d$ the subject?',
@@ -990,10 +990,10 @@ pick('102:2-6-0b', 1, [
     'Only $d$ is squared, so divide by $4$ first: $d^2 = \\frac{c}{4}$. Then take the square root of the whole fraction.',
   ],
   [
-    '$k = \\sqrt{n} + 5$\n\nWhich rearrangement makes $n$ the subject?',
-    '$n = (k - 5)^2$',
-    ['$n = k^2 - 5$', '$n = k^2 - 25$', '$n = \\sqrt{k - 5}$'],
-    'Subtract $5$ first: $\\sqrt{n} = k - 5$. Then square the whole right side: $n = (k - 5)^2$.',
+    '$k = \\sqrt{n - 4}$\n\nWhich rearrangement makes $n$ the subject?',
+    '$n = k^2 + 4$',
+    ['$n = (k + 4)^2$', '$n = k^2 - 4$', '$n = \\sqrt{k + 4}$'],
+    'The $4$ is under the root, so square both sides first: $k^2 = n - 4$. Then add $4$ to both sides: $n = k^2 + 4$.',
   ],
 ]);
 q(
@@ -1020,7 +1020,7 @@ q(
   '103:3-1-0a',
   1,
   [
-    [3, 29, -2],
+    [5, 36, -3],
     [2, 47, -3],
     [4, 31, -2],
     [2, 58, -1],
@@ -1078,7 +1078,7 @@ q(
   '104:4-1-0a',
   3,
   [
-    [5, 11, 7, 3],
+    [3, 17, 8, 13],
     [4, 9, 6, 5],
     [3, 14, 5, 4],
     [6, 5, 9, 16],
@@ -1097,7 +1097,7 @@ q(
   '104:4-1-0a',
   3,
   [
-    [12, 4.5, 20, 2.5],
+    [14, 5.5, 26, 3.5],
     [10, 6, 25, 3.5],
     [15, 5, 39, 2],
     [8, 7.5, 38, 1.5],
@@ -1113,7 +1113,7 @@ q(
   '104:4-1-0a',
   2,
   [
-    [4, 12],
+    [5, 21],
     [3, 10],
     [5, 18],
     [2, 14],
@@ -1129,10 +1129,10 @@ q(
   '104:4-2-0a',
   4,
   [
-    [4, -2, 3, 7, 14, 2],
-    [3, 1, 2, 4, 10, 2],
+    [3, -4, 2, 5, 1, 5],
+    [3, 1, 2, 5, 6, 2],
     [2, 5, 3, 5, 18, 3],
-    [5, -4, 2, 7, 1, 5],
+    [5, -4, 2, 7, 1, 6],
   ],
   ([m, c, k, n, d, p]) => {
     const x = (d - k * c) / (k * m - n);
@@ -1141,7 +1141,7 @@ q(
       s: `$y = ${m}x ${sg(c)}$\n\n$${k}y = ${n}x + ${d}$\n\nWork out the value of $${p}x - y$.`,
       a: p * x - y,
       k: { form: 'number' },
-      sol: `Put the first equation into the second: $${k}(${m}x ${sg(c)}) = ${n}x + ${d}$.\n\n$${k * m}x ${sg(k * c)} = ${n}x + ${d}$, so $${co(k * m - n, 'x')} = ${d - k * c}$ and $x = ${x}$.\n\n$y = ${m} \\times ${x} ${sg(c)} = ${y}$.\n\n$${p}x - y = ${p * x} - ${y} = ${p * x - y}$.`,
+      sol: `Put the first equation into the second: $${k}(${m}x ${sg(c)}) = ${n}x + ${d}$.\n\n$${k * m}x ${sg(k * c)} = ${n}x + ${d}$, so $${co(k * m - n, 'x')} = ${d - k * c}$${k * m - n === 1 ? '' : ` and $x = ${x}$`}.\n\n$y = ${m} \\times ${x} ${sg(c)} = ${y}$.\n\n$${p}x - y = ${p * x} - ${y} = ${p * x - y}$.`,
     };
   },
 );
@@ -1149,10 +1149,10 @@ q(
   '104:4-3-0c',
   2,
   [
-    [-8, 4, 20],
+    [-6, 3, 21],
     [-9, 3, 15],
     [-10, 5, 15],
-    [-12, 2, 6],
+    [-12, 2, 8],
   ],
   ([a, m, b]) => ({
     s: `$n$ is an integer and $${a} < ${m}n \\le ${b}$.\n\nHow many possible values of $n$ are there?`,
@@ -1201,7 +1201,7 @@ q(
   '109:9-1-0a',
   2,
   [
-    [-0.7, 0.5, 12],
+    [-0.6, 0.3, 14],
     [0.4, 1.5, 10],
     [-1.2, 2.5, 8],
     [0.9, 0.2, 40],
@@ -1217,7 +1217,7 @@ q(
   '109:9-2-0a',
   2,
   [
-    [22, 2.5, 10],
+    [26, 4.5, 9],
     [18, 1.5, 14],
     [30, 3.5, 11],
     [12, 0.8, 20],
@@ -1233,7 +1233,7 @@ q(
   '109:9-2-0c',
   1,
   [
-    [5, 7],
+    [12, 8],
     [-3, 9],
     [10, 6],
     [-11, 5],
@@ -1255,7 +1255,7 @@ q(
   '109:9-3-0a',
   2,
   [
-    [5, 6],
+    [6, 5],
     [4, 7],
     [3, 9],
     [2, 8],
@@ -1287,7 +1287,7 @@ q(
   '111:11-2-0b',
   2,
   [
-    [3, 40, 5],
+    [4, 27, 9],
     [4, 15, 6],
     [6, 20, 8],
     [5, 28, 7],

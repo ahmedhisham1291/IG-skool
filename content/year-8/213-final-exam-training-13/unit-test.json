@@ -46,14 +46,14 @@
     },
     {
       "ref": "t102-a1",
-      "stem_md": "$\\sqrt{68}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
+      "stem_md": "$\\sqrt{30}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Find the square numbers on each side of $68$.\n\n$64 < 68 < 81$, so the root lies between $8$ and $9$.",
+      "solution_md": "Find the square numbers on each side of $30$.\n\n$25 < 30 < 36$, so the root lies between $5$ and $6$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 8
+        "value": 5
       }
     },
     {
@@ -82,14 +82,14 @@
     },
     {
       "ref": "t350-a1",
-      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(12, 4)$. The point $B(x, 1)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(24, 8)$. The point $B(x, 3)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$B$ is $\\frac{1}{4}$ of the way up from $A$ to $C$, so it is also $\\frac{1}{4}$ of the way across.\n\n$\\frac{1}{4} \\times 12 = 3$.",
+      "solution_md": "$B$ is $\\frac{3}{8}$ of the way up from $A$ to $C$, so it is also $\\frac{3}{8}$ of the way across.\n\n$\\frac{3}{8} \\times 24 = 9$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 3,
+        "value": 9,
         "form": "number"
       }
     },
@@ -121,32 +121,32 @@
     },
     {
       "ref": "t027-a1",
-      "stem_md": "A number is $3.87$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?",
+      "stem_md": "A number is $6.41$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The number lies from $3.865$ up to, but not including, $3.875$.\n\nCheck each one against these two limits. Only one lies between them.",
+      "solution_md": "The number lies from $6.405$ up to, but not including, $6.415$.\n\nCheck each one against these two limits. Only one lies between them.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$3.8641$"
+          "text_md": "$6.4049$"
         },
         {
           "id": "b",
-          "text_md": "$3.8749$"
+          "text_md": "$6.4152$"
         },
         {
           "id": "c",
-          "text_md": "$3.8752$"
+          "text_md": "$6.4041$"
         },
         {
           "id": "d",
-          "text_md": "$3.8649$"
+          "text_md": "$6.4149$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "d"
       }
     },
     {
@@ -211,43 +211,43 @@
     },
     {
       "ref": "t092-a1",
-      "stem_md": "The point $P(-3, 9)$ is reflected in the line $x = 2$.\n\nWork out the coordinates of its image.",
+      "stem_md": "The point $P(6, -4)$ is reflected in the line $x = 1$.\n\nWork out the coordinates of its image.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The line $x = 2$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(7, 9)$.",
+      "solution_md": "The line $x = 1$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(-4, -4)$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(7, 9)"]
+        "accepted": ["(-4, -4)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
-          "min": -4,
-          "max": 8,
+          "min": -5,
+          "max": 7,
           "step": 1
         },
         "y": {
-          "min": -1,
-          "max": 10,
+          "min": -5,
+          "max": 1,
           "step": 1
         },
         "points": [
           {
-            "at": [-3, 9],
+            "at": [6, -4],
             "name": "P"
           }
         ],
         "lines": [
           {
-            "x": 2,
+            "x": 1,
             "style": "mirror",
-            "name": "x = 2"
+            "name": "x = 1"
           }
         ]
       },
       "figure_check": {
-        "by_eye": "the image is (7, 9)"
+        "by_eye": "the image is (-4, -4)"
       }
     },
     {
@@ -587,14 +587,14 @@
     },
     {
       "ref": "t182-a1",
-      "stem_md": "A polygon has $5$ sides. $4$ of its exterior angles are $75^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "stem_md": "A polygon has $6$ sides. $5$ of its exterior angles are $62^\\circ$ each.\n\nWork out the size of the other exterior angle.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$4 \\times 75 = 300$ and $360 - 300 = 60$, so the angle is $60^\\circ$.",
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$5 \\times 62 = 310$ and $360 - 310 = 50$, so the angle is $50^\\circ$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 60,
+        "value": 50,
         "units": ["°", "degrees"]
       },
       "figure": {
@@ -604,13 +604,14 @@
           {
             "shape": "polygon",
             "points": [
-              [-2.939, -4.045],
-              [2.939, -4.045],
-              [4.996, -0.188],
-              [-1.723, 4.694],
-              [-3.931, 3.089]
+              [-2.5, -4.33],
+              [2.5, -4.33],
+              [4.787, -1.445],
+              [1.142, 4.868],
+              [-1.142, 4.868],
+              [-4.787, -1.445]
             ],
-            "names": ["A", "B", "C", "D", "E"]
+            "names": ["A", "B", "C", "D", "E", "F"]
           }
         ],
         "points": [
@@ -634,7 +635,7 @@
         ]
       },
       "figure_check": {
-        "by_eye": "5 sides, one exterior angle x"
+        "by_eye": "6 sides, one exterior angle x"
       }
     },
     {
@@ -755,14 +756,14 @@
     },
     {
       "ref": "t156-b2",
-      "stem_md": "Here are the first five terms of a sequence.\n\n$7, \\; 10, \\; 15, \\; 22, \\; 31$\n\nWork out the next two terms. Give them in order.",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$9, \\; 18, \\; 29, \\; 42, \\; 57$\n\nWork out the next two terms. Give them in order.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Look at the differences: $3, 5, 7, 9$. They go up by $2$ each time.\n\nThe next differences are $11$ and $13$.\n\nSo the next terms are $31 + 11 = 42$ and $42 + 13 = 55$.",
+      "solution_md": "Look at the differences: $9, 11, 13, 15$. They go up by $2$ each time.\n\nThe next differences are $17$ and $19$.\n\nSo the next terms are $57 + 17 = 74$ and $74 + 19 = 93$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["42, 55", "42 and 55"]
+        "accepted": ["74, 93", "74 and 93"]
       }
     },
     {
@@ -818,14 +819,14 @@
     },
     {
       "ref": "t212-a1",
-      "stem_md": "A school has $500$ girls and $550$ boys. A sample of $105$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "stem_md": "A school has $420$ girls and $480$ boys. A sample of $75$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Girls are $\\frac{500}{1050}$ of the school.\n\nTake the same fraction of the sample: $\\frac{500}{1050} \\times 105 = 50$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "solution_md": "Girls are $\\frac{420}{900}$ of the school.\n\nTake the same fraction of the sample: $\\frac{420}{900} \\times 75 = 35$. Half of the sample would be right only with equal numbers of girls and boys.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 50,
+        "value": 35,
         "units": ["girls"]
       }
     },
@@ -1376,14 +1377,14 @@
     },
     {
       "ref": "t295-a1",
-      "stem_md": "Taxi A costs $12$ pounds and $4.5$ pounds for each kilometre. Taxi B costs $20$ pounds and $2.5$ pounds for each kilometre. For one distance the two taxis cost the same.\n\nWork out this distance in kilometres.",
+      "stem_md": "Taxi A costs $14$ pounds and $5.5$ pounds for each kilometre. Taxi B costs $26$ pounds and $3.5$ pounds for each kilometre. For one distance the two taxis cost the same.\n\nWork out this distance in kilometres.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Call the distance $d$ km: $12 + 4.5d = 20 + 2.5d$.\n\n$2d = 8$, so $d = 4$.\n\nCheck: both cost $30$ pounds.",
+      "solution_md": "Call the distance $d$ km: $14 + 5.5d = 26 + 3.5d$.\n\n$2d = 12$, so $d = 6$.\n\nCheck: both cost $47$ pounds.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 4,
+        "value": 6,
         "units": ["km", "kilometres"],
         "unit_asked": true
       }

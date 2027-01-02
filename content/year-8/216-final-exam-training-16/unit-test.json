@@ -7,14 +7,14 @@
   "questions": [
     {
       "ref": "t339-a1",
-      "stem_md": "$A$ is the point $(4, -6)$ and $B$ is the point $(-4, 5)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "stem_md": "$A$ is the point $(6, -5)$ and $B$ is the point $(-4, 8)$.\n\nWork out the coordinates of the midpoint of $AB$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Add the two $x$-coordinates and halve: $0 \\div 2 = 0$.\n\nDo the same with $y$: $-1 \\div 2 = -0.5$. The midpoint is $(0, -0.5)$.",
+      "solution_md": "Add the two $x$-coordinates and halve: $2 \\div 2 = 1$.\n\nDo the same with $y$: $3 \\div 2 = 1.5$. The midpoint is $(1, 1.5)$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(0, -0.5)"]
+        "accepted": ["(1, 1.5)"]
       }
     },
     {
@@ -133,14 +133,14 @@
     },
     {
       "ref": "t105-a1",
-      "stem_md": "Work out $\\sqrt{54} \\div \\sqrt{6}$.",
+      "stem_md": "Work out $\\sqrt{96} \\div \\sqrt{6}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Divide under one root sign: $\\sqrt{54} \\div \\sqrt{6} = \\sqrt{9}$.\n\n$\\sqrt{9} = 3$. Remember to take the root at the end.",
+      "solution_md": "Divide under one root sign: $\\sqrt{96} \\div \\sqrt{6} = \\sqrt{16}$.\n\n$\\sqrt{16} = 4$. Remember to take the root at the end.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 3,
+        "value": 4,
         "form": "number"
       }
     },
@@ -172,14 +172,14 @@
     },
     {
       "ref": "t202-a1",
-      "stem_md": "A square has a perimeter of $8$ cm. It is enlarged so that the image has a perimeter of $88$ cm.\n\nWork out the scale factor.",
+      "stem_md": "A square has a perimeter of $18$ cm. It is enlarged so that the image has a perimeter of $162$ cm.\n\nWork out the scale factor.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$88 \\div 8 = 11$. You square the scale factor only for areas.",
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$162 \\div 18 = 9$. You square the scale factor only for areas.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 11,
+        "value": 9,
         "kind": "multiplier"
       }
     },
@@ -247,32 +247,32 @@
     },
     {
       "ref": "t367-a1",
-      "stem_md": "A table groups the lengths of leaves, $l$ cm, in the classes $l < 10$, $10 < l < 20$, $20 < l < 30$ and $l > 30$.\n\nWhat is wrong with the classes?",
+      "stem_md": "A table groups the heights of plants, $h$ cm, in the classes $h < 5$, $5 < h < 15$, $15 < h < 25$ and $h > 25$.\n\nWhat is wrong with the classes?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The classes leave out $10$, $20$ and $30$ exactly. With $10 \\le l < 20$ and $20 \\le l < 30$ every length has one class.",
+      "solution_md": "The classes leave out $5$, $15$ and $25$ exactly. With $5 \\le h < 15$ and $15 \\le h < 25$ every height has one class.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "A leaf of $15$ cm is in two classes"
+          "text_md": "A plant of exactly $15$ cm has no class"
         },
         {
           "id": "b",
-          "text_md": "There are too many classes"
+          "text_md": "A plant of $30$ cm has no class"
         },
         {
           "id": "c",
-          "text_md": "A leaf of $35$ cm has no class"
+          "text_md": "There are too many classes"
         },
         {
           "id": "d",
-          "text_md": "A leaf of exactly $20$ cm has no class"
+          "text_md": "A plant of $10$ cm is in two classes"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "a"
       }
     },
     {
@@ -484,14 +484,14 @@
     },
     {
       "ref": "t006-c2",
-      "stem_md": "Nour squares a number and gets $169$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
+      "stem_md": "Nour squares a number and gets $400$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Both a positive number and its negative give the same square.\n\n$13^2 = 169$ and $(-13)^2 = 169$. The smaller number is $-13$.",
+      "solution_md": "Both a positive number and its negative give the same square.\n\n$20^2 = 400$ and $(-20)^2 = 400$. The smaller number is $-20$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": -13
+        "value": -20
       }
     },
     {
@@ -670,27 +670,27 @@
     },
     {
       "ref": "t127-a1",
-      "stem_md": "Expand and simplify $(x + 4)(x + 10)$.",
+      "stem_md": "Expand and simplify $(x + 3)(x + 9)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 + 10x + 4x + 40$\n\nCollect the $x$ terms: $x^2 + 14x + 40$.",
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 + 9x + 3x + 27$\n\nCollect the $x$ terms: $x^2 + 12x + 27$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+14x+40"],
+        "accepted": ["x^2+12x+27"],
         "form": "expanded"
       }
     },
     {
       "ref": "t127-b1",
-      "stem_md": "Expand and simplify $(x + 10)(x - 3)$.",
+      "stem_md": "Expand and simplify $(x + 12)(x - 5)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 3x + 10x - 30$\n\nCollect the $x$ terms: $x^2 + 7x - 30$.",
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 5x + 12x - 60$\n\nCollect the $x$ terms: $x^2 + 7x - 60$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+7x-30"],
+        "accepted": ["x^2+7x-60"],
         "form": "expanded"
       }
     },
@@ -709,14 +709,14 @@
     },
     {
       "ref": "t233-a1",
-      "stem_md": "Two fair spinners each have the numbers $1$ to $7$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $15$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "There are $4$ odd numbers from $1$ to $7$, so the probability for one spinner is $\\frac{4}{7}$.\n\nThe spins are independent, so multiply: $\\frac{4}{7} \\times \\frac{4}{7} = \\frac{16}{49}$. Do not add them.",
+      "solution_md": "There are $8$ odd numbers from $1$ to $15$, so the probability for one spinner is $\\frac{8}{15}$.\n\nThe spins are independent, so multiply: $\\frac{8}{15} \\times \\frac{8}{15} = \\frac{64}{225}$. Do not add them.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.32653061224489793,
+        "value": 0.28444444444444444,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {
@@ -763,26 +763,26 @@
       "stem_md": "The points in the table are all on one straight line.\n\nWork out the missing value of $y$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $5$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $57 + 3 \\times 5 = 72$. Do not add $5$ only once.",
+      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $8$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $91 + 3 \\times 8 = 115$. Do not add $8$ only once.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 72,
+        "value": 115,
         "form": "number"
       },
       "figure": {
         "kind": "table",
         "rows": [
           ["x", "y"],
-          ["5", "27"],
-          ["6", "32"],
-          ["7", "37"],
-          ["11", "57"],
+          ["5", "43"],
+          ["6", "51"],
+          ["7", "59"],
+          ["11", "91"],
           ["14", null]
         ]
       },
       "figure_check": {
-        "by_eye": "57 + 3*5 = 72"
+        "by_eye": "91 + 3*8 = 115"
       }
     },
     {
@@ -1192,26 +1192,26 @@
     },
     {
       "ref": "t153-a2",
-      "stem_md": "Solve the simultaneous equations.\n\n$3x + y = 14$\n\n$5x + 2y = 25$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
+      "stem_md": "Solve the simultaneous equations.\n\n$4x + y = 19$\n\n$3x + 2y = 18$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $2$ and the second by $1$: the $y$ terms become equal in size.\n\nThis gives $x = 3$. Put it in the first equation to find $y = 5$. Check both values in the second equation.",
+      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $2$ and the second by $1$: the $y$ terms become equal in size.\n\nThis gives $x = 4$. Put it in the first equation to find $y = 3$. Check both values in the second equation.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x = 3, y = 5", "y = 5, x = 3", "x = 3 and y = 5", "x = 3 y = 5"]
+        "accepted": ["x = 4, y = 3", "y = 3, x = 4", "x = 4 and y = 3", "x = 4 y = 3"]
       }
     },
     {
       "ref": "t153-b2",
-      "stem_md": "Solve the simultaneous equations.\n\n$x + 4y = 16$\n\n$3x + 8y = 28$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
+      "stem_md": "Solve the simultaneous equations.\n\n$x + 5y = 17$\n\n$2x + 7y = 25$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $8$ and the second by $4$: the $y$ terms become equal in size.\n\nThis gives $x = -4$. Put it in the first equation to find $y = 5$. Check both values in the second equation.",
+      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $7$ and the second by $5$: the $y$ terms become equal in size.\n\nThis gives $x = 2$. Put it in the first equation to find $y = 3$. Check both values in the second equation.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x = -4, y = 5", "y = 5, x = -4", "x = -4 and y = 5", "x = -4 y = 5"]
+        "accepted": ["x = 2, y = 3", "y = 3, x = 2", "x = 2 and y = 3", "x = 2 y = 3"]
       }
     },
     {
@@ -1228,14 +1228,14 @@
     },
     {
       "ref": "t055-a1",
-      "stem_md": "A car wheel has a radius of $22.5$ cm. The car travels $1.1$ km.\n\nHow many times does the wheel turn? Give your answer correct to the nearest whole number. Use the $\\pi$ key on your calculator.",
+      "stem_md": "A car wheel has a radius of $32.5$ cm. The car travels $1.3$ km.\n\nHow many times does the wheel turn? Give your answer correct to the nearest whole number. Use the $\\pi$ key on your calculator.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "One turn moves the car by one circumference: $2 \\times \\pi \\times 22.5 = 141.37\\ldots$ cm.\n\nChange the distance to centimetres: $1.1$ km $= 110000$ cm.\n\nDivide: $110000 \\div 141.37\\ldots \\approx 778$.",
+      "solution_md": "One turn moves the car by one circumference: $2 \\times \\pi \\times 32.5 = 204.20\\ldots$ cm.\n\nChange the distance to centimetres: $1.3$ km $= 130000$ cm.\n\nDivide: $130000 \\div 204.20\\ldots \\approx 637$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 778.0908328937106,
+        "value": 636.6197723675814,
         "decimal_places": 0,
         "units": ["times", "turns"]
       },
@@ -1245,7 +1245,7 @@
         "parts": [
           {
             "shape": "circle",
-            "radius": 22.5
+            "radius": 32.5
           }
         ],
         "round": [
@@ -1256,7 +1256,7 @@
         ]
       },
       "figure_check": {
-        "by_eye": "one turn is 2*pi*22.5 cm"
+        "by_eye": "one turn is 2*pi*32.5 cm"
       }
     },
     {
@@ -1327,17 +1327,20 @@
     },
     {
       "ref": "t217-a1",
-      "stem_md": "Work out $\\left(1 + \\frac{1}{5}\\right) \\div \\left(2 - \\frac{1}{2}\\right)$. Give your answer as a fraction in its simplest form.",
+      "stem_md": "Work out $\\left(1 + \\frac{1}{7}\\right) \\div \\left(2 - \\frac{1}{3}\\right)$. Give your answer as a fraction in its simplest form.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{5} = \\frac{6}{5}$ and $2 - \\frac{1}{2} = \\frac{3}{2}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{6}{5} \\times \\frac{2}{3} = \\frac{4}{5}$.",
+      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{7} = \\frac{8}{7}$ and $2 - \\frac{1}{3} = \\frac{5}{3}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{8}{7} \\times \\frac{3}{5} = \\frac{24}{35}$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.8,
+        "value": 0.6857142857142857,
         "allow_fraction": true,
         "form": "fraction",
-        "written_as": ["simplest_fraction"]
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
       }
     },
     {

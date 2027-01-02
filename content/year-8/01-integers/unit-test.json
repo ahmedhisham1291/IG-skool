@@ -367,14 +367,14 @@
     },
     {
       "ref": "bank-t006-1",
-      "stem_md": "Nour squares a number and gets $196$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
+      "stem_md": "Nour squares a number and gets $144$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Both a positive number and its negative give the same square.\n\n$14^2 = 196$ and $(-14)^2 = 196$. The smaller number is $-14$.",
+      "solution_md": "Both a positive number and its negative give the same square.\n\n$12^2 = 144$ and $(-12)^2 = 144$. The smaller number is $-12$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": -14,
+        "value": -12,
         "form": "number"
       }
     },
@@ -432,14 +432,14 @@
     },
     {
       "ref": "bank-t006-6",
-      "stem_md": "Nour squares a number and gets $169$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
+      "stem_md": "Nour squares a number and gets $400$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Both a positive number and its negative give the same square.\n\n$13^2 = 169$ and $(-13)^2 = 169$. The smaller number is $-13$.",
+      "solution_md": "Both a positive number and its negative give the same square.\n\n$20^2 = 400$ and $(-20)^2 = 400$. The smaller number is $-20$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": -13,
+        "value": -20,
         "form": "number"
       }
     },
@@ -448,7 +448,7 @@
       "stem_md": "Which number is an integer but not a natural number?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Integers are whole numbers: negative, zero or positive. Natural numbers are the counting numbers $1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.",
+      "solution_md": "Integers are whole numbers: negative, zero or positive. Natural numbers are $0, 1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
@@ -508,7 +508,7 @@
       "stem_md": "Which number is a natural number?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Natural numbers are the counting numbers. $\\sqrt{81} = 9$, so it is one of them, although it is written as a root. $-9$ is an integer but not a natural number.",
+      "solution_md": "Natural numbers are the counting numbers and zero. $\\sqrt{81} = 9$, so it is one of them, although it is written as a root. $-9$ is an integer but not a natural number.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
@@ -625,32 +625,32 @@
     },
     {
       "ref": "bank-t252-1",
-      "stem_md": "Which calculation is equal to $7^{6}$?",
+      "stem_md": "Which calculation is equal to $3^{14}$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "When you multiply powers of the same number, add the indices. $7$ is $7^1$, and $1 + 5 = 6$.\n\n$7^{2} \\times 7^{3}$ is $7^{5}$: the indices are added, not multiplied.",
+      "solution_md": "When you multiply powers of the same number, add the indices. $3$ is $3^1$, and $1 + 13 = 14$.\n\n$3^{2} \\times 3^{7}$ is $3^{9}$: the indices are added, not multiplied.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$7 \\times 7^{5}$"
+          "text_md": "$3^{2} \\times 3^{7}$"
         },
         {
           "id": "b",
-          "text_md": "$7^{3} + 7^{3}$"
+          "text_md": "$3^{7} + 3^{7}$"
         },
         {
           "id": "c",
-          "text_md": "$7^{2} \\times 7^{3}$"
+          "text_md": "$3^{28} \\div 3^{2}$"
         },
         {
           "id": "d",
-          "text_md": "$7^{12} \\div 7^{2}$"
+          "text_md": "$3 \\times 3^{13}$"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       }
     },
     {
@@ -1591,14 +1591,14 @@
     },
     {
       "ref": "bank-t005-1",
-      "stem_md": "Work out $\\sqrt[3]{-125}$.",
+      "stem_md": "Work out $\\sqrt[3]{-27}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Find the number that gives $-125$ when it is multiplied by itself three times.\n\n$(-5) \\times (-5) \\times (-5) = -125$, so the cube root is $-5$. A negative number has a negative cube root.",
+      "solution_md": "Find the number that gives $-27$ when it is multiplied by itself three times.\n\n$(-3) \\times (-3) \\times (-3) = -27$, so the cube root is $-3$. A negative number has a negative cube root.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": -5,
+        "value": -3,
         "form": "number"
       }
     },
@@ -2117,10 +2117,10 @@
     },
     {
       "ref": "bank-t116-1",
-      "stem_md": "$a$ and $b$ are positive integers and $a^b = 16$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 1296$.\n\nHow many different pairs of values are there for $a$ and $b$?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Try each base in turn and look for a power that gives $16$. Do not forget the index $1$.\n\n$2^4$, $4^2$, $16^1$: that is $3$ pairs.",
+      "solution_md": "Try each base in turn and look for a power that gives $1296$. Do not forget the index $1$.\n\n$6^4$, $36^2$, $1296^1$: that is $3$ pairs.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -2173,14 +2173,14 @@
     },
     {
       "ref": "bank-t251-1",
-      "stem_md": "The last digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $7^{22}$.",
+      "stem_md": "The last digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $7^{35}$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$22 = 4 \\times 5 + 2$, so $7^{22}$ ends like $7^2$: with $9$.",
+      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$35 = 4 \\times 8 + 3$, so $7^{35}$ ends like $7^3$: with $3$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 9,
+        "value": 3,
         "form": "number"
       }
     },
@@ -2329,14 +2329,14 @@
     },
     {
       "ref": "bank-t247-1",
-      "stem_md": "Work out $\\sqrt[3]{8 \\times 3 + 3} + 2 \\times \\sqrt{36}$.",
+      "stem_md": "Work out $\\sqrt[3]{6 \\times 4 + 3} + 2 \\times \\sqrt{49}$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out what is under each root first.\n\n$8 \\times 3 + 3 = 27$ and $\\sqrt[3]{27} = 3$. $\\sqrt{36} = 6$.\n\nMultiply before you add: $3 + 2 \\times 6 = 15$.",
+      "solution_md": "Work out what is under each root first.\n\n$6 \\times 4 + 3 = 27$ and $\\sqrt[3]{27} = 3$. $\\sqrt{49} = 7$.\n\nMultiply before you add: $3 + 2 \\times 7 = 17$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 15,
+        "value": 17,
         "form": "number"
       }
     },

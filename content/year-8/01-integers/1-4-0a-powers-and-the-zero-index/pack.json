@@ -307,10 +307,10 @@
     },
     {
       "ref": "bank-t116-1",
-      "stem_md": "$a$ and $b$ are positive integers and $a^b = 16$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 1296$.\n\nHow many different pairs of values are there for $a$ and $b$?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Try each base in turn and look for a power that gives $16$. Do not forget the index $1$.\n\n$2^4$, $4^2$, $16^1$: that is $3$ pairs.",
+      "solution_md": "Try each base in turn and look for a power that gives $1296$. Do not forget the index $1$.\n\n$6^4$, $36^2$, $1296^1$: that is $3$ pairs.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -415,14 +415,14 @@
     },
     {
       "ref": "bank-t251-1",
-      "stem_md": "The last digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $7^{22}$.",
+      "stem_md": "The last digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $7^{35}$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$22 = 4 \\times 5 + 2$, so $7^{22}$ ends like $7^2$: with $9$.",
+      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$35 = 4 \\times 8 + 3$, so $7^{35}$ ends like $7^3$: with $3$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 9,
+        "value": 3,
         "form": "number"
       }
     },

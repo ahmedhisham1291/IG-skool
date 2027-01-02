@@ -27,14 +27,14 @@
   "questions": [
     {
       "ref": "bank-t012-1",
-      "stem_md": "$y = \\dfrac{x + 7}{2p + 3}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "stem_md": "$y = \\dfrac{x + 8}{4p + 9}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(2p + 3) = x + 7$\n\nThen subtract $7$: $x = y(2p + 3) - 7$. The bracket is needed, because all of the denominator is multiplied.",
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(4p + 9) = x + 8$\n\nThen subtract $8$: $x = y(4p + 9) - 8$. The bracket is needed, because all of the denominator is multiplied.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["y(2p+3)-7", "2py+3y-7"],
+        "accepted": ["y(4p+9)-8", "4py+9y-8"],
         "form": "formula"
       }
     },
@@ -79,32 +79,32 @@
     },
     {
       "ref": "bank-t256-1",
-      "stem_md": "$\\pi d h + 2 \\pi r^2 = A$\n\nWhich letter is the subject of the formula?",
+      "stem_md": "$5k + 3mn = R$\n\nWhich letter is the subject of the formula?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $A$.",
+      "solution_md": "The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $R$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$r$"
+          "text_md": "$n$"
         },
         {
           "id": "b",
-          "text_md": "$A$"
+          "text_md": "$k$"
         },
         {
           "id": "c",
-          "text_md": "$h$"
+          "text_md": "$m$"
         },
         {
           "id": "d",
-          "text_md": "$d$"
+          "text_md": "$R$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "d"
       }
     },
     {

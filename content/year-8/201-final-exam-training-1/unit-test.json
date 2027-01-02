@@ -451,32 +451,32 @@
     },
     {
       "ref": "t141-a1",
-      "stem_md": "Which is the best estimate of $104.37 \\times 0.615$?",
+      "stem_md": "Which is the best estimate of $108.6 \\times 0.527$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Round each number to one significant figure, then multiply.\n\n$100 \\times 0.6$ gives the estimate. Do not round $0.615$ to $1$ or $0$.",
+      "solution_md": "Round each number to one significant figure, then multiply.\n\n$100 \\times 0.5$ gives the estimate. Do not round $0.527$ to $1$ or $0$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$104$"
+          "text_md": "$50$"
         },
         {
           "id": "b",
-          "text_md": "$6$"
+          "text_md": "$5$"
         },
         {
           "id": "c",
-          "text_md": "$600$"
+          "text_md": "$109$"
         },
         {
           "id": "d",
-          "text_md": "$60$"
+          "text_md": "$500$"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "a"
       }
     },
     {
@@ -706,14 +706,14 @@
     },
     {
       "ref": "t253-a1",
-      "stem_md": "$y$ is $3$ more than the square of $x$.\n\nWrite an expression in terms of $x$ that is equal to $y$.",
+      "stem_md": "$y$ is $4$ more than the square of $x$.\n\nWrite an expression in terms of $x$ that is equal to $y$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The square of $x$ is $x^2$. Then add $3$: $y = x^2 + 3$. Only $x$ is squared.",
+      "solution_md": "The square of $x$ is $x^2$. Then add $4$: $y = x^2 + 4$. Only $x$ is squared.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+3"],
+        "accepted": ["x^2+4"],
         "form": "formula"
       }
     },
@@ -745,14 +745,14 @@
     },
     {
       "ref": "t096-a1",
-      "stem_md": "The volume of the triangular prism is $1269$ cm³.\n\nWork out the length $a$.",
+      "stem_md": "The volume of the triangular prism is $812$ cm³.\n\nWork out the length $a$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Volume $=$ area of the end $\\times$ length.\n\nThe area of the end is $\\frac{1}{2} \\times 12 \\times 9 = 54$ cm².\n\nDivide: $1269 \\div 54 = 23.5$ cm. Do not forget the half in the area of the triangle.",
+      "solution_md": "Volume $=$ area of the end $\\times$ length.\n\nThe area of the end is $\\frac{1}{2} \\times 16 \\times 7 = 56$ cm².\n\nDivide: $812 \\div 56 = 14.5$ cm. Do not forget the half in the area of the triangle.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 23.5,
+        "value": 14.5,
         "units": ["cm"]
       },
       "figure": {
@@ -761,10 +761,10 @@
         "scale": "sketch",
         "solid": {
           "form": "triangular_prism",
-          "base": 12,
-          "height": 9,
+          "base": 16,
+          "height": 7,
           "apex": 0,
-          "length": 23.5
+          "length": 14.5
         },
         "show": {
           "base": true,
@@ -886,14 +886,14 @@
     },
     {
       "ref": "t287-a1",
-      "stem_md": "Work out the value of $10(n + 1)^4$ when $n = 1$.",
+      "stem_md": "Work out the value of $7(n + 1)^3$ when $n = 1$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 1 = 2$ and $2^4 = 16$.\n\n$10 \\times 16 = 160$. Do not multiply by $10$ before the power.",
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 1 = 2$ and $2^3 = 8$.\n\n$7 \\times 8 = 56$. Do not multiply by $7$ before the power.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 160,
+        "value": 56,
         "form": "number"
       }
     },
@@ -925,14 +925,14 @@
     },
     {
       "ref": "t251-a1",
-      "stem_md": "The last digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $7^{22}$.",
+      "stem_md": "The last digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $7^{35}$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$22 = 4 \\times 5 + 2$, so $7^{22}$ ends like $7^2$: with $9$.",
+      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$35 = 4 \\times 8 + 3$, so $7^{35}$ ends like $7^3$: with $3$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 9,
+        "value": 3,
         "form": "number"
       }
     },
@@ -964,14 +964,14 @@
     },
     {
       "ref": "t201-a1",
-      "stem_md": "Each side of a square is increased by $200\\%$.\n\nWork out the percentage increase in its area.",
+      "stem_md": "Each side of a square is increased by $250\\%$.\n\nWork out the percentage increase in its area.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The sides are multiplied by $3$, so the area is multiplied by $3^2 = 9$.\n\nThat is $900\\%$ of the old area, an increase of $800\\%$.",
+      "solution_md": "The sides are multiplied by $3.5$, so the area is multiplied by $3.5^2 = 12.25$.\n\nThat is $1225\\%$ of the old area, an increase of $1125\\%$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 800,
+        "value": 1125,
         "units": ["%"]
       }
     },
@@ -1003,14 +1003,14 @@
     },
     {
       "ref": "t343-a1",
-      "stem_md": "The point $P(-3, 9)$ is reflected in the line $y = k$. The image is the point $(-3, 5)$.\n\nWork out the value of $k$.",
+      "stem_md": "The point $P(-4, 13)$ is reflected in the line $y = k$. The image is the point $(-4, 3)$.\n\nWork out the value of $k$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(9 + 5) \\div 2 = 7$, so the line is $y = 7$.",
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(13 + 3) \\div 2 = 8$, so the line is $y = 8$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 7,
+        "value": 8,
         "form": "number"
       }
     },
@@ -1084,25 +1084,25 @@
       "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "When the input goes up by $1$ the output goes up by $2$, so the function multiplies by $2$. From $1$ you get $5$, so it then adds $3$.\n\nGo back from $203$: $203 - 3 = 200$ and $200 \\div 2 = 100$.",
+      "solution_md": "When the input goes up by $1$ the output goes up by $6$, so the function multiplies by $6$. From $1$ you get $7$, so it then adds $1$.\n\nGo back from $421$: $421 - 1 = 420$ and $420 \\div 6 = 70$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 100,
+        "value": 70,
         "form": "number"
       },
       "figure": {
         "kind": "table",
         "rows": [
           ["Input", "Output"],
-          ["1", "5"],
-          ["2", "7"],
-          ["7", "17"],
-          [null, "203"]
+          ["1", "7"],
+          ["2", "13"],
+          ["7", "43"],
+          [null, "421"]
         ]
       },
       "figure_check": {
-        "by_eye": "(203 - (3)) / 2 = 100"
+        "by_eye": "(421 - (1)) / 6 = 70"
       }
     },
     {
@@ -1252,23 +1252,23 @@
     },
     {
       "ref": "t297-a1",
-      "stem_md": "$y = 4x - 2$\n\n$3y = 7x + 14$\n\nWork out the value of $2x - y$.",
+      "stem_md": "$y = 3x - 4$\n\n$2y = 5x + 1$\n\nWork out the value of $5x - y$.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "Put the first equation into the second: $3(4x - 2) = 7x + 14$.\n\n$12x - 6 = 7x + 14$, so $5x = 20$ and $x = 4$.\n\n$y = 4 \\times 4 - 2 = 14$.\n\n$2x - y = 8 - 14 = -6$.",
+      "solution_md": "Put the first equation into the second: $2(3x - 4) = 5x + 1$.\n\n$6x - 8 = 5x + 1$, so $x = 9$.\n\n$y = 3 \\times 9 - 4 = 23$.\n\n$5x - y = 45 - 23 = 22$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": -6,
+        "value": 22,
         "form": "number"
       }
     },
     {
       "ref": "t297-b1",
-      "stem_md": "$y = 3x + 1$\n\n$2y = 4x + 10$\n\nWork out the value of $2x - y$.",
+      "stem_md": "$y = 3x + 1$\n\n$2y = 5x + 6$\n\nWork out the value of $2x - y$.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "Put the first equation into the second: $2(3x + 1) = 4x + 10$.\n\n$6x + 2 = 4x + 10$, so $2x = 8$ and $x = 4$.\n\n$y = 3 \\times 4 + 1 = 13$.\n\n$2x - y = 8 - 13 = -5$.",
+      "solution_md": "Put the first equation into the second: $2(3x + 1) = 5x + 6$.\n\n$6x + 2 = 5x + 6$, so $x = 4$.\n\n$y = 3 \\times 4 + 1 = 13$.\n\n$2x - y = 8 - 13 = -5$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {

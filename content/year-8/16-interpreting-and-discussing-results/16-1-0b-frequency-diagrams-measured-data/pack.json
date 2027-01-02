@@ -822,32 +822,32 @@
     },
     {
       "ref": "bank-t367-1",
-      "stem_md": "A table groups the lengths of leaves, $l$ cm, in the classes $l < 10$, $10 < l < 20$, $20 < l < 30$ and $l > 30$.\n\nWhat is wrong with the classes?",
+      "stem_md": "A table groups the heights of plants, $h$ cm, in the classes $h < 5$, $5 < h < 15$, $15 < h < 25$ and $h > 25$.\n\nWhat is wrong with the classes?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The classes leave out $10$, $20$ and $30$ exactly. With $10 \\le l < 20$ and $20 \\le l < 30$ every length has one class.",
+      "solution_md": "The classes leave out $5$, $15$ and $25$ exactly. With $5 \\le h < 15$ and $15 \\le h < 25$ every height has one class.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "There are too many classes"
+          "text_md": "A plant of $10$ cm is in two classes"
         },
         {
           "id": "b",
-          "text_md": "A leaf of $35$ cm has no class"
+          "text_md": "A plant of $30$ cm has no class"
         },
         {
           "id": "c",
-          "text_md": "A leaf of $15$ cm is in two classes"
+          "text_md": "A plant of exactly $15$ cm has no class"
         },
         {
           "id": "d",
-          "text_md": "A leaf of exactly $20$ cm has no class"
+          "text_md": "There are too many classes"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       }
     },
     {
@@ -882,32 +882,32 @@
     },
     {
       "ref": "bank-t367-3",
-      "stem_md": "Test marks go from $45$ to $74$. A table groups them in the classes $20$ to $39$, $40$ to $59$, $60$ to $79$ and $80$ to $99$.\n\nWhy are the classes not a good choice?",
+      "stem_md": "The points in a game go from $33$ to $68$. A table groups them in the classes $0$ to $24$, $25$ to $49$, $50$ to $74$ and $75$ to $99$.\n\nWhy are the classes not a good choice?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "All the marks are in only two classes. Smaller classes, such as $45$ to $49$ and $50$ to $54$, show how the marks are spread.",
+      "solution_md": "All the players are in only two classes. Smaller classes, such as $30$ to $39$ and $40$ to $49$, show how the points are spread.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "A mark of $59$ is in two classes"
-        },
-        {
-          "id": "b",
-          "text_md": "A mark of $50$ has no class"
-        },
-        {
-          "id": "c",
           "text_md": "Two classes are empty, so the table shows little"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text_md": "A player with $49$ points is in two classes"
+        },
+        {
+          "id": "c",
           "text_md": "The classes are not equally wide"
+        },
+        {
+          "id": "d",
+          "text_md": "A player with $60$ points has no class"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "a"
       }
     },
     {

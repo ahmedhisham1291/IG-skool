@@ -529,10 +529,10 @@
     },
     {
       "ref": "t103-a1",
-      "stem_md": "Which whole number is closest to $\\sqrt[3]{60}$?",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{70}$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Compare with cube numbers.\n\n$3^3 = 27$, $4^3 = 64$ and $5^3 = 125$. The nearest to $60$ is $64$. This is a cube root: do not divide $60$ by $3$ or take the square root.",
+      "solution_md": "Compare with cube numbers.\n\n$3^3 = 27$, $4^3 = 64$ and $5^3 = 125$. The nearest to $70$ is $64$. This is a cube root: do not divide $70$ by $3$ or take the square root.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
@@ -542,15 +542,15 @@
         },
         {
           "id": "b",
-          "text_md": "$24$"
+          "text_md": "$23$"
         },
         {
           "id": "c",
-          "text_md": "$3$"
+          "text_md": "$8$"
         },
         {
           "id": "d",
-          "text_md": "$8$"
+          "text_md": "$3$"
         }
       ],
       "answer_key": {
@@ -580,7 +580,7 @@
         },
         {
           "id": "d",
-          "text_md": "$48$"
+          "text_md": "$40$"
         }
       ],
       "answer_key": {
@@ -602,7 +602,7 @@
         },
         {
           "id": "b",
-          "text_md": "$136$"
+          "text_md": "$113$"
         },
         {
           "id": "c",
@@ -1153,14 +1153,14 @@
     },
     {
       "ref": "t236-a1",
-      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.18$ and of grey cars $0.45$. The next day $600$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.26$ and of grey cars $0.38$. The next day $500$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the two relative frequencies: $0.18 + 0.45 = 0.63$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.63 \\times 600 = 378$.",
+      "solution_md": "Add the two relative frequencies: $0.26 + 0.38 = 0.64$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.64 \\times 500 = 320$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 378,
+        "value": 320,
         "units": ["cars"]
       }
     },
@@ -1339,14 +1339,14 @@
     },
     {
       "ref": "t298-a1",
-      "stem_md": "$n$ is an integer and $-8 < 4n \\le 20$.\n\nHow many possible values of $n$ are there?",
+      "stem_md": "$n$ is an integer and $-6 < 3n \\le 21$.\n\nHow many possible values of $n$ are there?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide all three parts by $4$: $-2 < n \\le 5$.\n\n$-2$ is not included and $5$ is, so $n$ goes from $-1$ to $5$. That is $7$ values. Do not forget $0$.",
+      "solution_md": "Divide all three parts by $3$: $-2 < n \\le 7$.\n\n$-2$ is not included and $7$ is, so $n$ goes from $-1$ to $7$. That is $9$ values. Do not forget $0$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 7,
+        "value": 9,
         "units": ["values"]
       }
     },
@@ -1591,14 +1591,14 @@
     },
     {
       "ref": "t129-a1",
-      "stem_md": "Expand and simplify $x(x + 4) + (x - 3)(x + 5)$.",
+      "stem_md": "Expand and simplify $x(x + 5) + (x - 4)(x + 9)$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Expand each part.\n\n$x(x + 4) = x^2 + 4x$\n\n$(x - 3)(x + 5) = x^2 + 5x - 3x - 15$\n\nCollect like terms: $2x^2 + 6x - 15$.",
+      "solution_md": "Expand each part.\n\n$x(x + 5) = x^2 + 5x$\n\n$(x - 4)(x + 9) = x^2 + 9x - 4x - 36$\n\nCollect like terms: $2x^2 + 10x - 36$.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2x^2+6x-15"],
+        "accepted": ["2x^2+10x-36"],
         "form": "expanded"
       }
     },

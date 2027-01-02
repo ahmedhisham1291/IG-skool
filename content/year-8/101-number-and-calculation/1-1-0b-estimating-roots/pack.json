@@ -141,14 +141,14 @@
     },
     {
       "ref": "bank-t102-1",
-      "stem_md": "$\\sqrt{68}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
+      "stem_md": "$\\sqrt{30}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Find the square numbers on each side of $68$.\n\n$64 < 68 < 81$, so the root lies between $8$ and $9$.",
+      "solution_md": "Find the square numbers on each side of $30$.\n\n$25 < 30 < 36$, so the root lies between $5$ and $6$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 8
+        "value": 5
       }
     },
     {
@@ -189,10 +189,10 @@
     },
     {
       "ref": "bank-t103-1",
-      "stem_md": "Which whole number is closest to $\\sqrt[3]{60}$?",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{70}$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Compare with cube numbers.\n\n$3^3 = 27$, $4^3 = 64$ and $5^3 = 125$. The nearest to $60$ is $64$. This is a cube root: do not divide $60$ by $3$ or take the square root.",
+      "solution_md": "Compare with cube numbers.\n\n$3^3 = 27$, $4^3 = 64$ and $5^3 = 125$. The nearest to $70$ is $64$. This is a cube root: do not divide $70$ by $3$ or take the square root.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
@@ -202,19 +202,19 @@
         },
         {
           "id": "b",
-          "text_md": "$24$"
-        },
-        {
-          "id": "c",
           "text_md": "$4$"
         },
         {
-          "id": "d",
+          "id": "c",
           "text_md": "$3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$23$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
@@ -240,7 +240,7 @@
         },
         {
           "id": "d",
-          "text_md": "$48$"
+          "text_md": "$40$"
         }
       ],
       "answer_key": {
@@ -270,7 +270,7 @@
         },
         {
           "id": "d",
-          "text_md": "$12$"
+          "text_md": "$10$"
         }
       ],
       "answer_key": {
@@ -292,7 +292,7 @@
         },
         {
           "id": "b",
-          "text_md": "$80$"
+          "text_md": "$67$"
         },
         {
           "id": "c",
@@ -309,14 +309,14 @@
     },
     {
       "ref": "bank-t106-1",
-      "stem_md": "$n$ is a whole number and $4 < \\sqrt{n} < 4.5$.\n\nHow many possible values of $n$ are there?",
+      "stem_md": "$n$ is a whole number and $11 < \\sqrt{n} < 11.5$.\n\nHow many possible values of $n$ are there?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Square all three parts: $16 < n < 20.25$.\n\nThe whole numbers go from $17$ to $20$, so there are $4$. $16$ itself does not count, because its root is exactly $4$.",
+      "solution_md": "Square all three parts: $121 < n < 132.25$.\n\nThe whole numbers go from $122$ to $132$, so there are $11$. $121$ itself does not count, because its root is exactly $11$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 4,
+        "value": 11,
         "units": ["values"]
       }
     },
@@ -361,14 +361,14 @@
     },
     {
       "ref": "bank-t286-1",
-      "stem_md": "$x$ is a whole number and $1 < \\sqrt[3]{x} < 2$.\n\nHow many possible values of $x$ are there?",
+      "stem_md": "$x$ is a whole number and $7 < \\sqrt[3]{x} < 8$.\n\nHow many possible values of $x$ are there?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Cube all three parts: $1 < x < 8$.\n\nThe whole numbers go from $2$ to $7$. That is $7 - 1 = 6$ numbers. $1$ and $8$ are not included.",
+      "solution_md": "Cube all three parts: $343 < x < 512$.\n\nThe whole numbers go from $344$ to $511$. That is $511 - 343 = 168$ numbers. $343$ and $512$ are not included.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 6,
+        "value": 168,
         "units": ["values"]
       }
     },

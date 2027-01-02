@@ -27,27 +27,27 @@
   "questions": [
     {
       "ref": "bank-t127-1",
-      "stem_md": "Expand and simplify $(x + 4)(x + 10)$.",
+      "stem_md": "Expand and simplify $(x + 3)(x + 9)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 + 10x + 4x + 40$\n\nCollect the $x$ terms: $x^2 + 14x + 40$.",
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 + 9x + 3x + 27$\n\nCollect the $x$ terms: $x^2 + 12x + 27$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+14x+40"],
+        "accepted": ["x^2+12x+27"],
         "form": "expanded"
       }
     },
     {
       "ref": "bank-t127-2",
-      "stem_md": "Expand and simplify $(x + 10)(x - 3)$.",
+      "stem_md": "Expand and simplify $(x + 12)(x - 5)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 3x + 10x - 30$\n\nCollect the $x$ terms: $x^2 + 7x - 30$.",
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 5x + 12x - 60$\n\nCollect the $x$ terms: $x^2 + 7x - 60$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+7x-30"],
+        "accepted": ["x^2+7x-60"],
         "form": "expanded"
       }
     },
@@ -79,14 +79,14 @@
     },
     {
       "ref": "bank-t128-1",
-      "stem_md": "Expand and simplify $(x + 3)^2$.",
+      "stem_md": "Expand and simplify $(x + 5)^2$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write the square as two brackets: $(x + 3)(x + 3)$.\n\n$x^2 + 3x + 3x + 9 = x^2 + 6x + 9$. The middle term is easy to forget: it is not just $x^2 + 9$.",
+      "solution_md": "Write the square as two brackets: $(x + 5)(x + 5)$.\n\n$x^2 + 5x + 5x + 25 = x^2 + 10x + 25$. The middle term is easy to forget: it is not just $x^2 + 25$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+6x+9"],
+        "accepted": ["x^2+10x+25"],
         "form": "expanded"
       }
     },
@@ -131,14 +131,14 @@
     },
     {
       "ref": "bank-t129-1",
-      "stem_md": "Expand and simplify $x(x + 4) + (x - 3)(x + 5)$.",
+      "stem_md": "Expand and simplify $x(x + 5) + (x - 4)(x + 9)$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Expand each part.\n\n$x(x + 4) = x^2 + 4x$\n\n$(x - 3)(x + 5) = x^2 + 5x - 3x - 15$\n\nCollect like terms: $2x^2 + 6x - 15$.",
+      "solution_md": "Expand each part.\n\n$x(x + 5) = x^2 + 5x$\n\n$(x - 4)(x + 9) = x^2 + 9x - 4x - 36$\n\nCollect like terms: $2x^2 + 10x - 36$.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2x^2+6x-15"],
+        "accepted": ["2x^2+10x-36"],
         "form": "expanded"
       }
     },
@@ -183,14 +183,14 @@
     },
     {
       "ref": "bank-t130-1",
-      "stem_md": "$(x + 3)^2 + c = (x - 3)(x + 5) + 4x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "stem_md": "$(x + 6)^2 + c = (x - 2)(x + 9) + 5x$ is true for every value of $x$.\n\nWork out the value of $c$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 6x + 9 + c$. Right: $x^2 + 2x - 15 + 4x = x^2 + 6x - 15$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $9 + c = -15$ and $c = -24$.",
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 12x + 36 + c$. Right: $x^2 + 7x - 18 + 5x = x^2 + 12x - 18$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $36 + c = -18$ and $c = -54$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": -24
+        "value": -54
       }
     },
     {
@@ -231,14 +231,14 @@
     },
     {
       "ref": "bank-t289-1",
-      "stem_md": "$(x - 5)(x + 5) + ax = (x - 3)(x + 12) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "stem_md": "$(x - 7)(x + 7) + ax = (x - 5)(x + 12) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 25 + ax$. Right: $x^2 + 9x - 36 + b$.\n\nThe terms in $x$ give $a = 9$. The numbers give $-25 = -36 + b$, so $b = 11$.\n\n$a + b = 20$.",
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 49 + ax$. Right: $x^2 + 7x - 60 + b$.\n\nThe terms in $x$ give $a = 7$. The numbers give $-49 = -60 + b$, so $b = 11$.\n\n$a + b = 18$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 20,
+        "value": 18,
         "form": "number"
       }
     },

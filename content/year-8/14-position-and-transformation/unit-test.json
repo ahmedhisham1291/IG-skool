@@ -7,43 +7,43 @@
   "questions": [
     {
       "ref": "bank-t092-1",
-      "stem_md": "The point $P(-3, 9)$ is reflected in the line $x = 2$.\n\nWork out the coordinates of its image.",
+      "stem_md": "The point $P(6, -4)$ is reflected in the line $x = 1$.\n\nWork out the coordinates of its image.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The line $x = 2$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(7, 9)$.",
+      "solution_md": "The line $x = 1$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(-4, -4)$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(7, 9)"]
+        "accepted": ["(-4, -4)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
-          "min": -4,
-          "max": 8,
+          "min": -5,
+          "max": 7,
           "step": 1
         },
         "y": {
-          "min": -1,
-          "max": 10,
+          "min": -5,
+          "max": 1,
           "step": 1
         },
         "points": [
           {
-            "at": [-3, 9],
+            "at": [6, -4],
             "name": "P"
           }
         ],
         "lines": [
           {
-            "x": 2,
+            "x": 1,
             "style": "mirror",
-            "name": "x = 2"
+            "name": "x = 1"
           }
         ]
       },
       "figure_check": {
-        "by_eye": "the image is (7, 9)"
+        "by_eye": "the image is (-4, -4)"
       }
     },
     {
@@ -365,14 +365,14 @@
     },
     {
       "ref": "bank-t339-1",
-      "stem_md": "$A$ is the point $(4, -6)$ and $B$ is the point $(-4, 5)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "stem_md": "$A$ is the point $(6, -5)$ and $B$ is the point $(-4, 8)$.\n\nWork out the coordinates of the midpoint of $AB$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Add the two $x$-coordinates and halve: $0 \\div 2 = 0$.\n\nDo the same with $y$: $-1 \\div 2 = -0.5$. The midpoint is $(0, -0.5)$.",
+      "solution_md": "Add the two $x$-coordinates and halve: $2 \\div 2 = 1$.\n\nDo the same with $y$: $3 \\div 2 = 1.5$. The midpoint is $(1, 1.5)$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(0, -0.5)"]
+        "accepted": ["(1, 1.5)"]
       }
     },
     {
@@ -413,14 +413,14 @@
     },
     {
       "ref": "bank-t093-1",
-      "stem_md": "The bearing of $B$ from $A$ is $070^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "stem_md": "The bearing of $B$ from $A$ is $063^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$70 + 180 = 250$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$63 + 180 = 243$. The north lines are parallel, so you can also use the angles between parallel lines.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 250,
+        "value": 243,
         "kind": "bearing"
       },
       "figure": {
@@ -431,7 +431,7 @@
           {
             "from": "A",
             "to": "B",
-            "bearing": 70,
+            "bearing": 63,
             "distance": 5
           }
         ],
@@ -565,16 +565,16 @@
     },
     {
       "ref": "bank-t338-1",
-      "stem_md": "A ship sails on a bearing of $285^\\circ$.\n\nBetween which two directions does it sail?",
+      "stem_md": "A ship sails on a bearing of $305^\\circ$.\n\nBetween which two directions does it sail?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$285$ is between $270$ and $360$, so the ship sails between west and north.",
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$305$ is between $270$ and $360$, so the ship sails between west and north.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "South and west"
+          "text_md": "North and east"
         },
         {
           "id": "b",
@@ -582,11 +582,11 @@
         },
         {
           "id": "c",
-          "text_md": "North and east"
+          "text_md": "East and south"
         },
         {
           "id": "d",
-          "text_md": "East and south"
+          "text_md": "South and west"
         }
       ],
       "answer_key": {
@@ -595,32 +595,32 @@
     },
     {
       "ref": "bank-t338-2",
-      "stem_md": "A ship sails on a bearing of $130^\\circ$.\n\nBetween which two directions does it sail?",
+      "stem_md": "A ship sails on a bearing of $160^\\circ$.\n\nBetween which two directions does it sail?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$130$ is between $90$ and $180$, so the ship sails between east and south.",
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$160$ is between $90$ and $180$, so the ship sails between east and south.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "East and south"
+          "text_md": "West and north"
         },
         {
           "id": "b",
-          "text_md": "South and west"
-        },
-        {
-          "id": "c",
           "text_md": "North and east"
         },
         {
+          "id": "c",
+          "text_md": "South and west"
+        },
+        {
           "id": "d",
-          "text_md": "West and north"
+          "text_md": "East and south"
         }
       ],
       "answer_key": {
-        "correct": "a"
+        "correct": "d"
       }
     },
     {
@@ -685,14 +685,14 @@
     },
     {
       "ref": "bank-t091-1",
-      "stem_md": "The point $P(-3, 9)$ is translated by the vector $\\begin{pmatrix} 8 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "stem_md": "The point $P(2, -6)$ is translated by the vector $\\begin{pmatrix} -5 \\\\ 9 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$-3 + 8 = 5$ and $9 + 2 = 11$, so the image is $(5, 11)$.",
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$2 - 5 = -3$ and $-6 + 9 = 3$, so the image is $(-3, 3)$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(5, 11)"]
+        "accepted": ["(-3, 3)"]
       }
     },
     {
@@ -757,32 +757,32 @@
     },
     {
       "ref": "bank-t342-1",
-      "stem_md": "The vector $\\begin{pmatrix} -25 \\\\ 40 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "stem_md": "The vector $\\begin{pmatrix} 16 \\\\ -29 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$.",
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} -16 \\\\ 29 \\end{pmatrix}$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$\\begin{pmatrix} 25 \\\\ 40 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} 16 \\\\ 29 \\end{pmatrix}$"
         },
         {
           "id": "b",
-          "text_md": "$\\begin{pmatrix} -25 \\\\ -40 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} -16 \\\\ 29 \\end{pmatrix}$"
         },
         {
           "id": "c",
-          "text_md": "$\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} -16 \\\\ -29 \\end{pmatrix}$"
         },
         {
           "id": "d",
-          "text_md": "$\\begin{pmatrix} 40 \\\\ -25 \\end{pmatrix}$"
+          "text_md": "$\\begin{pmatrix} -29 \\\\ 16 \\end{pmatrix}$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
@@ -937,14 +937,14 @@
     },
     {
       "ref": "bank-t340-1",
-      "stem_md": "$ABCD$ is a rectangle. $M(5, 4)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(6, 1)$.\n\nWork out the coordinates of $A$.",
+      "stem_md": "$ABCD$ is a rectangle. $M(3, 6)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(5, 2)$.\n\nWork out the coordinates of $A$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-1$ across and $3$ up. Go the same way again from $M$: $A$ is $(4, 7)$.",
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-2$ across and $4$ up. Go the same way again from $M$: $A$ is $(1, 10)$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(4, 7)"]
+        "accepted": ["(1, 10)"]
       },
       "figure": {
         "kind": "shape",
@@ -1183,14 +1183,14 @@
     },
     {
       "ref": "bank-t341-1",
-      "stem_md": "The point $A(1, 2)$ is translated by $\\begin{pmatrix} -3 \\\\ 1 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 0 \\\\ -5 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "stem_md": "The point $A(5, 1)$ is translated by $\\begin{pmatrix} -7 \\\\ 3 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-2, 3)$. Then $C$ is $(-2, -2)$.",
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-2, 4)$. Then $C$ is $(0, -4)$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(-2, -2)"]
+        "accepted": ["(0, -4)"]
       }
     },
     {
@@ -1255,14 +1255,14 @@
     },
     {
       "ref": "bank-t343-1",
-      "stem_md": "The point $P(-3, 9)$ is reflected in the line $y = k$. The image is the point $(-3, 5)$.\n\nWork out the value of $k$.",
+      "stem_md": "The point $P(-4, 13)$ is reflected in the line $y = k$. The image is the point $(-4, 3)$.\n\nWork out the value of $k$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(9 + 5) \\div 2 = 7$, so the line is $y = 7$.",
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(13 + 3) \\div 2 = 8$, so the line is $y = 8$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 7,
+        "value": 8,
         "form": "number"
       }
     },
@@ -1405,14 +1405,14 @@
     },
     {
       "ref": "bank-t349-1",
-      "stem_md": "The rectangle is enlarged. The image is $12$ cm high.\n\nWork out the length of the image.",
+      "stem_md": "The rectangle is enlarged. The image is $15$ cm high.\n\nWork out the length of the image.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The scale factor is $12 \\div 4 = 3$.\n\nMultiply the length by it too: $7 \\times 3 = 21$ cm. Adding $8$ cm to the length does not keep the shape.",
+      "solution_md": "The scale factor is $15 \\div 5 = 3$.\n\nMultiply the length by it too: $6 \\times 3 = 18$ cm. Adding $10$ cm to the length does not keep the shape.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 21,
+        "value": 18,
         "units": ["cm"]
       },
       "figure": {
@@ -1421,8 +1421,8 @@
         "parts": [
           {
             "shape": "rectangle",
-            "width": 7,
-            "height": 4,
+            "width": 6,
+            "height": 5,
             "fill": "shaded"
           }
         ],
@@ -1436,7 +1436,7 @@
         ]
       },
       "figure_check": {
-        "by_eye": "7*12/4 = 21"
+        "by_eye": "6*15/5 = 18"
       }
     },
     {

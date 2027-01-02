@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { PACK_QUESTIONS_MAX } from '../../packages/shared/src/lesson-pack/pack.ts';
 import { arrange } from './arrange.mjs';
 import { chapters, extraKinds, face, missing, wanted } from './fill.mjs';
 
@@ -25,6 +26,11 @@ test('every exam has the same size', () => {
     return [slots.length, marks, exam.time_limit_s, exam.max_attempts].join(' ');
   });
   assert.deepEqual([...new Set(sizes)], ['24 40 2700 4']);
+});
+
+test('no exam holds more questions of its own than can be published', () => {
+  for (const { exam, folder } of all)
+    assert.ok(exam.questions.length <= PACK_QUESTIONS_MAX, `${folder}: ${exam.questions.length}`);
 });
 
 test('a template stays in one slot, so an attempt never asks it twice', () => {

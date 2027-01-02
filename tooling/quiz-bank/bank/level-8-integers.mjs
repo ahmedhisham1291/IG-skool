@@ -420,7 +420,7 @@ ex(1, [64, 121, 169, 225], (n) => [
 ]);
 
 lesson('1:1-3-0b');
-num(1, [-3, -5, -10, -2], (n) => [
+num(1, [-6, -5, -10, -2], (n) => [
   `Work out $(${n})^3$.`,
   n ** 3,
   r`A cube is the number multiplied three times: $${br(n)} \times ${br(n)} \times ${br(n)}$.¶$${br(n)} \times ${br(n)} = ${n * n}$, and $${n * n} \times ${br(n)} = ${n ** 3}$.`,
@@ -445,7 +445,7 @@ mc(1, [
   [
     'Which of these is a natural number?',
     ['$17$', '$-17$', '$1.7$', r`$\frac{1}{7}$`],
-    r`Natural numbers are the counting numbers: $1$, $2$, $3$ and so on.¶A negative number, a decimal such as $1.7$ and a fraction such as $\frac{1}{7}$ are not counting numbers.`,
+    r`Natural numbers are the counting numbers and zero: $0$, $1$, $2$, $3$ and so on.¶A negative number, a decimal such as $1.7$ and a fraction such as $\frac{1}{7}$ are not natural numbers.`,
   ],
   [
     'Which of these is not an integer?',
@@ -460,7 +460,7 @@ mc(1, [
   [
     'Which of these is an integer and also a natural number?',
     ['$250$', '$-250$', '$2.5$', '$0.25$'],
-    r`A natural number is a counting number, so it must be whole and positive.¶$-250$ is an integer but not a counting number. $2.5$ and $0.25$ are not whole.`,
+    r`A natural number is a counting number or zero, so it must be whole and not negative.¶$-250$ is an integer but not a natural number. $2.5$ and $0.25$ are not whole.`,
   ],
 ]);
 mc(1, [
@@ -472,7 +472,7 @@ mc(1, [
       'Every rational number is an integer',
       'No integer is rational',
     ],
-    r`Look for one example that breaks a sentence.¶$-3$ is an integer and not a natural number. $\frac{1}{2}$ is rational and not an integer. Every integer $n$ is $\frac{n}{1}$, so it is rational. The counting numbers are all whole, so they are integers.`,
+    r`Look for one example that breaks a sentence.¶$-3$ is an integer and not a natural number. $\frac{1}{2}$ is rational and not an integer. Every integer $n$ is $\frac{n}{1}$, so it is rational. The natural numbers are all whole, so they are integers.`,
   ],
   [
     '$-999$ belongs to which groups?',
@@ -482,7 +482,7 @@ mc(1, [
       'Rational numbers only',
       'Natural numbers only',
     ],
-    r`Check each group in turn.¶It is whole, so it is an integer. It is $\frac{-999}{1}$, so it is rational. It is negative, so it is not a counting number.`,
+    r`Check each group in turn.¶It is whole, so it is an integer. It is $\frac{-999}{1}$, so it is rational. It is negative, so it is not a natural number.`,
   ],
   [
     'Which number is in none of these groups: natural numbers, integers?',
@@ -513,7 +513,7 @@ num(
     n,
     group === 'integers'
       ? r`Work out the fractions and roots first. Then count the whole numbers: positive, negative or zero.¶A number with a part after the point is not an integer.`
-      : r`Work out the fractions and roots first. Then count the numbers you count with: $1$, $2$, $3$ and so on.¶A negative number, or one with a part after the point, is not a natural number.`,
+      : r`Work out the fractions and roots first. Then count the natural numbers: $0$, $1$, $2$, $3$ and so on.¶A negative number, or one with a part after the point, is not a natural number.`,
   ],
 );
 ex(

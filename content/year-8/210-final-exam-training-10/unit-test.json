@@ -7,14 +7,14 @@
   "questions": [
     {
       "ref": "t132-a1",
-      "stem_md": "Simplify $\\dfrac{4n + 6}{2}$.",
+      "stem_md": "Simplify $\\dfrac{8n + 14}{2}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Divide each term on the top by $2$: $4n \\div 2$ and $6 \\div 2$.\n\nThis gives $2n + 3$.",
+      "solution_md": "Divide each term on the top by $2$: $8n \\div 2$ and $14 \\div 2$.\n\nThis gives $4n + 7$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2n+3"],
+        "accepted": ["4n+7"],
         "form": "simplest"
       }
     },
@@ -340,14 +340,14 @@
     },
     {
       "ref": "t006-a1",
-      "stem_md": "Nour squares a number and gets $196$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
+      "stem_md": "Nour squares a number and gets $144$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Both a positive number and its negative give the same square.\n\n$14^2 = 196$ and $(-14)^2 = 196$. The smaller number is $-14$.",
+      "solution_md": "Both a positive number and its negative give the same square.\n\n$12^2 = 144$ and $(-12)^2 = 144$. The smaller number is $-12$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": -14
+        "value": -12
       }
     },
     {
@@ -379,29 +379,29 @@
       "stem_md": "Which expression is factorised correctly and fully?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Expand each bracket to check. $7b(2b - 3) = 14b^2 - 21b$ is right. $4a(2a + 8)$ gives $32a$, and $6y(y + 3)$ gives $18y$. In the last one $c$ is still a common factor.",
+      "solution_md": "Expand each bracket to check. $6d(3d - 2) = 18d^2 - 12d$ is right. $4y(y + 14)$ gives $56y$. In $5a(2a + 4)$ there is still a common factor $2$, and in $3(3c^2 + 5c)$ the letter $c$ is still a common factor.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$10c^2 + 15c = 5(2c^2 + 3c)$"
+          "text_md": "$18d^2 - 12d = 6d(3d - 2)$"
         },
         {
           "id": "b",
-          "text_md": "$8a^2 + 24a = 4a(2a + 8)$"
+          "text_md": "$10a^2 + 20a = 5a(2a + 4)$"
         },
         {
           "id": "c",
-          "text_md": "$14b^2 - 21b = 7b(2b - 3)$"
+          "text_md": "$9c^2 + 15c = 3(3c^2 + 5c)$"
         },
         {
           "id": "d",
-          "text_md": "$6y^2 + 9y = 6y(y + 3)$"
+          "text_md": "$4y^2 + 14y = 4y(y + 14)$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "a"
       }
     },
     {
@@ -694,27 +694,27 @@
     },
     {
       "ref": "t231-a2",
-      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $35\\%$ and that he draws is $40\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $35\\%$ and that he draws is $45\\%$.\n\nWork out the probability that he wins, as a percentage.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 35\\% - 40\\% = 25\\%$.",
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 35\\% - 45\\% = 20\\%$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 25,
+        "value": 20,
         "units": ["%"]
       }
     },
     {
       "ref": "t231-b2",
-      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $60\\%$ and that he draws is $15\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $60\\%$ and that he draws is $25\\%$.\n\nWork out the probability that he wins, as a percentage.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 60\\% - 15\\% = 25\\%$.",
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 60\\% - 25\\% = 15\\%$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 25,
+        "value": 15,
         "units": ["%"]
       }
     },
@@ -733,29 +733,29 @@
     },
     {
       "ref": "t373-a1",
-      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $9$.\n\nWork out the highest mark in class B.",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $13$.\n\nWork out the highest mark in class B.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The range of class A is $41 - 14 = 27$.\n\nIn class B the highest mark is $27$ more than the lowest: $9 + 27 = 36$.",
+      "solution_md": "The range of class A is $45 - 12 = 33$.\n\nIn class B the highest mark is $33$ more than the lowest: $13 + 33 = 46$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 36,
+        "value": 46,
         "units": ["marks"]
       },
       "figure": {
         "kind": "stem",
         "title": "Marks of class A",
         "stems": [1, 2, 3, 4],
-        "right": [[4, 8, 9], [0, 3, 6, 7], [2, 2, 5], [1]],
+        "right": [[2, 5, 7], [1, 4, 8, 9], [0, 3, 9], [5]],
         "key": {
           "stem": 1,
-          "leaf": 4,
-          "means": "14 marks"
+          "leaf": 2,
+          "means": "12 marks"
         }
       },
       "figure_check": {
-        "by_eye": "range 41 - 14 = 27, 9 + 27 = 36"
+        "by_eye": "range 45 - 12 = 33, 13 + 33 = 46"
       }
     },
     {
@@ -824,14 +824,14 @@
     },
     {
       "ref": "t142-a1",
-      "stem_md": "The mass of a young animal is $4000$ g. Each month its mass goes up by $15\\%$ of its mass in the month before.\n\nWork out its mass after $2$ months.",
+      "stem_md": "The mass of a young animal is $6000$ g. Each month its mass goes up by $25\\%$ of its mass in the month before.\n\nWork out its mass after $2$ months.",
       "marks": 2,
       "calculator": true,
-      "solution_md": "Multiply by $1.15$ for each month.\n\n$4000 \\times 1.15^2 = 5290$ g. Adding $30\\%$ is too small, because the second increase is of a bigger mass.",
+      "solution_md": "Multiply by $1.25$ for each month.\n\n$6000 \\times 1.25^2 = 9375$ g. Adding $50\\%$ is too small, because the second increase is of a bigger mass.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 5290,
+        "value": 9375,
         "units": ["g"]
       }
     },
@@ -1231,10 +1231,10 @@
     },
     {
       "ref": "t115-a1",
-      "stem_md": "$\\frac{1}{81} = 9^k$\n\nWork out the value of $k$.",
+      "stem_md": "$\\frac{1}{49} = 7^k$\n\nWork out the value of $k$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write $81$ as a power of $9$: $81 = 9^2$.\n\nOne over a power is a negative power, so $\\frac{1}{81} = 9^{-2}$ and $k = -2$.",
+      "solution_md": "Write $49$ as a power of $7$: $49 = 7^2$.\n\nOne over a power is a negative power, so $\\frac{1}{49} = 7^{-2}$ and $k = -2$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {

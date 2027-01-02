@@ -2254,30 +2254,30 @@
     },
     {
       "ref": "bank-t345-1",
-      "stem_md": "The point $P(2, 5)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -3)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "stem_md": "The point $P(6, 3)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -5)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-2, -5)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-2) = 2$ and $-6 - (-5) = -1$. $Q$ is $(2, -1)$.\n\nThe two rotations together are one translation down.",
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-6, -3)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-6) = 6$ and $-10 - (-3) = -7$. $Q$ is $(6, -7)$.\n\nThe two rotations together are one translation down.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(2, -1)"]
+        "accepted": ["(6, -7)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
-          "min": -3,
-          "max": 3,
+          "min": -7,
+          "max": 7,
           "step": 1
         },
         "y": {
-          "min": -6,
-          "max": 6,
+          "min": -8,
+          "max": 4,
           "step": 1
         },
         "points": [
           {
-            "at": [2, 5],
+            "at": [6, 3],
             "name": "P"
           },
           {
@@ -2285,12 +2285,12 @@
             "name": "O"
           },
           {
-            "at": [0, -3]
+            "at": [0, -5]
           }
         ]
       },
       "figure_check": {
-        "by_eye": "Q is (2, -1)"
+        "by_eye": "Q is (6, -7)"
       }
     },
     {
@@ -2418,44 +2418,44 @@
     },
     {
       "ref": "bank-t346-1",
-      "stem_md": "The point $P(1, 5)$ is reflected in the line $y = 2$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "stem_md": "The point $P(2, 7)$ is reflected in the line $y = 5$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -4 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(1, -1)$.\n\nThen translate: $(1 + 0, -1 - 3) = (1, -4)$.",
+      "solution_md": "$P$ is $2$ above the line, so the image is $2$ below it: $(2, 3)$.\n\nThen translate: $(2 + 0, 3 - 4) = (2, -1)$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["(1, -4)"]
+        "accepted": ["(2, -1)"]
       },
       "figure": {
         "kind": "grid",
         "x": {
           "min": -1,
-          "max": 2,
+          "max": 3,
           "step": 1
         },
         "y": {
-          "min": -5,
-          "max": 6,
+          "min": -2,
+          "max": 8,
           "step": 1
         },
         "points": [
           {
-            "at": [1, 5],
+            "at": [2, 7],
             "name": "P"
           }
         ],
         "lines": [
           {
             "m": 0,
-            "c": 2,
-            "name": "y = 2",
+            "c": 5,
+            "name": "y = 5",
             "style": "mirror"
           }
         ]
       },
       "figure_check": {
-        "by_eye": "the final point is (1, -4)"
+        "by_eye": "the final point is (2, -1)"
       }
     },
     {

@@ -247,14 +247,14 @@
     },
     {
       "ref": "bank-t121-1",
-      "stem_md": "Start with the number $n$. Cube it. Then multiply by $7$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
+      "stem_md": "Start with the number $n$. Cube it. Then multiply by $6$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Follow the steps in order.\n\nFirst $n^3$, then $7$ times this: $7n^3$. Only the $n$ is cubed, not the $7$.",
+      "solution_md": "Follow the steps in order.\n\nFirst $n^3$, then $6$ times this: $6n^3$. Only the $n$ is cubed, not the $6$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["7n^3"],
+        "accepted": ["6n^3"],
         "form": "simplest"
       }
     },
@@ -325,62 +325,62 @@
     },
     {
       "ref": "bank-t122-1",
-      "stem_md": "Salma thinks of a number $n$. She adds $3$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "stem_md": "Salma thinks of a number $n$. She adds $8$. Then she squares the result.\n\nWhich expression shows her answer?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "She squares all of $n + 3$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "solution_md": "She squares all of $n + 8$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$n^2 + 3$"
+          "text_md": "$n^2 + 8$"
         },
         {
           "id": "b",
-          "text_md": "$2(n + 3)$"
+          "text_md": "$(n + 8)^2$"
         },
         {
           "id": "c",
-          "text_md": "$(n + 3)^2$"
+          "text_md": "$2(n + 8)$"
         },
         {
           "id": "d",
-          "text_md": "$n + 3^2$"
+          "text_md": "$n + 8^2$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
       "ref": "bank-t122-2",
-      "stem_md": "Salma thinks of a number $n$. She adds $7$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "stem_md": "Salma thinks of a number $n$. She adds $11$. Then she squares the result.\n\nWhich expression shows her answer?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "She squares all of $n + 7$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "solution_md": "She squares all of $n + 11$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$n^2 + 7$"
+          "text_md": "$(n + 11)^2$"
         },
         {
           "id": "b",
-          "text_md": "$2(n + 7)$"
+          "text_md": "$n^2 + 11$"
         },
         {
           "id": "c",
-          "text_md": "$(n + 7)^2$"
+          "text_md": "$2(n + 11)$"
         },
         {
           "id": "d",
-          "text_md": "$n + 7^2$"
+          "text_md": "$n + 11^2$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "a"
       }
     },
     {
@@ -1005,7 +1005,7 @@
     },
     {
       "ref": "bank-t133-2",
-      "stem_md": "$h = m^3$\n\nWhich rearrangement makes $m$ the subject?",
+      "stem_md": "$g = r^3 + 5$\n\nWhich rearrangement makes $r$ the subject?",
       "marks": 1,
       "calculator": false,
       "solution_md": "Undo the steps in the opposite order, and do the same to the whole of the other side.\n\nThe opposite of adding is subtracting. The opposite of a power is the root, and the opposite of a root is the power. All of the other side goes under the root or the power.",
@@ -1014,23 +1014,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "$m = \\sqrt{h}$"
+          "text_md": "$r = \\frac{g - 5}{3}$"
         },
         {
           "id": "b",
-          "text_md": "$m = \\frac{h}{3}$"
+          "text_md": "$r = \\sqrt[3]{g - 5}$"
         },
         {
           "id": "c",
-          "text_md": "$m = h^3$"
+          "text_md": "$r = \\sqrt[3]{g} - 5$"
         },
         {
           "id": "d",
-          "text_md": "$m = \\sqrt[3]{h}$"
+          "text_md": "$r = (g - 5)^3$"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "b"
       }
     },
     {
@@ -1155,28 +1155,58 @@
     },
     {
       "ref": "bank-t290-1",
-      "stem_md": "$m^2 - y = a^2$ and $m$ is positive.\n\nWhich rearrangement makes $m$ the subject?",
+      "stem_md": "$g^2 + t = k^2$ and $g$ is positive.\n\nWhich rearrangement makes $g$ the subject?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Add $y$ to both sides: $m^2 = a^2 + y$. Then take the square root of the whole right side. $\\sqrt{a^2 + y}$ is not $a + \\sqrt{y}$.",
+      "solution_md": "Subtract $t$ from both sides: $g^2 = k^2 - t$. Then take the square root of the whole right side. $\\sqrt{k^2 - t}$ is not $k - \\sqrt{t}$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$m = \\sqrt{a^2 + y}$"
+          "text_md": "$g = k - t$"
         },
         {
           "id": "b",
-          "text_md": "$m = a + \\sqrt{y}$"
+          "text_md": "$g = k - \\sqrt{t}$"
         },
         {
           "id": "c",
-          "text_md": "$m = a + y$"
+          "text_md": "$g = \\sqrt{k^2 + t}$"
         },
         {
           "id": "d",
-          "text_md": "$m = \\sqrt{a^2 - y}$"
+          "text_md": "$g = \\sqrt{k^2 - t}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t290-2",
+      "stem_md": "$s = \\frac{a^2}{3}$ and $a$ is positive.\n\nWhich rearrangement makes $a$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply both sides by $3$: $3s = a^2$. Then take the square root of the whole left side. $\\sqrt{3s}$ is not $3\\sqrt{s}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a = \\sqrt{3s}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$a = 3\\sqrt{s}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$a = \\frac{3s}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$a = \\sqrt{\\frac{s}{3}}$"
         }
       ],
       "answer_key": {
@@ -1215,44 +1245,44 @@
     },
     {
       "ref": "bank-t290-4",
-      "stem_md": "$k = \\sqrt{n} + 5$\n\nWhich rearrangement makes $n$ the subject?",
+      "stem_md": "$k = \\sqrt{n - 4}$\n\nWhich rearrangement makes $n$ the subject?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Subtract $5$ first: $\\sqrt{n} = k - 5$. Then square the whole right side: $n = (k - 5)^2$.",
+      "solution_md": "The $4$ is under the root, so square both sides first: $k^2 = n - 4$. Then add $4$ to both sides: $n = k^2 + 4$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$n = k^2 - 5$"
+          "text_md": "$n = (k + 4)^2$"
         },
         {
           "id": "b",
-          "text_md": "$n = k^2 - 25$"
+          "text_md": "$n = k^2 - 4$"
         },
         {
           "id": "c",
-          "text_md": "$n = \\sqrt{k - 5}$"
+          "text_md": "$n = k^2 + 4$"
         },
         {
           "id": "d",
-          "text_md": "$n = (k - 5)^2$"
+          "text_md": "$n = \\sqrt{k + 4}$"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       }
     },
     {
       "ref": "bank-t132-1",
-      "stem_md": "Simplify $\\dfrac{4n + 6}{2}$.",
+      "stem_md": "Simplify $\\dfrac{8n + 14}{2}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Divide each term on the top by $2$: $4n \\div 2$ and $6 \\div 2$.\n\nThis gives $2n + 3$.",
+      "solution_md": "Divide each term on the top by $2$: $8n \\div 2$ and $14 \\div 2$.\n\nThis gives $4n + 7$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2n+3"],
+        "accepted": ["4n+7"],
         "form": "simplest"
       }
     },
@@ -1789,14 +1819,14 @@
     },
     {
       "ref": "bank-t125-1",
-      "stem_md": "Simplify $18y^{15} \\div 3y^8$.",
+      "stem_md": "Simplify $18y^{13} \\div 3y^5$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$18 \\div 3 = 6$ and $15 - 8 = 7$, so the answer is $6y^{7}$.",
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$18 \\div 3 = 6$ and $13 - 5 = 8$, so the answer is $6y^{8}$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["6y^7"],
+        "accepted": ["6y^8"],
         "form": "simplest"
       }
     },
@@ -2133,27 +2163,27 @@
     },
     {
       "ref": "bank-t127-1",
-      "stem_md": "Expand and simplify $(x + 4)(x + 10)$.",
+      "stem_md": "Expand and simplify $(x + 3)(x + 9)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 + 10x + 4x + 40$\n\nCollect the $x$ terms: $x^2 + 14x + 40$.",
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 + 9x + 3x + 27$\n\nCollect the $x$ terms: $x^2 + 12x + 27$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+14x+40"],
+        "accepted": ["x^2+12x+27"],
         "form": "expanded"
       }
     },
     {
       "ref": "bank-t127-2",
-      "stem_md": "Expand and simplify $(x + 10)(x - 3)$.",
+      "stem_md": "Expand and simplify $(x + 12)(x - 5)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 3x + 10x - 30$\n\nCollect the $x$ terms: $x^2 + 7x - 30$.",
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 5x + 12x - 60$\n\nCollect the $x$ terms: $x^2 + 7x - 60$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+7x-30"],
+        "accepted": ["x^2+7x-60"],
         "form": "expanded"
       }
     },
@@ -2211,14 +2241,14 @@
     },
     {
       "ref": "bank-t128-1",
-      "stem_md": "Expand and simplify $(x + 3)^2$.",
+      "stem_md": "Expand and simplify $(x + 5)^2$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Write the square as two brackets: $(x + 3)(x + 3)$.\n\n$x^2 + 3x + 3x + 9 = x^2 + 6x + 9$. The middle term is easy to forget: it is not just $x^2 + 9$.",
+      "solution_md": "Write the square as two brackets: $(x + 5)(x + 5)$.\n\n$x^2 + 5x + 5x + 25 = x^2 + 10x + 25$. The middle term is easy to forget: it is not just $x^2 + 25$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+6x+9"],
+        "accepted": ["x^2+10x+25"],
         "form": "expanded"
       }
     },
@@ -2263,14 +2293,14 @@
     },
     {
       "ref": "bank-t119-1",
-      "stem_md": "Work out the value of $5(x + 2)^2 - 7$ when $x = -3$.",
+      "stem_md": "Work out the value of $2(x + 4)^2 - 5$ when $x = -7$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-3 + 2 = -1$ and $(-1)^2 = 1$.\n\n$5 \\times 1 - 7 = -2$.",
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-7 + 4 = -3$ and $(-3)^2 = 9$.\n\n$2 \\times 9 - 5 = 13$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": -2
+        "value": 13
       }
     },
     {
@@ -2383,14 +2413,14 @@
     },
     {
       "ref": "bank-t287-1",
-      "stem_md": "Work out the value of $10(n + 1)^4$ when $n = 1$.",
+      "stem_md": "Work out the value of $7(n + 1)^3$ when $n = 1$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 1 = 2$ and $2^4 = 16$.\n\n$10 \\times 16 = 160$. Do not multiply by $10$ before the power.",
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 1 = 2$ and $2^3 = 8$.\n\n$7 \\times 8 = 56$. Do not multiply by $7$ before the power.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 160,
+        "value": 56,
         "form": "number"
       }
     },
@@ -2461,14 +2491,14 @@
     },
     {
       "ref": "bank-t118-1",
-      "stem_md": "Work out the value of $\\dfrac{n^4 + 29}{n + 7}$ when $n = 3$.",
+      "stem_md": "Work out the value of $\\dfrac{n^3 + 16}{n + 6}$ when $n = 4$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^4 + 29 = 110$. Bottom: $3 + 7 = 10$.\n\n$110 \\div 10 = 11$. $3^4$ is not $3 \\times 4$.",
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $4^3 + 16 = 80$. Bottom: $4 + 6 = 10$.\n\n$80 \\div 10 = 8$. $4^3$ is not $4 \\times 3$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 11
+        "value": 8
       }
     },
     {
@@ -2509,15 +2539,18 @@
     },
     {
       "ref": "bank-t120-1",
-      "stem_md": "Work out the value of $\\left(\\dfrac{55 - 8x}{x}\\right)^2$ when $x = 5$. Give your answer as a fraction or a decimal.",
+      "stem_md": "Work out the value of $\\left(\\dfrac{46 - 7x}{x}\\right)^2$ when $x = 5$. Give your answer as a fraction or a decimal.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work inside the bracket first: $55 - 8 \\times 5 = 15$, then divide by $5$ to get $\\frac{15}{5}$.\n\nSquare the result: $\\frac{225}{25}$. Multiply $8$ by $5$ before you subtract.",
+      "solution_md": "Work inside the bracket first: $46 - 7 \\times 5 = 11$, then divide by $5$ to get $\\frac{11}{5}$.\n\nSquare the result: $\\frac{121}{25}$. Multiply $7$ by $5$ before you subtract.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 9,
-        "allow_fraction": true
+        "value": 4.84,
+        "allow_fraction": true,
+        "tolerance": {
+          "abs": 0.01
+        }
       }
     },
     {
@@ -2567,14 +2600,14 @@
     },
     {
       "ref": "bank-t131-1",
-      "stem_md": "Simplify $\\dfrac{6tw + 9t}{3t}$.",
+      "stem_md": "Simplify $\\dfrac{12tw + 20t}{4t}$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide each term on the top by $3t$.\n\n$6tw \\div 3t = 2w$ and $9t \\div 3t = 3$.\n\nThe answer is $2w + 3$. Both terms must be divided.",
+      "solution_md": "Divide each term on the top by $4t$.\n\n$12tw \\div 4t = 3w$ and $20t \\div 4t = 5$.\n\nThe answer is $3w + 5$. Both terms must be divided.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2w+3"],
+        "accepted": ["3w+5"],
         "form": "simplest"
       }
     },
@@ -2826,19 +2859,6 @@
       }
     },
     {
-      "ref": "own-102-2-5-0a-k4-8",
-      "stem_md": "Simplify $\\dfrac{1}{2b} + \\dfrac{9}{2b}$. Write one fraction in its simplest form.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The bottoms are the same, so add only the tops: $1 + 9 = 10$. The bottom stays $2b$.\n\nThen divide the top and the bottom by $2$.\n\nThe answer is **$\\dfrac{5}{b}$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["5/b"],
-        "form": "simplest"
-      }
-    },
-    {
       "ref": "own-102-2-5-0a-k2-1",
       "stem_md": "Simplify $\\dfrac{3x}{5} - \\dfrac{2x}{5}$. Write one fraction in its simplest form.",
       "marks": 2,
@@ -2944,14 +2964,14 @@
     },
     {
       "ref": "bank-t129-1",
-      "stem_md": "Expand and simplify $x(x + 4) + (x - 3)(x + 5)$.",
+      "stem_md": "Expand and simplify $x(x + 5) + (x - 4)(x + 9)$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Expand each part.\n\n$x(x + 4) = x^2 + 4x$\n\n$(x - 3)(x + 5) = x^2 + 5x - 3x - 15$\n\nCollect like terms: $2x^2 + 6x - 15$.",
+      "solution_md": "Expand each part.\n\n$x(x + 5) = x^2 + 5x$\n\n$(x - 4)(x + 9) = x^2 + 9x - 4x - 36$\n\nCollect like terms: $2x^2 + 10x - 36$.",
       "tags": ["level-3"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2x^2+6x-15"],
+        "accepted": ["2x^2+10x-36"],
         "form": "expanded"
       }
     },
@@ -3022,14 +3042,14 @@
     },
     {
       "ref": "bank-t130-1",
-      "stem_md": "$(x + 3)^2 + c = (x - 3)(x + 5) + 4x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "stem_md": "$(x + 6)^2 + c = (x - 2)(x + 9) + 5x$ is true for every value of $x$.\n\nWork out the value of $c$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 6x + 9 + c$. Right: $x^2 + 2x - 15 + 4x = x^2 + 6x - 15$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $9 + c = -15$ and $c = -24$.",
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 12x + 36 + c$. Right: $x^2 + 7x - 18 + 5x = x^2 + 12x - 18$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $36 + c = -18$ and $c = -54$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": -24
+        "value": -54
       }
     },
     {
@@ -3094,14 +3114,14 @@
     },
     {
       "ref": "bank-t289-1",
-      "stem_md": "$(x - 5)(x + 5) + ax = (x - 3)(x + 12) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "stem_md": "$(x - 7)(x + 7) + ax = (x - 5)(x + 12) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 25 + ax$. Right: $x^2 + 9x - 36 + b$.\n\nThe terms in $x$ give $a = 9$. The numbers give $-25 = -36 + b$, so $b = 11$.\n\n$a + b = 20$.",
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 49 + ax$. Right: $x^2 + 7x - 60 + b$.\n\nThe terms in $x$ give $a = 7$. The numbers give $-49 = -60 + b$, so $b = 11$.\n\n$a + b = 18$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 20,
+        "value": 18,
         "form": "number"
       }
     },
@@ -3598,6 +3618,12 @@
     },
     {
       "ref": "bank-t290-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "bank-t290-2",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
@@ -4330,12 +4356,6 @@
     },
     {
       "ref": "own-102-2-5-0a-k4-7",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
-    },
-    {
-      "ref": "own-102-2-5-0a-k4-8",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"

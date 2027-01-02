@@ -7,32 +7,32 @@
   "questions": [
     {
       "ref": "t256-a1",
-      "stem_md": "$\\pi d h + 2 \\pi r^2 = A$\n\nWhich letter is the subject of the formula?",
+      "stem_md": "$5k + 3mn = R$\n\nWhich letter is the subject of the formula?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $A$.",
+      "solution_md": "The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $R$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$d$"
+          "text_md": "$m$"
         },
         {
           "id": "b",
-          "text_md": "$A$"
+          "text_md": "$n$"
         },
         {
           "id": "c",
-          "text_md": "$h$"
+          "text_md": "$R$"
         },
         {
           "id": "d",
-          "text_md": "$r$"
+          "text_md": "$k$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "c"
       }
     },
     {
@@ -214,46 +214,46 @@
     },
     {
       "ref": "t241-a2",
-      "stem_md": "The table shows information about $50$ chicks.\n\nWhich class contains the median?",
+      "stem_md": "The table shows information about $50$ eggs.\n\nWhich class contains the median?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $24$ values before $40 \\le m < 50$ and $36$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $24$ values before $50 \\le m < 54$ and $39$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
       "tags": ["level-1"],
       "type": "mcq",
       "figure": {
         "kind": "table",
         "rows": [
           ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "24"],
-          ["40 ≤ m < 50", "12"],
-          ["50 ≤ m < 60", "9"],
-          ["60 ≤ m < 70", "5"]
+          ["42 ≤ m < 46", "8"],
+          ["46 ≤ m < 50", "16"],
+          ["50 ≤ m < 54", "15"],
+          ["54 ≤ m < 58", "11"]
         ]
       },
       "figure_check": {
-        "by_eye": "half of 50 is 25; before the class 24, with it 36"
+        "by_eye": "half of 50 is 25; before the class 24, with it 39"
       },
       "figure_reads_answer": true,
       "options": [
         {
           "id": "a",
-          "text_md": "$30 \\le m < 40$"
+          "text_md": "$50 \\le m < 54$"
         },
         {
           "id": "b",
-          "text_md": "$40 \\le m < 50$"
+          "text_md": "$54 \\le m < 58$"
         },
         {
           "id": "c",
-          "text_md": "$60 \\le m < 70$"
+          "text_md": "$46 \\le m < 50$"
         },
         {
           "id": "d",
-          "text_md": "$50 \\le m < 60$"
+          "text_md": "$42 \\le m < 46$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "a"
       }
     },
     {
@@ -671,10 +671,10 @@
     },
     {
       "ref": "t113-a1",
-      "stem_md": "$7 \\times 7^y \\div 7^{-4} = 7^{13}$\n\nWork out the value of $y$.",
+      "stem_md": "$8 \\times 8^y \\div 8^{-3} = 8^{12}$\n\nWork out the value of $y$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the indices when you multiply and subtract when you divide.\n\n$1 + y - (-4) = 13$, so $y + 5 = 13$ and $y = 8$. Subtracting a negative index adds it.",
+      "solution_md": "Add the indices when you multiply and subtract when you divide.\n\n$1 + y - (-3) = 12$, so $y + 4 = 12$ and $y = 8$. Subtracting a negative index adds it.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1079,14 +1079,14 @@
     },
     {
       "ref": "t081-a1",
-      "stem_md": "A shop sells large, medium and small cups of tea in the ratio $3 : 9 : 2$. It sells $238$ cups in total.\n\nHow many small cups does it sell?",
+      "stem_md": "A shop sells large, medium and small cups of tea in the ratio $4 : 9 : 3$. It sells $256$ cups in total.\n\nHow many small cups does it sell?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the parts: $3 + 9 + 2 = 14$.\n\nOne part is $238 \\div 14 = 17$ cups. Small cups are $2$ parts: $34$.",
+      "solution_md": "Add the parts: $4 + 9 + 3 = 16$.\n\nOne part is $256 \\div 16 = 16$ cups. Small cups are $3$ parts: $48$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 34,
+        "value": 48,
         "units": ["cups", "small cups"]
       }
     },
@@ -1263,25 +1263,25 @@
       "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "The probabilities add up to $1$.\n\n$0.1 + 0.3 + x + 1.5x = 1$, so $2.5x = 0.6$ and $x = 0.24$.\n\nBlue or green: $0.24 + 0.3 = 0.54$. Stop only after you add green.",
+      "solution_md": "The probabilities add up to $1$.\n\n$0.2 + 0.35 + x + 2x = 1$, so $3x = 0.45$ and $x = 0.15$.\n\nBlue or green: $0.15 + 0.35 = 0.5$. Stop only after you add green.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.54,
+        "value": 0.5,
         "allow_fraction": true
       },
       "figure": {
         "kind": "table",
         "rows": [
           ["Colour", "Probability"],
-          ["Red", "0.1"],
-          ["Green", "0.3"],
+          ["Red", "0.2"],
+          ["Green", "0.35"],
           ["Blue", "x"],
-          ["Yellow", "1.5x"]
+          ["Yellow", "2x"]
         ]
       },
       "figure_check": {
-        "by_eye": "x = (1-0.1-0.3)/2.5 = 0.24, x + 0.3 = 0.54"
+        "by_eye": "x = (1-0.2-0.35)/3 = 0.15, x + 0.35 = 0.5"
       }
     },
     {

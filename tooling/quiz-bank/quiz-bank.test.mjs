@@ -15,6 +15,13 @@ test('every question of the bank is in the quiz of its lesson, as the bank write
   for (const { key, pack } of packs) assert.deepEqual(missing(pack, bank.get(key) ?? []), [], key);
 });
 
+test('a question with other options or another solution is written again', () => {
+  const { key, pack } = packs.find((p) => bank.has(p.key));
+  const [[first]] = bank.get(key);
+  for (const change of [{ solution_md: 'Another way.' }, { options: [{ text_md: '$1$' }] }])
+    assert.deepEqual(missing(pack, [[{ ...first, ...change }]]), [first.ref]);
+});
+
 test('a quiz shows 10 questions, or all it has', () => {
   const slots = share([kind('a', 1, 30), kind('b', 2, 9), kind('c', 1, 3)], 10);
   assert.equal(slots.length, 10);

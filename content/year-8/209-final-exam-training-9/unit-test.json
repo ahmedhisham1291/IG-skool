@@ -37,7 +37,7 @@
     },
     {
       "ref": "t133-b1",
-      "stem_md": "$h = m^3$\n\nWhich rearrangement makes $m$ the subject?",
+      "stem_md": "$g = r^3 + 5$\n\nWhich rearrangement makes $r$ the subject?",
       "marks": 1,
       "calculator": false,
       "solution_md": "Undo the steps in the opposite order, and do the same to the whole of the other side.\n\nThe opposite of adding is subtracting. The opposite of a power is the root, and the opposite of a root is the power. All of the other side goes under the root or the power.",
@@ -46,19 +46,19 @@
       "options": [
         {
           "id": "a",
-          "text_md": "$m = \\sqrt[3]{h}$"
+          "text_md": "$r = \\sqrt[3]{g - 5}$"
         },
         {
           "id": "b",
-          "text_md": "$m = \\frac{h}{3}$"
+          "text_md": "$r = (g - 5)^3$"
         },
         {
           "id": "c",
-          "text_md": "$m = \\sqrt{h}$"
+          "text_md": "$r = \\frac{g - 5}{3}$"
         },
         {
           "id": "d",
-          "text_md": "$m = h^3$"
+          "text_md": "$r = \\sqrt[3]{g} - 5$"
         }
       ],
       "answer_key": {
@@ -114,7 +114,7 @@
         },
         {
           "id": "c",
-          "text_md": "$12$"
+          "text_md": "$10$"
         },
         {
           "id": "d",
@@ -136,7 +136,7 @@
       "options": [
         {
           "id": "a",
-          "text_md": "$80$"
+          "text_md": "$67$"
         },
         {
           "id": "b",
@@ -178,7 +178,7 @@
         },
         {
           "id": "d",
-          "text_md": "$280$"
+          "text_md": "$233$"
         }
       ],
       "answer_key": {
@@ -556,14 +556,14 @@
     },
     {
       "ref": "t077-a1",
-      "stem_md": "Write down the gradient of the line $y = 5 + 3x$.",
+      "stem_md": "Write down the gradient of the line $y = 4 + 5x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Write the equation in the order $y = mx + c$: $y = 3x + 5$.\n\nThe gradient is the number that multiplies $x$, so it is $3$. The number on its own is the intercept.",
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = 5x + 4$.\n\nThe gradient is the number that multiplies $x$, so it is $5$. The number on its own is the intercept.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 3
+        "value": 5
       }
     },
     {
@@ -631,32 +631,32 @@
     },
     {
       "ref": "t252-a1",
-      "stem_md": "Which calculation is equal to $7^{6}$?",
+      "stem_md": "Which calculation is equal to $3^{14}$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "When you multiply powers of the same number, add the indices. $7$ is $7^1$, and $1 + 5 = 6$.\n\n$7^{2} \\times 7^{3}$ is $7^{5}$: the indices are added, not multiplied.",
+      "solution_md": "When you multiply powers of the same number, add the indices. $3$ is $3^1$, and $1 + 13 = 14$.\n\n$3^{2} \\times 3^{7}$ is $3^{9}$: the indices are added, not multiplied.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$7^{3} + 7^{3}$"
+          "text_md": "$3^{28} \\div 3^{2}$"
         },
         {
           "id": "b",
-          "text_md": "$7^{12} \\div 7^{2}$"
+          "text_md": "$3 \\times 3^{13}$"
         },
         {
           "id": "c",
-          "text_md": "$7 \\times 7^{5}$"
+          "text_md": "$3^{2} \\times 3^{7}$"
         },
         {
           "id": "d",
-          "text_md": "$7^{2} \\times 7^{3}$"
+          "text_md": "$3^{7} + 3^{7}$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
@@ -721,32 +721,32 @@
     },
     {
       "ref": "t016-a1",
-      "stem_md": "Which inequality is equivalent to $x \\le 4$?",
+      "stem_md": "Which inequality is equivalent to $x \\le 9$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $1$ to both sides of $x \\le 4$ gives $x + 1 \\le 5$. The sign $<$ leaves out $4$ itself, and $\\ge$ points the other way.",
+      "solution_md": "Do the same to both sides, and keep the sign.\n\nAdding $5$ to both sides of $x \\le 9$ gives $x + 5 \\le 14$. The sign $<$ leaves out $9$ itself, and $\\ge$ points the other way.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$2x < 8$"
+          "text_md": "$2x < 18$"
         },
         {
           "id": "b",
-          "text_md": "$x - 1 \\ge 3$"
+          "text_md": "$x - 5 \\ge 4$"
         },
         {
           "id": "c",
-          "text_md": "$x + 1 \\le 5$"
+          "text_md": "$x - 5 \\le 14$"
         },
         {
           "id": "d",
-          "text_md": "$x - 1 \\le 5$"
+          "text_md": "$x + 5 \\le 14$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "d"
       }
     },
     {
@@ -814,11 +814,11 @@
       "stem_md": "Work out the area of the trapezium.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Add the parallel sides, multiply by the height and halve.\n\n$\\frac{1}{2} \\times (4 + 10) \\times 5 = 35$ cm². Without the half you get twice the area.",
+      "solution_md": "Add the parallel sides, multiply by the height and halve.\n\n$\\frac{1}{2} \\times (5 + 11) \\times 7 = 56$ cm². Without the half you get twice the area.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 35,
+        "value": 56,
         "units": ["cm^2"]
       },
       "figure": {
@@ -827,9 +827,9 @@
         "parts": [
           {
             "shape": "trapezium",
-            "base": 10,
-            "top": 4,
-            "height": 5,
+            "base": 11,
+            "top": 5,
+            "height": 7,
             "shift": 2,
             "fill": "shaded"
           }
@@ -952,14 +952,14 @@
     },
     {
       "ref": "t075-a1",
-      "stem_md": "A club has $150$ members. The number goes up by $300\\%$.\n\nHow many members are there now?",
+      "stem_md": "A club has $140$ members. The number goes up by $350\\%$.\n\nHow many members are there now?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The new number is $100\\% + 300\\% = 400\\%$ of the old one.\n\n$150 \\times 4 = 600$ members. $150 \\times 3$ gives only the increase.",
+      "solution_md": "The new number is $100\\% + 350\\% = 450\\%$ of the old one.\n\n$140 \\times 4.5 = 630$ members. $140 \\times 3.5$ gives only the increase.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 600,
+        "value": 630,
         "units": ["members"]
       }
     },
@@ -991,10 +991,10 @@
     },
     {
       "ref": "t230-a2",
-      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.1$, blue $0.25$ and green $0.3$.\n\nWork out the probability of picking red or yellow.",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.15$, blue $0.35$ and green $0.2$.\n\nWork out the probability of picking red or yellow.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find yellow first: $1 - 0.1 - 0.25 - 0.3 = 0.35$.\n\nThe events cannot happen together, so add: $0.1 + 0.35 = 0.45$.",
+      "solution_md": "Find yellow first: $1 - 0.15 - 0.35 - 0.2 = 0.3$.\n\nThe events cannot happen together, so add: $0.15 + 0.3 = 0.45$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1213,14 +1213,14 @@
     },
     {
       "ref": "t138-a1",
-      "stem_md": "Work out $\\dfrac{6 \\times (-1.8)}{-0.2}$.",
+      "stem_md": "Work out $\\dfrac{4 \\times (-2.7)}{-0.3}$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the top: $6 \\times (-1.8) = -10.8$.\n\nThen divide. Multiply both numbers by $10$ to divide by a whole number: $108 \\div 2 = 54$. Negative divided by negative is positive.",
+      "solution_md": "Work out the top: $4 \\times (-2.7) = -10.8$.\n\nThen divide. Multiply both numbers by $10$ to divide by a whole number: $108 \\div 3 = 36$. Negative divided by negative is positive.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 54,
+        "value": 36,
         "form": "number"
       }
     },
@@ -1252,14 +1252,14 @@
     },
     {
       "ref": "t084-a1",
-      "stem_md": "The angles of a quadrilateral are in the ratio $3 : 6 : 7 : 2$.\n\nWork out the size of the largest angle.",
+      "stem_md": "The angles of a quadrilateral are in the ratio $5 : 3 : 8 : 4$.\n\nWork out the size of the largest angle.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The angles of a quadrilateral add up to $360^\\circ$.\n\nThere are $18$ parts, so one part is $20^\\circ$. The largest angle is $7 \\times 20 = 140^\\circ$. Do not use $180^\\circ$, which is for triangles.",
+      "solution_md": "The angles of a quadrilateral add up to $360^\\circ$.\n\nThere are $20$ parts, so one part is $18^\\circ$. The largest angle is $8 \\times 18 = 144^\\circ$. Do not use $180^\\circ$, which is for triangles.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 140,
+        "value": 144,
         "units": ["°", "degrees"]
       }
     },
@@ -1294,22 +1294,22 @@
       "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $26$. Read the stem and the leaf together, not only the leaf.",
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $28$. Read the stem and the leaf together, not only the leaf.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 26,
+        "value": 28,
         "units": ["marks"]
       },
       "figure": {
         "kind": "stem",
         "title": "Marks of class A",
         "stems": [1, 2, 3, 4],
-        "right": [[4, 8, 9], [0, 3, 6, 7], [2, 2, 5], [1]],
+        "right": [[2, 5, 7], [1, 4, 8, 9], [0, 3, 9], [5]],
         "key": {
           "stem": 1,
-          "leaf": 4,
-          "means": "14 marks"
+          "leaf": 2,
+          "means": "12 marks"
         }
       },
       "figure_check": {
@@ -1507,14 +1507,14 @@
     },
     {
       "ref": "t114-a1",
-      "stem_md": "$(19^3)^5 \\times 19^{-4} = 19^x$\n\nWork out the value of $x$.",
+      "stem_md": "$(23^2)^7 \\times 23^{-5} = 23^x$\n\nWork out the value of $x$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "For a power of a power, multiply the indices: $(19^3)^5 = 19^{15}$.\n\nThen add the indices to multiply: $15 + (-4) = 11$.",
+      "solution_md": "For a power of a power, multiply the indices: $(23^2)^7 = 23^{14}$.\n\nThen add the indices to multiply: $14 + (-5) = 9$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 11
+        "value": 9
       }
     },
     {
@@ -1627,14 +1627,14 @@
     },
     {
       "ref": "t152-a1",
-      "stem_md": "Solve $\\dfrac{27}{4x - 3} = 5$. Give your answer as a whole number, a fraction or a decimal.",
+      "stem_md": "Solve $\\dfrac{39}{4x - 3} = 6$. Give your answer as a whole number, a fraction or a decimal.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Multiply both sides by the whole denominator, then divide by $5$: $4x - 3 = 5.4$.\n\nNow solve: $4x = 8.4$, so $x = 2.1$.",
+      "solution_md": "Multiply both sides by the whole denominator, then divide by $6$: $4x - 3 = 6.5$.\n\nNow solve: $4x = 9.5$, so $x = 2.375$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 2.1,
+        "value": 2.375,
         "form": "number",
         "allow_fraction": true
       }
@@ -1669,14 +1669,14 @@
     },
     {
       "ref": "t222-a1",
-      "stem_md": "Ali has a jar with $42$ counters. The ratio green : red is $3 : 4$. Nour has another jar, where the ratio green : red is $5 : 2$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "stem_md": "Ali has a jar with $42$ counters. The ratio green : red is $4 : 3$. Nour has another jar, where the ratio green : red is $5 : 2$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
       "marks": 3,
       "calculator": false,
-      "solution_md": "Red counters in Ali's jar: $42 \\div 7 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $2$ parts, so one part is $12$.\n\nAll $7$ parts are $7 \\times 12 = 84$ counters.",
+      "solution_md": "Red counters in Ali's jar: $42 \\div 7 \\times 3 = 18$.\n\nIn Nour's jar $18$ red counters are $2$ parts, so one part is $9$.\n\nAll $7$ parts are $7 \\times 9 = 63$ counters.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 84,
+        "value": 63,
         "units": ["counters"]
       }
     },

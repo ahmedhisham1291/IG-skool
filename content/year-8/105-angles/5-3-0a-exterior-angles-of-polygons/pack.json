@@ -27,27 +27,27 @@
   "questions": [
     {
       "ref": "bank-t180-1",
-      "stem_md": "Each interior angle of a regular polygon is $150^\\circ$.\n\nHow many sides does the polygon have?",
+      "stem_md": "Each interior angle of a regular polygon is $168^\\circ$.\n\nHow many sides does the polygon have?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the exterior angle first: $180 - 150 = 30^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 30 = 12$ sides.",
+      "solution_md": "Find the exterior angle first: $180 - 168 = 12^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 12 = 30$ sides.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 12,
+        "value": 30,
         "units": ["sides"]
       }
     },
     {
       "ref": "bank-t180-2",
-      "stem_md": "Each interior angle of a regular polygon is $170^\\circ$.\n\nHow many sides does the polygon have?",
+      "stem_md": "Each interior angle of a regular polygon is $165^\\circ$.\n\nHow many sides does the polygon have?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the exterior angle first: $180 - 170 = 10^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 10 = 36$ sides.",
+      "solution_md": "Find the exterior angle first: $180 - 165 = 15^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 15 = 24$ sides.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 36,
+        "value": 24,
         "units": ["sides"]
       }
     },
@@ -79,41 +79,15 @@
     },
     {
       "ref": "bank-t181-1",
-      "stem_md": "Work out the size of one exterior angle of a regular polygon with $10$ sides.",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $24$ sides.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 10 = 36^\\circ$.",
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 24 = 15^\\circ$.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 36,
+        "value": 15,
         "units": ["°", "degrees"]
-      },
-      "figure": {
-        "kind": "shape",
-        "parts": [
-          {
-            "shape": "regular",
-            "sides": 10,
-            "side": 3
-          }
-        ],
-        "points": [
-          {
-            "name": "X",
-            "on": "AB",
-            "ratio": 1.8
-          }
-        ],
-        "lines": [
-          {
-            "from": "B",
-            "to": "X"
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "10 equal exterior angles make 360 degrees"
       }
     },
     {
@@ -209,14 +183,14 @@
     },
     {
       "ref": "bank-t182-1",
-      "stem_md": "A polygon has $5$ sides. $4$ of its exterior angles are $75^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "stem_md": "A polygon has $6$ sides. $5$ of its exterior angles are $62^\\circ$ each.\n\nWork out the size of the other exterior angle.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$4 \\times 75 = 300$ and $360 - 300 = 60$, so the angle is $60^\\circ$.",
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$5 \\times 62 = 310$ and $360 - 310 = 50$, so the angle is $50^\\circ$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 60,
+        "value": 50,
         "units": ["°", "degrees"]
       },
       "figure": {
@@ -226,13 +200,14 @@
           {
             "shape": "polygon",
             "points": [
-              [-2.939, -4.045],
-              [2.939, -4.045],
-              [4.996, -0.188],
-              [-1.723, 4.694],
-              [-3.931, 3.089]
+              [-2.5, -4.33],
+              [2.5, -4.33],
+              [4.787, -1.445],
+              [1.142, 4.868],
+              [-1.142, 4.868],
+              [-4.787, -1.445]
             ],
-            "names": ["A", "B", "C", "D", "E"]
+            "names": ["A", "B", "C", "D", "E", "F"]
           }
         ],
         "points": [
@@ -256,7 +231,7 @@
         ]
       },
       "figure_check": {
-        "by_eye": "5 sides, one exterior angle x"
+        "by_eye": "6 sides, one exterior angle x"
       }
     },
     {

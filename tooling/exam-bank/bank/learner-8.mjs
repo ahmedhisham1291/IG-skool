@@ -1,5 +1,5 @@
 // Exam questions for the chapters of Level 8.
-import { DEG, MONEY, R, co, factors, fr, frac, gcd, q, sg, sq } from '../lib.mjs';
+import { DEG, MONEY, R, co, factors, fr, frac, gcd, long, q, sg, sq } from '../lib.mjs';
 const pf = (n) => {
   const c = {};
   factors(n).forEach((p) => (c[p] = (c[p] ?? 0) + 1));
@@ -79,13 +79,13 @@ q(
     sol: 'Look at the signs. Two negative numbers multiplied or divided give a positive answer. One negative and one positive give a negative answer. Taking a positive number from a negative one gives a number that is even more negative.',
   }),
 );
-q('1:1-3-0b', 1, [[-125], [-64], [-1000], [-216]], ([n]) => ({
+q('1:1-3-0b', 1, [[-27], [-64], [-1000], [-216]], ([n]) => ({
   s: `Work out $\\sqrt[3]{${n}}$.`,
   a: Math.round(Math.cbrt(n)),
   k: { form: 'number' },
   sol: `Find the number that gives $${n}$ when it is multiplied by itself three times.\n\n$(${Math.round(Math.cbrt(n))}) \\times (${Math.round(Math.cbrt(n))}) \\times (${Math.round(Math.cbrt(n))}) = ${n}$, so the cube root is $${Math.round(Math.cbrt(n))}$. A negative number has a negative cube root.`,
 }));
-q('1:1-3-0a', 1, [[196], [225], [289], [256]], ([n]) => ({
+q('1:1-3-0a', 1, [[144], [225], [289], [256]], ([n]) => ({
   s: `Nour squares a number and gets $${n}$. There are two numbers she could have started with.\n\nWhat is the smaller one?`,
   a: -Math.sqrt(n),
   sol: `Both a positive number and its negative give the same square.\n\n$${Math.sqrt(n)}^2 = ${n}$ and $(-${Math.sqrt(n)})^2 = ${n}$. The smaller number is $-${Math.sqrt(n)}$.`,
@@ -133,7 +133,7 @@ q(
   '2:2-1-0a',
   2,
   [
-    [3, 4],
+    [6, 3],
     [5, 3],
     [2, 6],
     [7, 2],
@@ -145,7 +145,7 @@ q(
     sol: `Write each person's number, then add.\n\nOmar has $p - ${d}$ and Laila has $${t}(p - ${d}) = ${t}p - ${t * d}$.\n\nThe total is $p + p - ${d} + ${t}p - ${t * d} = ${t + 2}p - ${d * (t + 1)}$. Remember to multiply the $${d}$ by $${t}$ too.`,
   }),
 );
-q('2:2-1-0a', 2, [[3], [5], [7], [4]], ([w]) => ({
+q('2:2-1-0a', 2, [[8], [5], [7], [4]], ([w]) => ({
   s: `A rectangle is $(x + ${w})$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.`,
   e: [`6x+${6 * w}`, `6(x+${w})`],
   k: { form: 'simplest', units: ['cm'], unit_asked: true },
@@ -155,7 +155,7 @@ q(
   '2:2-2-0a',
   1,
   [
-    [10, -8],
+    [2, -9],
     [5, -6],
     [3, -9],
     [4, -7],
@@ -170,7 +170,7 @@ q(
   '2:2-2-0c',
   2,
   [
-    [7, 2, 3],
+    [8, 4, 9],
     [4, 3, 5],
     [9, 5, 2],
     [6, 4, 7],
@@ -186,7 +186,7 @@ q(
   '2:2-3-0a',
   1,
   [
-    [5, 2, -3],
+    [7, 3, -4],
     [4, 3, -5],
     [3, 4, -2],
     [6, 2, -7],
@@ -202,7 +202,7 @@ q(
   '2:2-4-0a',
   2,
   [
-    [12, 18, 30],
+    [20, 12, 28],
     [8, 20, 12],
     [15, 10, 25],
     [14, 21, 35],
@@ -240,7 +240,7 @@ q(
   '2:2-6-0a',
   1,
   [
-    [4, 1],
+    [9, 5],
     [6, 2],
     [3, 4],
     [7, 3],
@@ -258,7 +258,7 @@ q(
 );
 
 // 3 Place value and rounding
-q('3:3-1-0a', 1, [[7.2], [45.3], [0.86], [312]], ([n]) => ({
+q('3:3-1-0a', 1, [[5.9], [45.3], [0.86], [312]], ([n]) => ({
   s: `Work out $${n} \\times 0.1$.`,
   a: R(n / 10),
   k: { form: 'number' },
@@ -342,8 +342,8 @@ q(
   '3:3-2-0a',
   1,
   [
-    [806317, '806 000'],
-    [207499, '207 000'],
+    [734286, '734 000'],
+    [382649, '383 000'],
     [593842, '594 000'],
     [418650, '419 000'],
   ],
@@ -358,7 +358,7 @@ q(
     sol: `The first three significant figures end in the thousands. Look at the next digit, the hundreds, to decide whether to round up.\n\nThen fill the empty places with zeros, so that the number keeps its size.`,
   }),
 );
-q('3:3-2-0a', 1, [[0.03478], [0.070654], [0.0082461], [0.059137]], ([n]) => ({
+q('3:3-2-0a', 1, [[0.04263], [0.070654], [0.0082461], [0.059137]], ([n]) => ({
   s: `Write $${n}$ correct to $3$ significant figures.`,
   a: Number(n.toPrecision(3)),
   k: { form: 'number' },
@@ -399,7 +399,7 @@ q(
     };
   },
 );
-q('3:3-2-0a', 1, [[3.87], [5.24], [8.65], [2.43]], ([n]) => ({
+q('3:3-2-0a', 1, [[6.41], [5.24], [8.65], [2.43]], ([n]) => ({
   s: `A number is $${n}$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?`,
   m: [`$${R(n + 0.0049)}$`, `$${R(n + 0.0052)}$`, `$${R(n - 0.0051)}$`, `$${R(n - 0.0059)}$`],
   sol: `The number lies from $${R(n - 0.005)}$ up to, but not including, $${R(n + 0.005)}$.\n\nCheck each one against these two limits. Only one lies between them.`,
@@ -457,7 +457,7 @@ q(
   '3:3-2-0a',
   2,
   [
-    [307021, 0.0389647],
+    [418053, 0.0276813],
     [614380, 0.0076512],
     [952604, 0.0415093],
     [285117, 0.0620488],
@@ -489,7 +489,7 @@ q(
         written_as: ['decimal', 'mixed_number', 'simplest_fraction'],
         ...(String(R(x / y)).length > 6 ? { tolerance: { abs: 0.01 } } : {}),
       },
-      sol: `Round each number to one significant figure: $${a} \\approx ${x}$ and $${b} \\approx ${y}$.\n\n$${x} \\div ${y}$ is the same as $${x * 10} \\div ${R(y * 10)}$. The answer is larger than $${x}$, because you divide by a number less than $1$.`,
+      sol: `Round each number to one significant figure: $${a} \\approx ${x}$ and $${b} \\approx ${y}$.\n\n$${x} \\div ${y}$ is the same as $${x * 10} \\div ${R(y * 10)}$, which is $${R(x / y)}$. The answer is larger than $${x}$, because you divide by a number less than $1$.`,
     };
   },
 );
@@ -532,7 +532,7 @@ q(
   '4:4-3-0a',
   2,
   [
-    [0.84, 0.12],
+    [0.96, 0.12],
     [0.96, 0.16],
     [0.91, 0.13],
     [0.75, 0.15],
@@ -548,7 +548,7 @@ q(
   '4:4-4-0a',
   1,
   [
-    [0.6, 0.2, 2, 0.1],
+    [0.9, 0.3, 2, 0.5],
     [0.9, 0.4, 3, 0.2],
     [0.8, 0.5, 4, 0.1],
     [0.7, 0.3, 2, 0.3],
@@ -568,7 +568,7 @@ q(
   '4:4-2-0b',
   1,
   [
-    [239, 428],
+    [346, 217],
     [314, 256],
     [187, 463],
     [526, 134],
@@ -735,7 +735,7 @@ q(
   '6:6-2-0e',
   1,
   [
-    [400, 5],
+    [560, 7],
     [900, 6],
     [650, 8],
     [1200, 10],
@@ -772,7 +772,7 @@ q(
   '7:7-3-0a',
   2,
   [
-    [8, 4, 3, 2, 7],
+    [9, 6, 4, 2, 11],
     [6, 2, 4, 4, 9],
     [7, 3, 2, 5, 8],
     [9, 1, 5, 3, 5],
@@ -792,7 +792,7 @@ q(
   '7:7-3-0a',
   3,
   [
-    [5, 7, 12, 3, 3, 4],
+    [6, 3, 10, 2, 3, 4],
     [6, 5, 8, 2, 1, 4],
     [7, 1, 6, 4, 2, 3],
     [8, 3, 10, 5, 4, 5],
@@ -845,14 +845,14 @@ q(
       `$${fr(c + d, 2 * d)}$`,
       `$${fr(a - 1, b + 1)}$`,
     ],
-    sol: `Change the fractions to decimals to compare them.\n\n$${fr(a, b)} = ${(a / b).toFixed(3)}\\ldots$ and $${fr(c, d)} = ${R(c / d).toFixed(3)}\\ldots$. Then change each option to a decimal and look for the one between them.`,
+    sol: `Change the fractions to decimals to compare them.\n\n$${fr(a, b)} ${long(a / b, 3)}$ and $${fr(c, d)} ${long(c / d, 3)}$. Then change each option to a decimal and look for the one between them.`,
   }),
 );
 q(
   '7:7-1-0b',
   1,
   [
-    [8, [3, 7, 9]],
+    [25, [6, 7, 14]],
     [5, [6, 7, 9]],
     [20, [3, 6, 11]],
     [16, [7, 9, 12]],
@@ -881,7 +881,7 @@ q(
 );
 
 // 8 Shapes and symmetry
-q('8:8-1-0a', 1, [[13], [11], [9], [15]], ([n]) => ({
+q('8:8-1-0a', 1, [[17], [11], [9], [15]], ([n]) => ({
   s: `A regular polygon has exactly $${n}$ lines of symmetry.\n\nWhat is its order of rotational symmetry?`,
   a: n,
   sol: `A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $${n}$. It is not double or half of it.`,
@@ -925,7 +925,7 @@ q(
     sol: 'Check whether every shape of the first kind has all the properties of the second kind.\n\nA square has everything a rectangle and a rhombus need, and both of these are parallelograms. The other way round is not true, because some properties are missing.',
   }),
 );
-q('8:8-2-0c', 2, [[136.4], [97.2], [58.9], [211.5]], ([c]) => ({
+q('8:8-2-0c', 2, [[74.6], [97.2], [58.9], [211.5]], ([c]) => ({
   s: `The circumference of a circle is $${c}$ cm.\n\nWork out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.`,
   a: c / (2 * Math.PI),
   k: { decimal_places: 1, units: ['cm'] },
@@ -936,7 +936,7 @@ q(
   '8:8-2-0c',
   3,
   [
-    [22.5, 1.1],
+    [32.5, 1.3],
     [30, 1.8],
     [27.5, 2.4],
     [35, 1.5],
@@ -953,7 +953,7 @@ q(
   '8:8-3-0a',
   1,
   [
-    [5, 5],
+    [7, 7],
     [6, 5],
     [8, 6],
     [10, 7],
@@ -971,8 +971,8 @@ q(
   '9:9-3-0b',
   2,
   [
-    [3.4, -0.6],
-    [3.1, -0.8],
+    [8.3, -0.7],
+    [6.2, -0.9],
     [5.2, -0.4],
     [7.5, -1.5],
   ],
@@ -987,7 +987,7 @@ q(
   '9:9-3-0a',
   1,
   [
-    [2, 5, 6],
+    [2, 9, 8],
     [3, 4, 12],
     [4, 7, 20],
     [5, 2, 15],
@@ -1002,7 +1002,7 @@ q(
   '9:9-1-0a',
   1,
   [
-    [7, 1.5, 3],
+    [8, 3.5, 3],
     [4, 2.5, 3],
     [9, 0.5, 4],
     [2, 1.5, 3],
@@ -1041,7 +1041,7 @@ q(
   '10:10-1-0a',
   2,
   [
-    [9000, 15],
+    [7200, 25],
     [6400, 35],
     [12500, 8],
     [4800, 45],
@@ -1057,7 +1057,7 @@ q(
   '10:10-2-0a',
   1,
   [
-    [88, 13],
+    [54, 17],
     [240, 7],
     [65, 28],
     [310, 4],
@@ -1073,7 +1073,7 @@ q(
     sol: `The new amount is $100\\% + ${p}\\% = ${100 + p}\\%$ of the old one.\n\nAs a decimal this is $${1 + p / 100}$, so multiply by it. Multiplying by $${p / 100}$ gives only the increase.`,
   }),
 );
-q('10:10-2-0a', 1, [[0.5], [2.5], [6], [0.8]], ([p]) => ({
+q('10:10-2-0a', 1, [[1.5], [2.5], [6], [0.8]], ([p]) => ({
   s: `To increase an amount by $${p}\\%$ you multiply it by a decimal. Which decimal?`,
   a: R(1 + p / 100),
   k: { kind: 'multiplier' },
@@ -1163,7 +1163,7 @@ q(
   '10:10-1-0a',
   2,
   [
-    [62.5, 4],
+    [45, 12],
     [84, 5],
     [36, 15],
     [120, 7],
@@ -1245,7 +1245,7 @@ q(
   '10:10-1-0a',
   2,
   [
-    [150, 300],
+    [140, 350],
     [80, 250],
     [60, 400],
     [90, 200],
@@ -1279,7 +1279,7 @@ q(
   '11:11-3-0b',
   1,
   [
-    [3, 5],
+    [5, 4],
     [4, -7],
     [-2, 9],
     [-6, -1],
@@ -1294,8 +1294,8 @@ q(
   '11:11-3-0b',
   1,
   [
-    [3, 7],
-    [7, 3],
+    [6, 5],
+    [8, 3],
     [5, 2],
     [2, 5],
   ],
@@ -1325,7 +1325,7 @@ q(
   '11:11-4-0c',
   2,
   [
-    [50, 80, 6],
+    [55, 70, 7],
     [40, 25, 9],
     [65, 30, 4],
     [35, 60, 8],
@@ -1342,7 +1342,7 @@ q(
   '12:12-2-0a',
   2,
   [
-    [3, 9, 2, 238],
+    [4, 9, 3, 256],
     [4, 7, 3, 252],
     [5, 8, 2, 330],
     [6, 5, 4, 270],
@@ -1358,7 +1358,7 @@ q(
   '12:12-1-0b',
   2,
   [
-    [550, 2.25],
+    [420, 1.5],
     [320, 2.4],
     [450, 3.5],
     [180, 2.7],
@@ -1377,7 +1377,7 @@ q(
   '12:12-1-0a',
   3,
   [
-    [1, 5, 3, 10],
+    [1, 3, 2, 9],
     [1, 4, 2, 5],
     [1, 6, 1, 4],
     [2, 9, 1, 3],
@@ -1400,7 +1400,7 @@ q(
   '12:12-2-0a',
   2,
   [
-    [3, 6, 7, 2],
+    [5, 3, 8, 4],
     [2, 3, 5, 8],
     [1, 4, 6, 9],
     [4, 5, 2, 7],
@@ -1423,7 +1423,7 @@ q(
   '13:13-1-0a',
   1,
   [
-    [0.15, 0.05, 0.8],
+    [0.25, 0.15, 0.6],
     [0.35, 0.2, 0.45],
     [0.1, 0.6, 0.3],
     [0.25, 0.4, 0.35],
@@ -1448,7 +1448,7 @@ q(
   '13:13-1-0c',
   1,
   [
-    [4, 6],
+    [3, 7],
     [5, 8],
     [4, 8],
     [5, 6],
@@ -1477,8 +1477,8 @@ q(
   '13:13-2-0a',
   1,
   [
-    [600, 118, 5],
-    [600, 205, 3],
+    [700, 102, 7],
+    [750, 247, 3],
     [800, 196, 4],
     [900, 152, 6],
   ],
@@ -1492,7 +1492,7 @@ q(
   '13:13-2-0a',
   1,
   [
-    [0.85, 80],
+    [0.65, 140],
     [0.35, 120],
     [0.15, 60],
     [0.45, 200],
@@ -1538,8 +1538,8 @@ q(
   1,
   [
     [
-      [-3, 9],
-      [8, 2],
+      [2, -6],
+      [-5, 9],
     ],
     [
       [4, -1],
@@ -1564,7 +1564,7 @@ q(
   '14:14-4-0a',
   1,
   [
-    [[-3, 9], 2],
+    [[6, -4], 1],
     [[4, 1], -1],
     [[7, 3], 3],
     [[-5, 2], -2],
@@ -1575,7 +1575,7 @@ q(
     sol: `The line $x = ${l}$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $${Math.abs(l - p[0])}$ from the line. The image is $${Math.abs(l - p[0])}$ on the other side: $(${2 * l - p[0]}, ${p[1]})$.`,
   }),
 );
-q('14:14-1-0b', 1, [[70], [115], [48], [132]], ([b]) => ({
+q('14:14-1-0b', 1, [[63], [115], [48], [132]], ([b]) => ({
   s: `The bearing of $B$ from $A$ is $${String(b).padStart(3, '0')}^\\circ$.\n\nWork out the bearing of $A$ from $B$.`,
   a: b + 180,
   k: { kind: 'bearing' },
@@ -1596,7 +1596,7 @@ q(
   '15:15-1-0a',
   2,
   [
-    [56, 4.3],
+    [64, 5.7],
     [40, 6.5],
     [72, 3.8],
     [24, 9.4],
@@ -1612,7 +1612,7 @@ q(
   '15:15-2-0b',
   2,
   [
-    [4, 10, 5],
+    [5, 11, 7],
     [6, 13, 8],
     [7, 15, 6],
     [9, 14, 4],
@@ -1640,7 +1640,7 @@ q(
   '15:15-3-0b',
   2,
   [
-    [9, 12, 23.5],
+    [7, 16, 14.5],
     [8, 15, 12.5],
     [6, 14, 9.5],
     [10, 7, 16],
@@ -1664,8 +1664,8 @@ q(
   '15:15-4-0b',
   2,
   [
-    [12, 7],
-    [10, 12],
+    [14, 9],
+    [9, 13],
     [8, 9],
     [6, 11],
   ],
@@ -1686,10 +1686,10 @@ q(
   [
     [
       [
-        [2, 4, 6],
-        [0, 2, 2, 7, 9],
-        [1, 1, 1, 7],
-        [3, 4, 8],
+        [3, 5, 8],
+        [1, 4, 6, 6],
+        [0, 2, 5, 7, 9],
+        [2, 6],
       ],
       80,
     ],
@@ -1745,7 +1745,7 @@ q(
   '16:16-6-0a',
   1,
   [
-    [32, 38, 'A'],
+    [26, 19, 'B'],
     [14, 9, 'B'],
     [21, 27, 'A'],
     [45, 36, 'B'],
@@ -1765,7 +1765,7 @@ q(
   '16:16-4-0b',
   2,
   [
-    [324, 110, 90],
+    [216, 125, 70],
     [240, 120, 75],
     [288, 100, 60],
     [360, 95, 68],

@@ -7,14 +7,14 @@
   "questions": [
     {
       "ref": "bank-t208-1",
-      "stem_md": "The end of a prism is a regular hexagon with an area of $50$ cm². The volume of the prism is $250$ cm³.\n\nWork out the length of the prism.",
+      "stem_md": "The end of a prism is a regular hexagon with an area of $32$ cm². The volume of the prism is $288$ cm³.\n\nWork out the length of the prism.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$250 \\div 50 = 5$ cm.",
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$288 \\div 32 = 9$ cm.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 5,
+        "value": 9,
         "units": ["cm"]
       },
       "figure": {
@@ -37,7 +37,7 @@
         "show": {}
       },
       "figure_check": {
-        "by_eye": "250/50 = 5"
+        "by_eye": "288/32 = 9"
       }
     },
     {
@@ -217,14 +217,14 @@
     },
     {
       "ref": "bank-t352-1",
-      "stem_md": "The end of a prism has an area of $10$ cm². The prism is $15$ cm long.\n\nWork out the volume of the prism.",
+      "stem_md": "The end of a prism has an area of $18$ cm². The prism is $14$ cm long.\n\nWork out the volume of the prism.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, whatever the shape of the end.\n\n$10 \\times 15 = 150$ cm³.",
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, whatever the shape of the end.\n\n$18 \\times 14 = 252$ cm³.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 150,
+        "value": 252,
         "units": ["cm^3"]
       },
       "figure": {
@@ -245,7 +245,7 @@
         "show": {}
       },
       "figure_check": {
-        "by_eye": "10 * 15 = 150"
+        "by_eye": "18 * 14 = 252"
       }
     },
     {
@@ -471,14 +471,14 @@
     },
     {
       "ref": "exam-114-14-1-0b-k1-1",
-      "stem_md": "A cylinder has a radius of $5$ cm and a height of $4$ cm. Its volume is $k\\pi$ cm$^3$.\n\nWork out the value of $k$.",
+      "stem_md": "A cylinder has a radius of $5$ cm and a height of $7$ cm. Its volume is $k\\pi$ cm$^3$.\n\nWork out the value of $k$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The volume of a cylinder is $\\pi r^2 h$.\n\nSo $k$ is $r^2 \\times h$, which is $25 \\times 4$.\n\nThe answer is **$100$**.",
+      "solution_md": "The volume of a cylinder is $\\pi r^2 h$.\n\nSo $k$ is $r^2 \\times h$, which is $25 \\times 7$.\n\nThe answer is **$175$**.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 100
+        "value": 175
       }
     },
     {
@@ -907,14 +907,14 @@
     },
     {
       "ref": "bank-t210-1",
-      "stem_md": "The end of a prism is a regular pentagon. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
+      "stem_md": "The end of a prism is a regular heptagon. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Each line of symmetry of the end gives one plane along the prism: $5$.\n\nOne more plane cuts the prism in half across its length.\n\n$5 + 1 = 6$. The last one is easy to miss.",
+      "solution_md": "Each line of symmetry of the end gives one plane along the prism: $7$.\n\nOne more plane cuts the prism in half across its length.\n\n$7 + 1 = 8$. The last one is easy to miss.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 6,
+        "value": 8,
         "units": ["planes"]
       },
       "figure": {
@@ -922,17 +922,19 @@
         "solid": {
           "form": "prism",
           "section": [
-            [-1.763, -2.427],
-            [1.763, -2.427],
-            [2.853, 0.927],
+            [-1.302, -2.703],
+            [1.302, -2.703],
+            [2.925, -0.668],
+            [2.345, 1.87],
             [0, 3],
-            [-2.853, 0.927]
+            [-2.345, 1.87],
+            [-2.925, -0.668]
           ],
           "length": 8
         }
       },
       "figure_check": {
-        "by_eye": "5 planes along the prism and one across it"
+        "by_eye": "7 planes along the prism and one across it"
       }
     },
     {
@@ -1412,11 +1414,11 @@
       "stem_md": "Work out the volume of the cylinder. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "marks": 2,
       "calculator": true,
-      "solution_md": "Volume $= \\pi r^2 \\times$ height.\n\n$\\pi \\times 4.1^2 \\times 6.5 = 343.266\\ldots$, which is $343.3$ cm³. Only the radius is squared.",
+      "solution_md": "Volume $= \\pi r^2 \\times$ height.\n\n$\\pi \\times 3.7^2 \\times 8.5 = 365.571\\ldots$, which is $365.6$ cm³. Only the radius is squared.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 343.26612129448864,
+        "value": 365.57142913497626,
         "decimal_places": 1,
         "units": ["cm^3"]
       },
@@ -1425,8 +1427,8 @@
         "unit": "cm",
         "solid": {
           "form": "cylinder",
-          "radius": 4.1,
-          "height": 6.5
+          "radius": 3.7,
+          "height": 8.5
         },
         "show": {
           "radius": true,
@@ -1442,11 +1444,11 @@
       "stem_md": "Work out the volume of the cylinder. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "marks": 2,
       "calculator": true,
-      "solution_md": "Volume $= \\pi r^2 \\times$ height.\n\n$\\pi \\times 4.5^2 \\times 20 = 1272.345\\ldots$, which is $1272.3$ cm³. Only the radius is squared.",
+      "solution_md": "Volume $= \\pi r^2 \\times$ height.\n\n$\\pi \\times 5.2^2 \\times 14 = 1189.281\\ldots$, which is $1189.3$ cm³. Only the radius is squared.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 1272.345024703866,
+        "value": 1189.2813149429521,
         "decimal_places": 1,
         "units": ["cm^3"]
       },
@@ -1455,8 +1457,8 @@
         "unit": "cm",
         "solid": {
           "form": "cylinder",
-          "radius": 4.5,
-          "height": 20
+          "radius": 5.2,
+          "height": 14
         },
         "show": {
           "radius": true,
@@ -1529,14 +1531,14 @@
     },
     {
       "ref": "bank-t207-1",
-      "stem_md": "A metal cylinder has a radius of $4.1$ cm and a height of $7$ cm. It is melted and made into cubes with sides of $2$ cm.\n\nHow many whole cubes can be made?",
+      "stem_md": "A metal cylinder has a radius of $4.6$ cm and a height of $8$ cm. It is melted and made into cubes with sides of $2$ cm.\n\nHow many whole cubes can be made?",
       "marks": 3,
       "calculator": true,
-      "solution_md": "The metal keeps its volume.\n\nCylinder: $\\pi \\times 4.1^2 \\times 7 = 369.67\\ldots$ cm³. One cube: $2^3 = 8$ cm³.\n\n$369.67 \\div 8 = 46.21\\ldots$, so $46$ whole cubes. Round down, because a part of a cube is not a cube.",
+      "solution_md": "The metal keeps its volume.\n\nCylinder: $\\pi \\times 4.6^2 \\times 8 = 531.81\\ldots$ cm³. One cube: $2^3 = 8$ cm³.\n\n$531.81 \\div 8 = 66.48\\ldots$, so $66$ whole cubes. Round down, because a part of a cube is not a cube.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 46,
+        "value": 66,
         "units": ["cubes", "whole cubes"]
       },
       "figure": {
@@ -1544,8 +1546,8 @@
         "unit": "cm",
         "solid": {
           "form": "cylinder",
-          "radius": 4.1,
-          "height": 7
+          "radius": 4.6,
+          "height": 8
         },
         "show": {
           "radius": true,
@@ -1553,7 +1555,7 @@
         }
       },
       "figure_check": {
-        "by_eye": "floor(pi*4.1^2*7/8) = 46"
+        "by_eye": "floor(pi*4.6^2*8/8) = 66"
       }
     },
     {
@@ -1645,14 +1647,14 @@
     },
     {
       "ref": "bank-t335-1",
-      "stem_md": "A jug is a cylinder and is full of water. One glass holds $315$ cm³.\n\nHow many glasses can be filled completely from the jug? Use the $\\pi$ key on your calculator.",
+      "stem_md": "A jug is a cylinder and is full of water. One glass holds $400$ cm³.\n\nHow many glasses can be filled completely from the jug? Use the $\\pi$ key on your calculator.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "Volume of the jug: $\\pi \\times 7^2 \\times 31 = 4772.08\\ldots$ cm³.\n\n$4772.08 \\div 315 = 15.15\\ldots$\n\nOnly $15$ glasses are full, so round down.",
+      "solution_md": "Volume of the jug: $\\pi \\times 9^2 \\times 23 = 5852.79\\ldots$ cm³.\n\n$5852.79 \\div 400 = 14.63\\ldots$\n\nOnly $14$ glasses are full, so round down.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 15,
+        "value": 14,
         "units": ["glasses"]
       },
       "figure": {
@@ -1660,8 +1662,8 @@
         "unit": "cm",
         "solid": {
           "form": "cylinder",
-          "radius": 7,
-          "height": 31
+          "radius": 9,
+          "height": 23
         },
         "show": {
           "radius": true,
@@ -1669,7 +1671,7 @@
         }
       },
       "figure_check": {
-        "by_eye": "floor(pi*7^2*31/315) = 15"
+        "by_eye": "floor(pi*9^2*23/400) = 14"
       }
     },
     {
@@ -1761,14 +1763,14 @@
     },
     {
       "ref": "bank-t209-1",
-      "stem_md": "A solid cylinder has a height of $18$ cm. The area of its curved surface is $845$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "A solid cylinder has a height of $14$ cm. The area of its curved surface is $740$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 845 \\div (2 \\times \\pi \\times 18) = 7.471\\ldots$ cm.\n\nTop: $\\pi r^2 = 175.371\\ldots$, which is $175.4$ cm². Keep the full value of $r$ on the calculator.",
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 740 \\div (2 \\times \\pi \\times 14) = 8.412\\ldots$ cm.\n\nTop: $\\pi r^2 = 222.330\\ldots$, which is $222.3$ cm². Keep the full value of $r$ on the calculator.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 175.37130901418297,
+        "value": 222.32971131918848,
         "decimal_places": 1,
         "units": ["cm^2"]
       },
@@ -1778,15 +1780,15 @@
         "scale": "sketch",
         "solid": {
           "form": "cylinder",
-          "radius": 7.5,
-          "height": 18
+          "radius": 8.4,
+          "height": 14
         },
         "show": {
           "height": true
         }
       },
       "figure_check": {
-        "by_eye": "r = 845/(2*pi*18), pi*r^2 = 175.4"
+        "by_eye": "r = 740/(2*pi*14), pi*r^2 = 222.3"
       }
     },
     {
