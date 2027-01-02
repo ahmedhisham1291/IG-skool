@@ -52,7 +52,7 @@ describe('important chapters and lessons', () => {
     expect(sections.map((s) => s.important)).toEqual([true, false]);
     expect(sections[0]!.lessons.map((l) => [l.title, l.important])).toEqual([
       ['Simultaneous equations', true],
-      ['Multiplying by a negative', false],
+      ['Constructing and solving equations', false],
     ]);
   });
 
