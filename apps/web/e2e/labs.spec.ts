@@ -119,6 +119,23 @@ test('integers lab: jumps, pattern, factors and practice', async ({ page }) => {
     await expect(page.locator('.feedback')).toHaveText(reply);
   }
   expect(await lab.messages()).toEqual(['{"type":"lab-progress","done":1,"total":6}']);
+  // At twice the text size no step scrolls sideways, and no button is cut.
+  await page.addStyleTag({
+    content: 'html{-webkit-text-size-adjust:200%;text-size-adjust:200%}',
+  });
+  for (const tab of await page.getByRole('tab').all()) {
+    await tab.click();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+    expect(
+      await page
+        .locator('button')
+        .evaluateAll((all) =>
+          all.filter((b) => b.scrollWidth > b.clientWidth).map((b) => b.textContent),
+        ),
+    ).toEqual([]);
+  }
   expect(lab.problems).toEqual([]);
 });
 
@@ -397,6 +414,7 @@ test('constructions lab: bisectors, triangles and practice', async ({ page }) =>
   await expect(page.locator('#metrics')).not.toContainText('Angle AOB');
   for (const [answer, reply] of [
     ['17', 'Not yet. The bisector makes two equal angles. Angle AOB is both of them together.'],
+    ['136', 'Not yet. The bisector makes two equal angles. Angle AOB is both of them together.'],
     ['68', 'Correct: angle COB is 34° too, and 34 + 34 = 68.'],
   ] as const) {
     await page.fill('#ans', answer);

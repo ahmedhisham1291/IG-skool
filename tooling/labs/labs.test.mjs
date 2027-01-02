@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { unpack } from '../../apps/mobile/scripts/pack.mjs';
@@ -153,4 +154,39 @@ test('navigation through the page globals, handlers and markup is refused', () =
   for (const [body, why] of bad) {
     assert.match(labProblems(ok.replace('<body>', `<body>${body}`)).join(), why, body);
   }
+});
+
+test('the top line of a lab names the level and the chapter where the app shows its lesson', () => {
+  const content = new URL('../../content/', import.meta.url);
+  const json = (path) => JSON.parse(readFileSync(new URL(path, content), 'utf8'));
+  let seen = 0;
+  for (const year of readdirSync(content).filter((y) => /^year-\d+$/.test(y))) {
+    const books = existsSync(new URL(`${year}/books.json`, content))
+      ? json(`${year}/books.json`)
+      : {};
+    // A lesson in the list of another book is shown there; any other one in the chapter of its folder.
+    const shown = new Map();
+    for (const book of books.books ?? [])
+      for (const unit of book.units)
+        for (const { lesson } of unit.lessons)
+          shown.set(lesson, `${book.title}, Chapter ${unit.number}`);
+    for (const folder of readdirSync(new URL(`${year}/`, content)).filter((u) => /^\d/.test(u)))
+      for (const lesson of readdirSync(new URL(`${year}/${folder}/`, content))) {
+        const at = `${year}/${folder}/${lesson}/`;
+        if (
+          !existsSync(new URL(`${at}lab.html`, content)) ||
+          json(`${at}pack.json`).lesson.withdrawn
+        )
+          continue;
+        const page = readFileSync(new URL(`${at}lab.html`, content), 'utf8');
+        const body = page.slice(page.indexOf('<body'));
+        assert.doesNotMatch(body, /Year \d+(, lesson| ›)/, at);
+        const line = /Level \d+, Chapter \d+/.exec(body)?.[0];
+        if (!line) continue; // some recap labs have no top line
+        seen += 1;
+        const own = `Level ${year.slice(5)}, Chapter ${Number.parseInt(folder, 10)}`;
+        assert.equal(line, shown.get(lesson) ?? own, at);
+      }
+  }
+  assert.ok(seen > 200, `${seen} labs with a top line`);
 });
