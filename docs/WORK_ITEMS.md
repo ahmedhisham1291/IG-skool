@@ -763,3 +763,7 @@ Asked by the owner on 1 January 2027: "Share code" and then Copy put a whole sen
 ## W530 The countdown of a sign-in code
 
 Asked by the owner on 1 January 2027: after making a code the parent sees a 10-minute countdown; when the child signs in the parent is told and the countdown ends; when the time is over a warning says that the code no longer works and a new one is needed. The code screen and the child's page share one code (`useKidCode`, in memory only) and ask every 4 seconds, while it is live, whether the child has a newer sign-in (`kid_sessions`, readable by the parent). Done when: the three endings have tests, the screens are in the gallery, and CI is green.
+
+## W572 The Important labels follow the papers of both levels
+
+Chosen by the owner on 2 January 2027, after the labels were checked against the papers he gave: Level 8 chapter 15 and the lessons of Level 8 1.1 and 15.3 and of Level 9 4.3 and 15.4 are marked important (docs/adr/0183). Done when: the app shows the labels, no label is lost, the marks of the exams are unchanged, and CI is green.
