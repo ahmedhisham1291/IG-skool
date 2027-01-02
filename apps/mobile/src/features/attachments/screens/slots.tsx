@@ -4,6 +4,7 @@
 import { useRouter } from 'expo-router';
 import { strings } from '@/strings';
 import type { SlotFills, SlotSample } from '@/ui';
+import { useAttachments } from '../hooks/useAttachments';
 import { attachmentRoutes } from '../model/routes';
 import { sampleAttachments } from '../model/samples';
 import {
@@ -15,6 +16,12 @@ import {
 } from './AttachmentsView';
 
 const noop = () => undefined;
+
+/** The tab of a lesson is there for lessons with a file or a link only (docs/adr/0197). */
+function useLessonHasFiles({ lessonId }: { lessonId: string }): boolean {
+  const { data } = useAttachments({ lessonId }, lessonId !== '');
+  return (data?.length ?? 0) > 0;
+}
 
 function SampleList(props: {
   state: SlotSample;
@@ -51,6 +58,7 @@ function LiveClassFiles({ classId }: { classId: string }) {
 export const attachmentSlots: SlotFills = {
   lessonFiles: {
     live: LessonFiles,
+    useHasContent: useLessonHasFiles,
     sample: ({ state }) => (
       <SampleList state={state} showLesson={false} count={2} empty={strings.learn.files} />
     ),
