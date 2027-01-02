@@ -697,6 +697,10 @@ Approved by the owner on 1 January 2027 ("we need to start on level 9 questions 
 
 Approved by the owner on 1 January 2027, after W551: every slot of the 26 training exams gets a third question that no lesson quiz holds. Done when: every slot has one, no old question has changed, each answer has been read, the pictures have been looked at, a test holds the exams to it, and CI is green (docs/adr/0191).
 
+## W574 Start in the kid's own year
+
+Chosen by the owner on 2 January 2027 after the app review: the Start card and the placement test led every new kid to Level 7. Done when: both begin with the kid's own year, the test says how many questions it has, a book with fewer than 5 chapters ready is not offered, and CI is green. ADR 0203.
+
 ## W570 The tour shows until the checkbox is ticked
 
 Asked by the owner on 2 January 2027. Done when: a tour comes back at each opening of the app, also after its last step, until the checkbox is ticked, and CI is green. ADR 0201.

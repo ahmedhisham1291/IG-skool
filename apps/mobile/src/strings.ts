@@ -721,8 +721,9 @@ export const strings = {
     offer: 'A short test shows where to begin.',
     goOn: (answered: number, total: number) => `${answered} of ${total} answered`,
     seeResult: 'See your result',
-    intro:
-      'You get one question from each chapter of a book. It takes about 15 minutes, and you can stop and go on later.',
+    intro: (questions: number) =>
+      `You get ${questions} questions, one from each chapter that is ready. It takes about ${questions} minutes, and you can stop and go on later.`,
+    none: 'No book has enough chapters ready for a test yet.',
     calm: 'It is not an exam: it gives no grade, and nobody expects you to know everything.',
     book: 'Book',
     begin: 'Begin',

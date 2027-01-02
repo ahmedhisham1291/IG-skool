@@ -30,14 +30,20 @@ import { placementState, type PlacementState } from '../model/placement';
 
 const words = strings.placement;
 
+/** A book, and how many questions its test has: one of each chapter with a lesson to open. */
+export interface PlacementChoice {
+  title: string;
+  chapters: number;
+}
+
 export interface PlacementScreenProps {
-  /** The books with something to learn; the route reads them. Empty while they load. */
-  books: readonly string[];
+  /** The books to choose from, the kid's own first; the route reads them. Null while they load. */
+  books: readonly PlacementChoice[] | null;
   onOpenChapter: (sectionId: string) => void;
 }
 
 export interface PlacementIntroProps {
-  books: readonly string[];
+  books: readonly PlacementChoice[];
   /** The test begun earlier, to go on with. */
   open: Extract<PlacementState, { status: 'open' }> | null;
   starting: boolean;
@@ -48,7 +54,8 @@ export interface PlacementIntroProps {
 
 export function PlacementIntro(props: PlacementIntroProps) {
   const { books, open } = props;
-  const [book, setBook] = useState(books[0] ?? '');
+  const [book, setBook] = useState(books[0]?.title ?? '');
+  const chapters = books.find((b) => b.title === book)?.chapters;
   return (
     <Screen
       testID="placement-intro"
@@ -72,7 +79,7 @@ export function PlacementIntro(props: PlacementIntroProps) {
       }
     >
       <PlayerHeader title={words.title} onClose={props.onClose} />
-      <Text variant="body">{words.intro}</Text>
+      <Text variant="body">{chapters ? words.intro(chapters) : words.none}</Text>
       <Text variant="body" tone="textMuted">
         {words.calm}
       </Text>
@@ -80,7 +87,7 @@ export function PlacementIntro(props: PlacementIntroProps) {
         <View style={styles.group}>
           <Text variant="label">{words.book}</Text>
           <Segmented
-            options={books.map((title) => ({ value: title, label: title }))}
+            options={books.map(({ title }) => ({ value: title, label: title }))}
             value={book}
             onChange={setBook}
             accessibilityLabel={words.book}
@@ -187,8 +194,7 @@ export function PlacementScreen({ books, onOpenChapter }: PlacementScreenProps) 
         />
       </Screen>
     );
-  if (!latest.data || books.length === 0)
-    return <PlayerLoading title={words.title} onClose={leave} />;
+  if (!latest.data || !books) return <PlayerLoading title={words.title} onClose={leave} />;
 
   const state = placementState(latest.data);
   if (state.status === 'done' && !again)
