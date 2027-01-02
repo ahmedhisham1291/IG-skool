@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(26);
+select plan(32);
 
 select tests.make_world();
 
@@ -30,6 +30,8 @@ update public.lessons set status = 'published' where id = tests.uid('lesson1');
 select tests.authenticate_kid(tests.uid('kid1'));
 select results_eq(format('select lesson_id, mistakes from public.kid_mistakes(%L)', tests.uid('kid1')), format('select %L::uuid, 1', tests.uid('lesson1')), 'the kid reads their own count');
 select throws_ok(format('select * from public.kid_mistakes(%L)', tests.uid('kid2')), '42501', null, 'not a sibling''s');
+select results_eq(format('select section_id, section_title, mistakes from public.kid_mistake_chapters(%L)', tests.uid('kid1')), format('select %L::uuid, %L::text, 1', tests.uid('section'), 'Test section'), 'and by chapter (0195)');
+select throws_ok(format('select * from public.kid_mistake_chapters(%L)', tests.uid('kid2')), '42501', null, 'not a sibling''s chapters');
 select throws_ok(format('select * from public.open_mistakes(%L)', tests.uid('kid1')), '42501', null, 'the list of questions is for functions only');
 select throws_ok('select * from public.practice_answers', '42501', null, 'and so is the table');
 select throws_ok('select * from public.question_help', '42501', null, 'the hints a kid read are for functions only');
@@ -40,15 +42,19 @@ select tests.clear_authentication();
 select tests.authenticate_as(tests.uid('parent1'));
 select results_eq(format('select mistakes from public.kid_mistakes(%L)', tests.uid('kid1')), 'select 1', 'the parent reads it');
 select throws_ok(format('select * from public.kid_mistakes(%L)', tests.uid('kid3')), '42501', null, 'not for another family''s kid');
+select results_eq(format('select mistakes from public.kid_mistake_chapters(%L)', tests.uid('kid1')), 'select 1', 'the parent reads the chapters');
+select throws_ok(format('select * from public.kid_mistake_chapters(%L)', tests.uid('kid3')), '42501', null, 'not those of another family''s kid');
 select tests.clear_authentication();
 select tests.authenticate_as(tests.uid('parent1'), 'aal1');
 select throws_ok(format('select * from public.kid_mistakes(%L)', tests.uid('kid1')), '42501', null, 'a weak session is refused');
+select throws_ok(format('select * from public.kid_mistake_chapters(%L)', tests.uid('kid1')), '42501', null, 'for the chapters too');
 select tests.clear_authentication();
 select tests.authenticate_as(tests.uid('editor'));
 select throws_ok(format('select * from public.kid_mistakes(%L)', tests.uid('kid1')), '42501', null, 'an editor sees no kid');
 select tests.clear_authentication();
 select tests.authenticate_anon();
 select throws_ok(format('select * from public.kid_mistakes(%L)', tests.uid('kid1')), '42501', null, 'signed out, it cannot be called');
+select throws_ok(format('select * from public.kid_mistake_chapters(%L)', tests.uid('kid1')), '42501', null, 'nor the chapters');
 select tests.clear_authentication();
 
 -- Right only after a hint (docs/adr/0178): on the list until right without one, in practice or in a new quiz.

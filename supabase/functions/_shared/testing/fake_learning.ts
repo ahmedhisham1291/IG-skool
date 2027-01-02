@@ -278,6 +278,14 @@ export class FakeLearning implements LearningStore {
   lessonTitles(ids: string[]) {
     return Promise.resolve(new Map(ids.map((id) => [id, `Lesson ${id.slice(-2)}`])));
   }
+  /** The lessons of each chapter. */
+  readonly sectionLessons = new Map<string, Set<string>>([
+    [LEARN.section1, new Set([LEARN.lesson1])],
+    [LEARN.section2, new Set([LEARN.lesson2])],
+  ]);
+  lessonIdsOfSection(sectionId: string) {
+    return Promise.resolve(this.sectionLessons.get(sectionId) ?? new Set<string>());
+  }
   /** question_help, as `<attempt>:<question>:<in practice>`. */
   readonly help = new Set<string>();
   recordHelp(attemptId: string, questionId: string, inPractice: boolean) {

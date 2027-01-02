@@ -20,6 +20,7 @@ export const PROGRESS_RPC = {
   kidPlacements: 'kid_lesson_placements',
   kidOutline: 'kid_outline',
   kidMistakes: 'kid_mistakes',
+  kidMistakeChapters: 'kid_mistake_chapters',
   kidStudyDays: 'kid_study_days',
 } as const;
 

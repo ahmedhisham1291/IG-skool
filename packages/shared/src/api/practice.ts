@@ -7,7 +7,8 @@ import { answerInputSchema, attemptQuestion, markedAnswer } from './attempts.ts'
 export const PRACTICE_ROUND = 10;
 
 export const practiceRequest = z.discriminatedUnion('action', [
-  z.strictObject({ action: z.literal('draw') }),
+  /** A round of every open mistake, or of those of one chapter (docs/adr/0195). */
+  z.strictObject({ action: z.literal('draw'), section_id: z.uuid().optional() }),
   z.strictObject({ action: z.literal('answer'), question_id: z.uuid(), answer: answerInputSchema }),
 ]);
 
@@ -21,7 +22,7 @@ export const practiceQuestion = attemptQuestion.extend({
 });
 /** The answer of `draw`. */
 export const practiceDrawn = z.object({
-  /** Every open mistake; the round holds at most PRACTICE_ROUND of them. */
+  /** Every open mistake, or every one of the chapter; the round holds at most PRACTICE_ROUND of them. */
   total: z.number().int(),
   questions: z.array(practiceQuestion),
 });
@@ -39,3 +40,13 @@ export const lessonMistakesRow = z.object({
   mistakes: z.number().int().positive(),
 });
 export type LessonMistakesRow = z.infer<typeof lessonMistakesRow>;
+
+/** A row of kid_mistake_chapters(p_kid), in the order of the books (docs/adr/0195). */
+export const chapterMistakesRow = z.object({
+  section_id: z.uuid(),
+  section_title: z.string(),
+  section_position: z.number().int(),
+  book: z.string().nullable(),
+  mistakes: z.number().int().positive(),
+});
+export type ChapterMistakesRow = z.infer<typeof chapterMistakesRow>;

@@ -3,8 +3,11 @@
 export { ChallengeRow, ChallengeRowView } from './components/ChallengeRow';
 export { PlacementRow, PlacementRowView } from './components/PlacementRow';
 export { PracticeCard, PracticeCardView } from './components/PracticeCard';
-export { useMistakes } from './hooks/usePractice';
+export { MistakeChapters } from './components/MistakeChapters';
+export { useMistakeChapters, useMistakes } from './hooks/usePractice';
 export { ChallengeScreen } from './screens/ChallengeScreen';
 export { PlacementScreen } from './screens/PlacementScreen';
 export { PracticeScreen } from './screens/PracticeScreen';
+export { countMistakes } from './model/chapters';
+export { mistakeChaptersSample } from './model/samples';
 export { practiceGallery } from './screens/gallery';

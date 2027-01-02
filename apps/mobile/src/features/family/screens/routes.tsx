@@ -11,6 +11,7 @@ import { familyRoutes } from '../model/routes';
 import { kidName } from '../model/summary';
 import { DeviceCodeScreen } from './DeviceCodeScreen';
 import { EditKidScreen } from './EditKidScreen';
+import { KidMistakesScreen } from './KidMistakesScreen';
 import { KidScreen } from './KidScreen';
 import { SectionScreen } from './SectionScreen';
 
@@ -43,6 +44,11 @@ export function DeviceCodeRoute() {
 export function SectionRoute() {
   const { kidId, sectionId } = useIds();
   return kidId && sectionId ? <SectionScreen kidId={kidId} sectionId={sectionId} /> : home;
+}
+
+export function KidMistakesRoute() {
+  const { kidId } = useIds();
+  return kidId ? <KidMistakesScreen key={kidId} kidId={kidId} /> : home;
 }
 
 function KidReports({ kidId }: { kidId: string }) {

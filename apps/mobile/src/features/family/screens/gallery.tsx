@@ -25,6 +25,8 @@ import {
   storeSections,
   sampleUnitTest,
 } from '../model/samples';
+import { mistakeChaptersSample } from '@/features/practice';
+import { KidMistakesView } from './KidMistakesScreen';
 import { WeakTopicsView } from '../components/WeakTopics';
 import { DeviceCodeView } from './DeviceCodeScreen';
 import { EditKidView, type EditKidViewProps } from './EditKidScreen';
@@ -168,10 +170,26 @@ export const familyGallery: GalleryEntry[] = [
               { lessonId: 'l1', title: 'Dividing by decimals', mistakes: 4, sectionId: 's1' },
               { lessonId: 'l2', title: 'Area of a circle', mistakes: 1, sectionId: 's2' },
             ]}
+            waiting={12}
             onOpen={noop}
+            onAll={noop}
           />
         ),
       }),
+  },
+  {
+    id: 'parent-kid-mistakes',
+    title: 'Child, mistakes by chapter',
+    group: g,
+    render: () => (
+      <KidMistakesView
+        name="Laila"
+        state={{ status: 'ready', data: mistakeChaptersSample }}
+        onRetry={noop}
+        onOpen={noop}
+        onBack={noop}
+      />
+    ),
   },
   {
     id: 'parent-home',

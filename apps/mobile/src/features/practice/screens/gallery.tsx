@@ -7,9 +7,10 @@ import { ChallengeRowView } from '../components/ChallengeRow';
 import { LessonLink } from '../components/LessonLink';
 import { PracticeCardView } from '../components/PracticeCard';
 import { ChallengeDoneView, ChallengeEmptyView } from './ChallengeScreen';
-import { placementSample } from '../model/samples';
+import { mistakeChaptersSample, placementSample } from '../model/samples';
 import { PlacementIntro, PlacementResult } from './PlacementScreen';
-import { PracticeDoneView, PracticeEmptyView } from './PracticeScreen';
+import { PracticeDoneView } from './PracticeScreen';
+import { PracticeEmptyView, PracticeStartView } from './PracticeStart';
 
 const noop = () => undefined;
 const group = 'Practice';
@@ -24,6 +25,12 @@ export const practiceGallery: GalleryEntry[] = [
         <PracticeCardView count={4} onOpen={noop} />
       </Screen>
     ),
+  },
+  {
+    id: 'practice-start',
+    group,
+    title: 'What it is, and the chapters to choose from',
+    render: () => <PracticeStartView rows={mistakeChaptersSample} onBegin={noop} onClose={noop} />,
   },
   {
     id: 'practice-question',

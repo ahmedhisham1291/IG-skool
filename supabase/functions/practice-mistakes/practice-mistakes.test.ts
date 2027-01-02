@@ -132,3 +132,26 @@ Deno.test(
     assert.equal((await draw(env)).total, 1, 'it stays');
   },
 );
+
+Deno.test(
+  'practice-mistakes: a round of one chapter holds its mistakes only (adr 0195)',
+  async () => {
+    const env = await quizTaken();
+    const drawOf = (section_id: unknown, token = KID1) =>
+      call(spec, env, token, { action: 'draw', section_id });
+    const own = practiceDrawn.parse((await drawOf(LEARN.section1)).body.data);
+    assert.equal(own.total, 1);
+    assert.deepEqual(
+      own.questions.map((q) => q.question_id),
+      [LEARN.qMcq],
+    );
+    // Another chapter, and one that does not exist: nothing, and nothing said about it.
+    for (const id of [LEARN.section2, '50000000-0000-4000-8000-0000000000ff'])
+      assert.deepEqual((await drawOf(id)).body.data, { total: 0, questions: [] });
+    // The chapter never opens another kid's mistakes.
+    registerKid3(env);
+    assert.deepEqual((await drawOf(LEARN.section1, KID3)).body.data, { total: 0, questions: [] });
+    for (const bad of ['all', 7, null, [LEARN.section1]])
+      assert.equal((await drawOf(bad)).body.error?.code, 'bad_request');
+  },
+);
