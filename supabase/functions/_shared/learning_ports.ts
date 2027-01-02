@@ -242,6 +242,10 @@ export interface LearningStore {
     close: { status: 'submitted' | 'expired'; at: string | null } | null,
     unmarkable?: string[],
   ): Promise<Attempt>;
+  /** save_exam_draft() in SQL: keeps the answers while the exam is open; false once it is not. */
+  saveExamDraft(attemptId: string, answers: unknown[], at: string): Promise<boolean>;
+  /** The answers kept last, as stored; null when there are none (adr 0204). */
+  getExamDraft(attemptId: string): Promise<unknown>;
 
   getVideo(lessonId: string): Promise<LessonVideo | null>;
   getProgress(kidId: string, lessonId: string): Promise<Progress | null>;

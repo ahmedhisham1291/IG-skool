@@ -1,6 +1,7 @@
 // submit-attempt: a kid hands in an attempt. For an exam every answer comes in this call and is
-// marked here; it counts as submitted until EXAM_GRACE_S after the deadline, and later it is
-// stored as expired (marked, but it counts for neither grade nor completion). A quiz closes by
+// marked here; it counts as submitted until EXAM_GRACE_S after the deadline. Later the answers the
+// phone saved in time are handed in instead (adr 0204), and without any it is stored as expired
+// (marked, but it counts for neither grade nor completion). A quiz closes by
 // its answers in answer-question; here it is closed only when every question of its draw that
 // still exists has an answer (the way out when an editor removed the last unanswered one), and
 // otherwise refused (adr 0050, addendum of 20 December). A closed attempt answers with its stored
@@ -8,53 +9,12 @@
 // exam is left out, and so is one whose key cannot be marked: score_attempt() counts neither in
 // the score or in max_score (adr 0047), and the unmarkable question is logged for staff to repair.
 import type { z } from 'zod';
-import {
-  type AnswerInput,
-  AppError,
-  MarkingError,
-  SUBMIT_ATTEMPT_MAX_BODY_BYTES,
-} from '@ig-skool/shared';
-import {
-  completeByQuiz,
-  markOne,
-  newAnswer,
-  requireKidAttempt,
-  toSummary,
-  withinTime,
-} from '../_shared/attempts.ts';
+import { AppError, SUBMIT_ATTEMPT_MAX_BODY_BYTES } from '@ig-skool/shared';
+import { completeByQuiz, requireKidAttempt, toSummary, withinTime } from '../_shared/attempts.ts';
 import { attemptQuestions, everyAnswered } from '../_shared/attempt_questions.ts';
-import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
-import { safeFailure } from '../_shared/log_safe.ts';
-import type { AssessmentQuestion, StoredAnswer } from '../_shared/learning_ports.ts';
+import { closeFromDraft, closeWith } from '../_shared/exam_close.ts';
+import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
-
-/** Marks the answers; a question whose key the engine refuses is returned in `unmarkable`. */
-async function markAll(
-  ctx: Ctx,
-  attemptId: string,
-  byId: Map<string, AssessmentQuestion>,
-  answers: { question_id: string; answer: AnswerInput }[],
-  now: Date,
-): Promise<{ rows: StoredAnswer[]; unmarkable: string[] }> {
-  if (answers.length === 0) return { rows: [], unmarkable: [] };
-  const keys = await ctx.learning.getKeys(answers.map((a) => a.question_id));
-  const rows: StoredAnswer[] = [];
-  const unmarkable: string[] = [];
-  for (const a of answers) {
-    try {
-      const marked = markOne(byId.get(a.question_id)!, keys, a.answer);
-      rows.push(newAnswer(attemptId, a.question_id, a.answer, marked, now));
-    } catch (error) {
-      if (!(error instanceof MarkingError)) throw error;
-      unmarkable.push(a.question_id);
-      ctx.log.error('submit-attempt.unmarkable_question', {
-        question_id: a.question_id,
-        ...safeFailure(error),
-      });
-    }
-  }
-  return { rows, unmarkable };
-}
 
 export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
   name: 'submit-attempt',
@@ -85,21 +45,15 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       !everyAnswered(questions, await learning.listAnswers(attempt.id))
     )
       throw new AppError('bad_request', 'A quiz is closed by answering every question.');
-    const byId = new Map(questions.map((q) => [q.question_id, q]));
-    // An editor may remove a question while the exam is open: its answer is left out, so the
-    // kid's other answers still count and the attempt is never lost to a refused submission.
-    const kept = answers.filter((a) => byId.has(a.question_id));
-
-    const status = withinTime(attempt, now) ? 'submitted' : 'expired';
-    const { rows, unmarkable } = await markAll(ctx, attempt.id, byId, kept, now);
-    // One call under the attempt's lock: if another submission closed it since it was read,
-    // these answers are not stored and the closed result comes back unchanged (adr 0050).
-    const closed = await learning.recordAnswers(
-      attempt.id,
-      rows,
-      { status, at: now.toISOString() },
-      unmarkable,
-    );
+    // Too late: what the phone saved in time is handed in instead, when there is any (adr 0204).
+    const inTime = withinTime(attempt, now);
+    const fromDraft = inTime ? null : await closeFromDraft(ctx, 'submit-attempt', attempt);
+    const closed =
+      fromDraft ??
+      (await closeWith(ctx, 'submit-attempt', attempt, questions, answers, {
+        status: inTime ? 'submitted' : 'expired',
+        at: now,
+      }));
     await completeByQuiz(learning, closed, assessment, now);
     return { attempt: toSummary(closed, assessment) };
   },

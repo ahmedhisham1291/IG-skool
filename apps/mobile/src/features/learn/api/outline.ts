@@ -57,6 +57,7 @@ export function outlineFrom(answer: KidOutlineAnswer, open: boolean): Outline {
       title: r.title,
       slug: r.lab_slug,
     })),
+    schoolYear: answer.school_year,
     covers: answer.covers.map((r) => ({ recapId: r.recap_id, lessonId: r.lesson_id })),
   });
 }

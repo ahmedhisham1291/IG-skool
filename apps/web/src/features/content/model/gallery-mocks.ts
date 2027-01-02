@@ -94,7 +94,7 @@ export const mockSubjectTree: SubjectTree = {
           videoStatus: null,
           updatedAt: at,
           alsoIn: [],
-          hiddenFor: ['video', 'quiz', 'lab'],
+          hiddenFor: ['quiz', 'lab'],
         },
       ],
       unitTest: {
@@ -249,7 +249,7 @@ export const mockIncompleteLesson: LessonDetail = {
   ...mockPlacedLesson,
   id: id(55),
   title: 'Subtracting mixed numbers',
-  missingParts: ['video', 'lab'],
+  missingParts: ['quiz', 'lab'],
   video: null,
 };
 

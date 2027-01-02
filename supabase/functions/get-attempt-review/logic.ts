@@ -1,7 +1,7 @@
 // get-attempt-review: every question of a closed attempt with the answer given, its marking and
 // the worked solution. For the kid, their parent, a teacher of a class the kid is in, and admins.
 // Anyone else, and an unknown id, get the same not_found. An open attempt is refused until it is
-// closed; an exam past its deadline and grace is closed as expired first. A kid and a parent get
+// closed; an exam past its deadline and grace is closed first (adr 0204). A kid and a parent get
 // not_found too while the lesson or chapter of the attempt is not open to them (adr 0137).
 // The kid and the parent get the keys and solutions of an exam attempt as soon as it is handed in,
 // where no attempt of the exam can ask its questions again (adr 0193): every chapter and training
@@ -22,12 +22,12 @@ import {
   correctChoice,
   mayReadClosed,
   maySeeAttempt,
-  settleOverdue,
   toPublicQuestion,
   toSummary,
   withImageLinks,
 } from '../_shared/attempts.ts';
 import { asksOnce, attemptQuestions } from '../_shared/attempt_questions.ts';
+import { settleOverdue } from '../_shared/exam_close.ts';
 import { solutionOf, withSendableFigures, withSendableSolutions } from '../_shared/figures.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import type { Assessment, Attempt } from '../_shared/learning_ports.ts';
@@ -91,7 +91,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
     if (!found || !(await maySeeAttempt(ctx, found))) throw new AppError('not_found');
     const assessment = await learning.getAssessment(found.assessment_id);
     if (!assessment) throw new AppError('not_found');
-    const attempt = await settleOverdue(learning, found, ctx.now());
+    const attempt = await settleOverdue(ctx, 'get-attempt-review', found, ctx.now());
     if (attempt.status === 'in_progress')
       throw new AppError('conflict', 'The attempt is still in progress.');
     if (!(await mayReadClosed(ctx, assessment))) throw new AppError('not_found');

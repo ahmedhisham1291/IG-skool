@@ -1,6 +1,7 @@
 // Shortcuts for the attempts tests: kid tokens and calls through the real handlers.
 import assert from 'node:assert/strict';
 import { spec as answerQuestion } from '../../answer-question/logic.ts';
+import { spec as saveExamAnswers } from '../../save-exam-answers/logic.ts';
 import { spec as startAttempt } from '../../start-attempt/logic.ts';
 import { spec as submitAttempt } from '../../submit-attempt/logic.ts';
 import { call, IDS, KID1_SESSION, type TestEnv } from './fakes.ts';
@@ -29,6 +30,11 @@ export async function start(
   const res = await call(startAttempt, env, token, { assessment_id: assessmentId });
   assert.equal(res.status, 200, JSON.stringify(res.body));
   return res.body.data as Record<string, unknown> & { attempt: { id: string } };
+}
+
+/** Saves the answers of an open exam, as the phone does while the kid works. */
+export function keep(env: TestEnv, attemptId: string, answers: unknown[], token = KID1) {
+  return call(saveExamAnswers, env, token, { attempt_id: attemptId, answers });
 }
 
 export function submit(env: TestEnv, attemptId: string, answers?: unknown[], token = KID1) {

@@ -2125,7 +2125,7 @@ begin
     join public.sections s on s.id = l.section_id
     join public.subjects su on su.id = s.subject_id
     where v.published and v.in_use and v.kind = 'lesson'
-      and not (v.has_video and v.has_notes and v.has_quiz and v.has_lab);
+      and not (v.lesson_id = any ((select public.complete_lesson_ids())::uuid[]));
 end;
 $$;
 
@@ -2208,7 +2208,7 @@ CREATE OR REPLACE FUNCTION "public"."complete_lesson_ids"() RETURNS "uuid"[]
 begin
   return array(
     select l.lesson_id from public.v_lesson_state l
-    where l.in_use and l.has_video and l.has_notes and l.has_quiz and l.has_lab
+    where l.in_use and (l.has_video or l.kind <> 'recap') and l.has_notes and l.has_quiz and l.has_lab
   );
 end;
 $$;
@@ -2489,6 +2489,20 @@ ALTER FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") OWNER 
 
 COMMENT ON FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") IS 'Draws a kid''s placement test, one question of each chapter of the book (docs/adr/0176). Service role only.';
 
+
+
+CREATE OR REPLACE FUNCTION "public"."drop_exam_draft"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  delete from public.exam_drafts d where d.attempt_id = new.id;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."drop_exam_draft"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."email_code_locked_for"("p_address" "text") RETURNS integer
@@ -3600,7 +3614,8 @@ CREATE OR REPLACE FUNCTION "public"."kid_outline"("p_kid" "uuid") RETURNS "jsonb
       from public.lesson_recap_covers c),
     'free_lessons', (
       select coalesce(jsonb_agg(l.id order by l.id), '[]') from public.lessons l where l.is_free),
-    'free_period', (select s.value from public.app_settings s where s.key = 'free_period')
+    'free_period', (select s.value from public.app_settings s where s.key = 'free_period'),
+    'school_year', (select p.school_year from public.profiles p where p.id = p_kid)
   )
 $$;
 
@@ -3608,7 +3623,7 @@ $$;
 ALTER FUNCTION "public"."kid_outline"("p_kid" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons and the free_period setting. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157).';
+COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons, the free_period setting and the school year of the kid. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157, 0203).';
 
 
 
@@ -4138,7 +4153,7 @@ CREATE OR REPLACE FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") RE
 begin
   return (
     select array_remove(array[
-      case when not l.has_video then 'video' end,
+      case when not l.has_video and l.kind = 'recap' then 'video' end,
       case when not l.has_notes then 'notes' end,
       case when not l.has_quiz then 'quiz' end,
       case when not l.has_lab then 'lab' end
@@ -4153,7 +4168,7 @@ $$;
 ALTER FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") IS 'The one rule of a complete lesson (adr 0137): which of video, notes, quiz and lab it still needs. A recap item (lessons.kind) needs no quiz. Null for an unknown lesson.';
+COMMENT ON FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") IS 'The one rule of a complete lesson (adr 0137, 0202): which of notes, quiz and lab it still needs. A recap item (lessons.kind) needs a video and no quiz. Null for an unknown lesson.';
 
 
 
@@ -4782,8 +4797,9 @@ CREATE OR REPLACE FUNCTION "public"."open_mistakes"("p_kid" "uuid") RETURNS TABL
     where public.section_exam_is_live(e.section_id)
       and (public.section_is_free(e.section_id) or public.content_open_for(p_kid))
   ), exam_latest as (
-    -- Every question of an exam handed in, also one left empty. Of an exam handed in late, or never,
-    -- only what was answered.
+    -- Every question of an exam the kid handed in, also one left empty. Of an exam handed in late, or
+    -- never, only what was answered: one closed from the saved answers (docs/adr/0204) is handed in as
+    -- of its very deadline.
     select distinct on (q.id)
       q.id as question_id, ql.lesson_id, a.id as attempt_id, aq.marks,
       coalesce(aa.answered_at, a.submitted_at) as answered_at, coalesce(aa.is_correct, false) as is_correct
@@ -4794,7 +4810,9 @@ CREATE OR REPLACE FUNCTION "public"."open_mistakes"("p_kid" "uuid") RETURNS TABL
     join public.question_lessons ql on ql.question_id = q.id
     left join public.attempt_answers aa on aa.attempt_id = a.id and aa.question_id = q.id
     where a.kid_id = p_kid
-      and (a.status = 'submitted' or (a.status = 'expired' and aa.question_id is not null))
+      and a.status <> 'in_progress'
+      and (aa.question_id is not null
+        or (a.status = 'submitted' and a.submitted_at is distinct from a.deadline_at))
     order by q.id, coalesce(aa.answered_at, a.submitted_at) desc, a.id
   ), latest as (
     select l.*, false as in_exam from quiz_latest l
@@ -4829,7 +4847,7 @@ $$;
 ALTER FUNCTION "public"."open_mistakes"("p_kid" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."open_mistakes"("p_kid" "uuid") IS 'The questions a kid did not solve in their last quiz or exam with them, or solved only after help, and has not put right in practice without help (docs/adr/0160, 0178, 0192). lesson_open: the kid may open the lesson. Service role only.';
+COMMENT ON FUNCTION "public"."open_mistakes"("p_kid" "uuid") IS 'The questions a kid did not solve in their last quiz or exam with them, or solved only after help, and has not put right in practice without help (docs/adr/0160, 0178, 0192, 0204). lesson_open: the kid may open the lesson. Service role only.';
 
 
 
@@ -6084,6 +6102,33 @@ $$;
 
 
 ALTER FUNCTION "public"."save_email_code"("p_address" "text", "p_code_hash" "text", "p_expires_at" timestamp with time zone) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) RETURNS boolean
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform 1 from public.attempts a
+  join public.assessments s on s.id = a.assessment_id and s.kind = 'exam'
+  where a.id = p_attempt and a.status = 'in_progress'
+  for update of a;
+  if not found then
+    return false;
+  end if;
+  insert into public.exam_drafts as d (attempt_id, answers, saved_at)
+  values (p_attempt, p_answers, p_at)
+  on conflict (attempt_id) do update set answers = excluded.answers, saved_at = excluded.saved_at;
+  return true;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) IS 'Keeps the answers of an open exam; false when the attempt is closed or no exam (docs/adr/0204). Service role only.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text" DEFAULT NULL::"text") RETURNS "void"
@@ -8483,6 +8528,21 @@ COMMENT ON COLUMN "public"."entitlements"."kind" IS 'Why a kid has access: trial
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."exam_drafts" (
+    "attempt_id" "uuid" NOT NULL,
+    "answers" "jsonb" NOT NULL,
+    "saved_at" timestamp with time zone NOT NULL,
+    CONSTRAINT "exam_drafts_answers_check" CHECK (("jsonb_typeof"("answers") = 'array'::"text"))
+);
+
+
+ALTER TABLE "public"."exam_drafts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."exam_drafts" IS 'The answers of an open exam as last saved by the phone (docs/adr/0204): handed in when the kid does not come back in time. Functions only.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."family_billing" (
     "parent_id" "uuid" NOT NULL,
     "trials_used" smallint DEFAULT 0 NOT NULL,
@@ -9215,6 +9275,11 @@ ALTER TABLE ONLY "public"."entitlements"
 
 
 
+ALTER TABLE ONLY "public"."exam_drafts"
+    ADD CONSTRAINT "exam_drafts_pkey" PRIMARY KEY ("attempt_id");
+
+
+
 ALTER TABLE ONLY "public"."family_billing"
     ADD CONSTRAINT "family_billing_pkey" PRIMARY KEY ("parent_id");
 
@@ -9872,6 +9937,10 @@ CREATE OR REPLACE TRIGGER "attachments_queue_file" AFTER DELETE ON "public"."att
 
 
 
+CREATE OR REPLACE TRIGGER "attempts_drop_exam_draft" AFTER UPDATE OF "status" ON "public"."attempts" FOR EACH ROW WHEN ((("old"."status" = 'in_progress'::"public"."attempt_status") AND ("new"."status" <> 'in_progress'::"public"."attempt_status"))) EXECUTE FUNCTION "public"."drop_exam_draft"();
+
+
+
 CREATE OR REPLACE TRIGGER "attempts_exam_limit" BEFORE INSERT ON "public"."attempts" FOR EACH ROW EXECUTE FUNCTION "public"."check_exam_attempt_limit"();
 
 
@@ -10282,6 +10351,11 @@ ALTER TABLE ONLY "public"."entitlements"
 
 ALTER TABLE ONLY "public"."entitlements"
     ADD CONSTRAINT "entitlements_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."exam_drafts"
+    ADD CONSTRAINT "exam_drafts_attempt_id_fkey" FOREIGN KEY ("attempt_id") REFERENCES "public"."attempts"("id") ON DELETE CASCADE;
 
 
 
@@ -10733,6 +10807,9 @@ CREATE POLICY "entitlements: owner, parent, admin read" ON "public"."entitlement
 
 
 
+ALTER TABLE "public"."exam_drafts" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."family_billing" ENABLE ROW LEVEL SECURITY;
 
 
@@ -11092,6 +11169,10 @@ CREATE POLICY "strong_session" ON "public"."email_codes" AS RESTRICTIVE TO "auth
 
 
 CREATE POLICY "strong_session" ON "public"."entitlements" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."exam_drafts" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -11753,6 +11834,11 @@ GRANT ALL ON FUNCTION "public"."draw_daily_questions"("p_kid" "uuid") TO "servic
 
 REVOKE ALL ON FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."drop_exam_draft"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."drop_exam_draft"() TO "service_role";
 
 
 
@@ -12459,6 +12545,11 @@ GRANT ALL ON FUNCTION "public"."save_email_code"("p_address" "text", "p_code_has
 
 
 
+REVOKE ALL ON FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."save_exam_draft"("p_attempt" "uuid", "p_answers" "jsonb", "p_at" timestamp with time zone) TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."save_lab_progress"("p_slug" "text", "p_done" integer, "p_total" integer, "p_tasks" "text") TO "service_role";
@@ -12981,6 +13072,10 @@ GRANT ALL ON TABLE "public"."email_codes" TO "service_role";
 
 GRANT ALL ON TABLE "public"."entitlements" TO "service_role";
 GRANT SELECT ON TABLE "public"."entitlements" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."exam_drafts" TO "service_role";
 
 
 

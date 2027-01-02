@@ -10,8 +10,8 @@ export type {
 export { learnRoutes } from './model/routes';
 /** How a chapter's counts read, a chapter of recap videos only included (docs/adr/0137). */
 export { countsText } from './components/OutlineRows';
-/** The books that have lessons, to choose one (docs/adr/0174, 0176). */
-export { examBooks as booksToLearn } from './model/examPlan';
+/** The books a placement test can be taken of (docs/adr/0203). */
+export { placementBooks, type PlacementBook } from './model/placementBooks';
 export { sectionCounts } from './model/chapter';
 /** The end-of-unit test of a section (W66c): its line for the progress and teaching screens. */
 export { unitTestLine } from './components/UnitTestCard';

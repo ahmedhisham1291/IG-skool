@@ -8,6 +8,7 @@ import { StyleSheet, View } from 'react-native';
 import {
   countsText,
   learnRoutes,
+  placementBooks,
   sectionCounts,
   useOutline,
   type Outline,
@@ -242,7 +243,9 @@ export function ProgressScreen() {
       onRetry={() => void outline.refetch()}
       onRetryHistory={() => void history.refetch()}
       onOpenSection={(id) => router.push(learnRoutes.section(id))}
-      placement={<PlacementRow />}
+      placement={
+        <PlacementRow available={!!outline.data && placementBooks(outline.data).length > 0} />
+      }
       onReports={() => router.push(progressRoutes.reports)}
       onOpenAttempt={(id) => router.push(assessmentRoutes.review(id))}
       onBadges={() => router.push(progressRoutes.badges)}

@@ -1,7 +1,7 @@
 // start-attempt: a kid starts a quiz or an exam of a lesson they can access, or the end-of-unit
 // test (an exam of a section, W66c) of a section they can access. An open attempt is
 // returned again (resumed), so the call is safe to repeat; an exam past its deadline and grace is
-// closed as expired first, and a quiz with every question answered is handed in (its close was cut
+// closed first (handed in with the answers saved in time, else expired, adr 0204), and a quiz with every question answered is handed in (its close was cut
 // short) and a new one opened; a quiz with no drawn question left is closed as expired (no try). Exams get a server deadline and count against max_attempts. With
 // `resume_only` the call never starts an attempt: the phone sends it whenever the kid did not
 // press Start, so a resume that comes too late cannot use up an attempt (docs/adr/0054).
@@ -18,7 +18,6 @@ import {
   canOpenAssessment,
   closeAnsweredQuiz,
   completeByQuiz,
-  settleOverdue,
   toMarkedAnswer,
   toPublicQuestion,
   toSummary,
@@ -26,12 +25,12 @@ import {
 } from '../_shared/attempts.ts';
 import { cryptoRandom, drawFor, questionsOf } from '../_shared/attempt_questions.ts';
 import { withSendableFigures, withSendableSolutions } from '../_shared/figures.ts';
-import type { FunctionSpec } from '../_shared/handler.ts';
+import { settleOverdue } from '../_shared/exam_close.ts';
+import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import type {
   Assessment,
   AssessmentQuestion,
   Attempt,
-  LearningStore,
   StoredAnswer,
 } from '../_shared/learning_ports.ts';
 import { input, type output } from './schema.ts';
@@ -47,16 +46,17 @@ interface Opened {
 }
 
 async function openOrNew(
-  learning: LearningStore,
+  ctx: Ctx,
   assessment: Assessment,
   kidId: string,
   pool: AssessmentQuestion[],
   now: Date,
   resumeOnly: boolean,
 ): Promise<Opened> {
+  const { learning } = ctx;
   const open = await learning.openAttempt(assessment.id, kidId);
   if (open) {
-    const settled = await settleOverdue(learning, open, now);
+    const settled = await settleOverdue(ctx, 'start-attempt', open, now);
     // A quiz whose every question is answered is handed in, not resumed: its close was cut short
     // after the last answer (adr 0050, addendum of 21 December). One with no drawn question left
     // closes as expired and counts for nothing (addendum of 21 December, night). A new attempt
@@ -136,7 +136,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
     if (pool.length === 0) throw new AppError('not_found', 'The assessment has no questions.');
 
     const { attempt, resumed, answers, number } = await openOrNew(
-      learning,
+      ctx,
       assessment,
       caller.id,
       pool,
