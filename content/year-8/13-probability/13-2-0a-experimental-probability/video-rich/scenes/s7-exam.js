@@ -52,14 +52,10 @@
               : ''),
         );
         const calc = { A: '3/6 = 0.5', B: '2/6 ≈ 0.33', C: '1/6 ≈ 0.17' }[d];
-        s += ink(
-          t,
-          d === 'A' ? S.said(words.A, aB) : S.said(words[d], aB),
-          692,
-          y + 18,
-          calc,
-          J(48, d === 'B' && t > tCl ? W.GREEN_D : W.INK),
-        );
+        s += ink(t, d === 'A' ? S.said(words.A, aB) : S.said(words[d], aB), 692, y + 18, calc, {
+          ...J(48, d === 'B' && t > tCl ? W.GREEN_D : W.INK),
+          ans: S.said('zero point', S.said(words[d], aB)),
+        });
       });
       s += ink(t, tSal, 90, 530, 'Salma: 400 throws,', J(54));
       s += ink(t, t128, 600, 530, '128 red', J(54, W.RED_D));
@@ -108,8 +104,14 @@
       s += part(600, qC, '(c)', 'Is this spinner fair? Give a reason.');
       s += ink(t, c5, X + 80, 680, 'fair: P = 1/5,', J(50));
       s += ink(t, c50, X + 400, 680, 'about 50 each', J(50, W.SKY_D));
-      s += ink(t, c71, X + 80, 755, 'three: 71 times', J(50, W.RED_D));
-      s += ink(t, c31, X + 475, 755, 'four: only 31', J(50, W.RED_D));
+      s += ink(t, c71, X + 80, 755, 'three: 71 times', {
+        ...J(50, W.RED_D),
+        ans: S.said('seventy-one', c71),
+      });
+      s += ink(t, c31, X + 475, 755, 'four: only 31', {
+        ...J(50, W.RED_D),
+        ans: S.said('thirty-one', c31),
+      });
       s += ink(t, cNot, X + 80, 825, 'Not close to 50.', J(50));
       s += ink(t, cEnd, X + 80, 905, 'Probably not fair.  ✓', J(62, W.GREEN_D));
       s += HUD.pauseCard(t, tPause, 5, 1420, 790);

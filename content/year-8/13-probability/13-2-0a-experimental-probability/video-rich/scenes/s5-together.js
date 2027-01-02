@@ -100,14 +100,18 @@
           },
         ],
       });
-      s += ink(t, tAR, 1460, 250, '14 + 46 = 60', { ...J(60), out: tC });
-      s += ink(t, tAS, 1460, 350, '40 + 160', { ...J(60), out: tC });
+      s += ink(t, S.said('Fourteen plus'), 1460, 250, '14 + 46 = 60', {
+        ...J(60),
+        ans: t60,
+        out: tC,
+      });
+      s += ink(t, S.said('Forty plus'), 1460, 350, '40 + 160', { ...J(60), out: tC });
       s += ink(t, t200, 1460, 430, '= 200', { ...J(60), out: tC });
       s += ink(t, tD, 90, 690, 'experiment', { size: 46, fill: W.INK2 });
       s += eq(t, tD, 370, 675, [['60', '200']], { size: 82 });
       s += ink(t, t3, 550, 704, '=  0.3', J(84, W.GREEN_D));
       s += ink(t, tTh, 90, 850, 'theory', { size: 46, fill: W.INK2 });
-      s += eq(t, tTh, 370, 835, [['1', '5']], { size: 82 });
+      s += eq(t, S.said('one part', tTh), 370, 835, [['1', '5']], { size: 82 });
       s += ink(t, tTh2, 550, 864, '=  0.2', J(84, W.GREEN_D));
       const X = 980;
       s += ink(t, tT - 0.8, X, 650, '0.2 × 200  =', { ...J(64) });

@@ -63,7 +63,7 @@
         size: 72,
         out: tMum,
       });
-      s += HUD.timedPill(t, 1130, 260, 'P(you clean this) = 1', tOne - 1, {
+      s += HUD.timedPill(t, 1130, 260, 'P(you clean this) = 1', tOne, {
         tone: 'dark',
         size: 92,
       });

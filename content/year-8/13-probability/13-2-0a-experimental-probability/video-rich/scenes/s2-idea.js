@@ -110,7 +110,7 @@
           S.said('divided by', tIs),
           1240,
           888,
-          t > tF ? 'total number of throws' : 'number of throws',
+          t > S.said('total number', tF) ? 'total number of throws' : 'number of throws',
           { ...J(54), anchor: 'middle' },
         );
       }
