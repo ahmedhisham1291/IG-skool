@@ -1263,25 +1263,25 @@
       "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "The probabilities add up to $1$.\n\n$0.1 + 0.3 + x + 1.5x = 1$, so $2.5x = 0.6$ and $x = 0.24$.\n\nBlue or green: $0.24 + 0.3 = 0.54$. Stop only after you add green.",
+      "solution_md": "The probabilities add up to $1$.\n\n$0.2 + 0.35 + x + 2x = 1$, so $3x = 0.45$ and $x = 0.15$.\n\nBlue or green: $0.15 + 0.35 = 0.5$. Stop only after you add green.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.54,
+        "value": 0.5,
         "allow_fraction": true
       },
       "figure": {
         "kind": "table",
         "rows": [
           ["Colour", "Probability"],
-          ["Red", "0.1"],
-          ["Green", "0.3"],
+          ["Red", "0.2"],
+          ["Green", "0.35"],
           ["Blue", "x"],
-          ["Yellow", "1.5x"]
+          ["Yellow", "2x"]
         ]
       },
       "figure_check": {
-        "by_eye": "x = (1-0.1-0.3)/2.5 = 0.24, x + 0.3 = 0.54"
+        "by_eye": "x = (1-0.2-0.35)/3 = 0.15, x + 0.35 = 0.5"
       }
     },
     {
