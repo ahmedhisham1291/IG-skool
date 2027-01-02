@@ -46,6 +46,7 @@ as $$
     join public.question_lessons ql on ql.question_id = q.id
     left join public.attempt_answers aa on aa.attempt_id = a.id and aa.question_id = q.id
     where a.kid_id = p_kid
+      and a.status <> 'in_progress'
       and (aa.question_id is not null
         or (a.status = 'submitted' and a.submitted_at is distinct from a.deadline_at))
     order by q.id, coalesce(aa.answered_at, a.submitted_at) desc, a.id
