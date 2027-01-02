@@ -214,46 +214,46 @@
     },
     {
       "ref": "t241-a2",
-      "stem_md": "The table shows information about $50$ chicks.\n\nWhich class contains the median?",
+      "stem_md": "The table shows information about $50$ eggs.\n\nWhich class contains the median?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $19$ values before $40 \\le m < 50$ and $34$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $24$ values before $50 \\le m < 54$ and $39$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
       "tags": ["level-1"],
       "type": "mcq",
       "figure": {
         "kind": "table",
         "rows": [
           ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "19"],
-          ["40 ≤ m < 50", "15"],
-          ["50 ≤ m < 60", "10"],
-          ["60 ≤ m < 70", "6"]
+          ["42 ≤ m < 46", "8"],
+          ["46 ≤ m < 50", "16"],
+          ["50 ≤ m < 54", "15"],
+          ["54 ≤ m < 58", "11"]
         ]
       },
       "figure_check": {
-        "by_eye": "half of 50 is 25; before the class 19, with it 34"
+        "by_eye": "half of 50 is 25; before the class 24, with it 39"
       },
       "figure_reads_answer": true,
       "options": [
         {
           "id": "a",
-          "text_md": "$30 \\le m < 40$"
+          "text_md": "$50 \\le m < 54$"
         },
         {
           "id": "b",
-          "text_md": "$40 \\le m < 50$"
+          "text_md": "$54 \\le m < 58$"
         },
         {
           "id": "c",
-          "text_md": "$60 \\le m < 70$"
+          "text_md": "$46 \\le m < 50$"
         },
         {
           "id": "d",
-          "text_md": "$50 \\le m < 60$"
+          "text_md": "$42 \\le m < 46$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "a"
       }
     },
     {

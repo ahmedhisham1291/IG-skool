@@ -356,7 +356,7 @@ pick('2:2-4-0a', 1, [
     'Which expression is factorised correctly and fully?',
     '$18d^2 - 12d = 6d(3d - 2)$',
     ['$10a^2 + 20a = 5a(2a + 4)$', '$4y^2 + 14y = 4y(y + 14)$', '$9c^2 + 15c = 3(3c^2 + 5c)$'],
-    'Expand each bracket to check. $6d(3d - 2) = 18d^2 - 12d$ is right. $4y(y + 14)$ gives $56y$. In $5a(2a + 4)$ there is still a common factor $2$, and in the last one $c$ is still a common factor.',
+    'Expand each bracket to check. $6d(3d - 2) = 18d^2 - 12d$ is right. $4y(y + 14)$ gives $56y$. In $5a(2a + 4)$ there is still a common factor $2$, and in $3(3c^2 + 5c)$ the letter $c$ is still a common factor.',
   ],
   [
     'Which expression is factorised correctly and fully?',
@@ -368,7 +368,7 @@ pick('2:2-4-0a', 1, [
     'Which expression is factorised correctly and fully?',
     '$20k^2 - 8k = 4k(5k - 2)$',
     ['$6a^2 + 15a = 3a(2a + 15)$', '$9x^2 - 12x = 3(3x^2 - 4x)$', '$4d^2 + 6d = 4d(d + 2)$'],
-    'Expand each bracket to check. $4k(5k - 2) = 20k^2 - 8k$ is right. $3a(2a + 15)$ gives $45a$, and $4d(d + 2)$ gives $8d$. In the second one $x$ is still a common factor.',
+    'Expand each bracket to check. $4k(5k - 2) = 20k^2 - 8k$ is right. $3a(2a + 15)$ gives $45a$, and $4d(d + 2)$ gives $8d$. In $3(3x^2 - 4x)$ the letter $x$ is still a common factor.',
   ],
   [
     'Which expression is factorised correctly and fully?',
@@ -906,7 +906,7 @@ q(
   '101:1-1-0b',
   2,
   [
-    [1, 2],
+    [7, 8],
     [2, 3],
     [3, 4],
     [4, 5],
@@ -922,7 +922,7 @@ q(
   '102:2-1-0a',
   2,
   [
-    [10, 1, 4, 1],
+    [7, 1, 3, 1],
     [5, 1, 3, 2],
     [2, -1, 4, 4],
     [3, 2, 3, 1],
@@ -978,10 +978,10 @@ pick('102:2-6-0b', 1, [
     'Subtract $t$ from both sides: $g^2 = k^2 - t$. Then take the square root of the whole right side. $\\sqrt{k^2 - t}$ is not $k - \\sqrt{t}$.',
   ],
   [
-    '$h = m^3$\n\nWhich rearrangement makes $m$ the subject?',
-    '$m = \\sqrt[3]{h}$',
-    ['$m = \\frac{h}{3}$', '$m = h^3$', '$m = \\sqrt{h}$'],
-    'The opposite of cubing is the cube root: $m = \\sqrt[3]{h}$. $m^3$ means $m \\times m \\times m$, not $3 \\times m$.',
+    '$s = \\frac{a^2}{3}$ and $a$ is positive.\n\nWhich rearrangement makes $a$ the subject?',
+    '$a = \\sqrt{3s}$',
+    ['$a = 3\\sqrt{s}$', '$a = \\sqrt{\\frac{s}{3}}$', '$a = \\frac{3s}{2}$'],
+    'Multiply both sides by $3$: $3s = a^2$. Then take the square root of the whole left side. $\\sqrt{3s}$ is not $3\\sqrt{s}$.',
   ],
   [
     '$c = 4d^2$ and $d$ is positive.\n\nWhich rearrangement makes $d$ the subject?',
@@ -990,10 +990,10 @@ pick('102:2-6-0b', 1, [
     'Only $d$ is squared, so divide by $4$ first: $d^2 = \\frac{c}{4}$. Then take the square root of the whole fraction.',
   ],
   [
-    '$k = \\sqrt{n} + 5$\n\nWhich rearrangement makes $n$ the subject?',
-    '$n = (k - 5)^2$',
-    ['$n = k^2 - 5$', '$n = k^2 - 25$', '$n = \\sqrt{k - 5}$'],
-    'Subtract $5$ first: $\\sqrt{n} = k - 5$. Then square the whole right side: $n = (k - 5)^2$.',
+    '$k = \\sqrt{n - 4}$\n\nWhich rearrangement makes $n$ the subject?',
+    '$n = k^2 + 4$',
+    ['$n = (k + 4)^2$', '$n = k^2 - 4$', '$n = \\sqrt{k + 4}$'],
+    'The $4$ is under the root, so square both sides first: $k^2 = n - 4$. Then add $4$ to both sides: $n = k^2 + 4$.',
   ],
 ]);
 q(
@@ -1129,10 +1129,10 @@ q(
   '104:4-2-0a',
   4,
   [
-    [3, -4, 2, 5, 1, 3],
-    [3, 1, 2, 4, 10, 2],
+    [3, -4, 2, 5, 1, 5],
+    [3, 1, 2, 5, 6, 2],
     [2, 5, 3, 5, 18, 3],
-    [5, -4, 2, 7, 1, 5],
+    [5, -4, 2, 7, 1, 6],
   ],
   ([m, c, k, n, d, p]) => {
     const x = (d - k * c) / (k * m - n);
@@ -1152,7 +1152,7 @@ q(
     [-6, 3, 21],
     [-9, 3, 15],
     [-10, 5, 15],
-    [-12, 2, 6],
+    [-12, 2, 8],
   ],
   ([a, m, b]) => ({
     s: `$n$ is an integer and $${a} < ${m}n \\le ${b}$.\n\nHow many possible values of $n$ are there?`,

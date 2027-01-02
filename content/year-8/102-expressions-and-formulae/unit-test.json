@@ -1005,7 +1005,7 @@
     },
     {
       "ref": "bank-t133-2",
-      "stem_md": "$g = r^3$\n\nWhich rearrangement makes $r$ the subject?",
+      "stem_md": "$g = r^3 + 5$\n\nWhich rearrangement makes $r$ the subject?",
       "marks": 1,
       "calculator": false,
       "solution_md": "Undo the steps in the opposite order, and do the same to the whole of the other side.\n\nThe opposite of adding is subtracting. The opposite of a power is the root, and the opposite of a root is the power. All of the other side goes under the root or the power.",
@@ -1014,23 +1014,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "$r = \\frac{g}{3}$"
+          "text_md": "$r = \\frac{g - 5}{3}$"
         },
         {
           "id": "b",
-          "text_md": "$r = g^3$"
+          "text_md": "$r = \\sqrt[3]{g - 5}$"
         },
         {
           "id": "c",
-          "text_md": "$r = \\sqrt[3]{g}$"
+          "text_md": "$r = \\sqrt[3]{g} - 5$"
         },
         {
           "id": "d",
-          "text_md": "$r = \\sqrt{g}$"
+          "text_md": "$r = (g - 5)^3$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
@@ -1185,32 +1185,32 @@
     },
     {
       "ref": "bank-t290-2",
-      "stem_md": "$h = m^3$\n\nWhich rearrangement makes $m$ the subject?",
+      "stem_md": "$s = \\frac{a^2}{3}$ and $a$ is positive.\n\nWhich rearrangement makes $a$ the subject?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The opposite of cubing is the cube root: $m = \\sqrt[3]{h}$. $m^3$ means $m \\times m \\times m$, not $3 \\times m$.",
+      "solution_md": "Multiply both sides by $3$: $3s = a^2$. Then take the square root of the whole left side. $\\sqrt{3s}$ is not $3\\sqrt{s}$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$m = h^3$"
+          "text_md": "$a = \\sqrt{3s}$"
         },
         {
           "id": "b",
-          "text_md": "$m = \\sqrt[3]{h}$"
+          "text_md": "$a = 3\\sqrt{s}$"
         },
         {
           "id": "c",
-          "text_md": "$m = \\sqrt{h}$"
+          "text_md": "$a = \\frac{3s}{2}$"
         },
         {
           "id": "d",
-          "text_md": "$m = \\frac{h}{3}$"
+          "text_md": "$a = \\sqrt{\\frac{s}{3}}$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "a"
       }
     },
     {
@@ -1245,44 +1245,44 @@
     },
     {
       "ref": "bank-t290-4",
-      "stem_md": "$k = \\sqrt{n} + 5$\n\nWhich rearrangement makes $n$ the subject?",
+      "stem_md": "$k = \\sqrt{n - 4}$\n\nWhich rearrangement makes $n$ the subject?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Subtract $5$ first: $\\sqrt{n} = k - 5$. Then square the whole right side: $n = (k - 5)^2$.",
+      "solution_md": "The $4$ is under the root, so square both sides first: $k^2 = n - 4$. Then add $4$ to both sides: $n = k^2 + 4$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$n = k^2 - 5$"
+          "text_md": "$n = (k + 4)^2$"
         },
         {
           "id": "b",
-          "text_md": "$n = k^2 - 25$"
+          "text_md": "$n = k^2 - 4$"
         },
         {
           "id": "c",
-          "text_md": "$n = \\sqrt{k - 5}$"
+          "text_md": "$n = k^2 + 4$"
         },
         {
           "id": "d",
-          "text_md": "$n = (k - 5)^2$"
+          "text_md": "$n = \\sqrt{k + 4}$"
         }
       ],
       "answer_key": {
-        "correct": "d"
+        "correct": "c"
       }
     },
     {
       "ref": "bank-t132-1",
-      "stem_md": "Simplify $\\dfrac{4n + 6}{2}$.",
+      "stem_md": "Simplify $\\dfrac{8n + 14}{2}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Divide each term on the top by $2$: $4n \\div 2$ and $6 \\div 2$.\n\nThis gives $2n + 3$.",
+      "solution_md": "Divide each term on the top by $2$: $8n \\div 2$ and $14 \\div 2$.\n\nThis gives $4n + 7$.",
       "tags": ["level-1"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["2n+3"],
+        "accepted": ["4n+7"],
         "form": "simplest"
       }
     },
@@ -2176,14 +2176,14 @@
     },
     {
       "ref": "bank-t127-2",
-      "stem_md": "Expand and simplify $(x + 10)(x - 3)$.",
+      "stem_md": "Expand and simplify $(x + 12)(x - 5)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 3x + 10x - 30$\n\nCollect the $x$ terms: $x^2 + 7x - 30$.",
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 5x + 12x - 60$\n\nCollect the $x$ terms: $x^2 + 7x - 60$.",
       "tags": ["level-2"],
       "type": "exact",
       "answer_key": {
-        "accepted": ["x^2+7x-30"],
+        "accepted": ["x^2+7x-60"],
         "form": "expanded"
       }
     },
@@ -2413,14 +2413,14 @@
     },
     {
       "ref": "bank-t287-1",
-      "stem_md": "Work out the value of $10(n + 1)^4$ when $n = 1$.",
+      "stem_md": "Work out the value of $7(n + 1)^3$ when $n = 1$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 1 = 2$ and $2^4 = 16$.\n\n$10 \\times 16 = 160$. Do not multiply by $10$ before the power.",
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 1 = 2$ and $2^3 = 8$.\n\n$7 \\times 8 = 56$. Do not multiply by $7$ before the power.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 160,
+        "value": 56,
         "form": "number"
       }
     },

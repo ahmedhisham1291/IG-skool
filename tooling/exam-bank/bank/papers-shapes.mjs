@@ -305,7 +305,7 @@ pick('8:8-2-0a', 1, [
     'An arc is a piece of the curved line. A sector is an area, like a slice, between two radii and an arc.',
   ],
 ]);
-q('8:8-2-0c', 3, [[23.8], [15.5], [31.2], [18.4]], ([a]) => ({
+q('8:8-2-0c', 3, [[21.7], [15.5], [31.2], [18.4]], ([a]) => ({
   s: `A wire is bent into a square with sides of $${a}$ cm. The same wire is then bent into a circle.\n\nWork out the radius of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.`,
   a: (4 * a) / (2 * PI),
   k: { decimal_places: 1, units: ['cm'] },
@@ -745,7 +745,7 @@ q(
   '14:14-2-0a',
   2,
   [
-    [5, 4, 6, 1],
+    [3, 6, 5, 2],
     [3, 5, 7, 2],
     [4, 6, 9, 3],
     [2, 7, 5, 4],

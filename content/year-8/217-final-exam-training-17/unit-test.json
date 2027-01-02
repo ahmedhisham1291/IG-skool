@@ -1577,14 +1577,14 @@
     },
     {
       "ref": "t235-a1",
-      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.6$ and draws with probability $0.1$. Hana wins with probability $0.3$ and draws with probability $0.2$.\n\nWork out the probability that both lose.",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.55$ and draws with probability $0.15$. Hana wins with probability $0.3$ and draws with probability $0.25$.\n\nWork out the probability that both lose.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.6 - 0.1 = 0.3$. Hana: $1 - 0.3 - 0.2 = 0.5$.\n\nThe games are independent, so multiply: $0.3 \\times 0.5 = 0.15$.",
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.55 - 0.15 = 0.3$. Hana: $1 - 0.3 - 0.25 = 0.45$.\n\nThe games are independent, so multiply: $0.3 \\times 0.45 = 0.135$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.15,
+        "value": 0.135,
         "allow_fraction": true
       }
     },

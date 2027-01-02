@@ -5672,14 +5672,14 @@
     },
     {
       "ref": "bank-t187-1",
-      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $23$ pounds for each metre.\n\nWork out the total cost of the fence.",
+      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $18$ pounds for each metre.\n\nWork out the total cost of the fence.",
       "marks": 4,
       "calculator": false,
-      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $12$ m and $20 - 11 = 9$ m.\n\n$\\sqrt{12^2 + 9^2} = \\sqrt{225} = 15$ m.\n\nThe top is $16$ m. The fence is $16 + 11 + 12 + 15 + 16 + 20 = 90$ m long.\n\nCost: $90 \\times 23 = 2070$ pounds.",
+      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $15$ m and $19 - 11 = 8$ m.\n\n$\\sqrt{15^2 + 8^2} = \\sqrt{289} = 17$ m.\n\nThe top is $13$ m. The fence is $13 + 11 + 15 + 17 + 13 + 19 = 88$ m long.\n\nCost: $88 \\times 18 = 1584$ pounds.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 2070,
+        "value": 1584,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
       },
       "figure": {
@@ -5690,11 +5690,11 @@
             "shape": "polygon",
             "points": [
               [0, 0],
-              [16, 0],
-              [16, 11],
+              [13, 0],
+              [13, 11],
               [28, 11],
-              [16, 20],
-              [0, 20]
+              [13, 19],
+              [0, 19]
             ],
             "fill": "shaded"
           }
@@ -5715,7 +5715,7 @@
         ]
       },
       "figure_check": {
-        "by_eye": "(16+11+12+15+16+20)*23 = 2070"
+        "by_eye": "(13+11+15+17+13+19)*18 = 1584"
       }
     },
     {

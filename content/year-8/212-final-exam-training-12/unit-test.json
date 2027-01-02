@@ -685,28 +685,28 @@
     },
     {
       "ref": "t290-b1",
-      "stem_md": "$h = m^3$\n\nWhich rearrangement makes $m$ the subject?",
+      "stem_md": "$s = \\frac{a^2}{3}$ and $a$ is positive.\n\nWhich rearrangement makes $a$ the subject?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The opposite of cubing is the cube root: $m = \\sqrt[3]{h}$. $m^3$ means $m \\times m \\times m$, not $3 \\times m$.",
+      "solution_md": "Multiply both sides by $3$: $3s = a^2$. Then take the square root of the whole left side. $\\sqrt{3s}$ is not $3\\sqrt{s}$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$m = \\sqrt[3]{h}$"
+          "text_md": "$a = \\sqrt{3s}$"
         },
         {
           "id": "b",
-          "text_md": "$m = \\frac{h}{3}$"
+          "text_md": "$a = \\sqrt{\\frac{s}{3}}$"
         },
         {
           "id": "c",
-          "text_md": "$m = h^3$"
+          "text_md": "$a = \\frac{3s}{2}$"
         },
         {
           "id": "d",
-          "text_md": "$m = \\sqrt{h}$"
+          "text_md": "$a = 3\\sqrt{s}$"
         }
       ],
       "answer_key": {
@@ -1452,14 +1452,14 @@
     },
     {
       "ref": "t361-c2",
-      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.06$, of $I$ is $0.04$, of $O$ is $0.1$ and of $U$ is $0.02$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.08$, of $I$ is $0.04$, of $O$ is $0.11$ and of $U$ is $0.02$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
       "marks": 3,
       "calculator": false,
-      "solution_md": "$E$: $2 \\times 0.04 = 0.08$.\n\nAll vowels: $0.06 + 0.08 + 0.04 + 0.1 + 0.02 = 0.3$.\n\nNot a vowel: $1 - 0.3 = 0.7$.",
+      "solution_md": "$E$: $2 \\times 0.04 = 0.08$.\n\nAll vowels: $0.08 + 0.08 + 0.04 + 0.11 + 0.02 = 0.33$.\n\nNot a vowel: $1 - 0.33 = 0.67$.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.7,
+        "value": 0.67,
         "allow_fraction": true
       }
     },

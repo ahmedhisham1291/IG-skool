@@ -37,7 +37,7 @@
     },
     {
       "ref": "t133-b1",
-      "stem_md": "$g = r^3$\n\nWhich rearrangement makes $r$ the subject?",
+      "stem_md": "$g = r^3 + 5$\n\nWhich rearrangement makes $r$ the subject?",
       "marks": 1,
       "calculator": false,
       "solution_md": "Undo the steps in the opposite order, and do the same to the whole of the other side.\n\nThe opposite of adding is subtracting. The opposite of a power is the root, and the opposite of a root is the power. All of the other side goes under the root or the power.",
@@ -46,23 +46,23 @@
       "options": [
         {
           "id": "a",
-          "text_md": "$r = \\sqrt{g}$"
+          "text_md": "$r = \\sqrt[3]{g - 5}$"
         },
         {
           "id": "b",
-          "text_md": "$r = \\sqrt[3]{g}$"
+          "text_md": "$r = (g - 5)^3$"
         },
         {
           "id": "c",
-          "text_md": "$r = \\frac{g}{3}$"
+          "text_md": "$r = \\frac{g - 5}{3}$"
         },
         {
           "id": "d",
-          "text_md": "$r = g^3$"
+          "text_md": "$r = \\sqrt[3]{g} - 5$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "a"
       }
     },
     {
@@ -114,7 +114,7 @@
         },
         {
           "id": "c",
-          "text_md": "$12$"
+          "text_md": "$10$"
         },
         {
           "id": "d",
@@ -136,7 +136,7 @@
       "options": [
         {
           "id": "a",
-          "text_md": "$80$"
+          "text_md": "$67$"
         },
         {
           "id": "b",
@@ -178,7 +178,7 @@
         },
         {
           "id": "d",
-          "text_md": "$280$"
+          "text_md": "$233$"
         }
       ],
       "answer_key": {
@@ -991,10 +991,10 @@
     },
     {
       "ref": "t230-a2",
-      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.1$, blue $0.25$ and green $0.3$.\n\nWork out the probability of picking red or yellow.",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.15$, blue $0.35$ and green $0.2$.\n\nWork out the probability of picking red or yellow.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find yellow first: $1 - 0.1 - 0.25 - 0.3 = 0.35$.\n\nThe events cannot happen together, so add: $0.1 + 0.35 = 0.45$.",
+      "solution_md": "Find yellow first: $1 - 0.15 - 0.35 - 0.2 = 0.3$.\n\nThe events cannot happen together, so add: $0.15 + 0.3 = 0.45$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {

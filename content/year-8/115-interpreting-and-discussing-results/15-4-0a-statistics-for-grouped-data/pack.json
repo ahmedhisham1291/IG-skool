@@ -1164,7 +1164,7 @@
       "stem_md": "The table shows information about $53$ boxes.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "Use the middle of each class: $32.5, 37.5, 42.5, 47.5, 52.5$.\n\nMultiply each by its frequency and add: $2287.5$.\n\nDivide by the total frequency: $2287.5 \\div 53 = 43.160\\ldots$, which is $43.2$ kg. Divide by $53$, not by the number of classes.",
+      "solution_md": "Use the middle of each class: $32.5, 37.5, 42.5, 47.5, 52.5$.\n\nMultiply each by its frequency and add: $2287.5$.\n\nDivide by the total frequency: $2287.5 \\div 53 = 43.16\\ldots$, which is $43.2$ kg. Divide by $53$, not by the number of classes.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
@@ -1216,14 +1216,14 @@
     },
     {
       "ref": "bank-t240-3",
-      "stem_md": "The table shows information about $50$ chicks.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "stem_md": "The table shows information about $50$ eggs.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "Use the middle of each class: $35, 45, 55, 65$.\n\nMultiply each by its frequency and add: $2280$.\n\nDivide by the total frequency: $2280 \\div 50 = 45.600\\ldots$, which is $45.6$ g. Divide by $50$, not by the number of classes.",
+      "solution_md": "Use the middle of each class: $44, 48, 52, 56$.\n\nMultiply each by its frequency and add: $2516$.\n\nDivide by the total frequency: $2516 \\div 50 = 50.32$, which is $50.3$ g. Divide by $50$, not by the number of classes.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
-        "value": 45.6,
+        "value": 50.32,
         "decimal_places": 1,
         "units": ["g"]
       },
@@ -1231,10 +1231,10 @@
         "kind": "table",
         "rows": [
           ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "19"],
-          ["40 ≤ m < 50", "15"],
-          ["50 ≤ m < 60", "10"],
-          ["60 ≤ m < 70", "6"]
+          ["42 ≤ m < 46", "8"],
+          ["46 ≤ m < 50", "16"],
+          ["50 ≤ m < 54", "15"],
+          ["54 ≤ m < 58", "11"]
         ]
       },
       "figure_check": {
@@ -1246,7 +1246,7 @@
       "stem_md": "The table shows information about $40$ students.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
       "marks": 3,
       "calculator": true,
-      "solution_md": "Use the middle of each class: $2, 6, 10, 14, 18$.\n\nMultiply each by its frequency and add: $388$.\n\nDivide by the total frequency: $388 \\div 40 = 9.700\\ldots$, which is $9.7$ minutes. Divide by $40$, not by the number of classes.",
+      "solution_md": "Use the middle of each class: $2, 6, 10, 14, 18$.\n\nMultiply each by its frequency and add: $388$.\n\nDivide by the total frequency: $388 \\div 40 = 9.7$, which is $9.7$ minutes. Divide by $40$, not by the number of classes.",
       "tags": ["level-3"],
       "type": "numeric",
       "answer_key": {
@@ -1360,46 +1360,46 @@
     },
     {
       "ref": "bank-t241-3",
-      "stem_md": "The table shows information about $50$ chicks.\n\nWhich class contains the median?",
+      "stem_md": "The table shows information about $50$ eggs.\n\nWhich class contains the median?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $19$ values before $40 \\le m < 50$ and $34$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $24$ values before $50 \\le m < 54$ and $39$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
       "tags": ["level-1"],
       "type": "mcq",
       "figure": {
         "kind": "table",
         "rows": [
           ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "19"],
-          ["40 ≤ m < 50", "15"],
-          ["50 ≤ m < 60", "10"],
-          ["60 ≤ m < 70", "6"]
+          ["42 ≤ m < 46", "8"],
+          ["46 ≤ m < 50", "16"],
+          ["50 ≤ m < 54", "15"],
+          ["54 ≤ m < 58", "11"]
         ]
       },
       "figure_check": {
-        "by_eye": "half of 50 is 25; before the class 19, with it 34"
+        "by_eye": "half of 50 is 25; before the class 24, with it 39"
       },
       "figure_reads_answer": true,
       "options": [
         {
           "id": "a",
-          "text_md": "$50 \\le m < 60$"
+          "text_md": "$46 \\le m < 50$"
         },
         {
           "id": "b",
-          "text_md": "$40 \\le m < 50$"
+          "text_md": "$42 \\le m < 46$"
         },
         {
           "id": "c",
-          "text_md": "$30 \\le m < 40$"
+          "text_md": "$50 \\le m < 54$"
         },
         {
           "id": "d",
-          "text_md": "$60 \\le m < 70$"
+          "text_md": "$54 \\le m < 58$"
         }
       ],
       "answer_key": {
-        "correct": "b"
+        "correct": "c"
       }
     },
     {

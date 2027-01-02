@@ -109,9 +109,9 @@ export function lessonPacks() {
     .filter(({ pack }) => pack.lesson.kind !== 'recap');
 }
 
-/** The same text and the same picture. The key may differ: withSkillKeys() adds to it. */
-const same = (a, b) =>
-  a?.stem_md === b.stem_md && JSON.stringify(a.figure) === JSON.stringify(b.figure);
+/** What a kid reads and sees. The key is left out: withSkillKeys() adds to it. */
+const shown = (q) => JSON.stringify([q?.stem_md, q?.options, q?.solution_md, q?.figure]);
+const same = (a, b) => shown(a) === shown(b);
 
 /** What a quiz lacks: a question of the bank, or one that differs from it. */
 export function missing(pack, kinds) {

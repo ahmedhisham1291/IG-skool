@@ -1,5 +1,5 @@
 // Exam questions for chapters 6, 8, 11, 12 and 15 of Level 9.
-import { R, fr, frac, gcd, q } from '../lib.mjs';
+import { R, fr, frac, gcd, long, q } from '../lib.mjs';
 const sum = (l) => l.reduce((a, b) => a + b, 0);
 
 // 6 Statistical investigations
@@ -269,7 +269,7 @@ q(
     [5, 8, 20],
     [2, 3, 6],
     [4, 5, 10],
-    [1, 4, 8],
+    [1, 4, 12],
   ],
   ([a, b, n]) => ({
     s: `Two numbers are in the ratio $${a} : ${b}$. One of the numbers is $${n}$.\n\nThe other number has two possible values. Work out the larger one.`,
@@ -404,7 +404,7 @@ q(
   [
     [0.24, 0.16, 0.35],
     [0.22, 0.18, 0.4],
-    [0.1, 0.25, 0.3],
+    [0.15, 0.35, 0.2],
     [0.3, 0.05, 0.45],
   ],
   ([r, b, g]) => ({
@@ -420,8 +420,8 @@ q(
   [
     [40, 35],
     [45, 25],
-    [35, 40],
-    [60, 15],
+    [35, 45],
+    [60, 25],
   ],
   ([a, b]) => ({
     s: `In a game Omar can win, draw or lose. The probability that he loses is $${a}\\%$ and that he draws is $${b}\\%$.\n\nWork out the probability that he wins, as a percentage.`,
@@ -514,7 +514,7 @@ q(
   '112:12-3-0a',
   2,
   [
-    [0.6, 0.1, 0.3, 0.2],
+    [0.55, 0.15, 0.3, 0.25],
     [0.4, 0.2, 0.6, 0.1],
     [0.5, 0.3, 0.2, 0.4],
     [0.2, 0.3, 0.7, 0.1],
@@ -659,7 +659,7 @@ q('115:15-3-0a', 1, SETS, ([l, r]) => {
 const G = [
   [[30, 35, 40, 45, 50, 55], [6, 13, 11, 14, 9], 'Mass, m (kg)', 'm', 'kg', 'boxes'],
   [[15, 25, 35, 45, 55], [27, 16, 22, 13], 'Age, a (years)', 'a', 'years', 'runners'],
-  [[30, 40, 50, 60, 70], [19, 15, 10, 6], 'Mass, m (g)', 'm', 'g', 'chicks'],
+  [[42, 46, 50, 54, 58], [8, 16, 15, 11], 'Mass, m (g)', 'm', 'g', 'eggs'],
   [[0, 4, 8, 12, 16, 20], [5, 9, 14, 8, 4], 'Time, t (minutes)', 't', 'minutes', 'students'],
 ];
 const gt = ([e, f, h, v]) => ({
@@ -679,7 +679,7 @@ q('115:15-4-0a', 3, G, (g) => {
     calc: true,
     f: gt(g),
     c: { measure: 'grouped_mean' },
-    sol: `Use the middle of each class: $${mid.join(', ')}$.\n\nMultiply each by its frequency and add: $${S}$.\n\nDivide by the total frequency: $${S} \\div ${N} = ${a.toFixed(3)}\\ldots$, which is $${a.toFixed(1)}$ ${u}. Divide by $${N}$, not by the number of classes.`,
+    sol: `Use the middle of each class: $${mid.join(', ')}$.\n\nMultiply each by its frequency and add: $${S}$.\n\nDivide by the total frequency: $${S} \\div ${N} ${long(a, 3)}$, which is $${a.toFixed(1)}$ ${u}. Divide by $${N}$, not by the number of classes.`,
   };
 });
 q('115:15-4-0a', 1, G, (g) => {

@@ -115,32 +115,32 @@
     },
     {
       "ref": "t290-b2",
-      "stem_md": "$k = \\sqrt{n} + 5$\n\nWhich rearrangement makes $n$ the subject?",
+      "stem_md": "$k = \\sqrt{n - 4}$\n\nWhich rearrangement makes $n$ the subject?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Subtract $5$ first: $\\sqrt{n} = k - 5$. Then square the whole right side: $n = (k - 5)^2$.",
+      "solution_md": "The $4$ is under the root, so square both sides first: $k^2 = n - 4$. Then add $4$ to both sides: $n = k^2 + 4$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$n = k^2 - 25$"
+          "text_md": "$n = k^2 + 4$"
         },
         {
           "id": "b",
-          "text_md": "$n = \\sqrt{k - 5}$"
+          "text_md": "$n = k^2 - 4$"
         },
         {
           "id": "c",
-          "text_md": "$n = (k - 5)^2$"
+          "text_md": "$n = \\sqrt{k + 4}$"
         },
         {
           "id": "d",
-          "text_md": "$n = k^2 - 5$"
+          "text_md": "$n = (k + 4)^2$"
         }
       ],
       "answer_key": {
-        "correct": "c"
+        "correct": "a"
       }
     },
     {

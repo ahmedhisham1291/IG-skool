@@ -1,5 +1,5 @@
 // Exam questions for the chapters of Level 8.
-import { DEG, MONEY, R, co, factors, fr, frac, gcd, q, sg, sq } from '../lib.mjs';
+import { DEG, MONEY, R, co, factors, fr, frac, gcd, long, q, sg, sq } from '../lib.mjs';
 const pf = (n) => {
   const c = {};
   factors(n).forEach((p) => (c[p] = (c[p] ?? 0) + 1));
@@ -145,7 +145,7 @@ q(
     sol: `Write each person's number, then add.\n\nOmar has $p - ${d}$ and Laila has $${t}(p - ${d}) = ${t}p - ${t * d}$.\n\nThe total is $p + p - ${d} + ${t}p - ${t * d} = ${t + 2}p - ${d * (t + 1)}$. Remember to multiply the $${d}$ by $${t}$ too.`,
   }),
 );
-q('2:2-1-0a', 2, [[3], [5], [7], [4]], ([w]) => ({
+q('2:2-1-0a', 2, [[8], [5], [7], [4]], ([w]) => ({
   s: `A rectangle is $(x + ${w})$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.`,
   e: [`6x+${6 * w}`, `6(x+${w})`],
   k: { form: 'simplest', units: ['cm'], unit_asked: true },
@@ -845,7 +845,7 @@ q(
       `$${fr(c + d, 2 * d)}$`,
       `$${fr(a - 1, b + 1)}$`,
     ],
-    sol: `Change the fractions to decimals to compare them.\n\n$${fr(a, b)} = ${(a / b).toFixed(3)}\\ldots$ and $${fr(c, d)} = ${R(c / d).toFixed(3)}\\ldots$. Then change each option to a decimal and look for the one between them.`,
+    sol: `Change the fractions to decimals to compare them.\n\n$${fr(a, b)} ${long(a / b, 3)}$ and $${fr(c, d)} ${long(c / d, 3)}$. Then change each option to a decimal and look for the one between them.`,
   }),
 );
 q(
