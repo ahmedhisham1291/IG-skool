@@ -1,5 +1,5 @@
 // Requests and answers of the attempts and progress Edge Functions (W11): start-attempt,
-// answer-question, submit-attempt, get-attempt-review and save-progress. Request objects are
+// answer-question, save-exam-answers, submit-attempt, get-attempt-review and save-progress. Request objects are
 // strict: unknown fields are refused. Times are ISO 8601 strings in UTC.
 import { z } from 'zod';
 import { clientFigureSchema } from '../figures/client.ts';
@@ -140,19 +140,32 @@ export const answerQuestionResponse = z.object({
 // submit-attempt -------------------------------------------------------------------------------
 
 export const submittedAnswer = z.strictObject({ question_id: z.uuid(), answer: answerInputSchema });
-export const submitAttemptRequest = z
-  .strictObject({
-    attempt_id: z.uuid(),
-    /** Exams: every answer given. Quizzes: leave out; their answers came through answer-question. */
-    answers: z.array(submittedAnswer).max(MAX_ANSWERS_PER_SUBMIT).optional(),
-  })
-  .refine(
-    (v) => new Set((v.answers ?? []).map((a) => a.question_id)).size === (v.answers ?? []).length,
-    { message: 'Each question at most once.', path: ['answers'] },
-  );
+export const submittedAnswers = z
+  .array(submittedAnswer)
+  .max(MAX_ANSWERS_PER_SUBMIT)
+  .refine((v) => new Set(v.map((a) => a.question_id)).size === v.length, {
+    message: 'Each question at most once.',
+  });
+export const submitAttemptRequest = z.strictObject({
+  attempt_id: z.uuid(),
+  /** Exams: every answer given. Quizzes: leave out; their answers came through answer-question. */
+  answers: submittedAnswers.optional(),
+});
 export const submitAttemptResponse = z.object({
   /** `submitted`, or `expired` when it came after the deadline and the grace period. */
   attempt: attemptSummary,
+});
+
+// save-exam-answers ---------------------------------------------------------------------------
+
+/** Every answer given so far in an open exam: each save replaces the one before (docs/adr/0204). */
+export const saveExamAnswersRequest = z.strictObject({
+  attempt_id: z.uuid(),
+  answers: submittedAnswers,
+});
+export const saveExamAnswersResponse = z.object({
+  /** False when the exam is closed or out of time: there is nothing more to save. */
+  saved: z.boolean(),
 });
 
 // get-attempt-review ---------------------------------------------------------------------------

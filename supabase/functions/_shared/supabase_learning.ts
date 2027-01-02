@@ -439,6 +439,24 @@ export class SupabaseLearningStore implements LearningStore {
     return toAttempt(row);
   }
 
+  async saveExamDraft(attemptId: string, answers: unknown[], at: string): Promise<boolean> {
+    const res = await this.db.rpc('save_exam_draft', {
+      p_attempt: attemptId,
+      p_answers: answers,
+      p_at: at,
+    });
+    return check(res, 'save_exam_draft') === true;
+  }
+
+  async getExamDraft(attemptId: string): Promise<unknown> {
+    const res = await this.db
+      .from('exam_drafts')
+      .select('answers')
+      .eq('attempt_id', attemptId)
+      .maybeSingle();
+    return (check(res, 'exam_drafts.select') as { answers: unknown } | null)?.answers ?? null;
+  }
+
   async getVideo(lessonId: string): Promise<LessonVideo | null> {
     const res = await this.db
       .from('lesson_videos')

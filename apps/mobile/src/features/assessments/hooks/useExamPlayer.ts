@@ -1,11 +1,12 @@
-// One exam attempt: the server-clock countdown, answers kept on the phone, and one submission,
+// One exam attempt: the server-clock countdown, answers kept on the phone and, for a phone that is
+// put away until the time is over, on the server (useExamDraft), and one submission,
 // by the kid or by itself at the deadline. Mount once per attempt (keyed by its id).
 // The submission is queued on the phone before it is sent and sent with retries until the server
 // confirms it (docs/adr/0031); a queued one found on opening is sent again at once. Delivered by this
 // screen or by the outbox, the screen gives way to the results (useResultsNavigation).
 import type { AppError } from '@ig-skool/shared';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { logger } from '@/lib/logger';
 import { currentUserId } from '@/lib/session';
 import { sleep } from '@/lib/retry';
@@ -18,6 +19,7 @@ import { autoSubmitDelayMs, queuedOf, SUBMIT_RETRY, type QueuedSubmit } from '..
 import { draftAfterKey, type Draft } from '../model/answers';
 import { useCountdown } from './useCountdown';
 import { useExamClock } from './useExamClock';
+import { useExamDraft } from './useExamDraft';
 import { useDeliverSubmit, type StartedAttempt } from './useAttempts';
 import { openResults, useGiveWayToResults } from './useResultsNavigation';
 
@@ -62,6 +64,9 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
       logger.error('Exam answers not saved', { where: 'saveExam' }),
     );
   }, [attemptId, savedDeadline, state, queryClient]);
+
+  const given = useMemo(() => submissionOf(questions, state), [questions, state]);
+  useExamDraft(attemptId, given, phase === 'running' && !delivered);
 
   // A quiz has no deadline; exams always have one. Without it the timer shows the full limit.
   const deadlineAt = attempt.deadline_at ?? data.server_now;

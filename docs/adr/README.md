@@ -189,3 +189,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0199](0199-finish-the-lab.md) | A lab is there to be finished: a card on the lesson, kept progress, 10 points once, reminders around the quiz, a list for the parent |
 | [0200](0200-the-keypad-comes-and-goes.md) | The maths keypad is away until the kid opens it, and one button puts it away again |
 | [0201](0201-the-tour-until-the-checkbox.md) | The tour shows each time the app is opened until "Don't show this again" is ticked |
+| [0204](0204-exam-answers-saved-on-the-server.md) | The answers of an open exam are saved on the server; an exam not handed in in time is handed in with them |

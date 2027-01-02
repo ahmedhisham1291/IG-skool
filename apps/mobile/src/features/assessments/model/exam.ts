@@ -1,5 +1,6 @@
 // The state of an exam in progress: where the kid is, what they answered, what they flagged.
-// Answers stay on the phone until submit-attempt sends them all (docs/adr/0007).
+// submit-attempt sends them all (docs/adr/0007); until then the phone keeps them, and a copy is saved on
+// the server for an exam that is not handed in in time (docs/adr/0204).
 import type { AttemptQuestion, SubmittedAnswerInput } from './types';
 import { z } from 'zod';
 import { isAnswered, toAnswerInput, type Draft } from './answers';

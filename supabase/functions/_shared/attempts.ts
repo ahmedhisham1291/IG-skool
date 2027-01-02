@@ -254,16 +254,6 @@ export function withinTime(attempt: Attempt, now: Date): boolean {
   return now.getTime() <= new Date(attempt.deadline_at).getTime() + EXAM_GRACE_S * 1000;
 }
 
-/** Closes an open exam past its deadline and grace as expired, with the answers it has. */
-export async function settleOverdue(
-  learning: LearningStore,
-  attempt: Attempt,
-  now: Date,
-): Promise<Attempt> {
-  if (attempt.status !== 'in_progress' || withinTime(attempt, now)) return attempt;
-  return await learning.scoreAttempt(attempt.id, { status: 'expired', at: null });
-}
-
 /**
  * Sets completion by the rule of adr 0112: a one-topic lesson's own video, when it has a ready
  * one, watched to 90%, and its quiz, when it has a published one, submitted once. Whether there is

@@ -459,6 +459,16 @@ export class FakeLearning implements LearningStore {
     }
     return await this.scoreAttempt(id, close, unmarkable);
   }
+  /** exam_drafts, by attempt (adr 0204). */
+  drafts = new Map<string, unknown[]>();
+  saveExamDraft(attemptId: string, answers: unknown[]) {
+    const open = this.attempts.find((x) => x.id === attemptId)?.status === 'in_progress';
+    if (open) this.drafts.set(attemptId, answers);
+    return Promise.resolve(open);
+  }
+  getExamDraft(attemptId: string): Promise<unknown> {
+    return Promise.resolve(this.drafts.get(attemptId) ?? null);
+  }
   /** Mirrors score_attempt() in SQL (adr 0047). */
   scoreAttempt(
     id: string,
@@ -487,6 +497,7 @@ export class FakeLearning implements LearningStore {
       if (close) {
         a.status = close.status;
         a.submitted_at = close.at;
+        this.drafts.delete(id);
       }
     }
     return Promise.resolve({ ...a });

@@ -140,6 +140,7 @@ assessments(id, kind quiz|exam, lesson_id null, section_id null, title, time_lim
 assessment_questions(assessment_id, question_id, position, marks, slot null)
 attempts(id, assessment_id, kid_id, status in_progress|submitted|expired, started_at, deadline_at, submitted_at, score, max_score, question_ids)
 attempt_answers(attempt_id, question_id, answer jsonb, is_correct, marks_awarded, answered_at, feedback)
+exam_drafts(attempt_id pk, answers jsonb, saved_at; an open exam's answers, docs/adr/0204, functions only)
 practice_answers(kid_id, question_id, is_correct, answered_at; the latest practice answer, right only without help, functions only)
 question_help(attempt_id, question_id, in_practice, asked_at; a hint was read, docs/adr/0178, functions only)
 lab_progress(kid_id, lesson_id, done, total, tasks null, finished_at null, updated_at; written by save_lab_progress())
@@ -181,7 +182,7 @@ Row-level security is on for every table and denies by default. A kid reads thei
 
 ## Edge Functions
 
-`create-kid`, `admin-create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `invite-parent`, `set-role`, `kid-sign-in`, `kid-sign-out`, `device-code`, `parent-session`, `two-step-state`, `two-step-whatsapp`, `two-step-app`, `two-step-verify`, `reset-two-step`, `phone-sign-in`, `whatsapp-reset`, `email-code`, `change-email`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `submit-attempt`, `get-attempt-review`, `save-progress`, `practice-mistakes`, `daily-challenge`, `question-help`, `placement-test`, `attachment-url`, `image-url`, `send-notification`, `weekly-report`, `storage-cleanup`, `health`, `billing-state`, `content-publish` (the publishing workflow only, docs/CONTENT_PIPELINE.md).
+`create-kid`, `admin-create-kid`, `update-kid`, `delete-kid`, `delete-family`, `invite-teacher`, `invite-parent`, `set-role`, `kid-sign-in`, `kid-sign-out`, `device-code`, `parent-session`, `two-step-state`, `two-step-whatsapp`, `two-step-app`, `two-step-verify`, `reset-two-step`, `phone-sign-in`, `whatsapp-reset`, `email-code`, `change-email`, `playback-token`, `mux-upload-url`, `mux-webhook`, `start-attempt`, `answer-question`, `save-exam-answers`, `submit-attempt`, `get-attempt-review`, `save-progress`, `practice-mistakes`, `daily-challenge`, `question-help`, `placement-test`, `attachment-url`, `image-url`, `send-notification`, `weekly-report`, `storage-cleanup`, `health`, `billing-state`, `content-publish` (the publishing workflow only, docs/CONTENT_PIPELINE.md).
 Payments (docs/adr/0085), added by their work items: `billing-intent`, `apple-transaction`, `apple-notifications`, `web-checkout`, `web-change-plan`, `web-cancel`, `web-billing-webhook`, `billing-jobs`, `billing-grant`.
 
 Every function checks the caller's role, validates input with zod, returns JSON `{ data }` or `{ error: { code, message } }`, and has Deno tests for the happy path, bad input and the wrong role.
