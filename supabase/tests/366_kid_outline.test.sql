@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(25);
+select plan(27);
 
 select tests.make_world();
 
@@ -19,6 +19,7 @@ select tests.authenticate_kid(tests.uid('kid1'));
 select ok((select count(*) from public.kid_lesson_progress(tests.uid('kid1'))) > 0, 'the kid has lessons to list');
 select pg_temp.same_rows(tests.uid('kid1'), 'a kid');
 select is(public.kid_outline(tests.uid('kid1'))->'free_period', (select value from public.app_settings where key = 'free_period'), 'and the free period as it is set');
+select is(public.kid_outline(tests.uid('kid1'))->'school_year', (select to_jsonb(school_year) from public.profiles where id = tests.uid('kid1')), 'and the year of the kid (docs/adr/0203)');
 select throws_ok(format('select public.kid_outline(%L)', tests.uid('kid2')), '42501', null, 'a sibling is refused');
 select throws_ok(format('select public.kid_outline(%L)', tests.uid('kid3')), '42501', null, 'and a kid of another family');
 select throws_ok('select public.kid_outline(null)', '42501', null, 'and no kid at all');
@@ -29,6 +30,7 @@ select throws_ok(format('select public.kid_outline(%L)', tests.uid('kid1')), '42
 select tests.clear_authentication();
 select tests.authenticate_as(tests.uid('parent1'));
 select pg_temp.same_rows(tests.uid('kid1'), 'the parent');
+select isnt(public.kid_outline(tests.uid('kid1'))->>'school_year', null, 'the parent reads the year too');
 select throws_ok(format('select public.kid_outline(%L)', tests.uid('kid3')), '42501', null, 'not for another family''s kid');
 select tests.clear_authentication();
 select tests.authenticate_as(tests.uid('parent1'), 'aal1');

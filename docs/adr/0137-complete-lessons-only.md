@@ -1,6 +1,6 @@
 # 0137 Kids and parents see complete lessons only
 
-- Status: accepted; that an unfinished lesson and its chapter are not even listed is replaced by 0182
+- Status: accepted; that an unfinished lesson and its chapter are not even listed is replaced by 0182, that it needs a video by 0202
 - Date: 2026-12-27
 - Work item: W353
 - Replaces: what kids and parents see by 0117 (every lesson shown, the empty ones as coming soon)

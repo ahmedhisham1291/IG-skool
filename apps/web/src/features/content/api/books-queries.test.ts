@@ -191,8 +191,21 @@ describe('a lesson coming soon (docs/adr/0117)', () => {
   it.each([
     ['a complete draft', { status: 'draft', missing_parts: [] }, false],
     ['a draft that misses its lab', { status: 'draft', missing_parts: ['lab'] }, false],
-    ['a draft with a quiz and no video', { status: 'draft', missing_parts: ['video'] }, false],
-    ['an empty draft', { status: 'draft', missing_parts: ['video', 'quiz', 'lab'] }, true],
+    [
+      'a draft with a quiz and no video',
+      { status: 'draft', missing_parts: [], lesson_videos: null },
+      false,
+    ],
+    [
+      'an empty draft',
+      { status: 'draft', missing_parts: ['quiz', 'lab'], lesson_videos: null },
+      true,
+    ],
+    [
+      'a draft with a video only',
+      { status: 'draft', missing_parts: ['quiz'], lesson_videos: { status: 'ready' } },
+      false,
+    ],
     ['an empty recap item', { kind: 'recap', missing_parts: ['video', 'lab'] }, false],
     ['nothing to complete, the rule off', { missing_parts: null }, true],
     ['something to complete, the rule off', { missing_parts: null, completable: true }, false],

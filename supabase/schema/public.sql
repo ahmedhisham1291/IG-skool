@@ -2125,7 +2125,7 @@ begin
     join public.sections s on s.id = l.section_id
     join public.subjects su on su.id = s.subject_id
     where v.published and v.in_use and v.kind = 'lesson'
-      and not (v.has_video and v.has_notes and v.has_quiz and v.has_lab);
+      and not (v.lesson_id = any ((select public.complete_lesson_ids())::uuid[]));
 end;
 $$;
 
@@ -2208,7 +2208,7 @@ CREATE OR REPLACE FUNCTION "public"."complete_lesson_ids"() RETURNS "uuid"[]
 begin
   return array(
     select l.lesson_id from public.v_lesson_state l
-    where l.in_use and l.has_video and l.has_notes and l.has_quiz and l.has_lab
+    where l.in_use and (l.has_video or l.kind <> 'recap') and l.has_notes and l.has_quiz and l.has_lab
   );
 end;
 $$;
@@ -3614,7 +3614,8 @@ CREATE OR REPLACE FUNCTION "public"."kid_outline"("p_kid" "uuid") RETURNS "jsonb
       from public.lesson_recap_covers c),
     'free_lessons', (
       select coalesce(jsonb_agg(l.id order by l.id), '[]') from public.lessons l where l.is_free),
-    'free_period', (select s.value from public.app_settings s where s.key = 'free_period')
+    'free_period', (select s.value from public.app_settings s where s.key = 'free_period'),
+    'school_year', (select p.school_year from public.profiles p where p.id = p_kid)
   )
 $$;
 
@@ -3622,7 +3623,7 @@ $$;
 ALTER FUNCTION "public"."kid_outline"("p_kid" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons and the free_period setting. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157).';
+COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons, the free_period setting and the school year of the kid. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157, 0203).';
 
 
 
@@ -4152,7 +4153,7 @@ CREATE OR REPLACE FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") RE
 begin
   return (
     select array_remove(array[
-      case when not l.has_video then 'video' end,
+      case when not l.has_video and l.kind = 'recap' then 'video' end,
       case when not l.has_notes then 'notes' end,
       case when not l.has_quiz then 'quiz' end,
       case when not l.has_lab then 'lab' end
@@ -4167,7 +4168,7 @@ $$;
 ALTER FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") IS 'The one rule of a complete lesson (adr 0137): which of video, notes, quiz and lab it still needs. A recap item (lessons.kind) needs no quiz. Null for an unknown lesson.';
+COMMENT ON FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") IS 'The one rule of a complete lesson (adr 0137, 0202): which of notes, quiz and lab it still needs. A recap item (lessons.kind) needs a video and no quiz. Null for an unknown lesson.';
 
 
 

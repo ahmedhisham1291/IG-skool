@@ -62,6 +62,7 @@ const BANKS = [
   'level-9-shapes-data',
   'level-9-fractions-graphs',
   'book-topics',
+  'lesson-gaps',
 ];
 /** Every template written for the quizzes alone. */
 export async function quizTemplates() {

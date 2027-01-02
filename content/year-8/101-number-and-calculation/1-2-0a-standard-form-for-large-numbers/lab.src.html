@@ -171,14 +171,14 @@
               ok: '10^{7} ÷ 10^{5} = 10^{2} = 100.',
             },
             {
-              q: 'Add 2.7 × 10^{6} and 4.1 × 10^{6}.',
-              parts: [6.8, ' × 10', { v: 6, up: 1 }],
+              q: 'Add 2.7 × 10^{6} and 4 × 10^{5}.',
+              parts: [3.1, ' × 10', { v: 6, up: 1 }],
               why: [
-                [[6.8, 12], 'Both are millions. The sum is in millions too.'],
-                [[68, 6], '2.7 + 4.1 is 6.8.'],
+                [[6.7, 11], 'The powers differ. Write both with 10^{6} first.'],
+                [[6.7, 6], '4 × 10^{5} is 0.4 × 10^{6}, not 4 × 10^{6}.'],
               ],
-              hint: '2.7 million + 4.1 million.',
-              ok: '6.8 million.',
+              hint: '4 × 10^{5} = 0.4 × 10^{6}.',
+              ok: '2.7 + 0.4 = 3.1 million.',
             },
             {
               q: 'You write 7.35 × 10^{22} in full. How many zeros are at the end?',
@@ -200,6 +200,7 @@
             'That is the index of 10.',
           ],
           words: [
+            ['Scientific notation', 'Another name for standard form'],
             ['Standard form', '*a* × 10^{*n*}, *a* from 1 up to 10'],
             ['Million', '10^{6}'],
             ['Billion', '10^{9}'],

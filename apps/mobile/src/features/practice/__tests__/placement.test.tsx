@@ -61,10 +61,22 @@ it('asks one question of each chapter without help, then shows where to begin', 
   jest
     .mocked(markPlacement)
     .mockResolvedValue({ result: { ...SAMPLE_MARKED[0]!, is_correct: true } });
-  await render(<PlacementScreen books={['Level 7', 'Level 8']} onOpenChapter={openChapter} />, {
-    wrapper,
-  });
-  await fireEvent.press(await screen.findByRole('tab', { name: 'Level 8' }));
+  await render(
+    <PlacementScreen
+      books={[
+        { title: 'Level 8', chapters: 7 },
+        { title: 'Level 9', chapters: 5 },
+      ]}
+      onOpenChapter={openChapter}
+    />,
+    {
+      wrapper,
+    },
+  );
+  expect(await screen.findByText(words.intro(7))).toBeTruthy();
+  await fireEvent.press(screen.getByRole('tab', { name: 'Level 9' }));
+  expect(screen.getByText(words.intro(5))).toBeTruthy();
+  await fireEvent.press(screen.getByRole('tab', { name: 'Level 8' }));
   await press(words.begin);
   expect(drawPlacement).toHaveBeenCalledWith('Level 8');
   await fireEvent.press(
@@ -82,9 +94,12 @@ it('asks one question of each chapter without help, then shows where to begin', 
 it('says when a book has no test yet', async () => {
   jest.mocked(fetchPlacement).mockResolvedValue([]);
   jest.mocked(drawPlacement).mockResolvedValue({ total: 0, answered: 0, questions: [] });
-  await render(<PlacementScreen books={['Level 7']} onOpenChapter={openChapter} />, {
-    wrapper,
-  });
+  await render(
+    <PlacementScreen books={[{ title: 'Level 7', chapters: 5 }]} onOpenChapter={openChapter} />,
+    {
+      wrapper,
+    },
+  );
   await press(words.begin);
   expect(await screen.findByText(words.nothing)).toBeTruthy();
 });
@@ -98,4 +113,15 @@ it('offers the test to a new kid until it is finished', async () => {
   jest.mocked(fetchPlacement).mockResolvedValue(placementSample);
   await render(<PlacementRow />, { wrapper });
   expect(await screen.findByText(words.seeResult)).toBeTruthy();
+});
+
+it('says so when no book is ready for a test, and hides the line', async () => {
+  jest.mocked(fetchPlacement).mockResolvedValue([]);
+  const { unmount } = await render(<PlacementScreen books={[]} onOpenChapter={openChapter} />, {
+    wrapper,
+  });
+  expect(await screen.findByText(words.none)).toBeTruthy();
+  await unmount();
+  await render(<PlacementRow available={false} />, { wrapper });
+  expect(screen.queryByTestId('placement-row')).toBeNull();
 });

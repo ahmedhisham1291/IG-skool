@@ -19,7 +19,7 @@ const hand = {
   'practice 3': 'A cone',
   'practice 4': (q) => [front(q.pic[1])],
   'practice 5': (q) => [plan(q.pic[1])],
-  'practice 6': 'A sphere',
+  'practice 6': 'Some go up, the others slant in two directions',
   'practice 7': (q) => [sum(q.pic[1].flat())],
   'practice 8': 'A hexagon',
   'practice 9': (q) => [box(q).l * box(q).w],

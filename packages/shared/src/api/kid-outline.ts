@@ -28,5 +28,7 @@ export const kidOutlineAnswer = z.object({
   free_lessons: z.array(z.string()),
   /** The `free_period` setting as stored; null when there is none. */
   free_period: z.unknown(),
+  /** The kid's year, 7 to 12 (docs/adr/0203); a kept or older answer has none. */
+  school_year: z.number().nullish(),
 });
 export type KidOutlineAnswer = z.infer<typeof kidOutlineAnswer>;

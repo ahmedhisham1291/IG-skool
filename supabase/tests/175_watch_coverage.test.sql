@@ -61,7 +61,7 @@ select ok(
 
 select is(pg_temp.watch('[[0, 10]]', 0, 'lesson2') ->> 'outcome', 'forbidden', 'a draft lesson is refused');
 update public.lesson_videos set status = 'uploading' where lesson_id = tests.uid('lesson1');
-select is(pg_temp.watch('[[0, 10]]') ->> 'outcome', 'forbidden', 'a lesson without a ready video is hidden from the kid');
+select is(pg_temp.watch('[[0, 10]]') ->> 'outcome', 'no_video', 'a lesson open without a ready video has nothing to watch (docs/adr/0202)');
 select tests.show_unfinished_lessons();
 select is(pg_temp.watch('[[0, 10]]') ->> 'outcome', 'no_video', 'a lesson without a ready video is refused');
 select throws_ok(

@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Standard form for large numbers",
     "summary": "Write a large number in standard form.",
-    "notes_md": "## Remember\n\n**Standard form** is ${a \\times 10^n}$, with ${1 \\le a < 10}$ and an integer $n$. For large numbers $n$ is positive.\n\n## Key points\n\n- Put the point after the first digit that is not $0$.\n- Count how many places the digits move. That is $n$.\n- To go back, move the digits $n$ places to the left.\n- Compare the powers first, then $a$.\n\n## Example\n\n${64\\,000 = 6.4 \\times 10^4}$\n\n${3.05 \\times 10^6 = 3\\,050\\,000}$\n\n## Watch out\n\n${64 \\times 10^3}$ has the right value, but it is not standard form.\n",
+    "notes_md": "## Remember\n\n**Standard form** is ${a \\times 10^n}$, with ${1 \\le a < 10}$ and an integer $n$. It is also called **scientific notation**. For large numbers $n$ is positive.\n\n## Key points\n\n- Put the point after the first digit that is not $0$.\n- Count how many places the digits move. That is $n$.\n- To go back, move the digits $n$ places to the left.\n- Compare the powers first, then $a$.\n- To add or subtract, write both numbers with the same power first.\n\n## Example\n\n${64\\,000 = 6.4 \\times 10^4}$\n\n${3.05 \\times 10^6 = 3\\,050\\,000}$\n\n## Watch out\n\n${64 \\times 10^3}$ has the right value, but it is not standard form.\n",
     "skill": [],
     "mistakes": [
       {
@@ -420,89 +420,301 @@
       "answer_key": {
         "correct": "b"
       }
+    },
+    {
+      "ref": "own-101-1-2-0a-k4-1",
+      "stem_md": "Work out $(3.2 \\times 10^{6}) + (5 \\times 10^{5})$.\n\nWrite your answer in standard form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "You can only add when the powers of $10$ are the same. So write the second number with $10^{6}$: $5 \\times 10^{5} = 0.5 \\times 10^{6}$.\n\nNow add the first numbers and keep the power: $3.2 + 0.5 = 3.7$.\n\nThe answer is **$3.7 \\times 10^{6}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3.7*10^6"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k4-2",
+      "stem_md": "Work out $(7.1 \\times 10^{8}) + (4 \\times 10^{7})$.\n\nWrite your answer in standard form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "You can only add when the powers of $10$ are the same. So write the second number with $10^{8}$: $4 \\times 10^{7} = 0.4 \\times 10^{8}$.\n\nNow add the first numbers and keep the power: $7.1 + 0.4 = 7.5$.\n\nThe answer is **$7.5 \\times 10^{8}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7.5*10^8"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k4-3",
+      "stem_md": "Work out $(6.5 \\times 10^{5}) - (9 \\times 10^{4})$.\n\nWrite your answer in standard form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "You can only subtract when the powers of $10$ are the same. So write the second number with $10^{5}$: $9 \\times 10^{4} = 0.9 \\times 10^{5}$.\n\nNow subtract the first numbers and keep the power: $6.5 - 0.9 = 5.6$.\n\nThe answer is **$5.6 \\times 10^{5}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5.6*10^5"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k4-4",
+      "stem_md": "Work out $(2.8 \\times 10^{9}) - (3 \\times 10^{8})$.\n\nWrite your answer in standard form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "You can only subtract when the powers of $10$ are the same. So write the second number with $10^{9}$: $3 \\times 10^{8} = 0.3 \\times 10^{9}$.\n\nNow subtract the first numbers and keep the power: $2.8 - 0.3 = 2.5$.\n\nThe answer is **$2.5 \\times 10^{9}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2.5*10^9"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k5-1",
+      "stem_md": "What is another name for standard form, such as $4.5 \\times 10^6$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Scientists write very large and very small numbers in this way, and the name comes from them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Scientific notation"
+        },
+        {
+          "id": "b",
+          "text_md": "Decimal notation"
+        },
+        {
+          "id": "c",
+          "text_md": "Ordinary notation"
+        },
+        {
+          "id": "d",
+          "text_md": "Expanded form"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k5-2",
+      "stem_md": "Which number is written in scientific notation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Scientific notation is standard form. Check the first number: it must be at least $1$ and less than $10$, and then comes a power of $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$730\\,000$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.73 \\times 10^6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7.3 \\times 10^5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$73 \\times 10^4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k5-3",
+      "stem_md": "Adam writes $(2 \\times 10^5) + (3 \\times 10^4) = 5 \\times 10^9$. What did he do wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write both as ordinary numbers: $200\\,000 + 30\\,000$. Compare the sum with his answer.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He added the powers of $10$"
+        },
+        {
+          "id": "b",
+          "text_md": "The answer must be $5 \\times 10^5$"
+        },
+        {
+          "id": "c",
+          "text_md": "He must write $6$ and not $5$"
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing is wrong"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k5-4",
+      "stem_md": "You want to add $6 \\times 10^7$ and $2 \\times 10^5$. What can you write for $2 \\times 10^5$ first?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Both numbers need the same power. $10^7$ is $100$ times as big as $10^5$, so the first number must be $100$ times as small.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.02 \\times 10^7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$200 \\times 10^7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.2 \\times 10^7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\times 10^7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Standard form for large numbers: practice",
     "questions": [
       {
-        "ref": "bank-t107-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t107-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t107-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t107-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-101-1-2-0a-k1-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-101-1-2-0a-k1-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-101-1-2-0a-k1-3",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-101-1-2-0a-k1-4",
-        "marks": 1,
-        "slot": 4
-      },
-      {
         "ref": "own-101-1-2-0a-k2-1",
         "marks": 1,
-        "slot": 5
+        "slot": 1
       },
       {
         "ref": "own-101-1-2-0a-k2-2",
         "marks": 1,
-        "slot": 5
+        "slot": 1
       },
       {
         "ref": "own-101-1-2-0a-k2-3",
         "marks": 1,
-        "slot": 6
+        "slot": 1
       },
       {
         "ref": "own-101-1-2-0a-k2-4",
         "marks": 1,
-        "slot": 6
+        "slot": 1
       },
       {
         "ref": "own-101-1-2-0a-k3-1",
         "marks": 1,
-        "slot": 7
+        "slot": 2
       },
       {
         "ref": "own-101-1-2-0a-k3-2",
         "marks": 1,
-        "slot": 7
+        "slot": 2
       },
       {
         "ref": "own-101-1-2-0a-k3-3",
         "marks": 1,
-        "slot": 8
+        "slot": 2
       },
       {
         "ref": "own-101-1-2-0a-k3-4",
         "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-101-1-2-0a-k5-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-101-1-2-0a-k5-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-101-1-2-0a-k5-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-101-1-2-0a-k5-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t107-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t107-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t107-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t107-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-101-1-2-0a-k1-1",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-101-1-2-0a-k1-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-101-1-2-0a-k1-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-101-1-2-0a-k1-4",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-101-1-2-0a-k4-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-2-0a-k4-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-2-0a-k4-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-2-0a-k4-4",
+        "marks": 2,
         "slot": 8
       },
       {

@@ -257,6 +257,7 @@ export const learnGallery: GalleryEntry[] = [
           books: [],
           training: null,
           next: null,
+          schoolYear: null,
           open: true,
           someOpen: false,
           lessonCount: 0,

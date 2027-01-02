@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { booksToLearn, learnRoutes, useOutline } from '@/features/learn';
+import { learnRoutes, placementBooks, useOutline } from '@/features/learn';
 import { PlacementScreen } from '@/features/practice';
 
 export default function PlacementRoute() {
@@ -7,7 +7,7 @@ export default function PlacementRoute() {
   const outline = useOutline();
   return (
     <PlacementScreen
-      books={outline.data ? booksToLearn(outline.data) : []}
+      books={outline.data ? placementBooks(outline.data) : null}
       onOpenChapter={(id) => router.push(learnRoutes.section(id))}
     />
   );

@@ -54,7 +54,7 @@ function textFor(app: string, ctx: EventContext, r: Recipient): { title: string;
   const forParent = r.recipient === 'parent';
   switch (ctx.kind) {
     case 'lesson_published':
-      return { title: 'New lesson', body: `${quoted(ctx.lesson_title)} is ready to watch.` };
+      return { title: 'New lesson', body: `${quoted(ctx.lesson_title)} is ready.` };
     case 'attachment_added':
       return {
         title: 'New file',

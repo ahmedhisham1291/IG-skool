@@ -33,7 +33,7 @@ insert into cases values
   ('blank_notes', 'partly', 'lesson', 'published', 'words'), ('no_quiz', 'partly', 'lesson', 'published', 'quiz'),
   ('quiz_unpublished', 'partly', 'lesson', 'published', 'publishing'), ('quiz_empty', 'partly', 'lesson', 'published', 'questions'),
   ('no_lab', 'partly', 'lesson', 'published', 'lab'), ('coming_soon', 'partly', 'lesson', 'published', 'all'),
-  ('recap_only', 'recap', 'recap', 'published', 'quiz'),
+  ('recap_only', 'recap', 'recap', 'published', 'quiz'), ('recap_no_video', 'whole', 'recap', 'published', 'video'),
   ('hidden', 'hidden', 'lesson', 'published', ''), ('gone', 'gone', 'lesson', 'published', ''),
   ('placed_bad', 'placed_bad', 'lesson', 'published', '');
 insert into public.lessons (id, section_id, title, position, status, kind, notes_md, lab_slug)
@@ -78,9 +78,10 @@ select pg_temp.same_set('live_section_ids', 'sections', 'section_is_live', 'live
 select pg_temp.same_set('live_exam_section_ids', 'sections', 'section_exam_is_live', 'chapters with a live exam: the set and the per-id answer');
 -- And the answer is the rule of 0137, written out, so that both cannot drift together.
 select is(pg_temp.lesson_tags(public.complete_lesson_ids()),
-  array['gone', 'hidden', 'partly', 'placed_bad', 'recap_only', 'whole', 'whole_recap'], 'complete: every part, a recap without a quiz, whatever the chapter');
+  array['gone', 'hidden', 'no_video', 'partly', 'placed_bad', 'recap_only', 'video_empty', 'video_uploading', 'whole', 'whole_recap'],
+  'complete: every part but the video, a recap with a video and no quiz, whatever the chapter');
 select is(pg_temp.lesson_tags(public.live_lesson_ids()),
-  array['partly', 'placed_bad', 'recap_only', 'whole', 'whole_recap'], 'live: complete, in a published chapter and subject');
+  array['no_video', 'partly', 'placed_bad', 'recap_only', 'video_empty', 'video_uploading', 'whole', 'whole_recap'], 'live: complete, in a published chapter and subject');
 select is(pg_temp.units(public.live_section_ids()),
   array['partly', 'placed', 'placed_bad', 'recap', 'whole'], 'a chapter is live with one live lesson, a placed one or a recap included');
 select is(pg_temp.units(public.live_exam_section_ids()),

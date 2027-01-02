@@ -697,9 +697,21 @@ Approved by the owner on 1 January 2027 ("we need to start on level 9 questions 
 
 Approved by the owner on 1 January 2027, after W551: every slot of the 26 training exams gets a third question that no lesson quiz holds. Done when: every slot has one, no old question has changed, each answer has been read, the pictures have been looked at, a test holds the exams to it, and CI is green (docs/adr/0191).
 
-## W575 Exam answers saved while the exam runs
+## W578 Exam answers saved while the exam runs
 
 Chosen by the owner on 2 January 2027 after the app review: an exam whose time ran out with the phone put away was lost. Done when: the phone saves the answers during the exam, the server hands in what was saved in time, late answers still do not count, no client reads the saved answers, and CI is green. ADR 0204.
+
+## W574 Start in the kid's own year
+
+Chosen by the owner on 2 January 2027 after the app review: the Start card and the placement test led every new kid to Level 7. Done when: both begin with the kid's own year, the test says how many questions it has, a book with fewer than 5 chapters ready is not offered, and CI is green. ADR 0203.
+
+## W577 Lessons open without their video
+
+Chosen by the owner on 2 January 2027 after the app review: 186 lessons had notes, a quiz and a lab and were closed only for their video. Done when: such a lesson opens with "Lesson video coming soon", a lesson without notes, a quiz or a lab stays "Coming Soon", the panel gives no missing video as a reason, and CI is green. ADR 0202.
+
+## W573 The ideas that the lessons of Levels 8 and 9 left out
+
+Asked by the owner on 2 January 2027, after all old lessons were compared with the topic list and with what exams ask. 22 lessons get the missing idea in their notes, 91 quiz questions of our own (`tooling/quiz-bank/bank/lesson-gaps.mjs`) ask about them, eight labs get the missing words or a question, and each README says what the video of the lesson must also teach. Done when: every check passes, a Fable review is answered, and CI is green.
 
 ## W570 The tour shows until the checkbox is ticked
 
