@@ -17,7 +17,7 @@ import { LessonEditorScreen } from './lesson-editor-screen';
 import { LessonPreviewScreen } from './lesson-preview-screen';
 import { SubjectScreen } from './subject-screen';
 
-// E-20: a published lesson without a video, notes, a quiz or a lab is seen by nobody
+// E-20: a published lesson without notes, a quiz or a lab is seen by nobody
 // (docs/adr/0137), so no page of it may say that students see it.
 vi.mock('server-only', () => ({}));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
@@ -36,8 +36,8 @@ const actions = {
 };
 const access = { openToAll: false, setFree: null };
 const complete: LessonDetail = { ...mockPlacedLesson, missingParts: [] };
-const incomplete: LessonDetail = { ...mockPlacedLesson, missingParts: ['video', 'lab'] };
-const why = t.lessonRow.hiddenFromKids(['video', 'lab']);
+const incomplete: LessonDetail = { ...mockPlacedLesson, missingParts: ['quiz', 'lab'] };
+const why = t.lessonRow.hiddenFromKids(['quiz', 'lab']);
 const text = () => document.body.textContent ?? '';
 
 const editor = (lesson: LessonDetail) =>

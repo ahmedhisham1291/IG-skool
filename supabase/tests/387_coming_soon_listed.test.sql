@@ -8,7 +8,7 @@ select tests.make_world();
 create function pg_temp.id(k text) returns uuid language sql immutable as $$ select md5('387-' || k)::uuid $$;
 grant execute on function pg_temp.id(text) to authenticated, anon;
 
--- main: a finished lesson, one without a video, a draft, a withdrawn one and an unfinished recap.
+-- main: a finished lesson, one without notes, a draft, a withdrawn one and an unfinished recap.
 -- other: only a placement of the unfinished lesson. drafts: a draft only. hidden: not published.
 insert into public.subjects (id, slug, title, published, school_year) values
   (pg_temp.id('s'), 'soon-387', 'Soon', true, 8), (pg_temp.id('off'), 'soon-387-off', 'Off', false, 8);
@@ -16,7 +16,7 @@ insert into public.sections (id, subject_id, title, position, published)
 select pg_temp.id(u), pg_temp.id(case u when 'gone' then 'off' else 's' end), u, n, u <> 'hidden'
 from unnest(array['main', 'other', 'drafts', 'hidden', 'gone']) with ordinality x(u, n);
 insert into public.lessons (id, section_id, title, position, status, kind, notes_md, lab_slug, withdrawn_on, withdrawn_reason)
-select pg_temp.id('l:' || t), pg_temp.id(u), t, p, s::public.lesson_status, k, 'Private notes', 'y8-387-' || p, gone,
+select pg_temp.id('l:' || t), pg_temp.id(u), t, p, s::public.lesson_status, k, case when t <> 'soon' then 'Private notes' else '' end, 'y8-387-' || p, gone,
   case when gone is null then null else 'Moved' end
 from (values
   ('whole', 'main', 1, 'published', 'lesson', null::date), ('soon', 'main', 2, 'published', 'lesson', null),
@@ -84,7 +84,7 @@ select is((select count(*)::int from public.coming_soon_lessons(tests.uid('kid1'
 select tests.clear_authentication();
 update public.app_settings set value = 'true' where key = 'feature.complete_lessons_only';
 
-insert into public.lesson_videos (lesson_id, status, duration_s, mux_playback_id) values (pg_temp.id('l:soon'), 'ready', 60, 'playback-387-2');
+update public.lessons set notes_md = 'Notes' where id = pg_temp.id('l:soon');
 select tests.authenticate_kid(tests.uid('kid1'));
 select is(pg_temp.listed(tests.uid('kid1')), 'whole, soon', 'with its last part it is a lesson like the others');
 select is((select count(*)::int from public.kid_lesson_placements(tests.uid('kid1')) where lesson_id = pg_temp.id('l:soon')), 1, 'placed once');
