@@ -10,6 +10,11 @@ import { practiceRoutes } from '../model/routes';
 
 const words = strings.placement;
 
+export interface PlacementRowProps {
+  newOnly?: boolean;
+  available?: boolean;
+}
+
 export function PlacementRowView({
   rows,
   onOpen,
@@ -38,10 +43,14 @@ export function PlacementRowView({
   );
 }
 
-/** With `newOnly`, the line goes once the test is finished. */
-export function PlacementRow({ newOnly = false }: { newOnly?: boolean }) {
+/**
+ * With `newOnly`, the line goes once the test is finished. Without a book to test (`available`), only
+ * a test begun or finished earlier is there to open.
+ */
+export function PlacementRow({ newOnly = false, available = true }: PlacementRowProps) {
   const router = useRouter();
   const { data } = usePlacement();
   if (!data || (newOnly && placementState(data).status === 'done')) return null;
+  if (!available && data.length === 0) return null;
   return <PlacementRowView rows={data} onOpen={() => router.push(practiceRoutes.placement)} />;
 }

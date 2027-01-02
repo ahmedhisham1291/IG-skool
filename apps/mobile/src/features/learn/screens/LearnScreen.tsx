@@ -44,6 +44,7 @@ import { toViewState, type ViewState } from '@/lib/viewState';
 import type { ExamPlan } from '../model/examPlan';
 import { finishedAt, type GoalState } from '../model/goal';
 import type { Outline, OutlineSection } from '../model/outline';
+import { placementBooks } from '../model/placementBooks';
 import { learnRoutes } from '../model/routes';
 
 /** Until this many lessons are finished the home offers the placement test. */
@@ -274,7 +275,7 @@ export function LearnScreen() {
       rewards={[<StreakCell key="streak" />, <PointsCell key="points" />]}
       placement={
         outline.data && finishedAt(outline.data).length < NEW_KID_LESSONS ? (
-          <PlacementRow newOnly />
+          <PlacementRow newOnly available={placementBooks(outline.data).length > 0} />
         ) : null
       }
       challenge={<ChallengeRow />}
