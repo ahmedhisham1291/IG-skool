@@ -249,7 +249,7 @@ export const mockIncompleteLesson: LessonDetail = {
   ...mockPlacedLesson,
   id: id(55),
   title: 'Subtracting mixed numbers',
-  missingParts: ['video', 'lab'],
+  missingParts: ['quiz', 'lab'],
   video: null,
 };
 

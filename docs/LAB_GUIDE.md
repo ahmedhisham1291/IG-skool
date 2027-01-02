@@ -288,7 +288,7 @@ Say yes to each before the pull request. This is what makes two labs by two agen
 5. A check that fails on main in a file you did not touch: read the log first. A time limit that passed on your branch may be run once more
    (`gh run rerun <id> --failed`). Never change a limit or a test to get green.
 6. Tell the owner in a few lines: what is live, what was not tried (a real phone), and which of the lessons kids do not see yet. A kid sees a
-   lesson only when it has a video, notes, a quiz and a lab ([ADR 0137](adr/0137-complete-lessons-only.md)).
+   lesson only when it has notes, a quiz and a lab ([ADR 0137](adr/0137-complete-lessons-only.md), [0202](adr/0202-open-without-the-video.md)).
    When you work in a chat with the owner, a private page with the chapter's labs to play is a good way to show them.
 
 ## 10. Never
